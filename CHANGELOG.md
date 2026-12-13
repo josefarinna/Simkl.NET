@@ -2,7 +2,7 @@
 
 All notable changes to Simkl.NET are documented in this file.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-13
 
 First version of Simkl.NET, a .NET wrapper for the [Simkl API](https://api.simkl.org/).
 

@@ -3,6 +3,8 @@
   <PropertyGroup>
     <Product>Simkl.NET ($(TargetFramework))</Product>
     <Title>Simkl.NET</Title>
+    <!-- Adds ThisAssembly.NuGetPackageVersion, used as default app version and in the default user agent. -->
+    <NBGV_ThisAssemblyIncludesPackageVersion>true</NBGV_ThisAssemblyIncludesPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

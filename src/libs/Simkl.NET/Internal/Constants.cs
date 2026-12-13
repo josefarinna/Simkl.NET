@@ -15,19 +15,13 @@ namespace SimklNET
 
             internal const string AppName = "simkl-net";
 
-            /// <summary>The library version computed by Nerdbank.GitVersioning (from version.json), without the build metadata.</summary>
-            internal static readonly string AppVersion = RemoveBuildMetadata(ThisAssembly.AssemblyInformationalVersion);
-
-            private static string RemoveBuildMetadata(string version)
-            {
-                int metadataIndex = version.IndexOf('+');
-                return metadataIndex >= 0 ? version.Substring(0, metadataIndex) : version;
-            }
+            /// <summary>The NuGet package version of the library, computed by Nerdbank.GitVersioning from version.json.</summary>
+            internal const string AppVersion = ThisAssembly.NuGetPackageVersion;
         }
 
         internal static class Request
         {
-            internal static readonly string UserAgent = $"Simkl.NET/{Api.AppVersion}";
+            internal const string UserAgent = "Simkl.NET/" + Api.AppVersion;
 
             internal static class QueryParameters
             {

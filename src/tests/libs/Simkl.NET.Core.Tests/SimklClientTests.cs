@@ -15,13 +15,17 @@ namespace SimklNET
         [Fact]
         public void TestSimklClientDefaultAppVersionAndUserAgentUseLibraryVersion()
         {
-            string libraryVersion = TestUtility.GetLibraryVersion();
             var client = new SimklClient(TestConstants.ClientID);
 
-            libraryVersion.ShouldNotContain("+");
+            // The package version (e.g. "0.1.0") is the start of the assembly version (e.g. "0.1.0.5").
+            string packageNumericVersion = TestUtility.GetNumericVersion(client.AppVersion);
+            string assemblyNumericVersion = TestUtility.GetLibraryNumericVersion();
+
+            client.AppVersion.ShouldNotBeNullOrWhiteSpace();
+            client.AppVersion.ShouldNotContain("+");
+            (assemblyNumericVersion == packageNumericVersion || assemblyNumericVersion.StartsWith(packageNumericVersion + ".", StringComparison.Ordinal)).ShouldBeTrue();
             client.AppName.ShouldBe("simkl-net");
-            client.AppVersion.ShouldBe(libraryVersion);
-            client.UserAgent.ShouldBe($"Simkl.NET/{libraryVersion}");
+            client.UserAgent.ShouldBe($"Simkl.NET/{client.AppVersion}");
         }
 
         [Fact]

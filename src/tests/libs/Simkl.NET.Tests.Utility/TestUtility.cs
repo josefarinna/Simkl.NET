@@ -81,12 +81,15 @@ namespace SimklNET
                 ?? throw new InvalidOperationException($"cannot determine the directory of '{assemblyPath}'");
         }
 
-        /// <summary>The informational version of the library assembly, without the build metadata (e.g. "0.1.0.1").</summary>
-        public static string GetLibraryVersion()
+        /// <summary>The numeric part of the informational version of the library assembly (e.g. "0.1.0.5" of "0.1.0.5+86c9ac3f25").</summary>
+        public static string GetLibraryNumericVersion()
+            => GetNumericVersion(typeof(SimklClient).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? string.Empty);
+
+        /// <summary>The numeric part of a version, without prerelease suffix and build metadata (e.g. "0.1.0" of "0.1.0-alpha+abc").</summary>
+        public static string GetNumericVersion(string version)
         {
-            string version = typeof(SimklClient).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
-            int metadataIndex = version.IndexOf('+');
-            return metadataIndex >= 0 ? version.Substring(0, metadataIndex) : version;
+            int suffixIndex = version.IndexOfAny(['-', '+']);
+            return suffixIndex >= 0 ? version.Substring(0, suffixIndex) : version;
         }
 
         public static string BuildEncodedAuthorizeUrl(string clientID, string redirectUri, string codeChallenge, string? scope = null, string? state = null)

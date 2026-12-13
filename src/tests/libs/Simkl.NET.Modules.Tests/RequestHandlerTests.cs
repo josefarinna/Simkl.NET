@@ -11,7 +11,7 @@ namespace SimklNET
     {
         private const string BaseUrl = "https://api.simkl.com/";
         private const string DefaultAppName = "simkl-net";
-        private static readonly string DefaultAppVersion = TestUtility.GetLibraryVersion();
+        private static readonly string DefaultAppVersion = Uri.EscapeDataString(new SimklClient(TestConstants.ClientID).AppVersion);
         private const string RetryAfterHeader = "Retry-After";
         private const string RateLimitLimitHeader = "X-RateLimit-Limit";
         private const string RateLimitRemainingHeader = "X-RateLimit-Remaining";
