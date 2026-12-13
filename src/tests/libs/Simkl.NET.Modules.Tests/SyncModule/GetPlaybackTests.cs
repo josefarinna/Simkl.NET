@@ -9,21 +9,21 @@ namespace SimklNET.SyncModule
         [Theory]
         [InlineData(null, null, null, null, null, GetPlaybackUri)]
         [InlineData(SimklPlaybackItemType.Movie, null, null, null, null, $"{GetPlaybackUri}/movies")]
-        [InlineData(null, 5U, null, null, null, $"{GetPlaybackUri}?limit=5")]
-        [InlineData(null, null, false, null, null, $"{GetPlaybackUri}?hide_watched=false")]
-        [InlineData(null, null, null, DateFrom, null, $"{GetPlaybackUri}?date_from=2026-10-01T00:00:00.000Z")]
-        [InlineData(null, null, null, null, DateTo, $"{GetPlaybackUri}?date_to=2026-10-31T00:00:00.000Z")]
-        [InlineData(SimklPlaybackItemType.Episode, 5U, true, DateFrom, DateTo,
+        [InlineData(null, DateFrom, null, null, null, $"{GetPlaybackUri}?date_from=2026-10-01T00:00:00.000Z")]
+        [InlineData(null, null, DateTo, null, null, $"{GetPlaybackUri}?date_to=2026-10-31T00:00:00.000Z")]
+        [InlineData(null, null, null, false, null, $"{GetPlaybackUri}?hide_watched=false")]
+        [InlineData(null, null, null, null, 5U, $"{GetPlaybackUri}?limit=5")]
+        [InlineData(SimklPlaybackItemType.Episode, DateFrom, DateTo, true, 5U,
                     $"{GetPlaybackUri}/episodes?limit=5&hide_watched=true&date_from=2026-10-01T00:00:00.000Z&date_to=2026-10-31T00:00:00.000Z")]
-        public async Task TestGetPlayback(SimklPlaybackItemType? type, uint? limit, bool? hideWatched, string? dateFrom, string? dateTo, string requestUri)
+        public async Task TestGetPlayback(SimklPlaybackItemType? type, string? dateFrom, string? dateTo, bool? hideWatched, uint? limit, string requestUri)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\playback.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
-            SimklListResponse<SimklPlaybackSession> response = await client.Sync.GetPlaybackAsync(type, limit, hideWatched,
+            SimklListResponse<SimklPlaybackSession> response = await client.Sync.GetPlaybackAsync(type,
                 dateFrom != null ? TestUtility.ParseUTCDateTime(dateFrom) : null, dateTo != null ? TestUtility.ParseUTCDateTime(dateTo) : null,
-                TestContext.Current.CancellationToken);
+                hideWatched, limit, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

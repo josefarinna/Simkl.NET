@@ -28,7 +28,6 @@ namespace SimklNET
         /// <param name="type">Only items of this type. If not set, all types are returned.</param>
         /// <param name="status">Only items with this status. Requires <paramref name="type" />.</param>
         /// <param name="dateFrom">Only items changed after this time. Pass the matching timestamp of <see cref="GetActivitiesAsync(CancellationToken)" />.</param>
-        /// <param name="extendedInfo">The amount of data returned for each item.</param>
         /// <param name="allowRewatch">Whether rewatch sessions are returned as separate entries.</param>
         /// <param name="includeNextWatchInfo">Whether information about the next episode to watch is returned.</param>
         /// <param name="includeEpisodeWatchedAt">Whether the watch date of each episode is returned.</param>
@@ -38,6 +37,7 @@ namespace SimklNET
         /// <param name="includeMemos">Whether the user's memos are returned.</param>
         /// <param name="useEnglishTitles">Whether English titles are returned, instead of the titles in the user's profile language.</param>
         /// <param name="onlyAnimeMovies">Whether only anime movies are returned for anime.</param>
+        /// <param name="extendedInfo">The amount of data returned for each item.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -50,12 +50,12 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/simkl/get-all-items">Simkl API Documentation: Get all items</see></para>
         /// </remarks>
         public Task<SimklResponse<SimklSyncAllItems>> GetAllItemsAsync(SimklItemType? type = null, SimklWatchlistStatus? status = null,
-            DateTime? dateFrom = null, SimklAllItemsExtendedInfo? extendedInfo = null, bool? allowRewatch = null, bool? includeNextWatchInfo = null,
+            DateTime? dateFrom = null, bool? allowRewatch = null, bool? includeNextWatchInfo = null,
             bool? includeEpisodeWatchedAt = null, bool? includeEpisodeTVDBIDs = null, bool? includeEpisodeRuntime = null,
             SimklIncludeAllEpisodes? includeAllEpisodes = null, bool? includeMemos = null, bool? useEnglishTitles = null, bool? onlyAnimeMovies = null,
-            CancellationToken cancellationToken = default)
-            => GetAllItemsImplAsync(type, status, dateFrom, extendedInfo, allowRewatch, includeNextWatchInfo, includeEpisodeWatchedAt,
-                includeEpisodeTVDBIDs, includeEpisodeRuntime, includeAllEpisodes, includeMemos, useEnglishTitles, onlyAnimeMovies, cancellationToken);
+            SimklAllItemsExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
+            => GetAllItemsImplAsync(type, status, dateFrom, allowRewatch, includeNextWatchInfo, includeEpisodeWatchedAt,
+                includeEpisodeTVDBIDs, includeEpisodeRuntime, includeAllEpisodes, includeMemos, useEnglishTitles, onlyAnimeMovies, extendedInfo, cancellationToken);
 
         /// <summary>Moves items to a list of the user's library.</summary>
         /// <param name="addToListPost">The items and the target list.</param>
@@ -230,10 +230,10 @@ namespace SimklNET
 
         /// <summary>Gets the user's paused playback sessions.</summary>
         /// <param name="type">Only sessions of this type. If not set, sessions of all types are returned.</param>
-        /// <param name="limit">The maximum number of sessions.</param>
-        /// <param name="hideWatched">Whether sessions of already watched items are hidden. Simkl hides them by default.</param>
         /// <param name="dateFrom">Only sessions paused after this time.</param>
         /// <param name="dateTo">Only sessions paused before this time.</param>
+        /// <param name="hideWatched">Whether sessions of already watched items are hidden. Simkl hides them by default.</param>
+        /// <param name="limit">The maximum number of sessions.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -245,8 +245,8 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/simkl/get-playback-sessions-all">Simkl API Documentation: Get paused playback (all types)</see></para>
         /// <para><see href="https://api.simkl.org/api-reference/simkl/get-playback-sessions">Simkl API Documentation: Get paused playback (one type)</see></para>
         /// </remarks>
-        public Task<SimklListResponse<SimklPlaybackSession>> GetPlaybackAsync(SimklPlaybackItemType? type = null, uint? limit = null, bool? hideWatched = null,
-            DateTime? dateFrom = null, DateTime? dateTo = null, CancellationToken cancellationToken = default)
+        public Task<SimklListResponse<SimklPlaybackSession>> GetPlaybackAsync(SimklPlaybackItemType? type = null, DateTime? dateFrom = null, DateTime? dateTo = null,
+            bool? hideWatched = null, uint? limit = null, CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteListRequestAsync<SimklPlaybackSession>(_context, new SyncPlaybackGetRequest
             {
                 Type = type,

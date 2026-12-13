@@ -8,9 +8,6 @@ namespace SimklNET
 {
     public static class ModuleTestUtility
     {
-        // All requests, including the OAuth requests, are sent to the API host.
-        private static string GetBaseUrl(string _) => Constants.Api.BaseURL;
-
         public static SimklClient GetClient(string requestUri, string responseContent)
         {
             var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
@@ -42,7 +39,7 @@ namespace SimklNET
         public static SimklClient GetClient(string requestUri, Func<HttpRequestMessage, HttpResponseMessage> responseFactory)
         {
             var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
-            var httpClientProvider = new TestHttpClientProvider(GetBaseUrl(requestUri));
+            var httpClientProvider = new TestHttpClientProvider(Constants.Api.BaseURL);
             httpClientProvider.SetupMockResponse(requestUri, responseFactory);
             client.HttpClientProvider = httpClientProvider;
             return client;
@@ -50,7 +47,7 @@ namespace SimklNET
 
         public static void SetClient(SimklClient client, string requestUri, Func<HttpRequestMessage, HttpResponseMessage> responseFactory)
         {
-            var httpClientProvider = new TestHttpClientProvider(GetBaseUrl(requestUri));
+            var httpClientProvider = new TestHttpClientProvider(Constants.Api.BaseURL);
             httpClientProvider.SetupMockResponse(requestUri, responseFactory);
             client.HttpClientProvider = httpClientProvider;
         }
@@ -68,7 +65,7 @@ namespace SimklNET
             var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
             client.Authorization = TestConstants.MockAuthorization;
 
-            string baseUrl = GetBaseUrl(requestUri);
+            string baseUrl = Constants.Api.BaseURL;
 
             var httpClientProvider = new TestHttpClientProvider(baseUrl);
             client.HttpClientProvider = httpClientProvider;
@@ -81,7 +78,7 @@ namespace SimklNET
             var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
             client.Authorization = TestConstants.MockAuthorization;
 
-            string baseUrl = GetBaseUrl(requestUri);
+            string baseUrl = Constants.Api.BaseURL;
 
             var httpClientProvider = new TestHttpClientProvider(baseUrl);
             httpClientProvider.SetupOAuthMockResponse(requestUri, responseContent, page, pageCount, limit, itemCount, noOauthHeaders);
@@ -94,7 +91,7 @@ namespace SimklNET
             var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
             client.Authorization = TestConstants.MockAuthorization;
 
-            string baseUrl = GetBaseUrl(requestUri);
+            string baseUrl = Constants.Api.BaseURL;
 
             var httpClientProvider = new TestHttpClientProvider(baseUrl);
             httpClientProvider.SetupOAuthMockResponse(requestUri, statusCode, noOauthHeaders);
@@ -105,7 +102,7 @@ namespace SimklNET
         public static void SetOAuthClient(SimklClient client, string requestUri, string responseContent, uint? page = null, uint? pageCount = null,
             uint? limit = null, uint? itemCount = null)
         {
-            string baseUrl = GetBaseUrl(requestUri);
+            string baseUrl = Constants.Api.BaseURL;
 
             var httpClientProvider = new TestHttpClientProvider(baseUrl);
             httpClientProvider.SetupOAuthMockResponse(requestUri, responseContent, page, pageCount, limit, itemCount);

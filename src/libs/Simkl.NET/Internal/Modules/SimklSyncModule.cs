@@ -37,9 +37,9 @@ namespace SimklNET
         }
 
         private Task<SimklResponse<SimklSyncAllItems>> GetAllItemsImplAsync(SimklItemType? type, SimklWatchlistStatus? status, DateTime? dateFrom,
-            SimklAllItemsExtendedInfo? extendedInfo, bool? allowRewatch, bool? includeNextWatchInfo, bool? includeEpisodeWatchedAt,
-            bool? includeEpisodeTVDBIDs, bool? includeEpisodeRuntime, SimklIncludeAllEpisodes? includeAllEpisodes, bool? includeMemos,
-            bool? useEnglishTitles, bool? onlyAnimeMovies, CancellationToken cancellationToken)
+            bool? allowRewatch, bool? includeNextWatchInfo, bool? includeEpisodeWatchedAt, bool? includeEpisodeTVDBIDs, bool? includeEpisodeRuntime,
+            SimklIncludeAllEpisodes? includeAllEpisodes, bool? includeMemos, bool? useEnglishTitles, bool? onlyAnimeMovies,
+            SimklAllItemsExtendedInfo? extendedInfo, CancellationToken cancellationToken)
         {
             if (status is not (null or SimklWatchlistStatus.Unspecified) && type is null or SimklItemType.Unspecified)
                 throw new ArgumentException("status can only be filtered with a type", nameof(status));
@@ -92,13 +92,10 @@ namespace SimklNET
 
         private Task<SimklResponse<SimklSyncAddedResponse>> AddRatingsImplAsync(SimklSyncRatingsPost ratingsPost, CancellationToken cancellationToken)
         {
-            if (ratingsPost != null)
+            if (ratingsPost != null
+                && (ratingsPost.Movies ?? []).Concat(ratingsPost.Shows ?? []).Concat(ratingsPost.Anime ?? []).Any(item => item.Rating is not (>= 1 and <= 10)))
             {
-                foreach (SimklSyncRatingItem item in (ratingsPost.Movies ?? []).Concat(ratingsPost.Shows ?? []).Concat(ratingsPost.Anime ?? []))
-                {
-                    if (item.Rating is not (>= 1 and <= 10))
-                        throw new SimklPostValidationException(nameof(SimklSyncRatingItem.Rating), "rating must be between 1 and 10");
-                }
+                throw new SimklPostValidationException(nameof(SimklSyncRatingItem.Rating), "rating must be between 1 and 10");
             }
 
             var request = new SyncRatingsAddPostRequest { SimklSyncRatingsPost = ratingsPost! };

@@ -49,7 +49,7 @@ namespace SimklNET
         /// <summary>Returns the UTC DateTime, when this authorization information was created.</summary>
         [JsonIgnore]
         public DateTime CreatedAtDateTime
-            => CreatedAtTimestamp > 0 ? new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(CreatedAtTimestamp) : default;
+            => CreatedAtTimestamp > 0 ? DateTimeOffset.FromUnixTimeSeconds((long)CreatedAtTimestamp).UtcDateTime : default;
 
         /// <summary>
         /// Returns, whether this authorization information is expired.

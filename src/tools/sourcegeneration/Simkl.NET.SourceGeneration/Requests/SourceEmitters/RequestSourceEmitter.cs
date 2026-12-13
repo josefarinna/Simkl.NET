@@ -306,24 +306,36 @@ namespace SimklNET.SourceGeneration.Requests
 
         private static UriValueEntry? GetQueryEntry(RequestQueryGenerationSpecification requestQuery)
         {
-            string name = requestQuery.Name;
-            bool isRequired = requestQuery.IsRequired;
-
             if (requestQuery.IsSimklEnum)
-            {
-                string? condition = isRequired ? null : $"{name}.HasValue && {name}.Value != {requestQuery.SimklEnumTypeName}.{requestQuery.SimklEnumDefaultValue}";
-                string value = isRequired ? name : $"{name}.Value";
-
-                // Without a query name, the enum provides the complete query, including its name.
-                return string.IsNullOrEmpty(requestQuery.QueryName)
-                    ? new UriValueEntry(condition, $"{value}.AsQuery()")
-                    : new UriValueEntry(condition, $"{value}.ToURI()", $"{requestQuery.QueryName}=");
-            }
+                return GetSimklEnumQueryEntry(requestQuery);
 
             // Types without special type provide the complete query by their ToString() method.
             if (requestQuery.SpecialType == SpecialType.None)
-                return new UriValueEntry(isRequired ? null : $"{name} != null", $"{name}.ToString()");
+            {
+                string name = requestQuery.Name;
+                return new UriValueEntry(requestQuery.IsRequired ? null : $"{name} != null", $"{name}.ToString()");
+            }
 
+            return GetSpecialTypeQueryEntry(requestQuery);
+        }
+
+        private static UriValueEntry GetSimklEnumQueryEntry(RequestQueryGenerationSpecification requestQuery)
+        {
+            string name = requestQuery.Name;
+            bool isRequired = requestQuery.IsRequired;
+            string? condition = isRequired ? null : $"{name}.HasValue && {name}.Value != {requestQuery.SimklEnumTypeName}.{requestQuery.SimklEnumDefaultValue}";
+            string value = isRequired ? name : $"{name}.Value";
+
+            // Without a query name, the enum provides the complete query, including its name.
+            return string.IsNullOrEmpty(requestQuery.QueryName)
+                ? new UriValueEntry(condition, $"{value}.AsQuery()")
+                : new UriValueEntry(condition, $"{value}.ToURI()", $"{requestQuery.QueryName}=");
+        }
+
+        private static UriValueEntry? GetSpecialTypeQueryEntry(RequestQueryGenerationSpecification requestQuery)
+        {
+            string name = requestQuery.Name;
+            bool isRequired = requestQuery.IsRequired;
             string queryPrefix = $"{requestQuery.QueryName}=";
 
             return requestQuery.SpecialType switch
