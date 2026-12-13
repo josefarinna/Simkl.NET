@@ -1,0 +1,63 @@
+[
+  {
+    "ids": {
+      "simkl": 53536
+    },
+    "result": false,
+    "simkl": 53536,
+    "list": null,
+    "last_watched_at": null
+  },
+  {
+    "ids": {
+      "simkl": 99999992
+    },
+    "result": "not_found"
+  },
+  {
+    "title": "Inception",
+    "year": 2010,
+    "result": false,
+    "simkl": 472214,
+    "list": "plantowatch",
+    "last_watched_at": null
+  },
+  {
+    "ids": {
+      "simkl": 2090
+    },
+    "season": 1,
+    "episode": 1,
+    "result": true,
+    "simkl": 2090,
+    "list": "completed",
+    "last_watched_at": "2026-05-15T00:35:15Z",
+    "episodes_total": 177,
+    "episodes_aired": 176,
+    "episodes_to_be_aired": 1,
+    "episodes_watched": 175,
+    "seasons": [
+      {
+        "number": 1,
+        "episodes_total": 6,
+        "episodes_aired": 5,
+        "episodes_to_be_aired": 1,
+        "episodes_watched": 4,
+        "episodes": [
+          {
+            "number": 1,
+            "watched": true,
+            "aired": true,
+            "last_watched_at": "2026-05-14T20:00:00Z"
+          },
+          {
+            "number": 6,
+            "watched": false,
+            "aired": false,
+            "last_watched_at": null
+          }
+        ]
+      }
+    ]
+  }
+]

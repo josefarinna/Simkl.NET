@@ -1,0 +1,19 @@
+apiRules:
+- exclude:
+    uidRegex: ^SimklNET\.Internal
+    type: Type
+- exclude:
+    uidRegex: ^SimklNET\.Requests
+    type: Type
+- include:
+    uidRegex: ^SimklNET\.Requests\.Handler\.IHttpClientProvider$
+    type: Type
+- include:
+    uidRegex: ^SimklNET\.Requests\.Handler\.HttpClientProvider$
+    type: Type
+- exclude:
+    uidRegex: ^SimklNET\.Core\.Constants$
+    type: Type
+- exclude:
+    uidRegex: ^SimklNET\.Core\.DebugAsserter$
+    type: Type

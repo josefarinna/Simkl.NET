@@ -1,0 +1,17 @@
+{
+  Diagnostics: [
+    {
+      Location: ,
+      Message: SimklRequestParameterAttribute and SimklRequestQueryAttribute are both declared. Only one of them is allowed.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1008,
+        Title: Property has both request and query attribute,
+        MessageFormat: SimklRequestParameterAttribute and SimklRequestQueryAttribute are both declared. Only one of them is allowed.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

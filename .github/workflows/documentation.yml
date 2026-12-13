@@ -1,0 +1,76 @@
+name: Documentation
+
+on:
+  workflow_call:
+    inputs:
+      should_run:
+        required: true
+        type: boolean
+      environment_name:
+        required: true
+        type: string
+      project_name:
+        required: true
+        type: string
+      build_configuration:
+        required: true
+        type: string
+      artifacts_archive_name:
+        required: true
+        type: string
+
+jobs:
+  build:
+    if: ${{ inputs.should_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+    environment: ${{ inputs.environment_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup environment variables
+        uses: cardinalby/export-env-action@4f48c4676cf6ed6f46e30899ee987ce695da7c80 # v2
+        with:
+          envFile: './.github/constants.env'  
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
+
+      - name: Setup DocFX
+        run: dotnet tool update -g docfx
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ inputs.project_name }}
+
+      - name: Build library
+        run: dotnet build ${{ inputs.project_name }} --configuration ${{ inputs.build_configuration }} --no-restore
+
+      - name: Build documentation
+        working-directory: docs
+        run: |
+          docfx metadata
+          docfx build
+          touch _site/.nojekyll
+  
+      - name: Upload documentation artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ inputs.artifacts_archive_name }}-${{ github.run_number }}-${{ github.sha }}
+          retention-days: 14
+          path: 'docs/_site/'
+
+      - name: Deploy documentation
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        # Publish only released versions: a pushed v* tag, or a manual run started on a v* tag.
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: 'docs/_site'

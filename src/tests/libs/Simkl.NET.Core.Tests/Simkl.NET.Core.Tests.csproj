@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup Condition="!$(DefineConstants.Contains(SIMKL_NET_4XX_FRAMEWORK_TARGET))">
+    <ProjectReference Include="..\..\..\libs\Simkl.NET.HttpClientFactory\Simkl.NET.HttpClientFactory.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+        [SimklRequestQuery]
+        internal string? Country { get; set; }
+                         ^^^^^^^
+    }
+*/
+ : (8,25)-(8,32),
+      Message: SimklRequestQueryAttribute specified without a query name on a property type which is not a Simkl enum.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1009,
+        Title: Property type is not a Simkl enum type and needs a query name.,
+        MessageFormat: SimklRequestQueryAttribute specified without a query name on a property type which is not a Simkl enum.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

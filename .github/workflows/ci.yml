@@ -1,0 +1,113 @@
+name: 'CI'
+
+on:
+  workflow_dispatch:
+  push:
+    tags: 'v**'
+    branches:
+      - main
+      - develop
+      - 'release-**'
+    paths:
+      - '.github/**'
+      - 'src/**'
+      - 'docs/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+      - 'release-**'
+    paths:
+      - '.github/**'
+      - 'src/**'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  init:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Initialize environment variables
+        id: find-environment
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [[ "${EVENT_NAME}" != "pull_request" ]]; then
+            branch_name="${REF_NAME}"
+          else
+            branch_name="${BASE_REF}"
+          fi
+          target_br_name=${branch_name//\//-}
+          echo "Running on branch: ${branch_name}"
+          echo "Target branch is: ${target_br_name}"
+          if [[ "${EVENT_NAME}" == "pull_request" ]]; then
+            environment=Development
+          elif [[ "${REF}" == refs/tags/v* || "${branch_name}" == "main" ]]; then
+            environment=Production
+          elif [[ "${branch_name}" == release-* ]]; then
+            environment=Release-Previews
+          else
+            environment=Development
+          fi
+          if [[ "${environment}" == "Production" || "${environment}" == "Release-Previews" ]]; then
+            echo "deploy_nuget_pckge=true" >> "$GITHUB_ENV"
+            echo "NuGet package deployment is enabled"
+          else
+            echo "deploy_nuget_pckge=false" >> "$GITHUB_ENV"
+            echo "NuGet package deployment is disabled"
+          fi
+          echo "Found environment: ${environment}"
+          echo "env_name=${environment}" >> "$GITHUB_ENV"
+          echo "target_br_name=${target_br_name}" >> "$GITHUB_ENV"
+
+    outputs:
+      environment_name: ${{ env.env_name }}
+      target_branch_name: ${{ env.target_br_name }}
+      deploy_nuget_package: ${{ env.deploy_nuget_pckge }}
+      
+  stable:
+    needs: [init]
+    # Upper bound for build.yml: each of its jobs only requests what it needs
+    # (build: contents read; publish: id-token and packages write; release: contents write).
+    permissions:
+      id-token: write
+      contents: write
+      packages: write
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+    with:
+      should_run: true
+      environment_name: ${{ needs.init.outputs.environment_name }}
+      target_branch_name: ${{ needs.init.outputs.target_branch_name }}
+      working_directory: 'src'
+      project_names: 'src/libs/Simkl.NET/Simkl.NET.csproj;src/libs/Simkl.NET.HttpClientFactory/Simkl.NET.HttpClientFactory.csproj'
+      build_configuration: Release
+      binaries_root_directories: 'src/libs/Simkl.NET/bin;src/libs/Simkl.NET.HttpClientFactory/bin'
+      artifacts_root_directory: 'artifacts'
+      artifacts_sub_directories: 'netstandard2.0,netstandard2.1,net5.0,net6.0,net7.0,net8.0,net9.0,net10.0,net11.0'
+      artifacts_archive_name: 'Simkl.NET-CI-Build-${{ needs.init.outputs.target_branch_name }}'
+      upload_codecov: true
+      push_nuget_package: ${{ needs.init.outputs.deploy_nuget_package == 'true' }}
+
+  docs:
+    needs: [init, stable]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/documentation.yml
+    secrets: inherit
+    with:
+      should_run: ${{ github.event_name != 'pull_request' &&!contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+      environment_name: ${{ needs.init.outputs.environment_name }}
+      project_name: 'src/libs/Simkl.NET/Simkl.NET.csproj'
+      build_configuration: Release
+      artifacts_archive_name: 'Simkl.NET-Documentation-${{ needs.init.outputs.target_branch_name }}'

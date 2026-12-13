@@ -1,0 +1,19 @@
+- name: Overview
+  href: index.md
+- name: Authentication
+  expanded: true
+  items:
+  - name: Authorization Code Flow
+    href: auth/oauth-authentication.md
+  - name: Device Flow
+    href: auth/device-authentication.md
+- name: Modules
+  expanded: true
+  items:
+  - name: Sync Module
+    expanded: true
+    items:
+    - name: Sync Library
+      href: modules/sync/sync-library.md
+- name: Serialization
+  href: serialization/serialize-authorization.md

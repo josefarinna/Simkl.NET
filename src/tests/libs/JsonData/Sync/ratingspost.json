@@ -1,0 +1,19 @@
+{
+  "movies": [
+    {
+      "ids": {
+        "simkl": 752138
+      },
+      "rating": 7,
+      "rated_at": "2026-05-15T22:30:00Z"
+    }
+  ],
+  "shows": [
+    {
+      "ids": {
+        "simkl": 2090
+      },
+      "rating": 9
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net5.0'">
+    <DefineConstants>$(DefineConstants);NET5_0_OR_GREATER</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
+    <DefineConstants>$(DefineConstants);SIMKL_NET_4XX_FRAMEWORK_TARGET</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="('$(TargetFramework)' == 'netstandard2.0') OR ('$(TargetFramework)' == 'netstandard2.1')">
+    <DefineConstants>$(DefineConstants);SIMKL_NETSTANDARD_TARGET</DefineConstants>
+  </PropertyGroup>
+
+</Project>

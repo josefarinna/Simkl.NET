@@ -1,0 +1,43 @@
+{
+  "added": {
+    "movies": 1,
+    "shows": 2,
+    "statuses": [
+      {
+        "request": {
+          "rating": 7,
+          "ids": {
+            "simkl": 752138
+          },
+          "type": "movie"
+        },
+        "response": {
+          "status": "completed"
+        }
+      },
+      {
+        "request": {
+          "rating": 9,
+          "ids": {
+            "simkl": 2090
+          },
+          "type": "show"
+        },
+        "response": {
+          "status": "watching"
+        }
+      }
+    ]
+  },
+  "not_found": {
+    "movies": [],
+    "shows": [
+      {
+        "ids": {
+          "simkl": 99999991
+        },
+        "rating": 8
+      }
+    ]
+  }
+}

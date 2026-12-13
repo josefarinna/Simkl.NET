@@ -1,0 +1,83 @@
+<Solution>
+  <Folder Name="/SolutionItems/" />
+  <Folder Name="/SolutionItems/Changelogs/">
+    <File Path="../CHANGELOG.md" />
+    <File Path="../Changelogs/CHANGELOG-v1.md" />
+  </Folder>
+  <Folder Name="/SolutionItems/Contributing/">
+    <File Path="../CODE_OF_CONDUCT.md" />
+    <File Path="../CONTRIBUTING.md" />
+    <File Path="../coding_style.md" />
+  </Folder>
+  <Folder Name="/SolutionItems/Directory Build Properties/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Folder Name="/SolutionItems/Directory Build Properties/libs/">
+    <File Path="libs/Directory.Build.props" />
+  </Folder>
+  <Folder Name="/SolutionItems/Directory Build Properties/tests/">
+    <File Path="tests/Directory.Build.props" />
+  </Folder>
+  <Folder Name="/SolutionItems/Directory Build Properties/tests/libs/">
+    <File Path="tests/libs/Directory.Build.props" />
+  </Folder>
+  <Folder Name="/SolutionItems/Directory Build Properties/tools/">
+    <File Path="tools/Directory.Build.props" />
+  </Folder>
+  <Folder Name="/SolutionItems/Editor Config/">
+    <File Path="../.editorconfig" />
+  </Folder>
+  <Folder Name="/SolutionItems/Git/">
+    <File Path="../.gitattributes" />
+    <File Path="../.gitignore" />
+  </Folder>
+  <Folder Name="/SolutionItems/Information/">
+    <File Path="../AGENTS.md" />
+    <File Path="../AUTHORS.md" />
+    <File Path="../LICENSE.md" />
+    <File Path="../README.md" />
+  </Folder>
+  <Folder Name="/SolutionItems/Templates/">
+    <File Path="../.github/ISSUE_TEMPLATE/bug_report.yml" />
+    <File Path="../.github/ISSUE_TEMPLATE/config.yml" />
+    <File Path="../.github/ISSUE_TEMPLATE/feature_request.yml" />
+    <File Path="../.github/PULL_REQUEST_TEMPLATE.md" />
+  </Folder>
+  <Folder Name="/SolutionItems/Version/">
+    <File Path="version.json" />
+  </Folder>
+  <Folder Name="/SolutionItems/Workflows/">
+    <File Path="../.github/constants.env" />
+    <File Path="../.github/workflows/build.yml" />
+    <File Path="../.github/workflows/ci.yml" />
+    <File Path="../.github/workflows/code-scan.yml" />
+    <File Path="../.github/workflows/delete-old-packages.yml" />
+    <File Path="../.github/workflows/dependabot-auto-approve.yml" />
+    <File Path="../.github/workflows/dependabot-auto-merge.yml" />
+    <File Path="../.github/workflows/documentation.yml" />
+    <File Path="../.github/workflows/sonarcloud.yml" />
+  </Folder>
+  <Folder Name="/libs/">
+    <Project Path="libs/Simkl.NET/Simkl.NET.csproj" />
+    <Project Path="libs/Simkl.NET.HttpClientFactory/Simkl.NET.HttpClientFactory.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/libs/">
+    <Project Path="tests/libs/Simkl.NET.Core.Tests/Simkl.NET.Core.Tests.csproj" />
+    <Project Path="tests/libs/Simkl.NET.Json.Tests/Simkl.NET.Json.Tests.csproj" />
+    <Project Path="tests/libs/Simkl.NET.Modules.Tests/Simkl.NET.Modules.Tests.csproj" />
+    <Project Path="tests/libs/Simkl.NET.Requests.Tests/Simkl.NET.Requests.Tests.csproj" />
+    <Project Path="tests/libs/Simkl.NET.Tests.Utility/Simkl.NET.Tests.Utility.csproj" />
+  </Folder>
+  <Folder Name="/tests/tools/" />
+  <Folder Name="/tests/tools/sourcegeneration/">
+    <Project Path="tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests/Simkl.NET.SourceGeneration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/" />
+  <Folder Name="/tools/sourcegeneration/">
+    <Project Path="tools/sourcegeneration/Simkl.NET.SourceGeneration/Simkl.NET.SourceGeneration.csproj" />
+  </Folder>
+</Solution>

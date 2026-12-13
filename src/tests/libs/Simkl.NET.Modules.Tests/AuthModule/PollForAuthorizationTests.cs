@@ -1,0 +1,245 @@
+using System.Net;
+using System.Text;
+
+#if SIMKL_NET_4XX_FRAMEWORK_TARGET
+using System.Net.Http;
+#endif
+
+namespace SimklNET.AuthModule
+{
+    public sealed class PollForAuthorizationTests
+    {
+        private const string PollForAuthorizationUri = "oauth2/token";
+        private const string AuthorizationPendingJson = """{"error":"authorization_pending","error_description":"The user has not yet approved the request"}""";
+        private const string SlowDownJson = """{"error":"slow_down","error_description":"Polling too fast"}""";
+        private const string ExpiredTokenJson = """{"error":"expired_token","error_description":"The device code has expired"}""";
+
+        [Fact]
+        public async Task TestPollForAuthorization()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            client.Authorization = null;
+            client.Device = TestConstants.MockDevice;
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationAfterGenerateDevice()
+        {
+            string deviceContent = await TestUtility.GetJsonFileContentAsync("Authentication\\device.json");
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient("oauth2/device", deviceContent, noOauthHeaders: true);
+            client.Authorization = null;
+
+            SimklResponse<SimklDevice> deviceResponse = await client.Auth.GenerateDeviceAsync(cancellationToken: TestContext.Current.CancellationToken);
+            deviceResponse.IsSuccess.ShouldBeTrue();
+            client.Device.ShouldNotBeNull();
+
+            ModuleTestUtility.SetClient(client, PollForAuthorizationUri,
+                _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(authorizationContent, Encoding.UTF8, "application/json") });
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+        }
+
+        [Theory]
+        [InlineData(AuthorizationPendingJson)]
+        [InlineData(SlowDownJson)]
+        public async Task TestPollForAuthorizationWithPolling(string pendingContent)
+        {
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            var requestContents = new List<string>();
+
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, requestMessage =>
+            {
+                requestContents.Add(requestMessage.Content!.ReadAsStringAsync().GetAwaiter().GetResult());
+
+                return requestContents.Count == 1
+                    ? new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(pendingContent, Encoding.UTF8, "application/json") }
+                    : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(authorizationContent, Encoding.UTF8, "application/json") };
+            });
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(CreateDevice(1, 60),
+                TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+
+            requestContents.Count.ShouldBe(2);
+            requestContents[0].ShouldBe(requestContents[1]);
+            requestContents[0].ShouldContain("\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"");
+            requestContents[0].ShouldContain($"\"device_code\":\"{TestConstants.MockDeviceCode}\"");
+            requestContents[0].ShouldContain($"\"client_id\":\"{TestConstants.ClientID}\"");
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationWithDevice()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            client.Authorization = null;
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice,
+                TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationWithAllParameters()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            client.Authorization = null;
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice,
+                TestConstants.ClientID, TestConstants.ClientSecret, TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationWithoutClientSecret()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            client.Authorization = null;
+            client.ClientSecret = null;
+            client.Device = TestConstants.MockDevice;
+
+            SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+
+            ValidateSuccessResponse(response, client);
+        }
+
+        [Theory]
+        [InlineData(HttpStatusCode.BadRequest, ExpiredTokenJson)]
+        [InlineData(HttpStatusCode.BadRequest, "")]
+        [InlineData(HttpStatusCode.Unauthorized, "")]
+        public async Task TestPollForAuthorizationThrowsApiException(HttpStatusCode statusCode, string responseContent)
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri,
+                _ => new HttpResponseMessage(statusCode) { Content = new StringContent(responseContent, Encoding.UTF8, "application/json") });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(statusCode);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionWhenPollingTimesOut()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri,
+                _ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(AuthorizationPendingJson, Encoding.UTF8, "application/json") });
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 1),
+                TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionForUnexpectedSuccessStatusCode()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri,
+                _ => new HttpResponseMessage(HttpStatusCode.NoContent) { Content = new StringContent(string.Empty) });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsArgumentException()
+        {
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+
+            // No device in the client
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<SimklRequestValidationException>();
+
+            // Expired unused device
+            act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(TestConstants.DeviceInterval, 0), TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<SimklRequestValidationException>();
+
+            // Invalid device
+            SimklDevice invalidDevice = CreateDevice(TestConstants.DeviceInterval, TestConstants.DeviceExpiresIn);
+            invalidDevice.DeviceCode = string.Empty;
+
+            act = () => client.Auth.PollForAuthorizationAsync(invalidDevice, TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<SimklRequestValidationException>();
+
+            act = () => client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice, "client id", null, TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<ArgumentException>();
+
+            act = () => client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice, TestConstants.ClientID, string.Empty,
+                TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<ArgumentException>();
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationDisposesResponseMessageOnError()
+        {
+            var content = new TrackingStringContent(ExpiredTokenJson);
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri,
+                _ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = content });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+
+            content.IsDisposed.ShouldBeTrue();
+        }
+
+        private static SimklDevice CreateDevice(uint interval, uint expiresIn) => new()
+        {
+            DeviceCode = TestConstants.MockDeviceCode,
+            UserCode = TestConstants.MockUserCode,
+            VerificationUri = TestConstants.DeviceVerificationUri,
+            ExpiresIn = expiresIn,
+            Interval = interval
+        };
+
+        private static void ValidateSuccessResponse(SimklResponse<SimklAuthorization> response, SimklClient client)
+        {
+            response.ShouldNotBeNull();
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
+            response.Content.ShouldNotBeNull();
+
+            SimklAuthorization authorization = response.Content;
+            authorization.AccessToken.ShouldBe(TestConstants.MockAccessToken);
+            authorization.RefreshToken.ShouldBe(TestConstants.MockRefreshToken);
+            authorization.Scope.ShouldBe(SimklAccessScope.ReadWrite);
+            authorization.TokenType.ShouldBe(SimklAccessTokenType.Bearer);
+            authorization.CreatedAtDateTime.ShouldBe(DateTime.UtcNow, TimeSpan.FromSeconds(15));
+
+            client.Authorization.ShouldBeSameAs(authorization);
+        }
+
+        private sealed class TrackingStringContent(string content) : StringContent(content)
+        {
+            public bool IsDisposed { get; private set; }
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing)
+                    IsDisposed = true;
+
+                base.Dispose(disposing);
+            }
+        }
+    }
+}

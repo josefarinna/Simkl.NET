@@ -1,0 +1,45 @@
+{
+  "movies": [
+    {
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "ids": {
+        "simkl": 1015859
+      },
+      "watched_at": "2026-05-15T22:30:00Z"
+    }
+  ],
+  "shows": [
+    {
+      "ids": {
+        "imdb": "tt0903747"
+      },
+      "status": "completed",
+      "rating": 10,
+      "memo": {
+        "text": "Only for me",
+        "is_private": true
+      },
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "anime": [
+    {
+      "ids": {
+        "simkl": 37089
+      },
+      "is_rewatch": true,
+      "rewatch_id": 7484,
+      "use_tvdb_anime_seasons": true
+    }
+  ]
+}

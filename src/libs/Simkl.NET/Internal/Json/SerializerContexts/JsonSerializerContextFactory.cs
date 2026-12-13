@@ -1,0 +1,130 @@
+#if NET6_0_OR_GREATER
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+#if NET8_0_OR_GREATER
+using System.Collections.Frozen;
+using ContextDictionary = System.Collections.Frozen.FrozenDictionary<string, System.Text.Json.Serialization.JsonSerializerContext>;
+using TypeSet = System.Collections.Frozen.FrozenSet<System.Type>;
+#else
+using ContextDictionary = System.Collections.Generic.Dictionary<string, System.Text.Json.Serialization.JsonSerializerContext>;
+using TypeSet = System.Collections.Generic.HashSet<System.Type>;
+#endif
+
+namespace SimklNET
+{
+    internal static class JsonSerializerContextFactory
+    {
+        internal static JsonSerializerContext GetContext<TJsonObjectType>()
+        {
+            Type jsonObjectType = typeof(TJsonObjectType);
+
+            foreach ((TypeSet jsonTypes, string contextCacheKey) in s_contextLookup)
+            {
+                if (jsonTypes.Contains(jsonObjectType))
+                {
+                    Debug.Assert(s_jsonSerializerContexts.ContainsKey(contextCacheKey));
+                    return s_jsonSerializerContexts[contextCacheKey];
+                }
+            }
+
+            throw new NotSupportedException($"Json type {jsonObjectType.FullName} has no registered json serializer context.");
+        }
+
+        private const string AuthenticationContextCacheKey = "authentication";
+        private const string GeneralContextCacheKey = "general";
+        private const string SyncContextCacheKey = "sync";
+
+        // NOTE: JsonSerializerOptions needs to be copied, because the constructor
+        //       of JsonSerializerContext makes JsonSerializerOptions readonly,
+        //       which results in InvalidOperationException on multiple calls.
+        //       Therefore each JsonSerializerContext gets it's own copied JsonSerializerOptions instance.
+        private static readonly ContextDictionary s_jsonSerializerContexts = CreateContexts(
+            new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
+
+        private static readonly TypeSet s_authenticationJsonTypes = CreateTypeSet(
+            typeof(SimklAuthorization),
+            typeof(SimklAuthorizationPollPost),
+            typeof(SimklAuthorizationPost),
+            typeof(SimklAuthorizationRefreshPost),
+            typeof(SimklAuthorizationRevokePost),
+            typeof(SimklDevice),
+            typeof(SimklDevicePost));
+
+        private static readonly TypeSet s_generalJsonTypes = CreateTypeSet(
+            typeof(SimklErrorResponse),
+            typeof(SimklIDs),
+            typeof(SimklMovie),
+            typeof(SimklShow),
+            typeof(SimklMemo));
+
+        private static readonly TypeSet s_syncJsonTypes = CreateTypeSet(
+            typeof(SimklPlaybackEpisode),
+            typeof(SimklPlaybackSession),
+            typeof(SimklSyncActivities),
+            typeof(SimklSyncAddedListItems),
+            typeof(SimklSyncAddedResponse),
+            typeof(SimklSyncAddToListPost),
+            typeof(SimklSyncAddToListResponse),
+            typeof(SimklSyncAllItems),
+            typeof(SimklSyncCounts),
+            typeof(SimklSyncCustomListActivities),
+            typeof(SimklSyncCustomListsActivities),
+            typeof(SimklSyncDeletedResponse),
+            typeof(SimklSyncEditDatesError),
+            typeof(SimklSyncEditDatesErrorDetails),
+            typeof(SimklSyncEditDatesResponse),
+            typeof(SimklSyncEditMemosError),
+            typeof(SimklSyncEditMemosErrorDetails),
+            typeof(SimklSyncEditMemosResponse),
+            typeof(SimklSyncEpisode),
+            typeof(SimklSyncEpisodeIDs),
+            typeof(SimklSyncHistoryEpisode),
+            typeof(SimklSyncHistoryItem),
+            typeof(SimklSyncHistoryPost),
+            typeof(SimklSyncLibraryEpisode),
+            typeof(SimklSyncLibraryItem),
+            typeof(SimklSyncLibrarySeason),
+            typeof(SimklSyncListItem),
+            typeof(SimklSyncMediaActivities),
+            typeof(SimklSyncMemoItem),
+            typeof(SimklSyncMemosPost),
+            typeof(SimklSyncNextToWatchInfo),
+            typeof(SimklSyncNotFound),
+            typeof(SimklSyncRatingItem),
+            typeof(SimklSyncRatingsPost),
+            typeof(SimklSyncSeason),
+            typeof(SimklSyncSettingsActivities),
+            typeof(SimklSyncStatusItem),
+            typeof(SimklSyncStatusResult),
+            typeof(SimklSyncTVDBEpisodeNumber),
+            typeof(SimklSyncWatchedEpisode),
+            typeof(SimklSyncWatchedItem),
+            typeof(SimklSyncWatchedLookupItem),
+            typeof(SimklSyncWatchedSeason));
+
+        // Order matters: a type registered in multiple sets resolves to the first matching context.
+        private static readonly (TypeSet JsonTypes, string ContextCacheKey)[] s_contextLookup =
+        [
+            (s_authenticationJsonTypes, AuthenticationContextCacheKey),
+            (s_generalJsonTypes, GeneralContextCacheKey),
+            (s_syncJsonTypes, SyncContextCacheKey)
+        ];
+
+#if NET8_0_OR_GREATER
+        private static ContextDictionary CreateContexts(params KeyValuePair<string, JsonSerializerContext>[] contexts)
+            => contexts.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
+
+        private static TypeSet CreateTypeSet(params Type[] types) => types.ToFrozenSet();
+#else
+        private static ContextDictionary CreateContexts(params KeyValuePair<string, JsonSerializerContext>[] contexts)
+            => contexts.ToDictionary(context => context.Key, context => context.Value, StringComparer.OrdinalIgnoreCase);
+
+        private static TypeSet CreateTypeSet(params Type[] types) => new HashSet<Type>(types);
+#endif
+    }
+}
+#endif

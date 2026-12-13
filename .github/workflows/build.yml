@@ -1,0 +1,276 @@
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      should_run:
+        required: true
+        type: boolean
+      environment_name:
+        required: true
+        type: string
+      target_branch_name:
+        required: true
+        type: string
+      working_directory:
+        required: true
+        type: string
+      project_names:
+        required: true
+        type: string
+      build_configuration:
+        required: true
+        type: string
+      binaries_root_directories:
+        required: true
+        type: string
+      artifacts_root_directory:
+        required: true
+        type: string
+      artifacts_sub_directories:
+        required: false
+        type: string
+      artifacts_archive_name:
+        required: true
+        type: string
+      upload_codecov:
+        required: true
+        type: boolean
+      push_nuget_package:
+        required: true
+        type: boolean
+
+env:
+  NUGET_PACKAGES_ARTIFACT: nuget-packages-${{ github.run_number }}-${{ github.sha }}
+
+jobs:
+  build:
+    if: ${{ inputs.should_run }}
+    runs-on: windows-latest
+    environment: ${{ inputs.environment_name }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Build environment
+        shell: bash
+        run: |
+          echo "Environment: ${{ inputs.environment_name }}"
+          echo "Target Branch Name: ${{ inputs.target_branch_name }}"
+          echo "Project Names: ${{ inputs.project_names }}"
+          echo "Configuration: ${{ inputs.build_configuration }}"
+          echo "Working Directory: ${{ inputs.working_directory }}"
+          echo "Binaries Root Directories: ${{ inputs.binaries_root_directories }}"
+          echo "Artifacts Root Directory: ${{ inputs.artifacts_root_directory }}"
+          echo "Artifacts Sub Directories: ${{ inputs.artifacts_sub_directories }}"
+          echo "Artifacts Archive Name: ${{ inputs.artifacts_archive_name }}"
+          echo "Push NuGet Packages: ${{ inputs.push_nuget_package }}"
+          echo "Upload Codecov reports: ${{ inputs.upload_codecov }}"
+
+      - name: Setup environment variables
+        uses: cardinalby/export-env-action@4f48c4676cf6ed6f46e30899ee987ce695da7c80 # v2.2.3
+        with:
+          envFile: './.github/constants.env'  
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
+            ${{ env.DOTNET_10_VERSION_STABLE }}
+            ${{ env.DOTNET_9_VERSION_STABLE }}
+            ${{ env.DOTNET_8_VERSION_STABLE }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('src/Directory.Packages.props', 'src/**/*.csproj') }}
+          restore-keys: ${{ runner.os }}-nuget-
+
+      - name: Restore dependencies
+        run: dotnet restore
+        working-directory: ${{ inputs.working_directory }}
+
+      - name: Build solution
+        run: dotnet build  --configuration ${{ inputs.build_configuration }} --no-restore
+        working-directory: ${{ inputs.working_directory }}
+
+      - name: Install dotnet-coverage
+        if: ${{ inputs.upload_codecov }}
+        shell: pwsh
+        run: dotnet tool update -g dotnet-coverage
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          if ("${{ inputs.upload_codecov }}" -eq "true") {
+            dotnet-coverage collect "dotnet test --configuration ${{ inputs.build_configuration }} --no-build --no-restore" -f cobertura -o "coverage.cobertura.xml"
+          } else {
+            dotnet test --configuration ${{ inputs.build_configuration }} --no-build --no-restore
+          }
+        working-directory: ${{ inputs.working_directory }}
+
+      - name: Upload coverage reports to Codecov
+        if: ${{ inputs.upload_codecov }}
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: ${{ inputs.working_directory }}/coverage.cobertura.xml
+          disable_search: true
+          plugins: noop
+
+      - name: Create NuGet packages
+        if: ${{ github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+        shell: pwsh
+        run: |
+          $projectNames = "${{ inputs.project_names }}" -split ";"
+          foreach ($project in $projectNames) {
+            dotnet pack "$project" --configuration "${{ inputs.build_configuration }}" --no-build --no-restore -o "${{ inputs.artifacts_root_directory }}"
+          }
+
+      - name: Copy binaries to artifacts directory
+        if: ${{ github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+        shell: pwsh
+        run: |
+          $binariesRootDirectories = "${{ inputs.binaries_root_directories }}" -split ";"
+          $artifactsRootDirectory = "${{ inputs.artifacts_root_directory }}"
+          $hasArtifactsSubDirectories = "${{ inputs.artifacts_sub_directories }}" -ne ""
+          $artifactsSubDirectories = "${{ inputs.artifacts_sub_directories }}" -split ","
+          New-Item -Type Directory -Force $artifactsRootDirectory
+          if ($hasArtifactsSubDirectories) {
+            foreach ($directory in $artifactsSubDirectories) {
+              New-Item -Type Directory -Force "$artifactsRootDirectory/$directory"
+            }
+          }
+          foreach ($rootDirectory in $binariesRootDirectories) {
+            $binariesRootDirectory = "$rootDirectory/${{ inputs.build_configuration }}"
+            if (Test-Path $binariesRootDirectory) {
+              $filePatterns = "Simkl.NET.*.dll|Simkl.NET.*.xml|Simkl.NET.*.pdb|Simkl.NET.*.deps.json"
+              if ($hasArtifactsSubDirectories) {
+                foreach ($directory in $artifactsSubDirectories) {
+                  $subDir = "$binariesRootDirectory/$directory"
+                  if (Test-Path $subDir) {
+                    $subFiles = Get-ChildItem -Path $subDir -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Fullname -match $filePatterns }
+                    if ($subFiles) { $subFiles | Copy-Item -Destination "$artifactsRootDirectory/$directory" }
+                  }
+                }
+              } else {
+                $allFiles = Get-ChildItem -Path $binariesRootDirectory -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Fullname -match $filePatterns }
+                if ($allFiles) { $allFiles | Copy-Item -Destination $artifactsRootDirectory }
+              }
+            }
+          }
+
+      - name: Upload artifacts
+        if: ${{ github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.artifacts_archive_name }}-${{ github.run_number }}-${{ github.sha }}
+          retention-days: 14
+          path: '${{ inputs.artifacts_root_directory }}/'
+
+      # Only the packages, handed over to the publish and release jobs.
+      - name: Upload NuGet packages
+        if: ${{ inputs.push_nuget_package && github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.NUGET_PACKAGES_ARTIFACT }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ inputs.artifacts_root_directory }}/Simkl.NET*.nupkg
+            ${{ inputs.artifacts_root_directory }}/Simkl.NET*.snupkg
+
+  # Publishing runs apart from the build, so the job that restores, builds and runs the tests
+  # never holds the OIDC token or the package write permission.
+  publish:
+    needs: build
+    if: ${{ inputs.should_run && inputs.push_nuget_package && github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment_name }}
+    permissions:
+      id-token: write
+      packages: write
+    steps:
+      - name: Download NuGet packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.NUGET_PACKAGES_ARTIFACT }}
+          path: packages
+
+      - name: Push NuGet packages to Github Package Registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        shell: bash
+        run: dotnet nuget push "Simkl.NET*.nupkg" --api-key "$GITHUB_TOKEN" --source "https://nuget.pkg.github.com/${REPOSITORY_OWNER}/index.json" --skip-duplicate
+        working-directory: packages
+
+      - name: NuGet Login (Trusted Publishing via OIDC)
+        id: login
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        uses: nuget/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: jose.farinna
+
+      - name: Push packages to NuGet
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        shell: bash
+        run: dotnet nuget push "Simkl.NET*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        working-directory: packages
+
+  # Creates the GitHub release of a pushed v* tag once its packages are on NuGet.
+  release:
+    needs: publish
+    if: ${{ inputs.should_run && inputs.push_nuget_package && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
+      - name: Download NuGet packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.NUGET_PACKAGES_ARTIFACT }}
+          path: packages
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          version="${TAG#v}"
+          base_version="${version%%-*}"
+          # Section "## [x.y.z] - date" of CHANGELOG.md, without its heading.
+          awk -v heading="## [${base_version}]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [[ ! -s release-notes.md ]]; then
+            echo "::warning::CHANGELOG.md has no section for ${base_version}"
+          fi
+          printf '\n**Full changelog**: https://github.com/%s/blob/%s/CHANGELOG.md\n' "${REPOSITORY}" "${TAG}" >> release-notes.md
+          prerelease=()
+          if [[ "${version}" == *-* ]]; then
+            prerelease=(--prerelease)
+          fi
+          gh release create "${TAG}" packages/*.nupkg \
+            --repo "${REPOSITORY}" \
+            --title "Simkl.NET ${version}" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            "${prerelease[@]}"

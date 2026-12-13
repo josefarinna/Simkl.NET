@@ -1,0 +1,353 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Library Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/libs/Simkl.NET/Simkl.NET.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Library Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/libs/Simkl.NET/Simkl.NET.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build HttpClientFactory Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/libs/Simkl.NET.HttpClientFactory/Simkl.NET.HttpClientFactory.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build HttpClientFactory Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/libs/Simkl.NET.HttpClientFactory/Simkl.NET.HttpClientFactory.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build All Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/Simkl.NET.slnx",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build All Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/Simkl.NET.slnx",
+                "--configuration",
+                "Release"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Core Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/tests/libs/Simkl.NET.Core.Tests/Simkl.NET.Core.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Json Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/tests/libs/Simkl.NET.Json.Tests/Simkl.NET.Json.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Module Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/tests/libs/Simkl.NET.Modules.Tests/Simkl.NET.Modules.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Requests Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/tests/libs/Simkl.NET.Requests.Tests/Simkl.NET.Requests.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build SourceGeneration Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "src/tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests/Simkl.NET.SourceGeneration.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run All Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/Simkl.NET.slnx",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run All Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/Simkl.NET.slnx",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Core Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Core.Tests/Simkl.NET.Core.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Core Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Core.Tests/Simkl.NET.Core.Tests.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Json Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Json.Tests/Simkl.NET.Json.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Json Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Json.Tests/Simkl.NET.Json.Tests.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Module Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Modules.Tests/Simkl.NET.Modules.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Module Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Modules.Tests/Simkl.NET.Modules.Tests.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Requests Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Requests.Tests/Simkl.NET.Requests.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run Requests Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/libs/Simkl.NET.Requests.Tests/Simkl.NET.Requests.Tests.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run SourceGeneration Tests Debug",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests/Simkl.NET.SourceGeneration.Tests.csproj",
+                "--configuration",
+                "Debug"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Run SourceGeneration Tests Release",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "src/tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests/Simkl.NET.SourceGeneration.Tests.csproj",
+                "--configuration",
+                "Release"
+            ],
+            "group": "test",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Install DocFx",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "tool",
+                "install",
+                "-g",
+                "docfx"
+            ]
+        },
+        {
+            "label": "Create documentation metadata",
+            "type": "process",
+            "command": "docfx",
+            "dependsOn": [ "Build Library Release" ],
+            "args": [
+                "metadata"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/docs/"
+            }
+        },
+        {
+            "label": "Create documentation",
+            "type": "process",
+            "command": "docfx",
+            "dependsOn": [ "Create documentation metadata" ],
+            "args": [
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/docs/"
+            }
+        },
+        {
+            "label": "Run documentation",
+            "type": "process",
+            "command": "docfx",
+            "dependsOn": [ "Create documentation" ],
+            "args": [
+                "--serve"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/docs/"
+            }
+        }
+    ]
+}

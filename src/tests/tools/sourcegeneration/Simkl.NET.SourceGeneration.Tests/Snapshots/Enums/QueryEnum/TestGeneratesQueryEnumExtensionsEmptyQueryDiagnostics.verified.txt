@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [SimklEnum(QueryName = "", HasQuerySupport = true)]
+    public enum TestEnum
+                ^^^^^^^^
+    {
+*/
+ : (5,16)-(5,24),
+      Message: Query name value for Simkl enum is null or empty.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1001,
+        Title: Invalid query name value for Simkl enum.,
+        MessageFormat: Query name value for Simkl enum is null or empty.,
+        Category: Simkl.NET.SourceGeneration.Enums,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

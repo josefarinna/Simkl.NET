@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions
+    url: https://github.com/josefarinna/Simkl.NET/discussions
+    about: Please ask and answer questions here.
+  - name: Documentation
+    url: https://josefarinna.github.io/Simkl.NET/docs/index.html
+    about: The official Simkl.NET documentation.

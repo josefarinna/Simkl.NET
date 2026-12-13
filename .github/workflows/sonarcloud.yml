@@ -1,0 +1,67 @@
+name: "Static Analysis"
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - '.github/**'
+      - 'src/**'
+
+permissions:
+  contents: read
+
+jobs:
+  sonarcloud:
+    name: SonarCloud
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write  # Lets the job request the GitHub OIDC token for the secretless analysis
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+
+      - name: Setup environment variables
+        uses: cardinalby/export-env-action@4f48c4676cf6ed6f46e30899ee987ce695da7c80 # v2
+        with:
+          envFile: './.github/constants.env'  
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: |
+            ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
+            ${{ env.DOTNET_10_VERSION_STABLE }}
+            ${{ env.DOTNET_9_VERSION_STABLE }}
+            ${{ env.DOTNET_8_VERSION_STABLE }}
+
+      - name: Install SonarCloud scanner
+        shell: pwsh
+        run: dotnet tool update dotnet-sonarscanner --tool-path .\.sonar\scanner
+
+      - name: Install dotnet-coverage
+        shell: pwsh
+        run: dotnet tool update -g dotnet-coverage
+
+      # Secretless analysis: exchanges the GitHub OIDC token for a short-lived, project-scoped SonarQube Cloud token.
+      # It is only given to the analysis step instead of being exported to the whole job.
+      - name: SonarQube Cloud authentication
+        id: sonar-auth
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        with:
+          export-env: false
+
+      - name: Build and analyze
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
+        shell: pwsh
+        run: |
+          .\.sonar\scanner\dotnet-sonarscanner begin /k:"josefarinna_Simkl.NET" /o:"josefarinna" /n:"Simkl.NET" /d:sonar.exclusions="**/docs/**" /d:sonar.coverage.exclusions="**/tests/**,**/tools/sourcegeneration/**" /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml" /d:sonar.sourceEncoding="UTF-8" /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io"
+          dotnet-coverage collect "dotnet test src/Simkl.NET.slnx --configuration Release" -f xml -o "coverage.xml"
+          .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.token="$env:SONAR_TOKEN"

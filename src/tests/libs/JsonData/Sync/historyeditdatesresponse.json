@@ -1,0 +1,42 @@
+{
+  "updated": {
+    "movies": 1,
+    "episodes": 0,
+    "statuses": [
+      {
+        "request": {
+          "title": "Primer",
+          "year": 2004,
+          "ids": {
+            "imdb": "tt0390384"
+          },
+          "watched_at": "2024-04-04T10:00:00Z",
+          "added_at": "2023-12-24T18:30:00Z"
+        }
+      }
+    ]
+  },
+  "not_found": {
+    "movies": [],
+    "shows": [],
+    "episodes": []
+  },
+  "errors": [
+    {
+      "request": {
+        "title": "Primer",
+        "year": 2004,
+        "ids": {
+          "imdb": "tt0390384"
+        },
+        "rewatch_id": 890830,
+        "watched_at": "2024-05-02T10:00:00Z"
+      },
+      "error": {
+        "code": "too_soon",
+        "ref_date": "2024-05-01T10:00:00Z",
+        "min_gap_days": 2
+      }
+    }
+  ]
+}

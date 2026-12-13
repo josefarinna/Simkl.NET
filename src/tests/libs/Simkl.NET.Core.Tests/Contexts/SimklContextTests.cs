@@ -1,0 +1,89 @@
+namespace SimklNET.Contexts
+{
+    public class SimklContextTests
+    {
+        private const string ClientID = "clientID";
+        private const string ClientSecret = "clientSecret";
+
+        [Fact]
+        public void TestSimklContextWithClientIDAndSecret()
+        {
+            var context = new SimklDefaultContext(ClientID, ClientSecret, null);
+
+            context.ID.ShouldNotBeNullOrEmpty();
+            context.ClientID.ShouldBe(ClientID);
+            context.ClientSecret.ShouldBe(ClientSecret);
+            context.Authorization.ShouldBeNull();
+        }
+
+        [Fact]
+        public void TestSimklContextHasCorrectBaseUri()
+        {
+            var context = new SimklDefaultContext(ClientID, ClientSecret, null);
+
+            context.BaseUri.AbsoluteUri.ShouldBe("https://api.simkl.com/");
+        }
+
+        [Fact]
+        public void TestSimklContextHasCorrectBaseAuthorizationUri()
+        {
+            var context = new SimklDefaultContext(ClientID, ClientSecret, null);
+
+            context.BaseAuthorizationUri.AbsoluteUri.ShouldBe("https://simkl.com/");
+        }
+
+        [Fact]
+        public void TestSimklContextCreate()
+        {
+            var context = SimklContext.Create(ClientID, ClientSecret);
+
+            context.ShouldNotBeNull();
+            context.ShouldBeOfType<SimklDefaultContext>();
+            context.ID.ShouldNotBeNullOrEmpty();
+            context.ClientID.ShouldBe(ClientID);
+            context.ClientSecret.ShouldBe(ClientSecret);
+            context.BaseUri.AbsoluteUri.ShouldBe("https://api.simkl.com/");
+            context.BaseAuthorizationUri.AbsoluteUri.ShouldBe("https://simkl.com/");
+        }
+
+        [Fact]
+        public void TestSimklContextCreateWithUserAgent()
+        {
+            const string customUserAgent = "CustomUserAgent/1.0";
+            var context = SimklContext.Create(ClientID, ClientSecret, customUserAgent);
+
+            context.ShouldNotBeNull();
+            context.ShouldBeOfType<SimklDefaultContext>();
+            context.ClientID.ShouldBe(ClientID);
+            context.ClientSecret.ShouldBe(ClientSecret);
+            context.UserAgent.ShouldBe(customUserAgent);
+        }
+
+        [Fact]
+        public void TestSimklContextInvalidClientID()
+        {
+            Action act = () => _ = new SimklDefaultContext(string.Empty, ClientSecret, null);
+            act.ShouldThrow<ArgumentException>();
+
+            act = () => _ = new SimklDefaultContext("    ", ClientSecret, null);
+            act.ShouldThrow<ArgumentException>();
+
+            act = () => _ = new SimklDefaultContext(" id ", ClientSecret, null);
+            act.ShouldThrow<ArgumentException>();
+        }
+
+        [Fact]
+        public void TestSimklContextInvalidClientSecret()
+        {
+            Action act = () => _ = new SimklDefaultContext(ClientID, string.Empty, null);
+            act.ShouldThrow<ArgumentException>();
+
+            act = () => _ = new SimklDefaultContext(ClientID, "        ", null);
+            act.ShouldThrow<ArgumentException>();
+
+            act = () => _ = new SimklDefaultContext(ClientID, " secret ", null);
+            act.ShouldThrow<ArgumentException>();
+        }
+    }
+}
+

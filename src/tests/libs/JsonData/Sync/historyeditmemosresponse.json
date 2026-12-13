@@ -1,0 +1,38 @@
+{
+  "updated": {
+    "movies": 0,
+    "shows": 1,
+    "statuses": [
+      {
+        "request": {
+          "title": "Fleabag",
+          "year": 2016,
+          "ids": {
+            "imdb": "tt5687612"
+          },
+          "memo": "Rewatch with subtitles"
+        }
+      }
+    ]
+  },
+  "not_found": {
+    "movies": [],
+    "shows": [],
+    "episodes": []
+  },
+  "errors": [
+    {
+      "request": {
+        "title": "Fleabag",
+        "year": 2016,
+        "ids": {
+          "imdb": "tt5687612"
+        },
+        "memo": "a\n\n\nb"
+      },
+      "error": {
+        "code": "memo_newline_run"
+      }
+    }
+  ]
+}

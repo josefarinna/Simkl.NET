@@ -1,0 +1,13 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\libs\Simkl.NET\Simkl.NET.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsTestProject)' == 'true' AND '$(IsTestUtilityProject)' != 'true'">
+    <ProjectReference Include="..\Simkl.NET.Tests.Utility\Simkl.NET.Tests.Utility.csproj" />
+  </ItemGroup>
+
+</Project>

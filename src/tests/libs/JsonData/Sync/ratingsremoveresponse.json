@@ -1,0 +1,16 @@
+{
+  "deleted": {
+    "movies": 0,
+    "shows": 1
+  },
+  "not_found": {
+    "movies": [
+      {
+        "ids": {
+          "simkl": 99999991
+        }
+      }
+    ],
+    "shows": []
+  }
+}

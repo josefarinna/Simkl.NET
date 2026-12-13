@@ -1,0 +1,24 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [SimklEnum]
+    public enum TestEnum
+                ^^^^^^^^
+    {
+*/
+ : (5,16)-(5,24),
+      Message: Simkl enum member attribute declared without any custom values.,
+      Severity: Warning,
+      WarningLevel: 1,
+      Descriptor: {
+        Id: SIMKLNET1006,
+        Title: Empty Simkl enum member attribute declared,
+        MessageFormat: Simkl enum member attribute declared without any custom values.,
+        Category: Simkl.NET.SourceGeneration.Enums,
+        DefaultSeverity: Warning,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

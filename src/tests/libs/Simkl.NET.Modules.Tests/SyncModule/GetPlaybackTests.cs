@@ -1,0 +1,44 @@
+namespace SimklNET.SyncModule
+{
+    public sealed class GetPlaybackTests
+    {
+        private const string GetPlaybackUri = "sync/playback";
+        private const string DateFrom = "2026-10-01T00:00:00Z";
+        private const string DateTo = "2026-10-31T00:00:00Z";
+
+        [Theory]
+        [InlineData(null, null, null, null, null, GetPlaybackUri)]
+        [InlineData(SimklPlaybackItemType.Movie, null, null, null, null, $"{GetPlaybackUri}/movies")]
+        [InlineData(null, 5U, null, null, null, $"{GetPlaybackUri}?limit=5")]
+        [InlineData(null, null, false, null, null, $"{GetPlaybackUri}?hide_watched=false")]
+        [InlineData(null, null, null, DateFrom, null, $"{GetPlaybackUri}?date_from=2026-10-01T00:00:00.000Z")]
+        [InlineData(null, null, null, null, DateTo, $"{GetPlaybackUri}?date_to=2026-10-31T00:00:00.000Z")]
+        [InlineData(SimklPlaybackItemType.Episode, 5U, true, DateFrom, DateTo,
+                    $"{GetPlaybackUri}/episodes?limit=5&hide_watched=true&date_from=2026-10-01T00:00:00.000Z&date_to=2026-10-31T00:00:00.000Z")]
+        public async Task TestGetPlayback(SimklPlaybackItemType? type, uint? limit, bool? hideWatched, string? dateFrom, string? dateTo, string requestUri)
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\playback.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
+
+            SimklListResponse<SimklPlaybackSession> response = await client.Sync.GetPlaybackAsync(type, limit, hideWatched,
+                dateFrom != null ? TestUtility.ParseUTCDateTime(dateFrom) : null, dateTo != null ? TestUtility.ParseUTCDateTime(dateTo) : null,
+                TestContext.Current.CancellationToken);
+
+            response.ShouldNotBeNull();
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
+            response.Content.ShouldNotBeNull();
+            response.Count.ShouldBe(3);
+
+            response[0].ID.ShouldBe(61873794U);
+            response[0].Type.ShouldBe(SimklPlaybackItemType.Episode);
+            response[0].Anime.ShouldNotBeNull();
+            response[1].ID.ShouldBe(61873788U);
+            response[1].Show.ShouldNotBeNull();
+            response[2].ID.ShouldBe(61873782U);
+            response[2].Type.ShouldBe(SimklPlaybackItemType.Movie);
+            response[2].Movie.ShouldNotBeNull();
+        }
+    }
+}

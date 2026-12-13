@@ -1,0 +1,43 @@
+{
+  "added": {
+    "movies": [
+      {
+        "to": "plantowatch",
+        "ids": {
+          "simkl": 752138
+        },
+        "type": "movie",
+        "anime_type": null
+      }
+    ],
+    "shows": [
+      {
+        "to": "watching",
+        "title": "The Walking Dead",
+        "year": 2010,
+        "ids": {
+          "simkl": 1203662
+        },
+        "type": "show",
+        "anime_type": null
+      },
+      {
+        "to": "completed",
+        "ids": {
+          "simkl": 37089
+        },
+        "type": "show",
+        "anime_type": "tv"
+      }
+    ]
+  },
+  "not_found": {
+    "movies": [
+      {
+        "title": "ZZZ-Definitely-Not-A-Real-Movie-Title-XYZ",
+        "year": 9999
+      }
+    ],
+    "shows": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "to": "plantowatch",
+  "movies": [
+    {
+      "ids": {
+        "simkl": 752138
+      }
+    }
+  ],
+  "shows": [
+    {
+      "title": "The Walking Dead",
+      "year": 2010,
+      "to": "watching",
+      "ids": {
+        "tvdb": "153021"
+      }
+    }
+  ],
+  "anime": [
+    {
+      "to": "completed",
+      "ids": {
+        "mal": "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [SimklEnum(QueryName = null, HasQuerySupport = true)]
+    public enum TestEnum
+                ^^^^^^^^
+    {
+*/
+ : (5,16)-(5,24),
+      Message: Query support is enabled but query name is null or empty.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1005,
+        Title: Invalid query support and query name combination,
+        MessageFormat: Query support is enabled but query name is null or empty.,
+        Category: Simkl.NET.SourceGeneration.Enums,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "added": {
+    "movies": 1,
+    "shows": 1,
+    "episodes": 3,
+    "statuses": [
+      {
+        "request": {
+          "watched_at": "2026-05-15T22:30:00Z",
+          "title": "Dune: Part Two",
+          "year": 2024,
+          "ids": {
+            "simkl": 1015859
+          },
+          "type": "movie",
+          "rating": null
+        },
+        "response": {
+          "status": "completed",
+          "simkl_type": "movie",
+          "anime_type": null
+        }
+      },
+      {
+        "request": {
+          "title": "Cowboy Bebop",
+          "year": 1998,
+          "ids": {
+            "simkl": 37089
+          },
+          "rewatch_id": 7484,
+          "type": "show"
+        },
+        "response": {
+          "status": "watching",
+          "simkl_type": "anime",
+          "anime_type": "tv",
+          "rewatch_id": 7484,
+          "rewatch_status": "active"
+        }
+      }
+    ]
+  },
+  "not_found": {
+    "movies": [
+      {
+        "title": "ZZZ-Definitely-Not-A-Real-Movie-Title-XYZ",
+        "year": 9999,
+        "rating": null
+      }
+    ],
+    "shows": [],
+    "episodes": []
+  }
+}

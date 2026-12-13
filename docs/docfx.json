@@ -1,0 +1,47 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "files": [ "Simkl.NET/bin/Release/net9.0/Simkl.NET.dll", "Simkl.NET.HttpClientFactory/bin/Release/net9.0/Simkl.NET.HttpClientFactory.dll" ],
+          "src": "../src/libs"
+        }
+      ],
+      "dest": "api",
+      "filter": "filterConfig.yml"
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [ "**/*.{md,yml}" ],
+        "exclude": [ "_site/**", "obj/**", "filterConfig.yml" ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [ "**/images/**", "codesnippet/**" ],
+        "exclude": [ "_site/**", "obj/**" ]
+      }
+    ],
+    "postProcessors": [ "ExtractSearchIndex" ],
+    "globalMetadata": {
+      "_appTitle": "Simkl.NET",
+      "_appName": "Simkl.NET",
+      "_appFooter": "<span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br />Copyright © 2026 - Current José Fariña et al.",
+      "_gitContribute": {
+        "branch": "main"
+      }
+    },
+    "sitemap": {
+      "baseUrl": "https://josefarinna.github.io/Simkl.NET",
+      "priority": 0.1,
+      "changefreq": "monthly"
+    },
+    "output": "_site",
+    "template": [
+      "default",
+      "template"
+    ]
+  }
+}

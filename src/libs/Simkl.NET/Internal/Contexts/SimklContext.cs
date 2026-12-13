@@ -1,0 +1,120 @@
+namespace SimklNET
+{
+    public abstract class SimklContext
+    {
+        private string _clientID = string.Empty;
+        private string? _clientSecret;
+        private string _userAgent = string.Empty;
+        private string _appName = string.Empty;
+        private string _appVersion = string.Empty;
+
+        internal string ID { get; }
+
+        internal string ClientID
+        {
+            get => _clientID;
+
+            set
+            {
+                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "client ID must not be null or empty or only whitespace", checkSpaces: true);
+                _clientID = value;
+            }
+        }
+
+        internal string? ClientSecret
+        {
+            get => _clientSecret;
+
+            set
+            {
+                if (value != null)
+                {
+                    ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "client secret must not be empty or only whitespace", checkSpaces: true);
+                }
+                _clientSecret = value;
+            }
+        }
+
+        internal string AppName
+        {
+            get => _appName;
+
+            set
+            {
+                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "app name must not be null or empty or only whitespace", checkSpaces: true);
+                _appName = value;
+            }
+        }
+
+        internal string AppVersion
+        {
+            get => _appVersion;
+
+            set
+            {
+                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "app version must not be null or empty or only whitespace", checkSpaces: true);
+                _appVersion = value;
+            }
+        }
+
+        internal string RedirectUri { get; set; } = Constants.Api.RedirectUri;
+
+        public string? OAuthAuthorizationCode { get; set; }
+
+        public string? CodeVerifier { get; set; }
+
+        public SimklAuthorization? Authorization { get; set; }
+
+        public SimklDevice? Device { get; set; }
+
+        /// <summary>Gets a GUID, which can be used for OAuth authentication requests.</summary>
+        public string AntiForgeryToken { get; } = Guid.NewGuid().ToString();
+
+        public bool IgnoreOAuthIfOptional { get; set; }
+
+        /// <summary>Provides access to the authentication module. See <seealso cref="SimklAuthModule" />.</summary>
+        public SimklAuthModule Auth { get; }
+
+        /// <summary>Provides access to the sync module. See <seealso cref="SimklSyncModule" />.</summary>
+        public SimklSyncModule Sync { get; }
+
+        public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
+            => new SimklDefaultContext(clientID, clientSecret, userAgent);
+
+        internal Uri BaseUri { get; set; }
+
+        internal Uri BaseAuthorizationUri { get; set; }
+
+        internal HttpClientProvider HttpClientProvider { get; set; }
+
+        internal string UserAgent
+        {
+            get => _userAgent;
+
+            set
+            {
+                // Simkl recommends descriptive user agents like "MyApp/1.0 (https://myapp.com)", so spaces are allowed.
+                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "user agent must not be null or empty or only whitespace", checkSpaces: false);
+                _userAgent = value;
+            }
+        }
+
+        protected SimklContext(string clientID, string? clientSecret, string? userAgent)
+        {
+            ID = Guid.NewGuid().ToString();
+            ClientID = clientID;
+            ClientSecret = clientSecret;
+            AppName = Constants.Api.AppName;
+            AppVersion = Constants.Api.AppVersion;
+            BaseUri = new Uri(Constants.Api.BaseURL);
+            BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
+            HttpClientProvider = new DefaultHttpClientProvider();
+            UserAgent = !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
+
+            Auth = new SimklAuthModule(this);
+            Sync = new SimklSyncModule(this);
+        }
+
+        internal HttpClient GetHttpClient() => HttpClientProvider.GetHttpClient(this);
+    }
+}

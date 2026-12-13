@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Simkl.NET.SourceGeneration": {
+      "commandName": "DebugRoslynComponent",
+      "targetProject": "..\\..\\..\\libs\\Simkl.NET\\Simkl.NET.csproj"
+    }
+  }
+}

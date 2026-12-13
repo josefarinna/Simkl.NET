@@ -1,0 +1,46 @@
+- name: Quick Start
+  href: ../index.md
+
+- name: Get started
+  expanded: true
+  items:
+  - name: Installation
+    href: getstarted/installation.md
+  - name: Basic Setup
+    href: getstarted/basicsetup.md
+  - name: Configuration
+    href: getstarted/configuration.md
+
+- name: Essentials
+  expanded: true
+  items:
+  - name: Authentication and Authorization
+    href: essentials/auth.md
+  - name: Responses
+    href: essentials/responses.md
+  - name: Exception Handling
+    href: essentials/exceptionhandling.md
+  - name: Null Handling
+    href: essentials/nullhandling.md
+  - name: Async / Await
+    href: essentials/async.md
+
+- name: Utilities
+  expanded: true
+  items:
+  - name: Serialization
+    href: utilities/serialization.md
+  - name: Dependency Injection
+    href: utilities/dependencyinjection.md
+
+- name: Reference
+  expanded: true
+  items:
+  - name: Modules
+    href: references/modules.md
+  - name: Request Parameters
+    href: references/requestparameters.md
+  - name: Namespaces
+    href: references/namespaces.md
+  - name: Build from Source
+    href: references/building.md

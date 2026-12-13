@@ -1,0 +1,66 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Core Tests",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build Core Tests Debug",
+            "program": "${workspaceFolder}/src/tests/libs/Simkl.NET.Core.Tests/bin/Debug/net11.0/Simkl.NET.Core.Tests.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/tests/libs/Simkl.NET.Core.Tests",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Debug Json Tests",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build Json Tests Debug",
+            "program": "${workspaceFolder}/src/tests/libs/Simkl.NET.Json.Tests/bin/Debug/net11.0/Simkl.NET.Json.Tests.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/tests/libs/Simkl.NET.Json.Tests",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Debug Module Tests",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build Module Tests Debug",
+            "program": "${workspaceFolder}/src/tests/libs/Simkl.NET.Modules.Tests/bin/Debug/net11.0/Simkl.NET.Modules.Tests.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/tests/libs/Simkl.NET.Modules.Tests",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Debug Requests Tests",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build Requests Tests Debug",
+            "program": "${workspaceFolder}/src/tests/libs/Simkl.NET.Requests.Tests/bin/Debug/net11.0/Simkl.NET.Requests.Tests.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/tests/libs/Simkl.NET.Requests.Tests",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Debug SourceGeneration Tests",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "Build SourceGeneration Tests Debug",
+            "program": "${workspaceFolder}/src/tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests/bin/Debug/net11.0/Simkl.NET.SourceGeneration.Tests.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/tests/tools/sourcegeneration/Simkl.NET.SourceGeneration.Tests",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        }
+    ]
+}
+

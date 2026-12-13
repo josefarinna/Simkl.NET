@@ -1,0 +1,10 @@
+{
+  "solution": {
+    "path": "Simkl.NET.slnx",
+    "projects": [
+      "libs\\Simkl.NET\\Simkl.NET.csproj",
+      "tests\\libs\\Simkl.NET.Core.Tests\\Simkl.NET.Core.Tests.csproj",
+      "tools\\sourcegeneration\\Simkl.NET.SourceGeneration\\Simkl.NET.SourceGeneration.csproj"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [SimklEnum(JsonSeparator = "")]
+    public enum TestEnum
+                ^^^^^^^^
+    {
+*/
+ : (5,16)-(5,24),
+      Message: JSON separator value for Simkl enum is null or empty.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1010,
+        Title: Invalid JSON separator value for Simkl enum.,
+        MessageFormat: JSON separator value for Simkl enum is null or empty.,
+        Category: Simkl.NET.SourceGeneration.Enums,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

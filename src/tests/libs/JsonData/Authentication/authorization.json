@@ -1,0 +1,7 @@
+{
+  "access_token": "simkl_at_mockAccessToken",
+  "token_type": "Bearer",
+  "expires_in": 604800,
+  "refresh_token": "simkl_rt_mockRefreshToken",
+  "scope": "media:read media:write"
+}

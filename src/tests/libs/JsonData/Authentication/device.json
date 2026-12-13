@@ -1,0 +1,8 @@
+{
+  "device_code": "mockDeviceCode",
+  "user_code": "ABCD-EFGH",
+  "verification_uri": "https://simkl.com/pin",
+  "verification_uri_complete": "https://simkl.com/pin?user_code=ABCD-EFGH",
+  "expires_in": 900,
+  "interval": 5
+}

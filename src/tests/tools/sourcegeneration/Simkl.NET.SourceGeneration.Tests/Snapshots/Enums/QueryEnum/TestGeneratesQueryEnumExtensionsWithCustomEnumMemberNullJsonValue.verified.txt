@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [SimklEnum(QueryName = "testenum", HasQuerySupport = true)]
+    public enum TestEnum
+                ^^^^^^^^
+    {
+*/
+ : (5,16)-(5,24),
+      Message: Json value for Simkl enum member is null or not of type 'string'.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1003,
+        Title: Invalid json value for Simkl enum member.,
+        MessageFormat: Json value for Simkl enum member is null or not of type 'string'.,
+        Category: Simkl.NET.SourceGeneration.Enums,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

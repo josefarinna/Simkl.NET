@@ -1,0 +1,147 @@
+{
+  "shows": [
+    {
+      "added_to_watchlist_at": "2014-11-12T18:42:53Z",
+      "last_watched_at": "2026-05-04T19:40:59Z",
+      "user_rated_at": "2026-05-05T10:00:00Z",
+      "user_rating": 9,
+      "status": "watching",
+      "last_watched": "S08E02",
+      "next_to_watch": "S08E03",
+      "watched_episodes_count": 126,
+      "total_episodes_count": 165,
+      "not_aired_episodes_count": 11,
+      "show": {
+        "title": "Futurama",
+        "poster": "18/18421459bbf0f06beb",
+        "year": 1999,
+        "runtime": 22,
+        "ids": {
+          "simkl": 3407,
+          "slug": "futurama",
+          "imdb": "tt0149460",
+          "tvdb": "73871"
+        }
+      },
+      "memo": {
+        "text": "Rewatch with subtitles",
+        "is_private": true
+      },
+      "next_to_watch_info": {
+        "title": "How the West Was 1010001",
+        "season": 8,
+        "episode": 3,
+        "date": "2023-08-07T07:00:00+02:00"
+      },
+      "is_rewatch": false,
+      "seasons": [
+        {
+          "number": 8,
+          "episodes": [
+            {
+              "number": 1,
+              "watched_at": "2026-05-04T19:00:00Z",
+              "ids": {
+                "tvdb_id": 9781234
+              },
+              "runtime": 23
+            },
+            {
+              "number": 2,
+              "watched_at": "2026-05-04T19:40:59Z",
+              "ids": {
+                "tvdb_id": 9781235
+              },
+              "runtime": 22
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "anime": [
+    {
+      "added_to_watchlist_at": "2026-05-16T14:02:10Z",
+      "last_watched_at": "2026-05-16T14:02:11Z",
+      "user_rated_at": null,
+      "user_rating": null,
+      "status": "completed",
+      "last_watched": "E2",
+      "next_to_watch": null,
+      "watched_episodes_count": 2,
+      "total_episodes_count": 26,
+      "not_aired_episodes_count": 0,
+      "show": {
+        "title": "Cowboy Bebop",
+        "poster": "36/36842f1bceb6b39",
+        "year": 1998,
+        "runtime": 25,
+        "ids": {
+          "simkl": 37089,
+          "slug": "cowboy-bebop",
+          "mal": "1",
+          "anidb": "23",
+          "anilist": "1",
+          "kitsu": "1"
+        }
+      },
+      "memo": {},
+      "anime_type": "tv",
+      "mapped_tvdb_seasons": [
+        1,
+        2
+      ],
+      "is_rewatch": true,
+      "rewatch_id": 7484,
+      "rewatch_status": "active",
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "number": 1,
+              "watched_at": "2026-05-16T14:02:10Z",
+              "tvdb": {
+                "season": 1,
+                "episode": 1
+              },
+              "ids": {
+                "tvdb_id": 219121
+              },
+              "runtime": 30
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "movies": [
+    {
+      "added_to_watchlist_at": "2026-04-11T11:44:27Z",
+      "last_watched_at": "2026-04-11T11:30:00Z",
+      "user_rated_at": null,
+      "user_rating": null,
+      "status": "completed",
+      "watched_episodes_count": 0,
+      "total_episodes_count": 0,
+      "not_aired_episodes_count": 0,
+      "movie": {
+        "title": "The Godfather",
+        "poster": "10/102447562f6b49ff3a",
+        "year": 1972,
+        "runtime": 175,
+        "ids": {
+          "simkl": 53434,
+          "slug": "the-godfather",
+          "imdb": "tt0068646",
+          "tmdb": "238",
+          "tvdb": "275"
+        }
+      },
+      "memo": {},
+      "is_rewatch": true,
+      "rewatch_id": 2368,
+      "rewatch_status": "completed"
+    }
+  ]
+}
