@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklPagedResponse&lt;TResponseContentType&gt; | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklPagedResponse&lt;TResponseContentType&gt; | Simkl.NET ">
+    
+    <meta name="description" content="A Simkl paged list response with items of content type TResponseContentType.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklPagedResponse`1">
+
+
+
+  <h1 id="SimklNET_SimklPagedResponse_1" data-uid="SimklNET.SimklPagedResponse`1" class="text-break">Class SimklPagedResponse&lt;TResponseContentType&gt;</h1>
+  <div class="markdown level0 summary"><p>A Simkl paged list response with items of content type <code class="typeparamref">TResponseContentType</code>.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a></div>
+    <div class="level2"><a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;TResponseContentType&gt;&gt;</div>
+    <div class="level3"><a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;TResponseContentType&gt;</div>
+    <div class="level4"><span class="xref">SimklPagedResponse&lt;TResponseContentType&gt;</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="SimklNET.ISimklResponseHeaders.html">ISimklResponseHeaders</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;TResponseContentType&gt;</div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;TResponseContentType&gt;</div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TResponseContentType&gt;</div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+    <div><a class="xref" href="SimklNET.ISimklPagedResponseHeaders.html">ISimklPagedResponseHeaders</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="SimklNET.SimklListResponse-1.html#SimklNET_SimklListResponse_1_GetEnumerator">SimklListResponse&lt;TResponseContentType&gt;.GetEnumerator()</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklListResponse-1.html#SimklNET_SimklListResponse_1_Item_System_Int32_">SimklListResponse&lt;TResponseContentType&gt;.this[int]</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklListResponse-1.html#SimklNET_SimklListResponse_1_Count">SimklListResponse&lt;TResponseContentType&gt;.Count</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse-1.html#SimklNET_SimklResponse_1_HasValue">SimklResponse&lt;IReadOnlyList&lt;TResponseContentType&gt;&gt;.HasValue</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse-1.html#SimklNET_SimklResponse_1_Content">SimklResponse&lt;IReadOnlyList&lt;TResponseContentType&gt;&gt;.Content</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse-1.html#SimklNET_SimklResponse_1_ContentHeaders">SimklResponse&lt;IReadOnlyList&lt;TResponseContentType&gt;&gt;.ContentHeaders</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_SimklHeaders">SimklResponse.SimklHeaders</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_Headers">SimklResponse.Headers</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_StatusCode">SimklResponse.StatusCode</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_IsSuccess">SimklResponse.IsSuccess</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_Page">SimklResponse.Page</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_Limit">SimklResponse.Limit</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_RateLimitLimit">SimklResponse.RateLimitLimit</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_RateLimitRemaining">SimklResponse.RateLimitRemaining</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklResponse.html#SimklNET_SimklResponse_RetryAfter">SimklResponse.RetryAfter</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklPagedResponse_1_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SimklPagedResponse&lt;TResponseContentType&gt; : SimklListResponse&lt;TResponseContentType&gt;, ISimklResponseHeaders, IReadOnlyList&lt;TResponseContentType&gt;, IReadOnlyCollection&lt;TResponseContentType&gt;, IEnumerable&lt;TResponseContentType&gt;, IEnumerable, ISimklPagedResponseHeaders</code></pre>
+  </div>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TResponseContentType</span></td>
+        <td><p>The content type of the list items.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Responses/SimklResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1__ctor_" data-uid="SimklNET.SimklPagedResponse`1.#ctor*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1__ctor" data-uid="SimklNET.SimklPagedResponse`1.#ctor">SimklPagedResponse()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklPagedResponse()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_HasNextPage_" data-uid="SimklNET.SimklPagedResponse`1.HasNextPage*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_HasNextPage" data-uid="SimklNET.SimklPagedResponse`1.HasNextPage">HasNextPage</h4>
+  <div class="markdown level1 summary"><p>Returns whether the response can retrieve the next page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasNextPage { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_HasPreviousPage_" data-uid="SimklNET.SimklPagedResponse`1.HasPreviousPage*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_HasPreviousPage" data-uid="SimklNET.SimklPagedResponse`1.HasPreviousPage">HasPreviousPage</h4>
+  <div class="markdown level1 summary"><p>Returns whether the response can retrieve the previous page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasPreviousPage { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_ItemCount_" data-uid="SimklNET.SimklPagedResponse`1.ItemCount*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_ItemCount" data-uid="SimklNET.SimklPagedResponse`1.ItemCount">ItemCount</h4>
+  <div class="markdown level1 summary"><p>The Simkl &quot;X-Pagination-Item-Count&quot; header.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint? ItemCount { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_PageCount_" data-uid="SimklNET.SimklPagedResponse`1.PageCount*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_PageCount" data-uid="SimklNET.SimklPagedResponse`1.PageCount">PageCount</h4>
+  <div class="markdown level1 summary"><p>The Simkl &quot;X-Pagination-Page-Count&quot; header.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint? PageCount { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_GetNextPageAsync_" data-uid="SimklNET.SimklPagedResponse`1.GetNextPageAsync*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_GetNextPageAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklPagedResponse`1.GetNextPageAsync(System.Threading.CancellationToken)">GetNextPageAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the next retrievable page for this response, if <a class="xref" href="SimklNET.SimklPagedResponse-1.html#SimklNET_SimklPagedResponse_1_HasNextPage">HasNextPage</a> is true.</p>
+<p>
+If this response is already the last page response or if there are no more next pages to retrieve,
+this response instance will be returned.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklPagedResponse&lt;TResponseContentType&gt;&gt; GetNextPageAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;TResponseContentType&gt;&gt;</td>
+        <td><p>A paged response of type <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> containing the items of the next page.</p>
+<p>The response also contains information about the queried page number, the page's item count, maximum page count</p>
+<p>and maximum item count.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><p>Thrown if this response was not created by a request and therefore cannot retrieve another page.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_GetPreviousPageAsync_" data-uid="SimklNET.SimklPagedResponse`1.GetPreviousPageAsync*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_GetPreviousPageAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklPagedResponse`1.GetPreviousPageAsync(System.Threading.CancellationToken)">GetPreviousPageAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the previous retrievable page for this response, if <a class="xref" href="SimklNET.SimklPagedResponse-1.html#SimklNET_SimklPagedResponse_1_HasPreviousPage">HasPreviousPage</a> is true.</p>
+<p>
+If this response is already the first page response or if there are no more previous pages to retrieve,
+this response instance will be returned.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklPagedResponse&lt;TResponseContentType&gt;&gt; GetPreviousPageAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;TResponseContentType&gt;&gt;</td>
+        <td><p>A paged response of type <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> containing the items of the previous page.</p>
+<p>The response also contains information about the queried page number, the page's item count, maximum page count</p>
+<p>and maximum item count.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><p>Thrown if this response was not created by a request and therefore cannot retrieve another page.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="operators">Operators
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Responses/SimklPagedResponse.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPagedResponse_1_op_Implicit_" data-uid="SimklNET.SimklPagedResponse`1.op_Implicit*"></a>
+  <h4 id="SimklNET_SimklPagedResponse_1_op_Implicit_SimklNET_SimklPagedResponse__0___System_Boolean" data-uid="SimklNET.SimklPagedResponse`1.op_Implicit(SimklNET.SimklPagedResponse{`0})~System.Boolean">implicit operator bool(SimklPagedResponse&lt;TResponseContentType&gt;)</h4>
+  <div class="markdown level1 summary"><p>Implicit conversion to bool for this response.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator bool(SimklPagedResponse&lt;TResponseContentType&gt; response)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;TResponseContentType&gt;</td>
+        <td><span class="parametername">response</span></td>
+        <td><p>The <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> instance, which will be converted to bool.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="SimklNET.ISimklResponseHeaders.html">ISimklResponseHeaders</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList&lt;T&gt;</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection&lt;T&gt;</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable&lt;T&gt;</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a>
+  </div>
+  <div>
+      <a class="xref" href="SimklNET.ISimklPagedResponseHeaders.html">ISimklPagedResponseHeaders</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Responses/SimklResponse.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

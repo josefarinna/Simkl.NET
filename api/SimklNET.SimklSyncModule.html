@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklSyncModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklSyncModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the user&#39;s library: last activities, items, history, ratings, memos, watched status and paused playbacks. All methods require an authorization. See . This module contains all methods of the Simkl API Documentation - Sync section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklSyncModule">
+
+
+
+  <h1 id="SimklNET_SimklSyncModule" data-uid="SimklNET.SimklSyncModule" class="text-break">Class SimklSyncModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the user's library: last activities, items, history, ratings, memos, watched status and paused playbacks.</p>
+<p>All methods require an authorization. See <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a>.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/sync">Simkl API Documentation - Sync</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklSyncModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklSyncModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklSyncModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule__ctor_" data-uid="SimklNET.SimklSyncModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklSyncModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklSyncModule.#ctor(SimklNET.SimklContext)">SimklSyncModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklSyncModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_AddRatingsAsync_" data-uid="SimklNET.SimklSyncModule.AddRatingsAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_AddRatingsAsync_SimklNET_SimklSyncRatingsPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.AddRatingsAsync(SimklNET.SimklSyncRatingsPost,System.Threading.CancellationToken)">AddRatingsAsync(SimklSyncRatingsPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Adds or updates ratings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncAddedResponse&gt;&gt; AddRatingsAsync(SimklSyncRatingsPost ratingsPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncRatingsPost.html">SimklSyncRatingsPost</a></td>
+        <td><span class="parametername">ratingsPost</span></td>
+        <td><p>The items with their ratings (1-10).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddedResponse.html">SimklSyncAddedResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncAddedResponse.html">SimklSyncAddedResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_AddRatingsAsync_SimklNET_SimklSyncRatingsPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/add-ratings">Simkl API Documentation: Add ratings</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items, or a rating is not between 1 and 10.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_AddToHistoryAsync_" data-uid="SimklNET.SimklSyncModule.AddToHistoryAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_AddToHistoryAsync_SimklNET_SimklSyncHistoryPost_System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.AddToHistoryAsync(SimklNET.SimklSyncHistoryPost,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Threading.CancellationToken)">AddToHistoryAsync(SimklSyncHistoryPost, bool?, bool?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Adds items to the user's history, marking them as watched.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncAddedResponse&gt;&gt; AddToHistoryAsync(SimklSyncHistoryPost historyPost, bool? allowRewatch = null, bool? skipAutoWatching = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncHistoryPost.html">SimklSyncHistoryPost</a></td>
+        <td><span class="parametername">historyPost</span></td>
+        <td><p>The items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">allowRewatch</span></td>
+        <td><p>Whether already watched items are logged as a new rewatch session. Needs a PRO or VIP account.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">skipAutoWatching</span></td>
+        <td><p>Whether shows with watched episodes are not moved to &quot;watching&quot; automatically.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddedResponse.html">SimklSyncAddedResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncAddedResponse.html">SimklSyncAddedResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_AddToHistoryAsync_SimklNET_SimklSyncHistoryPost_System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/add-to-history">Simkl API Documentation: Add to history</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_AddToListAsync_" data-uid="SimklNET.SimklSyncModule.AddToListAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_AddToListAsync_SimklNET_SimklSyncAddToListPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.AddToListAsync(SimklNET.SimklSyncAddToListPost,System.Threading.CancellationToken)">AddToListAsync(SimklSyncAddToListPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Moves items to a list of the user's library.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncAddToListResponse&gt;&gt; AddToListAsync(SimklSyncAddToListPost addToListPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncAddToListPost.html">SimklSyncAddToListPost</a></td>
+        <td><span class="parametername">addToListPost</span></td>
+        <td><p>The items and the target list.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddToListResponse.html">SimklSyncAddToListResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncAddToListResponse.html">SimklSyncAddToListResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_AddToListAsync_SimklNET_SimklSyncAddToListPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/add-to-list">Simkl API Documentation: Add to watchlist</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_EditHistoryDatesAsync_" data-uid="SimklNET.SimklSyncModule.EditHistoryDatesAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_EditHistoryDatesAsync_SimklNET_SimklSyncHistoryPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.EditHistoryDatesAsync(SimklNET.SimklSyncHistoryPost,System.Threading.CancellationToken)">EditHistoryDatesAsync(SimklSyncHistoryPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Edits the watch dates and the dates when items were added to the library. Nothing is marked as watched.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncEditDatesResponse&gt;&gt; EditHistoryDatesAsync(SimklSyncHistoryPost historyPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncHistoryPost.html">SimklSyncHistoryPost</a></td>
+        <td><span class="parametername">historyPost</span></td>
+        <td><p>The items with the new dates.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditDatesResponse.html">SimklSyncEditDatesResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncEditDatesResponse.html">SimklSyncEditDatesResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_EditHistoryDatesAsync_SimklNET_SimklSyncHistoryPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/edit-history-dates">Simkl API Documentation: Edit watch dates</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_EditHistoryMemosAsync_" data-uid="SimklNET.SimklSyncModule.EditHistoryMemosAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_EditHistoryMemosAsync_SimklNET_SimklSyncMemosPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.EditHistoryMemosAsync(SimklNET.SimklSyncMemosPost,System.Threading.CancellationToken)">EditHistoryMemosAsync(SimklSyncMemosPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Sets or clears the memos of items in the user's library.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncEditMemosResponse&gt;&gt; EditHistoryMemosAsync(SimklSyncMemosPost memosPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncMemosPost.html">SimklSyncMemosPost</a></td>
+        <td><span class="parametername">memosPost</span></td>
+        <td><p>The items with their new memos.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditMemosResponse.html">SimklSyncEditMemosResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncEditMemosResponse.html">SimklSyncEditMemosResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_EditHistoryMemosAsync_SimklNET_SimklSyncMemosPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/edit-memos">Simkl API Documentation: Edit memos</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_GetActivitiesAsync_" data-uid="SimklNET.SimklSyncModule.GetActivitiesAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_GetActivitiesAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.GetActivitiesAsync(System.Threading.CancellationToken)">GetActivitiesAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the last activity timestamps of the user's library.</p>
+<p>Call it first in every sync, and only fetch the parts of the library whose timestamp changed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncActivities&gt;&gt; GetActivitiesAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncActivities.html">SimklSyncActivities</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncActivities.html">SimklSyncActivities</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_GetActivitiesAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-activities">Simkl API Documentation: Get last activities</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_GetAllItemsAsync_" data-uid="SimklNET.SimklSyncModule.GetAllItemsAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_GetAllItemsAsync_System_Nullable_SimklNET_SimklItemType__System_Nullable_SimklNET_SimklWatchlistStatus__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklIncludeAllEpisodes__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklAllItemsExtendedInfo__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.GetAllItemsAsync(System.Nullable{SimklNET.SimklItemType},System.Nullable{SimklNET.SimklWatchlistStatus},System.Nullable{System.DateTime},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{SimklNET.SimklIncludeAllEpisodes},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{SimklNET.SimklAllItemsExtendedInfo},System.Threading.CancellationToken)">GetAllItemsAsync(SimklItemType?, SimklWatchlistStatus?, DateTime?, bool?, bool?, bool?, bool?, bool?, SimklIncludeAllEpisodes?, bool?, bool?, bool?, SimklAllItemsExtendedInfo?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the items of the user's library.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncAllItems&gt;&gt; GetAllItemsAsync(SimklItemType? type = null, SimklWatchlistStatus? status = null, DateTime? dateFrom = null, bool? allowRewatch = null, bool? includeNextWatchInfo = null, bool? includeEpisodeWatchedAt = null, bool? includeEpisodeTVDBIDs = null, bool? includeEpisodeRuntime = null, SimklIncludeAllEpisodes? includeAllEpisodes = null, bool? includeMemos = null, bool? useEnglishTitles = null, bool? onlyAnimeMovies = null, SimklAllItemsExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklItemType.html">SimklItemType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>Only items of this type. If not set, all types are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklWatchlistStatus.html">SimklWatchlistStatus</a>?</td>
+        <td><span class="parametername">status</span></td>
+        <td><p>Only items with this status. Requires <code class="paramref">type</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateFrom</span></td>
+        <td><p>Only items changed after this time. Pass the matching timestamp of <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_GetActivitiesAsync_System_Threading_CancellationToken_">GetActivitiesAsync(CancellationToken)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">allowRewatch</span></td>
+        <td><p>Whether rewatch sessions are returned as separate entries.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">includeNextWatchInfo</span></td>
+        <td><p>Whether information about the next episode to watch is returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">includeEpisodeWatchedAt</span></td>
+        <td><p>Whether the watch date of each episode is returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">includeEpisodeTVDBIDs</span></td>
+        <td><p>Whether the TVDB ID of each episode is returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">includeEpisodeRuntime</span></td>
+        <td><p>Whether the runtime of each episode is returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklIncludeAllEpisodes.html">SimklIncludeAllEpisodes</a>?</td>
+        <td><span class="parametername">includeAllEpisodes</span></td>
+        <td><p>Which episodes are returned for completed items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">includeMemos</span></td>
+        <td><p>Whether the user's memos are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">useEnglishTitles</span></td>
+        <td><p>Whether English titles are returned, instead of the titles in the user's profile language.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">onlyAnimeMovies</span></td>
+        <td><p>Whether only anime movies are returned for anime.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html">SimklAllItemsExtendedInfo</a>?</td>
+        <td><span class="parametername">extendedInfo</span></td>
+        <td><p>The amount of data returned for each item.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncAllItems.html">SimklSyncAllItems</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncAllItems.html">SimklSyncAllItems</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_GetAllItemsAsync_System_Nullable_SimklNET_SimklItemType__System_Nullable_SimklNET_SimklWatchlistStatus__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklIncludeAllEpisodes__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklAllItemsExtendedInfo__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-all-items">Simkl API Documentation: Get all items</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if <code class="paramref">status</code> is set without <code class="paramref">type</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_GetPlaybackAsync_" data-uid="SimklNET.SimklSyncModule.GetPlaybackAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_GetPlaybackAsync_System_Nullable_SimklNET_SimklPlaybackItemType__System_Nullable_System_DateTime__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.GetPlaybackAsync(System.Nullable{SimklNET.SimklPlaybackItemType},System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetPlaybackAsync(SimklPlaybackItemType?, DateTime?, DateTime?, bool?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the user's paused playback sessions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklPlaybackSession&gt;&gt; GetPlaybackAsync(SimklPlaybackItemType? type = null, DateTime? dateFrom = null, DateTime? dateTo = null, bool? hideWatched = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPlaybackItemType.html">SimklPlaybackItemType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>Only sessions of this type. If not set, sessions of all types are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateFrom</span></td>
+        <td><p>Only sessions paused after this time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateTo</span></td>
+        <td><p>Only sessions paused before this time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">hideWatched</span></td>
+        <td><p>Whether sessions of already watched items are hidden. Simkl hides them by default.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The maximum number of sessions.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_GetPlaybackAsync_System_Nullable_SimklNET_SimklPlaybackItemType__System_Nullable_System_DateTime__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-playback-sessions-all">Simkl API Documentation: Get paused playback (all types)</a></p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-playback-sessions">Simkl API Documentation: Get paused playback (one type)</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_GetRatingsAsync_" data-uid="SimklNET.SimklSyncModule.GetRatingsAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_GetRatingsAsync_System_Nullable_SimklNET_SimklItemType__System_Collections_Generic_IEnumerable_System_Int32__System_Nullable_System_DateTime__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.GetRatingsAsync(System.Nullable{SimklNET.SimklItemType},System.Collections.Generic.IEnumerable{System.Int32},System.Nullable{System.DateTime},System.Threading.CancellationToken)">GetRatingsAsync(SimklItemType?, IEnumerable&lt;int&gt;?, DateTime?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the rated items of the user's library.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncAllItems&gt;&gt; GetRatingsAsync(SimklItemType? type = null, IEnumerable&lt;int&gt;? ratings = null, DateTime? dateFrom = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklItemType.html">SimklItemType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>Only items of this type. If not set, all rated items of the library are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td><span class="parametername">ratings</span></td>
+        <td><p>Only items with these ratings (1-10). Requires <code class="paramref">type</code>. If not set, all ratings are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateFrom</span></td>
+        <td><p>Only items changed after this time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncAllItems.html">SimklSyncAllItems</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncAllItems.html">SimklSyncAllItems</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_GetRatingsAsync_System_Nullable_SimklNET_SimklItemType__System_Collections_Generic_IEnumerable_System_Int32__System_Nullable_System_DateTime__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-user-ratings">Simkl API Documentation: Get user ratings</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if <code class="paramref">ratings</code> is set without <code class="paramref">type</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><p>Thrown, if a rating is not between 1 and 10.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_GetWatchedAsync_" data-uid="SimklNET.SimklSyncModule.GetWatchedAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_GetWatchedAsync_System_Collections_Generic_IEnumerable_SimklNET_SimklSyncWatchedLookupItem__System_Nullable_SimklNET_SimklWatchedExtendedInfo__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.GetWatchedAsync(System.Collections.Generic.IEnumerable{SimklNET.SimklSyncWatchedLookupItem},System.Nullable{SimklNET.SimklWatchedExtendedInfo},System.Threading.CancellationToken)">GetWatchedAsync(IEnumerable&lt;SimklSyncWatchedLookupItem&gt;, SimklWatchedExtendedInfo?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Looks up whether the user watched the given items. The results are in the order of the given items.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklSyncWatchedItem&gt;&gt; GetWatchedAsync(IEnumerable&lt;SimklSyncWatchedLookupItem&gt; items, SimklWatchedExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedLookupItem.html">SimklSyncWatchedLookupItem</a>&gt;</td>
+        <td><span class="parametername">items</span></td>
+        <td><p>The items to look up.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklWatchedExtendedInfo.html">SimklWatchedExtendedInfo</a>?</td>
+        <td><span class="parametername">extendedInfo</span></td>
+        <td><p>The additional episode data returned for shows and anime.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedItem.html">SimklSyncWatchedItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with a <a class="xref" href="SimklNET.SimklSyncWatchedItem.html">SimklSyncWatchedItem</a> for each given item.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_GetWatchedAsync_System_Collections_Generic_IEnumerable_SimklNET_SimklSyncWatchedLookupItem__System_Nullable_SimklNET_SimklWatchedExtendedInfo__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-watched">Simkl API Documentation: Look up watched status</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if <code class="paramref">items</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if <code class="paramref">items</code> is empty.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_RemoveFromHistoryAsync_" data-uid="SimklNET.SimklSyncModule.RemoveFromHistoryAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_RemoveFromHistoryAsync_SimklNET_SimklSyncHistoryPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.RemoveFromHistoryAsync(SimklNET.SimklSyncHistoryPost,System.Threading.CancellationToken)">RemoveFromHistoryAsync(SimklSyncHistoryPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes items from the user's history.</p>
+<p>Items without seasons and episodes are removed from the library; with <a class="xref" href="SimklNET.SimklSyncHistoryItem.html#SimklNET_SimklSyncHistoryItem_RewatchID">RewatchID</a>, only that rewatch session is removed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncDeletedResponse&gt;&gt; RemoveFromHistoryAsync(SimklSyncHistoryPost historyPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncHistoryPost.html">SimklSyncHistoryPost</a></td>
+        <td><span class="parametername">historyPost</span></td>
+        <td><p>The items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncDeletedResponse.html">SimklSyncDeletedResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncDeletedResponse.html">SimklSyncDeletedResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_RemoveFromHistoryAsync_SimklNET_SimklSyncHistoryPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/remove-from-history">Simkl API Documentation: Remove from history</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_RemovePlaybackAsync_" data-uid="SimklNET.SimklSyncModule.RemovePlaybackAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_RemovePlaybackAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.RemovePlaybackAsync(System.UInt32,System.Threading.CancellationToken)">RemovePlaybackAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes a paused playback session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; RemovePlaybackAsync(uint playbackID, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">playbackID</span></td>
+        <td><p>The ID of the playback session. See <a class="xref" href="SimklNET.SimklPlaybackSession.html#SimklNET_SimklPlaybackSession_ID">ID</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_RemovePlaybackAsync_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/delete-playback">Simkl API Documentation: Delete playback</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if no playback session with the given ID exists.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given ID is zero.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklSyncModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSyncModule_RemoveRatingsAsync_" data-uid="SimklNET.SimklSyncModule.RemoveRatingsAsync*"></a>
+  <h4 id="SimklNET_SimklSyncModule_RemoveRatingsAsync_SimklNET_SimklSyncRatingsPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSyncModule.RemoveRatingsAsync(SimklNET.SimklSyncRatingsPost,System.Threading.CancellationToken)">RemoveRatingsAsync(SimklSyncRatingsPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes ratings. The rating of each item is ignored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSyncDeletedResponse&gt;&gt; RemoveRatingsAsync(SimklSyncRatingsPost ratingsPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncRatingsPost.html">SimklSyncRatingsPost</a></td>
+        <td><span class="parametername">ratingsPost</span></td>
+        <td><p>The items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSyncDeletedResponse.html">SimklSyncDeletedResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSyncDeletedResponse.html">SimklSyncDeletedResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSyncModule_RemoveRatingsAsync_SimklNET_SimklSyncRatingsPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/remove-ratings">Simkl API Documentation: Remove ratings</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the given post contains no items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given post is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Modules/SimklSyncModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

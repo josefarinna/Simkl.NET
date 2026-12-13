@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklAuthModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklAuthModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to AUTH V2 authentication: the authorization code flow with PKCE and the device flow. This module contains all methods of the Simkl API Documentation - AUTH V2 section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklAuthModule">
+
+
+
+  <h1 id="SimklNET_SimklAuthModule" data-uid="SimklNET.SimklAuthModule" class="text-break">Class SimklAuthModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to AUTH V2 authentication: the authorization code flow with PKCE and the device flow.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/auth-v2">Simkl API Documentation - AUTH V2</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklAuthModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklAuthModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklAuthModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule__ctor_" data-uid="SimklNET.SimklAuthModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklAuthModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklAuthModule.#ctor(SimklNET.SimklContext)">SimklAuthModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklAuthModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RedirectUri_" data-uid="SimklNET.SimklAuthModule.RedirectUri*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RedirectUri" data-uid="SimklNET.SimklAuthModule.RedirectUri">RedirectUri</h4>
+  <div class="markdown level1 summary"><p>Gets or sets the redirect URI for the authorization code flow.</p>
+<p>It must exactly match one of the redirect URIs registered for the app.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RedirectUri { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrl*"></a>
+  <h4 id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__System_String_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrl(SimklNET.SimklPkceChallenge,System.Nullable{SimklNET.SimklAccessScope},System.String)">CreateAuthorizationUrl(SimklPkceChallenge, SimklAccessScope?, string?)</h4>
+  <div class="markdown level1 summary"><p>Creates a new authorization URL, which the user opens in a browser to approve the app.
+Uses the current <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_RedirectUri">RedirectUri</a>.</p>
+<p>The code verifier of <code class="paramref">pkce</code> is stored in <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_CodeVerifier">CodeVerifier</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CreateAuthorizationUrl(SimklPkceChallenge pkce, SimklAccessScope? scope = null, string? state = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPkceChallenge.html">SimklPkceChallenge</a></td>
+        <td><span class="parametername">pkce</span></td>
+        <td><p>The PKCE challenge, created with <a class="xref" href="SimklNET.SimklPkce.html#SimklNET_SimklPkce_Create_System_Int32_">Create(int)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">state</span></td>
+        <td><p>An optional value, which Simkl sends back to the redirect URI, to protect against CSRF.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>The created authorization URL.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__System_String__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if the client ID, the redirect URI, the code challenge or the state is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if the given PKCE challenge is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrl*"></a>
+  <h4 id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_System_String_System_String_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__System_String_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrl(System.String,System.String,SimklNET.SimklPkceChallenge,System.Nullable{SimklNET.SimklAccessScope},System.String)">CreateAuthorizationUrl(string, string, SimklPkceChallenge, SimklAccessScope?, string?)</h4>
+  <div class="markdown level1 summary"><p>Creates a new authorization URL, which the user opens in a browser to approve the app.</p>
+<p>The code verifier of <code class="paramref">pkce</code> is stored in <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_CodeVerifier">CodeVerifier</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CreateAuthorizationUrl(string clientID, string redirectUri, SimklPkceChallenge pkce, SimklAccessScope? scope = null, string? state = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">redirectUri</span></td>
+        <td><p>The redirect URI, which must match one of the redirect URIs registered for the app.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPkceChallenge.html">SimklPkceChallenge</a></td>
+        <td><span class="parametername">pkce</span></td>
+        <td><p>The PKCE challenge, created with <a class="xref" href="SimklNET.SimklPkce.html#SimklNET_SimklPkce_Create_System_Int32_">Create(int)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">state</span></td>
+        <td><p>An optional value, which Simkl sends back to the redirect URI, to protect against CSRF.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>The created authorization URL.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_CreateAuthorizationUrl_System_String_System_String_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__System_String__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if the client ID, the redirect URI, the code challenge or the state is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if the given PKCE challenge is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrlWithDefaultState*"></a>
+  <h4 id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrlWithDefaultState(SimklNET.SimklPkceChallenge,System.Nullable{SimklNET.SimklAccessScope})">CreateAuthorizationUrlWithDefaultState(SimklPkceChallenge, SimklAccessScope?)</h4>
+  <div class="markdown level1 summary"><p>Creates a new authorization URL with <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_AntiForgeryToken">AntiForgeryToken</a> as state.
+Uses the current <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_RedirectUri">RedirectUri</a>.</p>
+<p>The code verifier of <code class="paramref">pkce</code> is stored in <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_CodeVerifier">CodeVerifier</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CreateAuthorizationUrlWithDefaultState(SimklPkceChallenge pkce, SimklAccessScope? scope = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPkceChallenge.html">SimklPkceChallenge</a></td>
+        <td><span class="parametername">pkce</span></td>
+        <td><p>The PKCE challenge, created with <a class="xref" href="SimklNET.SimklPkce.html#SimklNET_SimklPkce_Create_System_Int32_">Create(int)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>The created authorization URL.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope___remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if the client ID, the redirect URI or the code challenge is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if the given PKCE challenge is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrlWithDefaultState*"></a>
+  <h4 id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_System_String_System_String_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope__" data-uid="SimklNET.SimklAuthModule.CreateAuthorizationUrlWithDefaultState(System.String,System.String,SimklNET.SimklPkceChallenge,System.Nullable{SimklNET.SimklAccessScope})">CreateAuthorizationUrlWithDefaultState(string, string, SimklPkceChallenge, SimklAccessScope?)</h4>
+  <div class="markdown level1 summary"><p>Creates a new authorization URL with <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_AntiForgeryToken">AntiForgeryToken</a> as state.</p>
+<p>The code verifier of <code class="paramref">pkce</code> is stored in <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_CodeVerifier">CodeVerifier</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CreateAuthorizationUrlWithDefaultState(string clientID, string redirectUri, SimklPkceChallenge pkce, SimklAccessScope? scope = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">redirectUri</span></td>
+        <td><p>The redirect URI, which must match one of the redirect URIs registered for the app.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPkceChallenge.html">SimklPkceChallenge</a></td>
+        <td><span class="parametername">pkce</span></td>
+        <td><p>The PKCE challenge, created with <a class="xref" href="SimklNET.SimklPkce.html#SimklNET_SimklPkce_Create_System_Int32_">Create(int)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>The created authorization URL.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_CreateAuthorizationUrlWithDefaultState_System_String_System_String_SimklNET_SimklPkceChallenge_System_Nullable_SimklNET_SimklAccessScope___remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if the client ID, the redirect URI or the code challenge is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if the given PKCE challenge is null.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_GenerateDeviceAsync_" data-uid="SimklNET.SimklAuthModule.GenerateDeviceAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_GenerateDeviceAsync_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.GenerateDeviceAsync(System.Nullable{SimklNET.SimklAccessScope},System.Threading.CancellationToken)">GenerateDeviceAsync(SimklAccessScope?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Requests a device code for the device flow, for devices without a usable browser, such as TVs or consoles.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a>.</p>
+<p>Show <a class="xref" href="SimklNET.SimklDevice.html#SimklNET_SimklDevice_UserCode">UserCode</a> and <a class="xref" href="SimklNET.SimklDevice.html#SimklNET_SimklDevice_VerificationUri">VerificationUri</a> to the user, then call <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_PollForAuthorizationAsync_System_Threading_CancellationToken_">PollForAuthorizationAsync(CancellationToken)</a>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Device">Device</a> is set to the new device.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklDevice&gt;&gt; GenerateDeviceAsync(SimklAccessScope? scope = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_GenerateDeviceAsync_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></td>
+        <td><p>Thrown, if the client ID is unknown or not registered for AUTH V2.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_GenerateDeviceAsync_" data-uid="SimklNET.SimklAuthModule.GenerateDeviceAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_GenerateDeviceAsync_System_String_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.GenerateDeviceAsync(System.String,System.Nullable{SimklNET.SimklAccessScope},System.Threading.CancellationToken)">GenerateDeviceAsync(string, SimklAccessScope?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Requests a device code for the device flow, for devices without a usable browser, such as TVs or consoles.</p>
+<p>Show <a class="xref" href="SimklNET.SimklDevice.html#SimklNET_SimklDevice_UserCode">UserCode</a> and <a class="xref" href="SimklNET.SimklDevice.html#SimklNET_SimklDevice_VerificationUri">VerificationUri</a> to the user, then call <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_PollForAuthorizationAsync_System_Threading_CancellationToken_">PollForAuthorizationAsync(CancellationToken)</a>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Device">Device</a> is set to the new device.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklDevice&gt;&gt; GenerateDeviceAsync(string clientID, SimklAccessScope? scope = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>?</td>
+        <td><span class="parametername">scope</span></td>
+        <td><p>The requested scope. If not set, Simkl grants <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_Read">Read</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_GenerateDeviceAsync_System_String_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></td>
+        <td><p>Thrown, if the client ID is unknown or not registered for AUTH V2.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_GetAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_String_System_String_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync(System.String,System.String,System.String,System.String,System.String,System.Threading.CancellationToken)">GetAuthorizationAsync(string, string, string, string?, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the given authorization code for an access token.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; GetAuthorizationAsync(string code, string codeVerifier, string clientID, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">code</span></td>
+        <td><p>The authorization code, which Simkl sent to the redirect URI. It is single-use and expires after 10 minutes.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">codeVerifier</span></td>
+        <td><p>The PKCE code verifier, which belongs to the code challenge of the authorization URL.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientSecret</span></td>
+        <td><p>The Simkl client secret. Only for apps registered as &quot;Server apps &amp; services&quot;.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">redirectUri</span></td>
+        <td><p>The redirect URI, which must match the one of the authorization URL exactly.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_String_System_String_System_String_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the code, the code verifier or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_GetAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync(System.String,System.String,System.Threading.CancellationToken)">GetAuthorizationAsync(string, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the given authorization code for an access token.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a>, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a> and <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_RedirectUri">RedirectUri</a>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; GetAuthorizationAsync(string code, string codeVerifier, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">code</span></td>
+        <td><p>The authorization code, which Simkl sent to the redirect URI. It is single-use and expires after 10 minutes.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">codeVerifier</span></td>
+        <td><p>The PKCE code verifier, which belongs to the code challenge of the authorization URL.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the code, the code verifier or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_GetAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.GetAuthorizationAsync(System.Threading.CancellationToken)">GetAuthorizationAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the authorization code for an access token.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_OAuthAuthorizationCode">OAuthAuthorizationCode</a>, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_CodeVerifier">CodeVerifier</a>, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a>,
+<a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a> and <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_RedirectUri">RedirectUri</a>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; GetAuthorizationAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_GetAuthorizationAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the code, the code verifier or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_SimklNET_SimklDevice_System_String_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync(SimklNET.SimklDevice,System.String,System.String,System.Threading.CancellationToken)">PollForAuthorizationAsync(SimklDevice, string, string?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Polls for the access token of the given device, until the user approves the device code or it expires.</p>
+<p>The interval of the device is respected, and increased by 5 seconds when Simkl answers <code>slow_down</code>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; PollForAuthorizationAsync(SimklDevice device, string clientID, string? clientSecret, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a></td>
+        <td><span class="parametername">device</span></td>
+        <td><p>The device, returned by <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_GenerateDeviceAsync_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken_">GenerateDeviceAsync(SimklAccessScope?, CancellationToken)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientSecret</span></td>
+        <td><p>The Simkl client secret. Only for apps registered as &quot;Server apps &amp; services&quot;.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_SimklNET_SimklDevice_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></td>
+        <td><p>Thrown, if the device code expired or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_SimklNET_SimklDevice_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync(SimklNET.SimklDevice,System.Threading.CancellationToken)">PollForAuthorizationAsync(SimklDevice, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Polls for the access token of the given device, until the user approves the device code or it expires.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+<p>The interval of the device is respected, and increased by 5 seconds when Simkl answers <code>slow_down</code>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; PollForAuthorizationAsync(SimklDevice device, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a></td>
+        <td><span class="parametername">device</span></td>
+        <td><p>The device, returned by <a class="xref" href="SimklNET.SimklAuthModule.html#SimklNET_SimklAuthModule_GenerateDeviceAsync_System_Nullable_SimklNET_SimklAccessScope__System_Threading_CancellationToken_">GenerateDeviceAsync(SimklAccessScope?, CancellationToken)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_SimklNET_SimklDevice_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></td>
+        <td><p>Thrown, if the device code expired or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.PollForAuthorizationAsync(System.Threading.CancellationToken)">PollForAuthorizationAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Polls for the access token of <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Device">Device</a>, until the user approves the device code or it expires.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+<p>The interval of the device is respected, and increased by 5 seconds when Simkl answers <code>slow_down</code>.</p>
+<p>On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is set to the new authorization.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; PollForAuthorizationAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_PollForAuthorizationAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></td>
+        <td><p>Thrown, if the device code expired or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">RefreshAuthorizationAsync(string, string, string?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the given refresh token for a new access token.</p>
+<p>The refresh token is not rotated, so the same refresh token stays valid. On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is updated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; RefreshAuthorizationAsync(string refreshToken, string clientID, string? clientSecret, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">refreshToken</span></td>
+        <td><p>The refresh token.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientSecret</span></td>
+        <td><p>The Simkl client secret. Only for apps registered as &quot;Server apps &amp; services&quot;.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_String_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync(System.String,System.Threading.CancellationToken)">RefreshAuthorizationAsync(string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the given refresh token for a new access token.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+<p>The refresh token is not rotated, so the same refresh token stays valid. On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is updated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; RefreshAuthorizationAsync(string refreshToken, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">refreshToken</span></td>
+        <td><p>The refresh token.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RefreshAuthorizationAsync(System.Threading.CancellationToken)">RefreshAuthorizationAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Exchanges the refresh token of <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> for a new access token.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+<p>The refresh token is not rotated, so the same refresh token stays valid. On success, <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a> is updated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAuthorization&gt;&gt; RefreshAuthorizationAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the new <a class="xref" href="SimklNET.SimklAuthorization.html">SimklAuthorization</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RefreshAuthorizationAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></td>
+        <td><p>Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_String_System_Nullable_SimklNET_SimklTokenTypeHint__System_String_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync(System.String,System.Nullable{SimklNET.SimklTokenTypeHint},System.String,System.String,System.Threading.CancellationToken)">RevokeAuthorizationAsync(string, SimklTokenTypeHint?, string, string?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Revokes the given access token or refresh token. Revoking either token of a grant revokes both.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; RevokeAuthorizationAsync(string token, SimklTokenTypeHint? tokenTypeHint, string clientID, string? clientSecret, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">token</span></td>
+        <td><p>The access token or refresh token to revoke.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTokenTypeHint.html">SimklTokenTypeHint</a>?</td>
+        <td><span class="parametername">tokenTypeHint</span></td>
+        <td><p>An optional hint about the type of <code class="paramref">token</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientID</span></td>
+        <td><p>The Simkl client ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">clientSecret</span></td>
+        <td><p>The Simkl client secret. Only for apps registered as &quot;Server apps &amp; services&quot;.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>. Simkl always answers with success, also for unknown tokens.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_String_System_Nullable_SimklNET_SimklTokenTypeHint__System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_String_System_Nullable_SimklNET_SimklTokenTypeHint__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync(System.String,System.Nullable{SimklNET.SimklTokenTypeHint},System.Threading.CancellationToken)">RevokeAuthorizationAsync(string, SimklTokenTypeHint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Revokes the given access token or refresh token. Revoking either token of a grant revokes both.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; RevokeAuthorizationAsync(string token, SimklTokenTypeHint? tokenTypeHint = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">token</span></td>
+        <td><p>The access token or refresh token to revoke.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTokenTypeHint.html">SimklTokenTypeHint</a>?</td>
+        <td><span class="parametername">tokenTypeHint</span></td>
+        <td><p>An optional hint about the type of <code class="paramref">token</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>. Simkl always answers with success, also for unknown tokens.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_String_System_Nullable_SimklNET_SimklTokenTypeHint__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Modules/SimklAuthModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync*"></a>
+  <h4 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAuthModule.RevokeAuthorizationAsync(System.Threading.CancellationToken)">RevokeAuthorizationAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Revokes the access token of <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a>, which also revokes its refresh token.
+Uses <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientID">ClientID</a> and <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_ClientSecret">ClientSecret</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; RevokeAuthorizationAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>. Simkl always answers with success, also for unknown tokens.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAuthModule_RevokeAuthorizationAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if validation of request data fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Modules/SimklAuthModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

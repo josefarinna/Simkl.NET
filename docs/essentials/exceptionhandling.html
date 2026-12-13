@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Exception Handling | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Exception Handling | Simkl.NET ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="exception-handling">Exception Handling</h1>
+
+<p>Every exception of the library inherits from <a class="xref" href="../../api/SimklNET.SimklException.html"><code>SimklException</code></a>. That means you don't need to catch every single exception thrown by the library, only <a class="xref" href="../../api/SimklNET.SimklException.html"><code>SimklException</code></a>.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="lang-csharp">using SimklNET;
+
+try
+{
+    SimklResponse&lt;SimklSyncActivities&gt; response = await client.Sync.GetActivitiesAsync();
+}
+catch (SimklApiException ex) // An error returned by the Simkl API
+{
+    Console.WriteLine($&quot;Exception message: {ex.Message}&quot;);
+    Console.WriteLine($&quot;Status code: {ex.StatusCode}&quot;);
+    Console.WriteLine($&quot;Simkl error: {ex.Error} - {ex.ErrorMessage}&quot;);
+}
+catch (SimklException ex) // Base exception type
+{
+    Console.WriteLine($&quot;Exception message: {ex.Message}&quot;);
+}
+</code></pre>
+<p>If you want to catch a specific exception, the usage looks like this:</p>
+<pre><code class="lang-csharp">try
+{
+    SimklResponse response = await client.Sync.RemovePlaybackAsync(playbackID);
+}
+catch (SimklApiNotFoundException ex) // The playback session does not exist
+{
+    // Do something with the exception
+}
+catch (SimklException ex) // Base exception type
+{
+    // Do something with the exception
+}
+</code></pre>
+<h2 id="api-exceptions">API Exceptions</h2>
+<p>Errors returned by the Simkl API are thrown as a <a class="xref" href="../../api/SimklNET.SimklApiException.html"><code>SimklApiException</code></a>. It contains the request, the status code, the response content, and the <code>Error</code> and <code>ErrorMessage</code> of the Simkl error response.</p>
+<p>For known status codes, a subclass is thrown:</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Status Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiBadRequestException.html"><code>SimklApiBadRequestException</code></a></td>
+<td>400 Bad Request</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiAuthorizationException.html"><code>SimklApiAuthorizationException</code></a></td>
+<td>401 Unauthorized - the access token is missing, invalid or expired</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiClientIDFailedException.html"><code>SimklApiClientIDFailedException</code></a></td>
+<td>412 Precondition Failed - the Client ID is missing, wrong or suspended</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiForbiddenException.html"><code>SimklApiForbiddenException</code></a></td>
+<td>403 Forbidden</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiNotFoundException.html"><code>SimklApiNotFoundException</code></a></td>
+<td>404 Not Found</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiMethodNotAllowedException.html"><code>SimklApiMethodNotAllowedException</code></a></td>
+<td>405 Method Not Allowed</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiConflictException.html"><code>SimklApiConflictException</code></a></td>
+<td>409 Conflict</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiRateLimitException.html"><code>SimklApiRateLimitException</code></a></td>
+<td>429 Too Many Requests</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiServerException.html"><code>SimklApiServerException</code></a></td>
+<td>500 Internal Server Error</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiBadGatewayException.html"><code>SimklApiBadGatewayException</code></a></td>
+<td>502 Bad Gateway</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiServerUnavailableException.html"><code>SimklApiServerUnavailableException</code></a></td>
+<td>503 Service Unavailable</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiGatewayTimeoutException.html"><code>SimklApiGatewayTimeoutException</code></a></td>
+<td>504 Gateway Timeout</td>
+</tr>
+<tr>
+<td><a class="xref" href="../../api/SimklNET.SimklApiCloudflareException.html"><code>SimklApiCloudflareException</code></a></td>
+<td>Cloudflare errors (520, 521, 522)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication-exceptions">Authentication Exceptions</h2>
+<p>Errors of the <a href="auth.html">authentication</a> requests are thrown as a subclass of <a class="xref" href="../../api/SimklNET.SimklApiAuthenticationException.html"><code>SimklApiAuthenticationException</code></a>:</p>
+<ul>
+<li><a class="xref" href="../../api/SimklNET.SimklApiAuthenticationOAuthException.html"><code>SimklApiAuthenticationOAuthException</code></a>: the authorization code, refresh token or code verifier is not valid, expired or revoked, or the client authentication failed.</li>
+<li><a class="xref" href="../../api/SimklNET.SimklApiAuthenticationDeviceException.html"><code>SimklApiAuthenticationDeviceException</code></a>: the device code expired, the user denied the request, or the app is not registered for AUTH V2.</li>
+</ul>
+<h2 id="rate-limit-exception">Rate Limit Exception</h2>
+<p>A <a class="xref" href="../../api/SimklNET.SimklApiRateLimitException.html"><code>SimklApiRateLimitException</code></a> is thrown when the rate limit is exceeded. It provides <code>RetryAfter</code>, the number of seconds to wait before retrying, and the <code>RateLimitLimit</code> and <code>RateLimitRemaining</code> values.</p>
+<h2 id="argument-exceptions">Argument Exceptions</h2>
+<p><a href="https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception"><code>ArgumentNullException</code></a>, <a href="https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception"><code>ArgumentException</code></a> and <a href="https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception"><code>ArgumentOutOfRangeException</code></a> are thrown if invalid arguments are passed to library methods, e.g. ratings outside 1 - 10.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>Simkl.NET</strong> checks all input parameters before any request is sent.</p>
+</div>
+<h2 id="request-validation-exception">Request Validation Exception</h2>
+<p>The parameters of a request are validated before it is sent. If a parameter is not valid, e.g. a playback ID of <code>0</code>, a <a class="xref" href="../../api/SimklNET.SimklRequestValidationException.html"><code>SimklRequestValidationException</code></a> is thrown.</p>
+<h2 id="post-validation-exception">Post Validation Exception</h2>
+<p>For post requests, a <a class="xref" href="../../api/SimklNET.SimklPostValidationException.html"><code>SimklPostValidationException</code></a> is thrown if the post object contains invalid data, e.g. a <a class="xref" href="../../api/SimklNET.SimklSyncHistoryPost.html"><code>SimklSyncHistoryPost</code></a> without any items.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/main/docs/docs/essentials/exceptionhandling.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

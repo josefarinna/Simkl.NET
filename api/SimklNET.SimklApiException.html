@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklApiException | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklApiException | Simkl.NET ">
+    
+    <meta name="description" content="Base class for all Simkl.NET API exceptions. Can contain additional information like the response&#39;s status code, the request&#39;s url, a reason phrase of the server, the request body, if it was a post or put request and the actual response content.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklApiException">
+
+
+
+  <h1 id="SimklNET_SimklApiException" data-uid="SimklNET.SimklApiException" class="text-break">Class SimklApiException</h1>
+  <div class="markdown level0 summary"><p>Base class for all Simkl.NET API exceptions.</p>
+<p>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</p>
+<p>the request body, if it was a post or put request and the actual response content.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></div>
+    <div class="level2"><a class="xref" href="SimklNET.SimklException.html">SimklException</a></div>
+    <div class="level3"><span class="xref">SimklApiException</span></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationException.html">SimklApiAuthenticationException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthorizationException.html">SimklApiAuthorizationException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiBadGatewayException.html">SimklApiBadGatewayException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiBadRequestException.html">SimklApiBadRequestException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiClientIDFailedException.html">SimklApiClientIDFailedException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiCloudflareException.html">SimklApiCloudflareException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiConflictException.html">SimklApiConflictException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiForbiddenException.html">SimklApiForbiddenException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiGatewayTimeoutException.html">SimklApiGatewayTimeoutException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiMethodNotAllowedException.html">SimklApiMethodNotAllowedException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiRateLimitException.html">SimklApiRateLimitException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiServerException.html">SimklApiServerException</a></div>
+      <div class="level4"><a class="xref" href="SimklNET.SimklApiServerUnavailableException.html">SimklApiServerUnavailableException</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.iserializable">ISerializable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.getbaseexception">Exception.GetBaseException()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.tostring">Exception.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.gettype">Exception.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.targetsite">Exception.TargetSite</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.message">Exception.Message</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.data">Exception.Data</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.innerexception">Exception.InnerException</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.helplink">Exception.HelpLink</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.source">Exception.Source</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.hresult">Exception.HResult</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.stacktrace">Exception.StackTrace</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.serializeobjectstate">Exception.SerializeObjectState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklApiException_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SimklApiException : SimklException, ISerializable</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_ContentHeaders_" data-uid="SimklNET.SimklApiException.ContentHeaders*"></a>
+  <h4 id="SimklNET_SimklApiException_ContentHeaders" data-uid="SimklNET.SimklApiException.ContentHeaders">ContentHeaders</h4>
+  <div class="markdown level1 summary"><p>HTTP response content headers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpContentHeaders ContentHeaders { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.headers.httpcontentheaders">HttpContentHeaders</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_Error_" data-uid="SimklNET.SimklApiException.Error*"></a>
+  <h4 id="SimklNET_SimklApiException_Error" data-uid="SimklNET.SimklApiException.Error">Error</h4>
+  <div class="markdown level1 summary"><p>The machine-readable error identifier from the response body (the <code>error</code> field), e.g. <code>user_token_failed</code>,
+<code>invalid_token</code> or <code>invalid_grant</code>. Null if the response has no Simkl error body.</p>
+<p>Simkl recommends branching on this value, never on <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_ErrorMessage">ErrorMessage</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Error { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_ErrorMessage_" data-uid="SimklNET.SimklApiException.ErrorMessage*"></a>
+  <h4 id="SimklNET_SimklApiException_ErrorMessage" data-uid="SimklNET.SimklApiException.ErrorMessage">ErrorMessage</h4>
+  <div class="markdown level1 summary"><p>The human-readable error guidance from the response body (the <code>message</code> field, or <code>error_description</code>
+for the OAuth endpoints). Null if the response has none. It may be reworded at any time, so use it only for display and logging.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? ErrorMessage { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_Headers_" data-uid="SimklNET.SimklApiException.Headers*"></a>
+  <h4 id="SimklNET_SimklApiException_Headers" data-uid="SimklNET.SimklApiException.Headers">Headers</h4>
+  <div class="markdown level1 summary"><p>HTTP response headers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpResponseHeaders Headers { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.headers.httpresponseheaders">HttpResponseHeaders</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_HttpMethod_" data-uid="SimklNET.SimklApiException.HttpMethod*"></a>
+  <h4 id="SimklNET_SimklApiException_HttpMethod" data-uid="SimklNET.SimklApiException.HttpMethod">HttpMethod</h4>
+  <div class="markdown level1 summary"><p>Request HTTP method.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpMethod HttpMethod { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpmethod">HttpMethod</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_ReasonPhrase_" data-uid="SimklNET.SimklApiException.ReasonPhrase*"></a>
+  <h4 id="SimklNET_SimklApiException_ReasonPhrase" data-uid="SimklNET.SimklApiException.ReasonPhrase">ReasonPhrase</h4>
+  <div class="markdown level1 summary"><p>The server's reason phrase.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReasonPhrase { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_RequestMessage_" data-uid="SimklNET.SimklApiException.RequestMessage*"></a>
+  <h4 id="SimklNET_SimklApiException_RequestMessage" data-uid="SimklNET.SimklApiException.RequestMessage">RequestMessage</h4>
+  <div class="markdown level1 summary"><p>Request message used to send the request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpRequestMessage RequestMessage { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage">HttpRequestMessage</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_RequestUri_" data-uid="SimklNET.SimklApiException.RequestUri*"></a>
+  <h4 id="SimklNET_SimklApiException_RequestUri" data-uid="SimklNET.SimklApiException.RequestUri">RequestUri</h4>
+  <div class="markdown level1 summary"><p><span class="xref">System.Uri</span> used to send the request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Uri RequestUri { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Uri</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_ResponseContent_" data-uid="SimklNET.SimklApiException.ResponseContent*"></a>
+  <h4 id="SimklNET_SimklApiException_ResponseContent" data-uid="SimklNET.SimklApiException.ResponseContent">ResponseContent</h4>
+  <div class="markdown level1 summary"><p>HTTP response content as string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ResponseContent { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_StatusCode_" data-uid="SimklNET.SimklApiException.StatusCode*"></a>
+  <h4 id="SimklNET_SimklApiException_StatusCode" data-uid="SimklNET.SimklApiException.StatusCode">StatusCode</h4>
+  <div class="markdown level1 summary"><p>Response HTTP status code.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HttpStatusCode StatusCode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.httpstatuscode">HttpStatusCode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_CreateExceptionMessage_" data-uid="SimklNET.SimklApiException.CreateExceptionMessage*"></a>
+  <h4 id="SimklNET_SimklApiException_CreateExceptionMessage_System_String_" data-uid="SimklNET.SimklApiException.CreateExceptionMessage(System.String)">CreateExceptionMessage(string)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected static string CreateExceptionMessage(string message)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">message</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Exceptions/SimklApiException.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklApiException_CreateReasonPhrase_" data-uid="SimklNET.SimklApiException.CreateReasonPhrase*"></a>
+  <h4 id="SimklNET_SimklApiException_CreateReasonPhrase_System_Net_HttpStatusCode_" data-uid="SimklNET.SimklApiException.CreateReasonPhrase(System.Net.HttpStatusCode)">CreateReasonPhrase(HttpStatusCode)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected static string CreateReasonPhrase(HttpStatusCode httpStatusCode)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.httpstatuscode">HttpStatusCode</a></td>
+        <td><span class="parametername">httpStatusCode</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.iserializable">ISerializable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

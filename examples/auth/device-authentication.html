@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Device Flow | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Device Flow | Simkl.NET ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="device-flow">Device Flow</h1>
+
+<p>In this example we authenticate a user with the <a href="../../docs/essentials/auth.html#device-flow">device flow</a> to get a Simkl authorization, which is required for OAuth requests.</p>
+<p>The client needs the Client ID of your Simkl app. Every request also identifies the app with its name, version and user agent.</p>
+<pre><code class="lang-csharp">Console.WriteLine(&quot;Please enter your Simkl Client ID:&quot;);
+string? clientID = Console.ReadLine();
+
+var client = new SimklClient(clientID!)
+{
+    AppName = &quot;simkl-net-examples&quot;,
+    AppVersion = &quot;1.0&quot;,
+    UserAgent = &quot;simkl-net-examples/1.0&quot;
+};
+</code></pre><h2 id="create-a-new-device">Create a new device</h2>
+<pre><code class="lang-csharp">SimklResponse&lt;SimklDevice&gt; deviceResponse = await client.Auth.GenerateDeviceAsync(SimklAccessScope.ReadWrite);
+SimklDevice device = deviceResponse.Content!;
+</code></pre>
+<p>The user needs to visit the verification URI of the device and enter its user code.</p>
+<pre><code class="lang-csharp">Console.WriteLine(&quot;You have to authenticate this application.&quot;);
+Console.WriteLine($&quot;Please visit the following webpage: {device.VerificationUri}&quot;);
+Console.WriteLine($&quot;Sign in and enter the following code: {device.UserCode}&quot;);
+Console.WriteLine($&quot;Or visit this webpage, which already contains the code: {device.VerificationUriComplete}&quot;);
+</code></pre><h2 id="poll-for-authorization">Poll for Authorization</h2>
+<p>At the same time, we poll for the authorization. The library waits the interval required by Simkl between requests.</p>
+<pre><code class="lang-csharp">// Polls until the user approves the request. Throws a SimklApiAuthenticationDeviceException,
+// if the device expires or the user denies the request.
+SimklResponse&lt;SimklAuthorization&gt; authorizationResponse = await client.Auth.PollForAuthorizationAsync();
+SimklAuthorization authorization = authorizationResponse.Content!;
+
+Console.WriteLine(&quot;-------------- Authentication successful --------------&quot;);
+authorization.WriteAuthorizationInformation();
+Console.WriteLine(&quot;-------------------------------------------------------&quot;);
+</code></pre>
+<p>There are some additional steps in this example, which are not required for authenticating. They only show the usage in the context of this example.</p>
+<h2 id="refresh-authorization">Refresh Authorization</h2>
+<p>Refreshing an existing authorization:</p>
+<pre><code class="lang-csharp">Console.WriteLine(&quot;Do you want to refresh the current authorization? [y/n]:&quot;);
+string? yesNo = Console.ReadLine();
+
+if (yesNo != null &amp;&amp; yesNo.Equals(&quot;y&quot;, StringComparison.OrdinalIgnoreCase))
+{
+    SimklResponse&lt;SimklAuthorization&gt; newAuthorizationResponse = await client.Auth.RefreshAuthorizationAsync();
+    SimklAuthorization newAuthorization = newAuthorizationResponse.Content!;
+
+    Console.WriteLine(&quot;-------------- Authorization refreshed successfully --------------&quot;);
+    newAuthorization.WriteAuthorizationInformation();
+    Console.WriteLine(&quot;-------------------------------------------------------&quot;);
+}
+</code></pre><h2 id="revoke-authorization">Revoke Authorization</h2>
+<p>Revoking an existing authorization:</p>
+<pre><code class="lang-csharp">Console.WriteLine(&quot;Do you want to revoke your authorization? [y/n]:&quot;);
+yesNo = Console.ReadLine();
+
+if (yesNo != null &amp;&amp; yesNo.Equals(&quot;y&quot;, StringComparison.OrdinalIgnoreCase))
+{
+    await client.Auth.RevokeAuthorizationAsync();
+
+    Console.WriteLine(&quot;-----------------------------------&quot;);
+    Console.WriteLine(&quot;Authorization revoked successfully&quot;);
+    Console.WriteLine(&quot;-----------------------------------&quot;);
+}
+</code></pre>
+<p>The complete code of this example:</p>
+<pre><code class="lang-csharp">using Simkl.NET.Examples.Helper;
+using SimklNET;
+
+namespace Simkl.NET.Examples.Authentication;
+
+internal static class AuthenticationDeviceExample
+{
+    public static async Task RunAsync()
+    {
+        Console.WriteLine(&quot;Simkl.NET - Device Flow Example&quot;);
+        Console.WriteLine();
+
+        #region CreateClient
+        Console.WriteLine(&quot;Please enter your Simkl Client ID:&quot;);
+        string? clientID = Console.ReadLine();
+
+        var client = new SimklClient(clientID!)
+        {
+            AppName = &quot;simkl-net-examples&quot;,
+            AppVersion = &quot;1.0&quot;,
+            UserAgent = &quot;simkl-net-examples/1.0&quot;
+        };
+        #endregion
+
+        try
+        {
+            #region GenerateDevice
+            SimklResponse&lt;SimklDevice&gt; deviceResponse = await client.Auth.GenerateDeviceAsync(SimklAccessScope.ReadWrite);
+            SimklDevice device = deviceResponse.Content!;
+            #endregion
+
+            Console.WriteLine(&quot;-------------- Device created successfully --------------&quot;);
+            Console.WriteLine($&quot;Device Created (UTC): {device.CreatedAt}&quot;);
+            Console.WriteLine($&quot;Device expires in {device.ExpiresInSeconds} seconds&quot;);
+            Console.WriteLine($&quot;Device Interval: {device.IntervalInSeconds} seconds&quot;);
+            Console.WriteLine(&quot;-------------------------------------------------------&quot;);
+
+            #region ShowUserCode
+            Console.WriteLine(&quot;You have to authenticate this application.&quot;);
+            Console.WriteLine($&quot;Please visit the following webpage: {device.VerificationUri}&quot;);
+            Console.WriteLine($&quot;Sign in and enter the following code: {device.UserCode}&quot;);
+            Console.WriteLine($&quot;Or visit this webpage, which already contains the code: {device.VerificationUriComplete}&quot;);
+            #endregion
+
+            #region PollForAuthorization
+            // Polls until the user approves the request. Throws a SimklApiAuthenticationDeviceException,
+            // if the device expires or the user denies the request.
+            SimklResponse&lt;SimklAuthorization&gt; authorizationResponse = await client.Auth.PollForAuthorizationAsync();
+            SimklAuthorization authorization = authorizationResponse.Content!;
+
+            Console.WriteLine(&quot;-------------- Authentication successful --------------&quot;);
+            authorization.WriteAuthorizationInformation();
+            Console.WriteLine(&quot;-------------------------------------------------------&quot;);
+            #endregion
+
+            #region RefreshAuthorization
+            Console.WriteLine(&quot;Do you want to refresh the current authorization? [y/n]:&quot;);
+            string? yesNo = Console.ReadLine();
+
+            if (yesNo != null &amp;&amp; yesNo.Equals(&quot;y&quot;, StringComparison.OrdinalIgnoreCase))
+            {
+                SimklResponse&lt;SimklAuthorization&gt; newAuthorizationResponse = await client.Auth.RefreshAuthorizationAsync();
+                SimklAuthorization newAuthorization = newAuthorizationResponse.Content!;
+
+                Console.WriteLine(&quot;-------------- Authorization refreshed successfully --------------&quot;);
+                newAuthorization.WriteAuthorizationInformation();
+                Console.WriteLine(&quot;-------------------------------------------------------&quot;);
+            }
+            #endregion
+
+            #region RevokeAuthorization
+            Console.WriteLine(&quot;Do you want to revoke your authorization? [y/n]:&quot;);
+            yesNo = Console.ReadLine();
+
+            if (yesNo != null &amp;&amp; yesNo.Equals(&quot;y&quot;, StringComparison.OrdinalIgnoreCase))
+            {
+                await client.Auth.RevokeAuthorizationAsync();
+
+                Console.WriteLine(&quot;-----------------------------------&quot;);
+                Console.WriteLine(&quot;Authorization revoked successfully&quot;);
+                Console.WriteLine(&quot;-----------------------------------&quot;);
+            }
+            #endregion
+        }
+        catch (SimklException ex)
+        {
+            ex.WriteExceptionInformation();
+        }
+
+        Console.WriteLine();
+    }
+}
+</code></pre>
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/main/docs/examples/auth/device-authentication.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

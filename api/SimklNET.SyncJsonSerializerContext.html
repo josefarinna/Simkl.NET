@@ -1,0 +1,3283 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SyncJsonSerializerContext | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SyncJsonSerializerContext | Simkl.NET ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SyncJsonSerializerContext">
+
+
+
+  <h1 id="SimklNET_SyncJsonSerializerContext" data-uid="SimklNET.SyncJsonSerializerContext" class="text-break">Class SyncJsonSerializerContext</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonserializercontext">JsonSerializerContext</a></div>
+    <div class="level2"><span class="xref">SyncJsonSerializerContext</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.ijsontypeinforesolver">IJsonTypeInfoResolver</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonserializercontext.options">JsonSerializerContext.Options</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SyncJsonSerializerContext_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ExcludeFromCodeCoverage]
+[JsonSerializable(typeof(SimklPlaybackEpisode))]
+[JsonSerializable(typeof(SimklPlaybackSession))]
+[JsonSerializable(typeof(SimklSyncActivities))]
+[JsonSerializable(typeof(SimklSyncAddedListItems))]
+[JsonSerializable(typeof(SimklSyncAddedResponse))]
+[JsonSerializable(typeof(SimklSyncAddToListPost))]
+[JsonSerializable(typeof(SimklSyncAddToListResponse))]
+[JsonSerializable(typeof(SimklSyncAllItems))]
+[JsonSerializable(typeof(SimklSyncCounts))]
+[JsonSerializable(typeof(SimklSyncCustomListActivities))]
+[JsonSerializable(typeof(SimklSyncCustomListsActivities))]
+[JsonSerializable(typeof(SimklSyncDeletedResponse))]
+[JsonSerializable(typeof(SimklSyncEditDatesError))]
+[JsonSerializable(typeof(SimklSyncEditDatesErrorDetails))]
+[JsonSerializable(typeof(SimklSyncEditDatesResponse))]
+[JsonSerializable(typeof(SimklSyncEditMemosError))]
+[JsonSerializable(typeof(SimklSyncEditMemosErrorDetails))]
+[JsonSerializable(typeof(SimklSyncEditMemosResponse))]
+[JsonSerializable(typeof(SimklSyncEpisode))]
+[JsonSerializable(typeof(SimklSyncEpisodeIDs))]
+[JsonSerializable(typeof(SimklSyncHistoryEpisode))]
+[JsonSerializable(typeof(SimklSyncHistoryItem))]
+[JsonSerializable(typeof(SimklSyncHistoryPost))]
+[JsonSerializable(typeof(SimklSyncLibraryEpisode))]
+[JsonSerializable(typeof(SimklSyncLibraryItem))]
+[JsonSerializable(typeof(SimklSyncLibrarySeason))]
+[JsonSerializable(typeof(SimklSyncListItem))]
+[JsonSerializable(typeof(SimklSyncMediaActivities))]
+[JsonSerializable(typeof(SimklSyncMemoItem))]
+[JsonSerializable(typeof(SimklSyncMemosPost))]
+[JsonSerializable(typeof(SimklSyncNextToWatchInfo))]
+[JsonSerializable(typeof(SimklSyncNotFound))]
+[JsonSerializable(typeof(SimklSyncRatingItem))]
+[JsonSerializable(typeof(SimklSyncRatingsPost))]
+[JsonSerializable(typeof(SimklSyncSeason))]
+[JsonSerializable(typeof(SimklSyncSettingsActivities))]
+[JsonSerializable(typeof(SimklSyncStatusItem))]
+[JsonSerializable(typeof(SimklSyncStatusResult))]
+[JsonSerializable(typeof(SimklSyncTVDBEpisodeNumber))]
+[JsonSerializable(typeof(SimklSyncWatchedEpisode))]
+[JsonSerializable(typeof(SimklSyncWatchedItem))]
+[JsonSerializable(typeof(SimklSyncWatchedLookupItem))]
+[JsonSerializable(typeof(SimklSyncWatchedSeason))]
+[JsonSerializable(typeof(IReadOnlyList&lt;SimklSyncWatchedItem&gt;))]
+[JsonSerializable(typeof(IList&lt;SimklSyncWatchedItem&gt;))]
+[JsonSerializable(typeof(IReadOnlyList&lt;SimklSyncWatchedLookupItem&gt;))]
+[JsonSerializable(typeof(IList&lt;SimklSyncWatchedLookupItem&gt;))]
+[JsonSerializable(typeof(IReadOnlyList&lt;SimklPlaybackSession&gt;))]
+[JsonSerializable(typeof(IList&lt;SimklPlaybackSession&gt;))]
+public sealed class SyncJsonSerializerContext : JsonSerializerContext, IJsonTypeInfoResolver</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext__ctor_" data-uid="SimklNET.SyncJsonSerializerContext.#ctor*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext__ctor" data-uid="SimklNET.SyncJsonSerializerContext.#ctor">SyncJsonSerializerContext()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SyncJsonSerializerContext()</code></pre>
+  </div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext__ctor_" data-uid="SimklNET.SyncJsonSerializerContext.#ctor*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext__ctor_System_Text_Json_JsonSerializerOptions_" data-uid="SimklNET.SyncJsonSerializerContext.#ctor(System.Text.Json.JsonSerializerOptions)">SyncJsonSerializerContext(JsonSerializerOptions)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SyncJsonSerializerContext(JsonSerializerOptions options)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.Boolean.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_Boolean_" data-uid="SimklNET.SyncJsonSerializerContext.Boolean*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_Boolean" data-uid="SimklNET.SyncJsonSerializerContext.Boolean">Boolean</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;bool&gt; Boolean { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.DateTime.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_DateTime_" data-uid="SimklNET.SyncJsonSerializerContext.DateTime*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_DateTime" data-uid="SimklNET.SyncJsonSerializerContext.DateTime">DateTime</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;DateTime&gt; DateTime { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.DateTimeOffset.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_DateTimeOffset_" data-uid="SimklNET.SyncJsonSerializerContext.DateTimeOffset*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_DateTimeOffset" data-uid="SimklNET.SyncJsonSerializerContext.DateTimeOffset">DateTimeOffset</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;DateTimeOffset&gt; DateTimeOffset { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_Default_" data-uid="SimklNET.SyncJsonSerializerContext.Default*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_Default" data-uid="SimklNET.SyncJsonSerializerContext.Default">Default</h4>
+  <div class="markdown level1 summary"><p>The default <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonserializercontext">JsonSerializerContext</a> associated with a default <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a> instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SyncJsonSerializerContext Default { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SyncJsonSerializerContext.html">SyncJsonSerializerContext</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_GeneratedSerializerOptions_" data-uid="SimklNET.SyncJsonSerializerContext.GeneratedSerializerOptions*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_GeneratedSerializerOptions" data-uid="SimklNET.SyncJsonSerializerContext.GeneratedSerializerOptions">GeneratedSerializerOptions</h4>
+  <div class="markdown level1 summary"><p>The source-generated options associated with this context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override JsonSerializerOptions? GeneratedSerializerOptions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializeroptions">JsonSerializerOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonserializercontext.generatedserializeroptions">JsonSerializerContext.GeneratedSerializerOptions</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklPlaybackSession.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklPlaybackSession_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklPlaybackSession*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklPlaybackSession" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklPlaybackSession">IListSimklPlaybackSession</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklPlaybackSession&gt;&gt; IListSimklPlaybackSession { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncEpisode" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncEpisode">IListSimklSyncEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncEpisode&gt;&gt; IListSimklSyncEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncEpisode.html">SimklSyncEpisode</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncHistoryEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncHistoryEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncHistoryEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncHistoryEpisode" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncHistoryEpisode">IListSimklSyncHistoryEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncHistoryEpisode&gt;&gt; IListSimklSyncHistoryEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryEpisode.html">SimklSyncHistoryEpisode</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncHistoryItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncHistoryItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncHistoryItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncHistoryItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncHistoryItem">IListSimklSyncHistoryItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncHistoryItem&gt;&gt; IListSimklSyncHistoryItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryItem.html">SimklSyncHistoryItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncListItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncListItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncListItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncListItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncListItem">IListSimklSyncListItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncListItem&gt;&gt; IListSimklSyncListItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncListItem.html">SimklSyncListItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncMemoItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncMemoItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncMemoItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncMemoItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncMemoItem">IListSimklSyncMemoItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncMemoItem&gt;&gt; IListSimklSyncMemoItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncMemoItem.html">SimklSyncMemoItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncRatingItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncRatingItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncRatingItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncRatingItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncRatingItem">IListSimklSyncRatingItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncRatingItem&gt;&gt; IListSimklSyncRatingItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncRatingItem.html">SimklSyncRatingItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncSeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncSeason_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncSeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncSeason" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncSeason">IListSimklSyncSeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncSeason&gt;&gt; IListSimklSyncSeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncSeason.html">SimklSyncSeason</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncWatchedItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncWatchedItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncWatchedItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncWatchedItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncWatchedItem">IListSimklSyncWatchedItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncWatchedItem&gt;&gt; IListSimklSyncWatchedItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedItem.html">SimklSyncWatchedItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IListSimklSyncWatchedLookupItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IListSimklSyncWatchedLookupItem_" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncWatchedLookupItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IListSimklSyncWatchedLookupItem" data-uid="SimklNET.SyncJsonSerializerContext.IListSimklSyncWatchedLookupItem">IListSimklSyncWatchedLookupItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IList&lt;SimklSyncWatchedLookupItem&gt;&gt; IListSimklSyncWatchedLookupItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedLookupItem.html">SimklSyncWatchedLookupItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.Int32.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_Int32_" data-uid="SimklNET.SyncJsonSerializerContext.Int32*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_Int32" data-uid="SimklNET.SyncJsonSerializerContext.Int32">Int32</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;int&gt; Int32 { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListInt32.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListInt32_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListInt32*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListInt32" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListInt32">IReadOnlyListInt32</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;int&gt;&gt; IReadOnlyListInt32 { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklPlaybackSession.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklPlaybackSession_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklPlaybackSession*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklPlaybackSession" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklPlaybackSession">IReadOnlyListSimklPlaybackSession</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklPlaybackSession&gt;&gt; IReadOnlyListSimklPlaybackSession { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncEditDatesError.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncEditDatesError_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncEditDatesError*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncEditDatesError" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncEditDatesError">IReadOnlyListSimklSyncEditDatesError</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncEditDatesError&gt;&gt; IReadOnlyListSimklSyncEditDatesError { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditDatesError.html">SimklSyncEditDatesError</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncEditMemosError.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncEditMemosError_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncEditMemosError*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncEditMemosError" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncEditMemosError">IReadOnlyListSimklSyncEditMemosError</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncEditMemosError&gt;&gt; IReadOnlyListSimklSyncEditMemosError { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditMemosError.html">SimklSyncEditMemosError</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncHistoryItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncHistoryItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncHistoryItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncHistoryItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncHistoryItem">IReadOnlyListSimklSyncHistoryItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncHistoryItem&gt;&gt; IReadOnlyListSimklSyncHistoryItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryItem.html">SimklSyncHistoryItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibraryEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibraryEpisode" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryEpisode">IReadOnlyListSimklSyncLibraryEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncLibraryEpisode&gt;&gt; IReadOnlyListSimklSyncLibraryEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibraryEpisode.html">SimklSyncLibraryEpisode</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibraryItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibraryItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibraryItem">IReadOnlyListSimklSyncLibraryItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncLibraryItem&gt;&gt; IReadOnlyListSimklSyncLibraryItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibraryItem.html">SimklSyncLibraryItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncLibrarySeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibrarySeason_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibrarySeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncLibrarySeason" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncLibrarySeason">IReadOnlyListSimklSyncLibrarySeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncLibrarySeason&gt;&gt; IReadOnlyListSimklSyncLibrarySeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibrarySeason.html">SimklSyncLibrarySeason</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncListItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncListItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncListItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncListItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncListItem">IReadOnlyListSimklSyncListItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncListItem&gt;&gt; IReadOnlyListSimklSyncListItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncListItem.html">SimklSyncListItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncStatusItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncStatusItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncStatusItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncStatusItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncStatusItem">IReadOnlyListSimklSyncStatusItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncStatusItem&gt;&gt; IReadOnlyListSimklSyncStatusItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncStatusItem.html">SimklSyncStatusItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedEpisode" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedEpisode">IReadOnlyListSimklSyncWatchedEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncWatchedEpisode&gt;&gt; IReadOnlyListSimklSyncWatchedEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedEpisode.html">SimklSyncWatchedEpisode</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedItem">IReadOnlyListSimklSyncWatchedItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncWatchedItem&gt;&gt; IReadOnlyListSimklSyncWatchedItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedItem.html">SimklSyncWatchedItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedLookupItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedLookupItem_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedLookupItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedLookupItem" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedLookupItem">IReadOnlyListSimklSyncWatchedLookupItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncWatchedLookupItem&gt;&gt; IReadOnlyListSimklSyncWatchedLookupItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedLookupItem.html">SimklSyncWatchedLookupItem</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedSeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedSeason_" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedSeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_IReadOnlyListSimklSyncWatchedSeason" data-uid="SimklNET.SyncJsonSerializerContext.IReadOnlyListSimklSyncWatchedSeason">IReadOnlyListSimklSyncWatchedSeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;IReadOnlyList&lt;SimklSyncWatchedSeason&gt;&gt; IReadOnlyListSimklSyncWatchedSeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedSeason.html">SimklSyncWatchedSeason</a>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.JsonElement.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_JsonElement_" data-uid="SimklNET.SyncJsonSerializerContext.JsonElement*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_JsonElement" data-uid="SimklNET.SyncJsonSerializerContext.JsonElement">JsonElement</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;JsonElement&gt; JsonElement { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableBoolean.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableBoolean_" data-uid="SimklNET.SyncJsonSerializerContext.NullableBoolean*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableBoolean" data-uid="SimklNET.SyncJsonSerializerContext.NullableBoolean">NullableBoolean</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;bool?&gt; NullableBoolean { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableDateTime.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableDateTime_" data-uid="SimklNET.SyncJsonSerializerContext.NullableDateTime*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableDateTime" data-uid="SimklNET.SyncJsonSerializerContext.NullableDateTime">NullableDateTime</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;DateTime?&gt; NullableDateTime { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableDateTimeOffset.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableDateTimeOffset_" data-uid="SimklNET.SyncJsonSerializerContext.NullableDateTimeOffset*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableDateTimeOffset" data-uid="SimklNET.SyncJsonSerializerContext.NullableDateTimeOffset">NullableDateTimeOffset</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;DateTimeOffset?&gt; NullableDateTimeOffset { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableInt32.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableInt32_" data-uid="SimklNET.SyncJsonSerializerContext.NullableInt32*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableInt32" data-uid="SimklNET.SyncJsonSerializerContext.NullableInt32">NullableInt32</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;int?&gt; NullableInt32 { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableJsonElement.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableJsonElement_" data-uid="SimklNET.SyncJsonSerializerContext.NullableJsonElement*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableJsonElement" data-uid="SimklNET.SyncJsonSerializerContext.NullableJsonElement">NullableJsonElement</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;JsonElement?&gt; NullableJsonElement { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.jsonelement">JsonElement</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklAnimeType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklAnimeType_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklAnimeType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklAnimeType" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklAnimeType">NullableSimklAnimeType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklAnimeType?&gt; NullableSimklAnimeType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklAnimeType.html">SimklAnimeType</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklEditDatesErrorCode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklEditDatesErrorCode_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklEditDatesErrorCode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklEditDatesErrorCode" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklEditDatesErrorCode">NullableSimklEditDatesErrorCode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklEditDatesErrorCode?&gt; NullableSimklEditDatesErrorCode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklEditDatesErrorCode.html">SimklEditDatesErrorCode</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklEditMemosErrorCode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklEditMemosErrorCode_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklEditMemosErrorCode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklEditMemosErrorCode" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklEditMemosErrorCode">NullableSimklEditMemosErrorCode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklEditMemosErrorCode?&gt; NullableSimklEditMemosErrorCode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklEditMemosErrorCode.html">SimklEditMemosErrorCode</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklItemType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklItemType_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklItemType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklItemType" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklItemType">NullableSimklItemType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklItemType?&gt; NullableSimklItemType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklItemType.html">SimklItemType</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklMediaType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklMediaType_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklMediaType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklMediaType" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklMediaType">NullableSimklMediaType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklMediaType?&gt; NullableSimklMediaType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklPlaybackItemType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklPlaybackItemType_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklPlaybackItemType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklPlaybackItemType" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklPlaybackItemType">NullableSimklPlaybackItemType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklPlaybackItemType?&gt; NullableSimklPlaybackItemType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackItemType.html">SimklPlaybackItemType</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklRewatchStatus.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklRewatchStatus_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklRewatchStatus*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklRewatchStatus" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklRewatchStatus">NullableSimklRewatchStatus</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklRewatchStatus?&gt; NullableSimklRewatchStatus { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklRewatchStatus.html">SimklRewatchStatus</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklWatchedResult.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklWatchedResult_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklWatchedResult*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklWatchedResult" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklWatchedResult">NullableSimklWatchedResult</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklWatchedResult?&gt; NullableSimklWatchedResult { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklWatchedResult.html">SimklWatchedResult</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSimklWatchlistStatus.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSimklWatchlistStatus_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklWatchlistStatus*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSimklWatchlistStatus" data-uid="SimklNET.SyncJsonSerializerContext.NullableSimklWatchlistStatus">NullableSimklWatchlistStatus</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklWatchlistStatus?&gt; NullableSimklWatchlistStatus { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklWatchlistStatus.html">SimklWatchlistStatus</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableSingle.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableSingle_" data-uid="SimklNET.SyncJsonSerializerContext.NullableSingle*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableSingle" data-uid="SimklNET.SyncJsonSerializerContext.NullableSingle">NullableSingle</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;float?&gt; NullableSingle { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.NullableUInt32.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_NullableUInt32_" data-uid="SimklNET.SyncJsonSerializerContext.NullableUInt32*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_NullableUInt32" data-uid="SimklNET.SyncJsonSerializerContext.NullableUInt32">NullableUInt32</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;uint?&gt; NullableUInt32 { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklAnimeType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklAnimeType_" data-uid="SimklNET.SyncJsonSerializerContext.SimklAnimeType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklAnimeType" data-uid="SimklNET.SyncJsonSerializerContext.SimklAnimeType">SimklAnimeType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklAnimeType&gt; SimklAnimeType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklAnimeType.html">SimklAnimeType</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklEditDatesErrorCode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklEditDatesErrorCode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklEditDatesErrorCode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklEditDatesErrorCode" data-uid="SimklNET.SyncJsonSerializerContext.SimklEditDatesErrorCode">SimklEditDatesErrorCode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklEditDatesErrorCode&gt; SimklEditDatesErrorCode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklEditDatesErrorCode.html">SimklEditDatesErrorCode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklEditMemosErrorCode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklEditMemosErrorCode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklEditMemosErrorCode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklEditMemosErrorCode" data-uid="SimklNET.SyncJsonSerializerContext.SimklEditMemosErrorCode">SimklEditMemosErrorCode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklEditMemosErrorCode&gt; SimklEditMemosErrorCode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklEditMemosErrorCode.html">SimklEditMemosErrorCode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklIDs.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklIDs_" data-uid="SimklNET.SyncJsonSerializerContext.SimklIDs*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklIDs" data-uid="SimklNET.SyncJsonSerializerContext.SimklIDs">SimklIDs</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklIDs&gt; SimklIDs { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklIDs.html">SimklIDs</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklItemType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklItemType_" data-uid="SimklNET.SyncJsonSerializerContext.SimklItemType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklItemType" data-uid="SimklNET.SyncJsonSerializerContext.SimklItemType">SimklItemType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklItemType&gt; SimklItemType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklItemType.html">SimklItemType</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklMediaType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklMediaType_" data-uid="SimklNET.SyncJsonSerializerContext.SimklMediaType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklMediaType" data-uid="SimklNET.SyncJsonSerializerContext.SimklMediaType">SimklMediaType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklMediaType&gt; SimklMediaType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklMemo.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklMemo_" data-uid="SimklNET.SyncJsonSerializerContext.SimklMemo*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklMemo" data-uid="SimklNET.SyncJsonSerializerContext.SimklMemo">SimklMemo</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklMemo&gt; SimklMemo { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklMemo.html">SimklMemo</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklMovie.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklMovie_" data-uid="SimklNET.SyncJsonSerializerContext.SimklMovie*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklMovie" data-uid="SimklNET.SyncJsonSerializerContext.SimklMovie">SimklMovie</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklMovie&gt; SimklMovie { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklMovie.html">SimklMovie</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklPlaybackEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklPlaybackEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklPlaybackEpisode" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackEpisode">SimklPlaybackEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklPlaybackEpisode&gt; SimklPlaybackEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackEpisode.html">SimklPlaybackEpisode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklPlaybackItemType.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklPlaybackItemType_" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackItemType*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklPlaybackItemType" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackItemType">SimklPlaybackItemType</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklPlaybackItemType&gt; SimklPlaybackItemType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackItemType.html">SimklPlaybackItemType</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklPlaybackSession.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklPlaybackSession_" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackSession*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklPlaybackSession" data-uid="SimklNET.SyncJsonSerializerContext.SimklPlaybackSession">SimklPlaybackSession</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklPlaybackSession&gt; SimklPlaybackSession { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklRewatchStatus.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklRewatchStatus_" data-uid="SimklNET.SyncJsonSerializerContext.SimklRewatchStatus*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklRewatchStatus" data-uid="SimklNET.SyncJsonSerializerContext.SimklRewatchStatus">SimklRewatchStatus</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklRewatchStatus&gt; SimklRewatchStatus { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklRewatchStatus.html">SimklRewatchStatus</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklShow.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklShow_" data-uid="SimklNET.SyncJsonSerializerContext.SimklShow*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklShow" data-uid="SimklNET.SyncJsonSerializerContext.SimklShow">SimklShow</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklShow&gt; SimklShow { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklShow.html">SimklShow</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncActivities.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncActivities_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncActivities*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncActivities" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncActivities">SimklSyncActivities</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncActivities&gt; SimklSyncActivities { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncActivities.html">SimklSyncActivities</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncAddedListItems.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncAddedListItems_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddedListItems*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncAddedListItems" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddedListItems">SimklSyncAddedListItems</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncAddedListItems&gt; SimklSyncAddedListItems { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddedListItems.html">SimklSyncAddedListItems</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncAddedResponse.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncAddedResponse_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddedResponse*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncAddedResponse" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddedResponse">SimklSyncAddedResponse</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncAddedResponse&gt; SimklSyncAddedResponse { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddedResponse.html">SimklSyncAddedResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncAddToListPost.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncAddToListPost_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddToListPost*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncAddToListPost" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddToListPost">SimklSyncAddToListPost</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncAddToListPost&gt; SimklSyncAddToListPost { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddToListPost.html">SimklSyncAddToListPost</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncAddToListResponse.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncAddToListResponse_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddToListResponse*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncAddToListResponse" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAddToListResponse">SimklSyncAddToListResponse</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncAddToListResponse&gt; SimklSyncAddToListResponse { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncAddToListResponse.html">SimklSyncAddToListResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncAllItems.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncAllItems_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAllItems*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncAllItems" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncAllItems">SimklSyncAllItems</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncAllItems&gt; SimklSyncAllItems { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncAllItems.html">SimklSyncAllItems</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncCounts.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncCounts_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCounts*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncCounts" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCounts">SimklSyncCounts</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncCounts&gt; SimklSyncCounts { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncCounts.html">SimklSyncCounts</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncCustomListActivities.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncCustomListActivities_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCustomListActivities*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncCustomListActivities" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCustomListActivities">SimklSyncCustomListActivities</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncCustomListActivities&gt; SimklSyncCustomListActivities { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncCustomListActivities.html">SimklSyncCustomListActivities</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncCustomListsActivities.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncCustomListsActivities_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCustomListsActivities*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncCustomListsActivities" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncCustomListsActivities">SimklSyncCustomListsActivities</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncCustomListsActivities&gt; SimklSyncCustomListsActivities { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncCustomListsActivities.html">SimklSyncCustomListsActivities</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncDeletedResponse.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncDeletedResponse_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncDeletedResponse*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncDeletedResponse" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncDeletedResponse">SimklSyncDeletedResponse</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncDeletedResponse&gt; SimklSyncDeletedResponse { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncDeletedResponse.html">SimklSyncDeletedResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditDatesError.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesError_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesError*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesError" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesError">SimklSyncEditDatesError</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditDatesError&gt; SimklSyncEditDatesError { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditDatesError.html">SimklSyncEditDatesError</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditDatesErrorDetails.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesErrorDetails_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesErrorDetails*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesErrorDetails" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesErrorDetails">SimklSyncEditDatesErrorDetails</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditDatesErrorDetails&gt; SimklSyncEditDatesErrorDetails { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditDatesErrorDetails.html">SimklSyncEditDatesErrorDetails</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditDatesResponse.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesResponse_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesResponse*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditDatesResponse" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditDatesResponse">SimklSyncEditDatesResponse</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditDatesResponse&gt; SimklSyncEditDatesResponse { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditDatesResponse.html">SimklSyncEditDatesResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditMemosError.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosError_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosError*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosError" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosError">SimklSyncEditMemosError</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditMemosError&gt; SimklSyncEditMemosError { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditMemosError.html">SimklSyncEditMemosError</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditMemosErrorDetails.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosErrorDetails_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosErrorDetails*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosErrorDetails" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosErrorDetails">SimklSyncEditMemosErrorDetails</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditMemosErrorDetails&gt; SimklSyncEditMemosErrorDetails { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditMemosErrorDetails.html">SimklSyncEditMemosErrorDetails</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEditMemosResponse.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosResponse_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosResponse*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEditMemosResponse" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEditMemosResponse">SimklSyncEditMemosResponse</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEditMemosResponse&gt; SimklSyncEditMemosResponse { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEditMemosResponse.html">SimklSyncEditMemosResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEpisode" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEpisode">SimklSyncEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEpisode&gt; SimklSyncEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEpisode.html">SimklSyncEpisode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncEpisodeIDs.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncEpisodeIDs_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEpisodeIDs*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncEpisodeIDs" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncEpisodeIDs">SimklSyncEpisodeIDs</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncEpisodeIDs&gt; SimklSyncEpisodeIDs { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncEpisodeIDs.html">SimklSyncEpisodeIDs</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncHistoryEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryEpisode" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryEpisode">SimklSyncHistoryEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncHistoryEpisode&gt; SimklSyncHistoryEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryEpisode.html">SimklSyncHistoryEpisode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncHistoryItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryItem">SimklSyncHistoryItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncHistoryItem&gt; SimklSyncHistoryItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryItem.html">SimklSyncHistoryItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncHistoryPost.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryPost_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryPost*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncHistoryPost" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncHistoryPost">SimklSyncHistoryPost</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncHistoryPost&gt; SimklSyncHistoryPost { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncHistoryPost.html">SimklSyncHistoryPost</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncLibraryEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncLibraryEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibraryEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncLibraryEpisode" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibraryEpisode">SimklSyncLibraryEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncLibraryEpisode&gt; SimklSyncLibraryEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibraryEpisode.html">SimklSyncLibraryEpisode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncLibraryItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncLibraryItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibraryItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncLibraryItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibraryItem">SimklSyncLibraryItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncLibraryItem&gt; SimklSyncLibraryItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibraryItem.html">SimklSyncLibraryItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncLibrarySeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncLibrarySeason_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibrarySeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncLibrarySeason" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncLibrarySeason">SimklSyncLibrarySeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncLibrarySeason&gt; SimklSyncLibrarySeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncLibrarySeason.html">SimklSyncLibrarySeason</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncListItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncListItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncListItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncListItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncListItem">SimklSyncListItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncListItem&gt; SimklSyncListItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncListItem.html">SimklSyncListItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncMediaActivities.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncMediaActivities_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMediaActivities*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncMediaActivities" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMediaActivities">SimklSyncMediaActivities</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncMediaActivities&gt; SimklSyncMediaActivities { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncMediaActivities.html">SimklSyncMediaActivities</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncMemoItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncMemoItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMemoItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncMemoItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMemoItem">SimklSyncMemoItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncMemoItem&gt; SimklSyncMemoItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncMemoItem.html">SimklSyncMemoItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncMemosPost.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncMemosPost_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMemosPost*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncMemosPost" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncMemosPost">SimklSyncMemosPost</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncMemosPost&gt; SimklSyncMemosPost { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncMemosPost.html">SimklSyncMemosPost</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncNextToWatchInfo.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncNextToWatchInfo_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncNextToWatchInfo*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncNextToWatchInfo" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncNextToWatchInfo">SimklSyncNextToWatchInfo</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncNextToWatchInfo&gt; SimklSyncNextToWatchInfo { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncNextToWatchInfo.html">SimklSyncNextToWatchInfo</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncNotFound.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncNotFound_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncNotFound*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncNotFound" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncNotFound">SimklSyncNotFound</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncNotFound&gt; SimklSyncNotFound { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncNotFound.html">SimklSyncNotFound</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncRatingItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncRatingItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncRatingItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncRatingItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncRatingItem">SimklSyncRatingItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncRatingItem&gt; SimklSyncRatingItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncRatingItem.html">SimklSyncRatingItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncRatingsPost.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncRatingsPost_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncRatingsPost*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncRatingsPost" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncRatingsPost">SimklSyncRatingsPost</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncRatingsPost&gt; SimklSyncRatingsPost { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncRatingsPost.html">SimklSyncRatingsPost</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncSeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncSeason_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncSeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncSeason" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncSeason">SimklSyncSeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncSeason&gt; SimklSyncSeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncSeason.html">SimklSyncSeason</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncSettingsActivities.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncSettingsActivities_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncSettingsActivities*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncSettingsActivities" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncSettingsActivities">SimklSyncSettingsActivities</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncSettingsActivities&gt; SimklSyncSettingsActivities { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncSettingsActivities.html">SimklSyncSettingsActivities</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncStatusItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncStatusItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncStatusItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncStatusItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncStatusItem">SimklSyncStatusItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncStatusItem&gt; SimklSyncStatusItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncStatusItem.html">SimklSyncStatusItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncStatusResult.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncStatusResult_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncStatusResult*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncStatusResult" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncStatusResult">SimklSyncStatusResult</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncStatusResult&gt; SimklSyncStatusResult { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncStatusResult.html">SimklSyncStatusResult</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncTVDBEpisodeNumber.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncTVDBEpisodeNumber_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncTVDBEpisodeNumber*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncTVDBEpisodeNumber" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncTVDBEpisodeNumber">SimklSyncTVDBEpisodeNumber</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncTVDBEpisodeNumber&gt; SimklSyncTVDBEpisodeNumber { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncTVDBEpisodeNumber.html">SimklSyncTVDBEpisodeNumber</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncWatchedEpisode.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedEpisode_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedEpisode*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedEpisode" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedEpisode">SimklSyncWatchedEpisode</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncWatchedEpisode&gt; SimklSyncWatchedEpisode { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedEpisode.html">SimklSyncWatchedEpisode</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncWatchedItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedItem">SimklSyncWatchedItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncWatchedItem&gt; SimklSyncWatchedItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedItem.html">SimklSyncWatchedItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncWatchedLookupItem.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedLookupItem_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedLookupItem*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedLookupItem" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedLookupItem">SimklSyncWatchedLookupItem</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncWatchedLookupItem&gt; SimklSyncWatchedLookupItem { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedLookupItem.html">SimklSyncWatchedLookupItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklSyncWatchedSeason.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedSeason_" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedSeason*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklSyncWatchedSeason" data-uid="SimklNET.SyncJsonSerializerContext.SimklSyncWatchedSeason">SimklSyncWatchedSeason</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklSyncWatchedSeason&gt; SimklSyncWatchedSeason { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklSyncWatchedSeason.html">SimklSyncWatchedSeason</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklWatchedResult.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklWatchedResult_" data-uid="SimklNET.SyncJsonSerializerContext.SimklWatchedResult*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklWatchedResult" data-uid="SimklNET.SyncJsonSerializerContext.SimklWatchedResult">SimklWatchedResult</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklWatchedResult&gt; SimklWatchedResult { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklWatchedResult.html">SimklWatchedResult</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.SimklWatchlistStatus.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_SimklWatchlistStatus_" data-uid="SimklNET.SyncJsonSerializerContext.SimklWatchlistStatus*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_SimklWatchlistStatus" data-uid="SimklNET.SyncJsonSerializerContext.SimklWatchlistStatus">SimklWatchlistStatus</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;SimklWatchlistStatus&gt; SimklWatchlistStatus { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="SimklNET.SimklWatchlistStatus.html">SimklWatchlistStatus</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.Single.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_Single_" data-uid="SimklNET.SyncJsonSerializerContext.Single*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_Single" data-uid="SimklNET.SyncJsonSerializerContext.Single">Single</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;float&gt; Single { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.String.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_String_" data-uid="SimklNET.SyncJsonSerializerContext.String*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_String" data-uid="SimklNET.SyncJsonSerializerContext.String">String</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;string&gt; String { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.UInt32.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_UInt32_" data-uid="SimklNET.SyncJsonSerializerContext.UInt32*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_UInt32" data-uid="SimklNET.SyncJsonSerializerContext.UInt32">UInt32</h4>
+  <div class="markdown level1 summary"><p>Defines the source generated JSON serialization contract metadata for a given type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JsonTypeInfo&lt;uint&gt; UInt32 { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo-1">JsonTypeInfo</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/obj/Release/net9.0/System.Text.Json.SourceGeneration/System.Text.Json.SourceGeneration.JsonSourceGenerator/SyncJsonSerializerContext.GetJsonTypeInfo.g.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SyncJsonSerializerContext_GetTypeInfo_" data-uid="SimklNET.SyncJsonSerializerContext.GetTypeInfo*"></a>
+  <h4 id="SimklNET_SyncJsonSerializerContext_GetTypeInfo_System_Type_" data-uid="SimklNET.SyncJsonSerializerContext.GetTypeInfo(System.Type)">GetTypeInfo(Type)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override JsonTypeInfo? GetTypeInfo(Type type)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
+        <td><span class="parametername">type</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.jsontypeinfo">JsonTypeInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.jsonserializercontext.gettypeinfo">JsonSerializerContext.GetTypeInfo(Type)</a></div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.json.serialization.metadata.ijsontypeinforesolver">IJsonTypeInfoResolver</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.1.0/src/libs/Simkl.NET/Internal/Json/SerializerContexts/SyncJsonSerializerContext.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

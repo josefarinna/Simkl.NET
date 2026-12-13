@@ -1,0 +1,2247 @@
+{
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "sitemap": {
+    "baseUrl": "https://josefarinna.github.io/Simkl.NET/",
+    "changefreq": "monthly",
+    "priority": 0.1
+  },
+  "source_base_path": "/home/runner/work/Simkl.NET/Simkl.NET/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.AuthenticationJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.AuthenticationJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.AuthenticationJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.BaseModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.BaseModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.BaseModule",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.GeneralJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.GeneralJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.GeneralJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.ISimklPagedResponseHeaders.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.ISimklPagedResponseHeaders.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.ISimklPagedResponseHeaders",
+      "Summary": "<p sourcefile=\"api/SimklNET.ISimklPagedResponseHeaders.yml\" sourcestartlinenumber=\"1\">A collection of Simkl headers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.ISimklResponseHeaders.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.ISimklResponseHeaders.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.ISimklResponseHeaders",
+      "Summary": "<p sourcefile=\"api/SimklNET.ISimklResponseHeaders.yml\" sourcestartlinenumber=\"1\">A collection of Simkl headers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessScope.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessScope.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessScope",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessScope.yml\" sourcestartlinenumber=\"1\">Determines the access scope of an AUTH V2 authorization.</p>\n<p>See <a href=\"https://api.simkl.org/api-reference/oauth2-scopes\">Simkl API Documentation - Scopes</a> for more information.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessScopeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessScopeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessScopeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessScopeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAccessScope\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessScopeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessScopeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessScopeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessScopeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAccessScope\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenGrantType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenGrantType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenGrantType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenGrantType.yml\" sourcestartlinenumber=\"1\">Determines the grant type of an access token request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenGrantTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenGrantTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenGrantTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenGrantTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAccessTokenGrantType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenGrantTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenGrantTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenGrantTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenGrantTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAccessTokenGrantType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenType.yml\" sourcestartlinenumber=\"1\">Determines the type of an access token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAccessTokenType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccessTokenTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccessTokenTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccessTokenTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccessTokenTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAccessTokenType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAllItemsExtendedInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAllItemsExtendedInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAllItemsExtendedInfo",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAllItemsExtendedInfo.yml\" sourcestartlinenumber=\"1\">Determines the amount of data returned for the items of the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAllItemsExtendedInfoExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAllItemsExtendedInfoExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAllItemsExtendedInfoExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAllItemsExtendedInfoExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAllItemsExtendedInfo\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAllItemsExtendedInfoJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAllItemsExtendedInfoJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAllItemsExtendedInfoJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAllItemsExtendedInfoJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAllItemsExtendedInfo\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeType.yml\" sourcestartlinenumber=\"1\">Determines the type of an anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiAuthenticationDeviceException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiAuthenticationDeviceException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiAuthenticationDeviceException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthenticationDeviceException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error during Device authentication.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiAuthenticationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiAuthenticationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiAuthenticationException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthenticationException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error during authentication.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiAuthenticationOAuthException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiAuthenticationOAuthException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiAuthenticationOAuthException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthenticationOAuthException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error during OAuth authentication.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiAuthorizationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiAuthorizationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiAuthorizationException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthorizationException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if an access token is required, but was not provided.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiBadGatewayException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiBadGatewayException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiBadGatewayException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiBadGatewayException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is a bad response at an intermediate proxy server.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiBadRequestException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiBadRequestException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiBadRequestException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiBadRequestException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an unknown error for the request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiClientIDFailedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiClientIDFailedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiClientIDFailedException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiClientIDFailedException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if the client ID is missing, wrong or suspended, or if a throttling block is still active\n(status code 412, error <code>client_id_failed</code>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiCloudflareException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiCloudflareException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiCloudflareException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiCloudflareException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error on the Cloudflare server side.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiConflictException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiConflictException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiConflictException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiConflictException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is a conflict on the server.\nFor example, if a resource, e.g. a comment, already exists.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiException.yml\" sourcestartlinenumber=\"1\">Base class for all Simkl.NET API exceptions.</p>\n<p>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</p>\n<p sourcefile=\"api/SimklNET.SimklApiException.yml\" sourcestartlinenumber=\"5\">the request body, if it was a post or put request and the actual response content.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiForbiddenException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiForbiddenException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiForbiddenException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiForbiddenException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if the request is forbidden.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiGatewayTimeoutException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiGatewayTimeoutException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiGatewayTimeoutException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiGatewayTimeoutException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an timed out intermediate proxy server while waiting for a response.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiMethodNotAllowedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiMethodNotAllowedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiMethodNotAllowedException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiMethodNotAllowedException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if the path exists, but not with the used HTTP method (status code 405).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiNotFoundException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiNotFoundException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiNotFoundException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiNotFoundException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if no result(s) was(were) found for a request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiRateLimitException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiRateLimitException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiRateLimitException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiRateLimitException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there are too many requests (status code 429).</p>\n<p>\nCheck <xref href=\"SimklNET.SimklApiException.Error\" data-throw-if-not-resolved=\"false\"></xref>: <code>rate_limit</code> is the per-second limit, which clears in about a second.\n<code>user_limit_exceeded</code> and <code>app_limit_exceeded</code> are daily limits, which reset at midnight US Eastern.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiServerException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiServerException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiServerException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiServerException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error on the server side.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklApiServerUnavailableException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklApiServerUnavailableException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklApiServerUnavailableException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiServerUnavailableException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if the server is unavailable.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthModule.yml\" sourcestartlinenumber=\"1\">Provides access to AUTH V2 authentication: the authorization code flow with PKCE and the device flow.</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/auth-v2\">Simkl API Documentation - AUTH V2</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthorization.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthorization.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthorization",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthorization.yml\" sourcestartlinenumber=\"1\">A Simkl AUTH V2 authorization response, which contains information, such as access token and refresh token.</p>\n<p>\nThe access token expires after 7 days. The refresh token expires after 180 days without use; every refresh extends it,\nand it is not rotated, so keep using the same refresh token.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthorizationPollPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthorizationPollPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthorizationPollPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthorizationPollPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to poll for the access token of an approved device code.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthorizationPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthorizationPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthorizationPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthorizationPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to exchange an authorization code for an access token, with PKCE.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthorizationRefreshPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthorizationRefreshPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthorizationRefreshPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthorizationRefreshPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to exchange a refresh token for a new access token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAuthorizationRevokePost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAuthorizationRevokePost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAuthorizationRevokePost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAuthorizationRevokePost.yml\" sourcestartlinenumber=\"1\">Represents the payload to revoke an access token or refresh token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklClient.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklClient.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklClient",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklClient.yml\" sourcestartlinenumber=\"1\">Provides access to all functionality of this library.</p>\n<p>Provides the only access to all of the library's modules.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDefaultContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDefaultContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDefaultContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDevice.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDevice",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklDevice.yml\" sourcestartlinenumber=\"1\">A Simkl AUTH V2 device code response.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDevicePost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDevicePost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDevicePost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklDevicePost.yml\" sourcestartlinenumber=\"1\">Represents the payload to request a device code.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditDatesErrorCode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditDatesErrorCode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditDatesErrorCode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditDatesErrorCode.yml\" sourcestartlinenumber=\"1\">Determines why a watch date could not be edited.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditDatesErrorCodeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditDatesErrorCodeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditDatesErrorCodeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditDatesErrorCodeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklEditDatesErrorCode\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditDatesErrorCodeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditDatesErrorCodeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditDatesErrorCodeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditDatesErrorCodeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklEditDatesErrorCode\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditMemosErrorCode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditMemosErrorCode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditMemosErrorCode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditMemosErrorCode.yml\" sourcestartlinenumber=\"1\">Determines why a memo could not be edited.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditMemosErrorCodeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditMemosErrorCodeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditMemosErrorCodeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditMemosErrorCodeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklEditMemosErrorCode\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEditMemosErrorCodeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEditMemosErrorCodeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEditMemosErrorCodeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEditMemosErrorCodeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklEditMemosErrorCode\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklErrorResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklErrorResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklErrorResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklErrorResponse.yml\" sourcestartlinenumber=\"1\">The error body of a failed Simkl request.</p>\n<p>\nMost endpoints return <code>{error, code, message}</code>; the <code>/oauth2/*</code> endpoints return the RFC 6749 shape\n<code>{error, error_description}</code>.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklException.yml\" sourcestartlinenumber=\"1\">Base class for all Simkl.NET exceptions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklIDs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklIDs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklIDs",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklIDs.yml\" sourcestartlinenumber=\"1\">The internal and external identifiers of an item.</p>\n<p>In a request, pass as many as you have: Simkl resolves them to the canonical record. <xref href=\"SimklNET.SimklIDs.Simkl\" data-throw-if-not-resolved=\"false\"></xref> is the most reliable.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklIncludeAllEpisodes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklIncludeAllEpisodes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklIncludeAllEpisodes",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklIncludeAllEpisodes.yml\" sourcestartlinenumber=\"1\">Determines which episodes are returned for each show or anime of the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklIncludeAllEpisodesExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklIncludeAllEpisodesExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklIncludeAllEpisodesExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklIncludeAllEpisodesExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklIncludeAllEpisodes\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklIncludeAllEpisodesJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklIncludeAllEpisodesJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklIncludeAllEpisodesJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklIncludeAllEpisodesJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklIncludeAllEpisodes\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklItemType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklItemType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklItemType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklItemType.yml\" sourcestartlinenumber=\"1\">Determines the type of an item in the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklItemTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklItemTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklItemTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklItemTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklItemType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklItemTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklItemTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklItemTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklItemTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklItemType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklListResponse-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklListResponse-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklListResponse<TResponseContentType>",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklListResponse-1.yml\" sourcestartlinenumber=\"1\">A Simkl list response with items of content type <code class=\"typeparamref\">TResponseContentType</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMediaType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMediaType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMediaType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMediaType.yml\" sourcestartlinenumber=\"1\">Determines the Simkl media type of an item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMediaTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMediaTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMediaTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMediaTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklMediaType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMediaTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMediaTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMediaTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMediaTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklMediaType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMemo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMemo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMemo",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMemo.yml\" sourcestartlinenumber=\"1\">A personal memo of the user for an item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMovie.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMovie.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMovie",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMovie.yml\" sourcestartlinenumber=\"1\">A Simkl movie.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPagedResponse-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPagedResponse-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPagedResponse<TResponseContentType>",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPagedResponse-1.yml\" sourcestartlinenumber=\"1\">A Simkl paged list response with items of content type <code class=\"typeparamref\">TResponseContentType</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPkce.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPkce.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPkce",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPkce.yml\" sourcestartlinenumber=\"1\">Helper for Proof Key for Code Exchange (PKCE) according to RFC 7636.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPkceChallenge.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPkceChallenge.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPkceChallenge",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPkceChallenge.yml\" sourcestartlinenumber=\"1\">Represents a generated PKCE challenge pair containing the code verifier, code challenge, and code challenge method.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPlaybackEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPlaybackEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPlaybackEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPlaybackEpisode.yml\" sourcestartlinenumber=\"1\">The episode of a paused playback session.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPlaybackItemType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPlaybackItemType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPlaybackItemType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPlaybackItemType.yml\" sourcestartlinenumber=\"1\">Determines the type of a playback session.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPlaybackItemTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPlaybackItemTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPlaybackItemTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPlaybackItemTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklPlaybackItemType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPlaybackItemTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPlaybackItemTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPlaybackItemTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPlaybackItemTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklPlaybackItemType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPlaybackSession.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPlaybackSession.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPlaybackSession",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPlaybackSession.yml\" sourcestartlinenumber=\"1\">A paused playback session. Exactly one of <xref href=\"SimklNET.SimklPlaybackSession.Movie\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"SimklNET.SimklPlaybackSession.Show\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklPlaybackSession.Anime\" data-throw-if-not-resolved=\"false\"></xref> is set.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPostValidationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPostValidationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPostValidationException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPostValidationException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if validation of a post object fails.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRequestValidationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRequestValidationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRequestValidationException",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRequestValidationException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if validation of a request object fails.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklResponse-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklResponse-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklResponse<TResponseContentType>",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklResponse-1.yml\" sourcestartlinenumber=\"1\">A Simkl response with content of type <code class=\"typeparamref\">TResponseContentType</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklResponse.yml\" sourcestartlinenumber=\"1\">A Simkl response with no content.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklResponseHeaders.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklResponseHeaders.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklResponseHeaders",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklResponseHeaders.yml\" sourcestartlinenumber=\"1\">A collection of Simkl headers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRewatchStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRewatchStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRewatchStatus",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRewatchStatus.yml\" sourcestartlinenumber=\"1\">Determines the status of a rewatch.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRewatchStatusExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRewatchStatusExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRewatchStatusExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRewatchStatusExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklRewatchStatus\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRewatchStatusJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRewatchStatusJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRewatchStatusJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRewatchStatusJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklRewatchStatus\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklShow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklShow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklShow",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklShow.yml\" sourcestartlinenumber=\"1\">A Simkl TV show or anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncActivities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncActivities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncActivities",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncActivities.yml\" sourcestartlinenumber=\"1\">The last activity timestamps of the user's library, returned by <code>GET /sync/activities</code>.</p>\n<p>Compare <xref href=\"SimklNET.SimklSyncActivities.All\" data-throw-if-not-resolved=\"false\"></xref> with the stored value first, and only fetch the parts of the library whose timestamp changed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncAddToListPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncAddToListPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncAddToListPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncAddToListPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to move items to a list of the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncAddToListResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncAddToListResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncAddToListResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncAddToListResponse.yml\" sourcestartlinenumber=\"1\">The response of moving items to a list of the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncAddedListItems.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncAddedListItems.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncAddedListItems",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncAddedListItems.yml\" sourcestartlinenumber=\"1\">The items moved to a list of the user's library.</p>\n<p>The list may differ from the requested one, e.g. \"completed\" is downgraded to \"watching\" for airing shows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncAddedResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncAddedResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncAddedResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncAddedResponse.yml\" sourcestartlinenumber=\"1\">The response of adding items to the history, or of adding ratings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncAllItems.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncAllItems.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncAllItems",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncAllItems.yml\" sourcestartlinenumber=\"1\">Items of the user's library, returned by <code>GET /sync/all-items</code> and <code>GET /sync/ratings</code>.</p>\n<p>A list is only set when it contains at least one item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncCounts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncCounts.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncCounts",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncCounts.yml\" sourcestartlinenumber=\"1\">The counts of a sync write. Which counts are set depends on the endpoint.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncCustomListActivities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncCustomListActivities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncCustomListActivities",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncCustomListActivities.yml\" sourcestartlinenumber=\"1\">The last changes of the user's custom lists, grouped by the kind of list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncCustomListsActivities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncCustomListsActivities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncCustomListsActivities",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncCustomListsActivities.yml\" sourcestartlinenumber=\"1\">The last activities of the user's custom lists.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncDeletedResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncDeletedResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncDeletedResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncDeletedResponse.yml\" sourcestartlinenumber=\"1\">The response of removing items from the history, or of removing ratings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditDatesError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditDatesError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditDatesError",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditDatesError.yml\" sourcestartlinenumber=\"1\">An item, whose watch date was refused.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditDatesErrorDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditDatesErrorDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditDatesErrorDetails",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditDatesErrorDetails.yml\" sourcestartlinenumber=\"1\">The reason why a watch date was refused.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditDatesResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditDatesResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditDatesResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditDatesResponse.yml\" sourcestartlinenumber=\"1\">The response of editing watch dates.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditMemosError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditMemosError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditMemosError",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditMemosError.yml\" sourcestartlinenumber=\"1\">An item, whose memo was refused.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditMemosErrorDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditMemosErrorDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditMemosErrorDetails",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditMemosErrorDetails.yml\" sourcestartlinenumber=\"1\">The reason why a memo was refused.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEditMemosResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEditMemosResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEditMemosResponse",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEditMemosResponse.yml\" sourcestartlinenumber=\"1\">The response of setting memos.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEpisode.yml\" sourcestartlinenumber=\"1\">An episode of a sync request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEpisodeIDs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEpisodeIDs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEpisodeIDs",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEpisodeIDs.yml\" sourcestartlinenumber=\"1\">The IDs of an episode.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncHistoryEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncHistoryEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncHistoryEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncHistoryEpisode.yml\" sourcestartlinenumber=\"1\">A top level episode of a history request, with the show it belongs to.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncHistoryItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncHistoryItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncHistoryItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncHistoryItem.yml\" sourcestartlinenumber=\"1\">A movie, TV show or anime of a history request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncHistoryPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncHistoryPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncHistoryPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncHistoryPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to add items to the history, to remove items from the history, or to edit watch dates.</p>\n<p>Anime can be sent as <xref href=\"SimklNET.SimklSyncHistoryPost.Shows\" data-throw-if-not-resolved=\"false\"></xref> or as <xref href=\"SimklNET.SimklSyncHistoryPost.Anime\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncLibraryEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncLibraryEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncLibraryEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncLibraryEpisode.yml\" sourcestartlinenumber=\"1\">A watched episode of a library item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncLibraryItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncLibraryItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncLibraryItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncLibraryItem.yml\" sourcestartlinenumber=\"1\">An item of the user's library. Which properties are set depends on the requested options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncLibrarySeason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncLibrarySeason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncLibrarySeason",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncLibrarySeason.yml\" sourcestartlinenumber=\"1\">A season of a library item, with its watched episodes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncListItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncListItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncListItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncListItem.yml\" sourcestartlinenumber=\"1\">An item, which is moved to a list of the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncMediaActivities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncMediaActivities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncMediaActivities",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncMediaActivities.yml\" sourcestartlinenumber=\"1\">The last activity timestamps of a media type (TV shows, anime or movies).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncMemoItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncMemoItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncMemoItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncMemoItem.yml\" sourcestartlinenumber=\"1\">An item of the user's library, whose memo is set.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncMemosPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncMemosPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncMemosPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncMemosPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to set the memos of items in the user's library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncModule.yml\" sourcestartlinenumber=\"1\">Provides access to the user's library: last activities, items, history, ratings, memos, watched status and paused playbacks.</p>\n<p>All methods require an authorization. See <xref href=\"SimklNET.SimklClient.Authorization\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/sync\">Simkl API Documentation - Sync</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncNextToWatchInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncNextToWatchInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncNextToWatchInfo",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncNextToWatchInfo.yml\" sourcestartlinenumber=\"1\">Information about the next episode to watch.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncNotFound.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncNotFound.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncNotFound",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncNotFound.yml\" sourcestartlinenumber=\"1\">The items, which Simkl could not match, as they were sent. Anime is reported as shows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncRatingItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncRatingItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncRatingItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncRatingItem.yml\" sourcestartlinenumber=\"1\">A rated movie, TV show or anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncRatingsPost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncRatingsPost.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncRatingsPost",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncRatingsPost.yml\" sourcestartlinenumber=\"1\">Represents the payload to add or remove ratings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncSeason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncSeason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncSeason",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncSeason.yml\" sourcestartlinenumber=\"1\">A season of a sync request.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncSettingsActivities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncSettingsActivities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncSettingsActivities",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncSettingsActivities.yml\" sourcestartlinenumber=\"1\">The last change of the user's account settings.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncStatusItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncStatusItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncStatusItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncStatusItem.yml\" sourcestartlinenumber=\"1\">The result of a written item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncStatusResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncStatusResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncStatusResult",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncStatusResult.yml\" sourcestartlinenumber=\"1\">The resulting state of a written item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncTVDBEpisodeNumber.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncTVDBEpisodeNumber.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncTVDBEpisodeNumber",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncTVDBEpisodeNumber.yml\" sourcestartlinenumber=\"1\">The TVDB season and episode numbers of an anime episode.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncWatchedEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncWatchedEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncWatchedEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncWatchedEpisode.yml\" sourcestartlinenumber=\"1\">The watched status of an episode.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncWatchedItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncWatchedItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncWatchedItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncWatchedItem.yml\" sourcestartlinenumber=\"1\">The watched status of a looked up item. The identifiers of the request are echoed.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncWatchedLookupItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncWatchedLookupItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncWatchedLookupItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncWatchedLookupItem.yml\" sourcestartlinenumber=\"1\">An item, whose watched status is looked up. Set one or more IDs, or the title and year as a fallback.</p>\n<p>For an episode, also set <xref href=\"SimklNET.SimklSyncWatchedLookupItem.Season\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklSyncWatchedLookupItem.Episode\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncWatchedSeason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncWatchedSeason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncWatchedSeason",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncWatchedSeason.yml\" sourcestartlinenumber=\"1\">The watched status of a season.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTokenTypeHint.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTokenTypeHint.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTokenTypeHint",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTokenTypeHint.yml\" sourcestartlinenumber=\"1\">Determines the type of a token, which will be revoked.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTokenTypeHintExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTokenTypeHintExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTokenTypeHintExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTokenTypeHintExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklTokenTypeHint\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTokenTypeHintJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTokenTypeHintJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTokenTypeHintJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTokenTypeHintJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklTokenTypeHint\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchedExtendedInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchedExtendedInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchedExtendedInfo",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchedExtendedInfo.yml\" sourcestartlinenumber=\"1\">Determines the additional data returned when looking up the watched status of items.</p>\n<p>This enum can be used as a flag and multiple values can be combined.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchedExtendedInfoExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchedExtendedInfoExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchedExtendedInfoExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchedExtendedInfoExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklWatchedExtendedInfo\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchedExtendedInfoJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchedExtendedInfoJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchedExtendedInfoJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchedExtendedInfoJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklWatchedExtendedInfo\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchedResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchedResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchedResult",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchedResult.yml\" sourcestartlinenumber=\"1\">Determines the watched status of a looked up item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchlistStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchlistStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchlistStatus",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchlistStatus.yml\" sourcestartlinenumber=\"1\">Determines the status of an item in the user's library.</p>\n<p>Simkl returns the status as a string or as a number (1 = watching, 2 = plan to watch, 3 = completed, 4 = dropped, 5 = on hold).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchlistStatusExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchlistStatusExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchlistStatusExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchlistStatusExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklWatchlistStatus\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchlistStatusJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchlistStatusJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchlistStatusJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchlistStatusJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklWatchlistStatus\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SyncJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SyncJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SyncJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/essentials/async.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/essentials/async.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/essentials/auth.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/essentials/auth.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/essentials/exceptionhandling.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/essentials/exceptionhandling.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/essentials/nullhandling.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/essentials/nullhandling.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/essentials/responses.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/essentials/responses.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/getstarted/basicsetup.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/getstarted/basicsetup.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/getstarted/configuration.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/getstarted/configuration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/getstarted/installation.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/getstarted/installation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/references/building.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/references/building.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/references/modules.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/references/modules.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/references/namespaces.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/references/namespaces.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/references/requestparameters.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/references/requestparameters.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/utilities/dependencyinjection.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/utilities/dependencyinjection.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/utilities/serialization.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/utilities/serialization.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/auth/device-authentication.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/auth/device-authentication.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/auth/oauth-authentication.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/auth/oauth-authentication.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/modules/sync/sync-library.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/modules/sync/sync-library.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/serialization/serialize-authorization.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/serialization/serialize-authorization.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "examples/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "examples/toc.html"
+        },
+        ".json": {
+          "relative_path": "examples/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
