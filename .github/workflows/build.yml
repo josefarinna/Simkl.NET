@@ -42,6 +42,8 @@ on:
 
 env:
   NUGET_PACKAGES_ARTIFACT: nuget-packages-${{ github.run_number }}-${{ github.sha }}
+  DOTNET_COVERAGE_TELEMETRY_OPTOUT: 1
+  DOTNET_COVERAGE_NOLOGO: 1
 
 jobs:
   build:
