@@ -2,7 +2,7 @@
 
   <!-- Custom constants and variables. -->
   <PropertyGroup>
-    <LibraryCopyright>© 2016 - 2025 by Henrik Fröhling and Contributors; © 2025 by José Fariña and Contributors</LibraryCopyright>
+    <LibraryCopyright>© 2025 by José Fariña and Contributors</LibraryCopyright>
 
     <!-- NET (Framework | Standard) Targets -->
     <!-- Only used by the test projects: every .NET Framework 4.x target runs on the same in-place CLR and

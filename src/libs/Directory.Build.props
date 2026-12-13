@@ -25,7 +25,7 @@
 
   <PropertyGroup>
     <Description>A .NET wrapper library for the Simkl API: AUTH V2 authentication and synchronization of the user's library.</Description>
-    <Authors>Henrik Fröhling, José Fariña</Authors>
+    <Authors>José Fariña</Authors>
     <Company>José Fariña</Company>
     <DefaultLanguage>en-US</DefaultLanguage>
     <PackageProjectUrl>https://josefarinna.github.io/Simkl.NET</PackageProjectUrl>
