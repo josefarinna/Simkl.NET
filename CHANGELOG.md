@@ -9,6 +9,8 @@ All notable changes to Simkl.NET are documented in this file.
 - Trending module (`client.Trending`): trending movies, TV shows and anime of today, this week or this month (`GetTrendingAsync`, `GetTrendingItemsAsync`), the trending lists by genre (`GetGenresAsync`, `GetTrendingByGenreAsync`) and the latest DVD releases (`GetDVDReleasesAsync`).
 - Calendar module (`client.Calendar`): airing TV and anime episodes and movie releases from yesterday to the next 33 days (`GetCalendarAsync`) or of a month (`GetMonthCalendarAsync`), from the v2 calendar files.
 - Requests for the static files of `data.simkl.in`, which carry the same `client_id`, `app-name`, `app-version` and `User-Agent` as the API requests.
+- Redirect module (`client.Redirect`): resolves an item by any of its IDs or its title to its Simkl ID, type, season and episode (`ResolveAsync`), and creates redirect links to Simkl, the trailer, a tweet or the "mark as watched" action (`CreateRedirectUrl`).
+- The redirect requests use an HTTP client, which doesn't follow redirects: the default one and, with `AddSimklClient`, a second named client (`<name>.NonRedirecting`). With other clients, the target is read from the followed request.
 
 ### Added & Updated Data Models
 
@@ -17,6 +19,11 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklCalendar` (with `GetItem`), `SimklCalendarEntry` and `SimklCalendarEpisode`.
 - `SimklIDs.SimklID`, the Simkl ID as named by the trending and calendar files (`simkl_id`).
 - Enums `SimklTrendingPeriod`, `SimklTrendingSize`, `SimklCalendarType` and `SimklFinaleType`. `SimklMediaType` can now be used in URIs.
+- `SimklRedirect`, `SimklRedirectParameters` and the enums `SimklRedirectTarget` and `SimklRedirectItemType`.
+
+### Improvements & Fixes
+
+- `SimklResponse.IsSuccess` is also true for the redirect status codes of the requests that read the redirect.
 
 ## [0.1.0] - 2026-12-13
 

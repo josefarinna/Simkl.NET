@@ -19,12 +19,18 @@ namespace SimklNET
         /// <summary>The status code of the response message.</summary>
         public HttpStatusCode StatusCode { get; internal set; }
 
-        /// <summary>Gets, whether the request for this response was successful.</summary>
+        /// <summary>
+        /// Gets, whether the request for this response was successful.
+        /// <para>A redirect status code is a success for the requests, which read the redirect, like those of <see cref="SimklRedirectModule" />.</para>
+        /// </summary>
 #if NET6_0_OR_GREATER
         [MemberNotNullWhen(true, nameof(SimklHeaders))]
         [MemberNotNullWhen(true, nameof(Headers))]
 #endif
-        public bool IsSuccess => (int)StatusCode >= 200 && (int)StatusCode <= 299;
+        public bool IsSuccess => ((int)StatusCode >= 200 && (int)StatusCode <= 299) || (IsRedirectExpected && RequestHandler.IsRedirectStatusCode(StatusCode));
+
+        /// <summary>Whether the request reads a redirect, so a redirect status code is a success.</summary>
+        internal bool IsRedirectExpected { get; set; }
 
         /// <summary>The Simkl "X-Pagination-Page" header.</summary>
         public uint? Page => SimklHeaders?.Page;

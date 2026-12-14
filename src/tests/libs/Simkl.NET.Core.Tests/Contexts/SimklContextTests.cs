@@ -49,6 +49,7 @@ namespace SimklNET.Contexts
             context.Sync.ShouldNotBeNull();
             context.Trending.ShouldNotBeNull();
             context.Calendar.ShouldNotBeNull();
+            context.Redirect.ShouldNotBeNull();
         }
 
         [Fact]

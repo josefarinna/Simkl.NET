@@ -68,3 +68,16 @@ Access this module via [`SimklClient.Calendar`](xref:SimklNET.SimklClient.Calend
 |---|---|
 | `GetCalendarAsync` | Gets the airing TV or anime episodes, or the movie releases, from yesterday to the next 33 days |
 | `GetMonthCalendarAsync` | Gets the calendar of a month, from July 2024 to three months from now |
+
+## Redirect
+
+This module contains all methods of the Simkl API [Redirect & deep-linking](https://api.simkl.org/api-reference/redirect) section. None of them require OAuth authorization.
+
+The redirect finds an item by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniDB, AniList, Kitsu, ...) or by its title, and redirects to its page on simkl.com, its trailer, a prefilled tweet or the action that marks it as watched. Simkl blocks clients that send more than a few thousand redirect requests a day, so cache the resolved Simkl IDs instead of mapping IDs in bulk.
+
+Access this module via [`SimklClient.Redirect`](xref:SimklNET.SimklClient.Redirect).
+
+| Method | Description |
+|---|---|
+| `ResolveAsync` | Reads the target of the redirect without following it: the URL and, for a page on simkl.com, the Simkl ID, type, season and episode |
+| `CreateRedirectUrl` | Creates the URL of the redirect, for a link that the user opens in a browser (required for `SimklRedirectTarget.Watched`, which needs the user's Simkl session) |

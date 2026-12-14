@@ -69,12 +69,47 @@ namespace SimklNET
             return pagedResponse;
         }
 
+        /// <summary>
+        /// Executes a request, whose response is a redirect, without following it, and reads the target from the <c>Location</c> header.
+        /// <para>If the HTTP client follows the redirect anyway, the target is the URI of its last request.</para>
+        /// </summary>
+        internal static async Task<SimklResponse<SimklRedirect>> ExecuteRedirectRequestAsync(SimklContext context, RequestBase request,
+            CancellationToken cancellationToken = default)
+        {
+            using RequestResponse response = await ExecuteRequestAsync(false, context, request, cancellationToken).ConfigureAwait(false);
+            HttpResponseMessage responseMessage = response.ResponseMessage;
+
+            Uri? location = GetRedirectLocation(context, responseMessage);
+            SimklRedirect? redirect = location != null ? RedirectLocationParser.Parse(location) : null;
+
+            var redirectResponse = SimklResponse<SimklRedirect>.Create(responseMessage.StatusCode, redirect, response.SimklHeaders,
+                responseMessage.Headers, responseMessage.Content?.Headers);
+
+            redirectResponse.IsRedirectExpected = true;
+            return redirectResponse;
+        }
+
+        /// <summary>
+        /// Builds the absolute URL of a request, with the required query parameters, without sending it.
+        /// It is used for links, which the user opens in a browser.
+        /// </summary>
+        internal static string BuildRequestUrl(SimklContext context, RequestBase request)
+        {
+            request.Validate();
+            request.BuildUri();
+            AddRequiredQueryParameters(context, request);
+
+            Uri requestUri = request.RequestUri!;
+            Uri baseUri = request.IsDataRequest ? context.BaseDataUri : context.BaseUri;
+            return (requestUri.IsAbsoluteUri ? requestUri : new Uri(baseUri, requestUri)).AbsoluteUri;
+        }
+
         private static async Task<RequestResponse> ExecuteRequestAsync(bool withContent, SimklContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
             PrepareRequest(context, request);
 
-            HttpClient httpClient = context.GetHttpClient();
+            HttpClient httpClient = context.GetHttpClient(request.FollowsRedirects);
 
             HttpResponseMessage responseMessage = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
                 cancellationToken).ConfigureAwait(false);
@@ -83,7 +118,7 @@ namespace SimklNET
             {
                 SimklResponseHeaders simklHeaders = ParseSimklResponseHeaders(responseMessage.Headers);
 
-                if (!responseMessage.IsSuccessStatusCode)
+                if (!responseMessage.IsSuccessStatusCode && (request.FollowsRedirects || !IsRedirectStatusCode(responseMessage.StatusCode)))
                 {
                     await HandleErrorAsync(request, responseMessage, simklHeaders, false, cancellationToken).ConfigureAwait(false);
                 }
@@ -174,6 +209,40 @@ namespace SimklNET
             {
                 request.Headers.Authorization = new AuthenticationHeaderValue(AuthenticationScheme, authorization.AccessToken);
             }
+        }
+
+        internal static bool IsRedirectStatusCode(HttpStatusCode statusCode)
+            => (int)statusCode is >= 300 and <= 399 && statusCode != HttpStatusCode.NotModified;
+
+        private static Uri? GetRedirectLocation(SimklContext context, HttpResponseMessage responseMessage)
+        {
+            Uri? requestUri = responseMessage.RequestMessage?.RequestUri;
+
+            if (IsRedirectStatusCode(responseMessage.StatusCode))
+            {
+                Uri? location = responseMessage.Headers.Location ?? GetUnparsedLocation(responseMessage);
+
+                return location is { IsAbsoluteUri: false } && requestUri is { IsAbsoluteUri: true }
+                    ? new Uri(requestUri, location)
+                    : location;
+            }
+
+            // A client, which follows redirects, ends with the request of the target, which is not on the API host.
+            return requestUri is { IsAbsoluteUri: true } && !string.Equals(requestUri.Host, context.BaseUri.Host, StringComparison.OrdinalIgnoreCase)
+                ? requestUri
+                : null;
+        }
+
+        /// <summary>Reads a location, which the headers could not parse, like one with unescaped spaces in its query.</summary>
+        private static Uri? GetUnparsedLocation(HttpResponseMessage responseMessage)
+        {
+            const string LocationHeaderName = "Location";
+
+            return responseMessage.Headers.TryGetValues(LocationHeaderName, out IEnumerable<string>? values)
+                && values.FirstOrDefault() is string value
+                && Uri.TryCreate(value.Trim(), UriKind.RelativeOrAbsolute, out Uri? location)
+                ? location
+                : null;
         }
 
 #if NET5_0_OR_GREATER

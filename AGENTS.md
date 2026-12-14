@@ -12,6 +12,7 @@ This file provides comprehensive context regarding the architecture, code struct
 - **Authentication**: AUTH V2 only (OAuth 2.0 Authorization Code flow with PKCE, Device flow, token refresh and revocation). AUTH V1 is not supported.
 - **Sync**: every `/sync` endpoint, including playback sessions.
 - **Trending and Calendar**: the static files of the CDN `https://data.simkl.in/` (trending lists, genres, DVD releases and the v2 calendars). Their requests override `IsDataRequest`, so `RequestHandler` sends them to `SimklContext.BaseDataUri` instead of the API; module tests mock them with `ModuleTestUtility.GetDataClient(...)`.
+- **Redirect**: `GET /redirect`, which answers with a 301/302 to the target. `RedirectGetRequest` overrides `FollowsRedirects`, so `RequestHandler` sends it with `HttpClientProvider.GetNonRedirectingHttpClient` (a second shared handler by default, a second named client `<name>.NonRedirecting` with `AddSimklClient`) and reads the target from the `Location` header (or from the followed request, with clients that follow redirects). `RedirectLocationParser` reads the Simkl ID, type, season and episode from the simkl.com URL. Module tests mock the redirect with `ModuleTestUtility.GetClient(uri, responseFactory)`, because it has no JSON body.
 
 ### Key Architectural Features
 - **Supported Runtimes**: .NET 5.0 to 11.0, as well as .NET Standard 2.0/2.1 (and therefore .NET Framework).

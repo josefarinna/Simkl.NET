@@ -104,6 +104,9 @@ namespace SimklNET
         /// <summary>Provides access to the calendar module. See <seealso cref="SimklCalendarModule" />.</summary>
         public SimklCalendarModule Calendar => _context.Calendar;
 
+        /// <summary>Provides access to the redirect module. See <seealso cref="SimklRedirectModule" />.</summary>
+        public SimklRedirectModule Redirect => _context.Redirect;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

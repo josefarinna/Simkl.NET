@@ -84,6 +84,9 @@ namespace SimklNET
         /// <summary>Provides access to the calendar module. See <seealso cref="SimklCalendarModule" />.</summary>
         public SimklCalendarModule Calendar { get; }
 
+        /// <summary>Provides access to the redirect module. See <seealso cref="SimklRedirectModule" />.</summary>
+        public SimklRedirectModule Redirect { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -124,8 +127,10 @@ namespace SimklNET
             Sync = new SimklSyncModule(this);
             Trending = new SimklTrendingModule(this);
             Calendar = new SimklCalendarModule(this);
+            Redirect = new SimklRedirectModule(this);
         }
 
-        internal HttpClient GetHttpClient() => HttpClientProvider.GetHttpClient(this);
+        internal HttpClient GetHttpClient(bool followRedirects = true)
+            => followRedirects ? HttpClientProvider.GetHttpClient(this) : HttpClientProvider.GetNonRedirectingHttpClient(this);
     }
 }

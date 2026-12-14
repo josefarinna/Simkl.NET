@@ -39,6 +39,32 @@ namespace SimklNET
         }
 
         [Fact]
+        public void TestDefaultHttpClientProviderReturnsSameNonRedirectingClientForContext()
+        {
+            var context = SimklContext.Create(TestConstants.ClientID, TestConstants.ClientSecret);
+
+            HttpClient first = context.GetHttpClient(followRedirects: false);
+            HttpClient second = context.GetHttpClient(followRedirects: false);
+
+            second.ShouldBeSameAs(first);
+            first.ShouldNotBeSameAs(context.GetHttpClient());
+            first.BaseAddress.ShouldBe(context.BaseUri);
+            first.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
+        }
+
+        [Fact]
+        public void TestNonRedirectingHandlerDoesNotFollowRedirects()
+        {
+            using HttpMessageHandler handler = HttpClientProvider.CreateNonRedirectingHandler();
+
+#if NET5_0_OR_GREATER
+            handler.ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeFalse();
+#else
+            handler.ShouldBeOfType<HttpClientHandler>().AllowAutoRedirect.ShouldBeFalse();
+#endif
+        }
+
+        [Fact]
         public void TestDefaultHttpClientProviderDoesNotKeepContextAlive()
         {
             WeakReference contextReference = CreateContextAndUseHttpClient();
@@ -98,6 +124,33 @@ namespace SimklNET
             HttpClient apiHttpClient = client.Context.GetHttpClient();
             apiHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
             apiHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
+        }
+
+        [Fact]
+        public void TestAddSimklClientConfiguresNonRedirectingHttpClient()
+        {
+            var services = new ServiceCollection();
+            IHttpClientBuilder httpClientBuilder = services.AddSimklClient(TestConstants.ClientID, TestConstants.ClientSecret);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            SimklClient client = serviceProvider.GetRequiredService<SimklClient>();
+
+            HttpClient nonRedirectingHttpClient = client.Context.GetHttpClient(followRedirects: false);
+            nonRedirectingHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
+            nonRedirectingHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            GetPrimaryHandler(handlerFactory.CreateHandler(httpClientBuilder.Name + ".NonRedirecting"))
+                .ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeFalse();
+        }
+
+        private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
+        {
+            while (handler is DelegatingHandler { InnerHandler: HttpMessageHandler innerHandler })
+                handler = innerHandler;
+
+            return handler;
         }
 
         [Fact]

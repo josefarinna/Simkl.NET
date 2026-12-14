@@ -35,6 +35,7 @@ namespace SimklNET
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarContextCacheKey = "calendar";
         private const string GeneralContextCacheKey = "general";
+        private const string RedirectContextCacheKey = "redirect";
         private const string SyncContextCacheKey = "sync";
         private const string TrendingContextCacheKey = "trending";
 
@@ -46,6 +47,7 @@ namespace SimklNET
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
 
@@ -74,6 +76,9 @@ namespace SimklNET
             typeof(SimklShow),
             typeof(SimklMemo),
             typeof(SimklStudio));
+
+        private static readonly TypeSet s_redirectJsonTypes = CreateTypeSet(
+            typeof(SimklRedirect));
 
         private static readonly TypeSet s_trendingJsonTypes = CreateTypeSet(
             typeof(SimklTrending),
@@ -131,7 +136,8 @@ namespace SimklNET
             (s_generalJsonTypes, GeneralContextCacheKey),
             (s_syncJsonTypes, SyncContextCacheKey),
             (s_trendingJsonTypes, TrendingContextCacheKey),
-            (s_calendarJsonTypes, CalendarContextCacheKey)
+            (s_calendarJsonTypes, CalendarContextCacheKey),
+            (s_redirectJsonTypes, RedirectContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

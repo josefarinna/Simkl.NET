@@ -98,6 +98,11 @@ namespace SimklNET
         /// Each resolved <see cref="SimklClient" /> instance is independent and starts without an authorization, so setting
         /// <see cref="SimklClient.Authorization" /> on one instance doesn't affect the others. To share the authorization,
         /// keep and reuse a single instance.
+        /// <para>
+        /// The redirect requests of <see cref="SimklClient.Redirect" /> use a second named client, which doesn't follow redirects:
+        /// its name is the name of the returned builder with the suffix <c>.NonRedirecting</c>. The returned builder configures only
+        /// the first client.
+        /// </para>
         /// </remarks>
         public static IHttpClientBuilder AddSimklClient(this IServiceCollection services, string clientID, string? clientSecret = null,
             string? appName = null, string? appVersion = null, string? userAgent = null)
@@ -124,6 +129,11 @@ namespace SimklNET
         private static IHttpClientBuilder AddSimklHttpClient(this IServiceCollection services, SimklContext context)
         {
             Uri baseUri = context.BaseUri;
+
+            // The redirect module reads the redirect itself, so it uses a second client, which doesn't follow redirects.
+            services.AddHttpClient(context.ID + HttpClientFactoryProvider.NonRedirectingNameSuffix)
+                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
+                .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateNonRedirectingHandler);
 
             return services.AddHttpClient(context.ID)
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri));
