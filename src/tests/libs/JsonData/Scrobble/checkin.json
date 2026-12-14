@@ -1,0 +1,15 @@
+{
+  "id": 10916896,
+  "action": "checkin",
+  "progress": 12.5,
+  "movie": {
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "ids": {
+      "simkl": 752138,
+      "slug": "dune-part-two",
+      "imdb": "tt15239678",
+      "tmdb": "693134"
+    }
+  }
+}

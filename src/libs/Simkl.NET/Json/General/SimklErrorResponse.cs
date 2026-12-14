@@ -20,5 +20,11 @@ namespace SimklNET
 
         /// <summary>The human-readable error guidance of the OAuth endpoints.</summary>
         public string? ErrorDescription { get; set; }
+
+        /// <summary>When the item was marked as watched. Only set in the conflict (409) of a scrobble, which was already stopped.</summary>
+        public DateTime? WatchedAt { get; set; }
+
+        /// <summary>When the protection against a duplicate scrobble ends. Only set in the conflict (409) of a scrobble, which was already stopped.</summary>
+        public DateTime? ExpiresAt { get; set; }
     }
 }

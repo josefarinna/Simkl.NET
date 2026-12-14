@@ -129,6 +129,7 @@ namespace SimklNET
                     new SimklMediaTypeJsonConverter(),
                     new SimklPlaybackItemTypeJsonConverter(),
                     new SimklRewatchStatusJsonConverter(),
+                    new SimklScrobbleActionJsonConverter(),
                     new SimklTokenTypeHintJsonConverter(),
                     new SimklWatchlistStatusJsonConverter()
                 }

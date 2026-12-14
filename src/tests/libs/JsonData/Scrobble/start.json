@@ -1,0 +1,26 @@
+{
+  "id": 0,
+  "action": "start",
+  "progress": 25,
+  "episode": {
+    "season": 1,
+    "number": 1,
+    "title": "Cruelty",
+    "tvdb_season": 1,
+    "tvdb_number": 1
+  },
+  "anime": {
+    "title": "Kimetsu no Yaiba",
+    "year": 2019,
+    "anime_type": "tv",
+    "ids": {
+      "simkl": 831411,
+      "slug": "kimetsu-no-yaiba",
+      "mal": "38000",
+      "anidb": "14107",
+      "tvdb": "348545",
+      "tmdb": "85937",
+      "imdb": "tt9335498"
+    }
+  }
+}

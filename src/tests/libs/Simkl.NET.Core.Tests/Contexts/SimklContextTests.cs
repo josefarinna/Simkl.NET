@@ -50,6 +50,7 @@ namespace SimklNET.Contexts
             context.Trending.ShouldNotBeNull();
             context.Calendar.ShouldNotBeNull();
             context.Redirect.ShouldNotBeNull();
+            context.Scrobble.ShouldNotBeNull();
         }
 
         [Fact]

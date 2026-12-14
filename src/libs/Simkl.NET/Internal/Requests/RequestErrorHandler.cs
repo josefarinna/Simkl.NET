@@ -22,6 +22,8 @@ namespace SimklNET
             return parameters.StatusCode switch
             {
                 Constants.StatusCodes.NotFound => CreateNotFoundException(parameters),
+                Constants.StatusCodes.Conflict when parameters.RequestObjectType == SimklRequestObjectType.Scrobble
+                    => new SimklApiConflictException("Conflict - the item was already scrobbled in the last hour", parameters),
                 _ => SimklApiException.Create(parameters)
             };
         }
@@ -72,6 +74,7 @@ namespace SimklNET
             => parameters.RequestObjectType switch
             {
                 SimklRequestObjectType.Playback => new SimklApiNotFoundException($"Playback Not Found - no playback session with ID {parameters.ObjectID}", parameters),
+                SimklRequestObjectType.Scrobble => new SimklApiNotFoundException("Item Not Found - Simkl could not match the IDs or the title of the scrobbled item", parameters),
                 _ => new SimklApiNotFoundException(GetNotFoundMessage(parameters.ReasonPhrase), parameters)
             };
 

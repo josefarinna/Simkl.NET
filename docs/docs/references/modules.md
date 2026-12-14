@@ -81,3 +81,20 @@ Access this module via [`SimklClient.Redirect`](xref:SimklNET.SimklClient.Redire
 |---|---|
 | `ResolveAsync` | Reads the target of the redirect without following it: the URL and, for a page on simkl.com, the Simkl ID, type, season and episode |
 | `CreateRedirectUrl` | Creates the URL of the redirect, for a link that the user opens in a browser (required for `SimklRedirectTarget.Watched`, which needs the user's Simkl session) |
+
+## Scrobble
+
+This module contains all methods of the Simkl API [Scrobble](https://api.simkl.org/api-reference/scrobble) section. All of them require OAuth authorization with the `SimklAccessScope.ReadWrite` scope.
+
+Send one request per player event, never on a timer: play or resume → `StartAsync`, pause → `PauseAsync`, stop, close or end → `StopAsync`, next episode → `StopAsync` and `StartAsync`. Seeking needs no request. A stop at or above 80% (or the `minProgress` you pass) marks the item as watched; below it, the progress is saved as a paused playback, which any device can read with `client.Sync.GetPlaybackAsync` and resume with `StartAsync`.
+
+A stop of an item, which was already scrobbled in the last hour, throws a `SimklApiConflictException` with `WatchedAt` and `ExpiresAt`: treat it as already watched. Simkl locks the scrobbles of a user for 20 seconds while one runs; a request in that time throws a `SimklApiBadRequestException` with `Error` `RATE_LIMIT`, which is retried shortly.
+
+Access this module via [`SimklClient.Scrobble`](xref:SimklNET.SimklClient.Scrobble).
+
+| Method | Description |
+|---|---|
+| `StartAsync` | Starts or resumes the playback of a movie or an episode, shown as "watching now" |
+| `PauseAsync` | Saves the progress as a paused playback, which can be resumed on any device |
+| `StopAsync` | Stops the playback: marks the item as watched from the minimum progress (with optional rewatches), or saves a paused playback |
+| `CheckinAsync` | Checks in an item: Simkl marks it as watched, when its runtime has passed |

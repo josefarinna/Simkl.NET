@@ -13,6 +13,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 - **AUTH V2**: authorization code flow with PKCE and device flow, including token refresh and revocation.
 - **Sync**: every endpoint of the Simkl `/sync` section, including playback sessions.
 - **Trending and calendar**: the trending lists (by period, type and genre), the DVD releases and the calendars of airing episodes and movie releases.
+- **Scrobble**: start, pause, stop and check-in of the playback, which mark items as watched and save paused playbacks.
 - **Redirect**: resolves IMDB, TMDB, TVDB, MAL and other IDs to Simkl IDs, and creates links to Simkl, trailers, tweets and the "mark as watched" action.
 - **Record class models**: strongly-typed `record class` models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.).
 - **System.Text.Json source generation**: reflection-free serialization with `System.Text.Json`.
@@ -28,6 +29,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 | **Sync** | `client.Sync` | Activities, library items, list status, history, memos, ratings, watched lookup and playback sessions |
 | **Trending** | `client.Trending` | Trending movies, TV shows and anime by period and genre, and the latest DVD releases |
 | **Calendar** | `client.Calendar` | Airing TV and anime episodes and movie releases, for the next days or a month |
+| **Scrobble** | `client.Scrobble` | Start, pause, stop and check-in of the playback of movies and episodes |
 | **Redirect** | `client.Redirect` | Resolves any ID or title to its Simkl ID, and creates redirect links to Simkl |
 
 ## Supported Platforms

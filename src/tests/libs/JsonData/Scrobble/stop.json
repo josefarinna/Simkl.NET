@@ -1,0 +1,23 @@
+{
+  "id": 35148720,
+  "action": "scrobble",
+  "progress": 95,
+  "episode": {
+    "season": 1,
+    "number": 1,
+    "title": "Yankee White"
+  },
+  "show": {
+    "title": "NCIS",
+    "year": 2003,
+    "ids": {
+      "simkl": 2131,
+      "slug": "ncis",
+      "imdb": "tt0364845",
+      "tmdb": "4614",
+      "tvdb": "72108"
+    }
+  },
+  "rewatch_id": 265602,
+  "rewatch_status": "active"
+}

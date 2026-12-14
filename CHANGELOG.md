@@ -10,6 +10,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Calendar module (`client.Calendar`): airing TV and anime episodes and movie releases from yesterday to the next 33 days (`GetCalendarAsync`) or of a month (`GetMonthCalendarAsync`), from the v2 calendar files.
 - Requests for the static files of `data.simkl.in`, which carry the same `client_id`, `app-name`, `app-version` and `User-Agent` as the API requests.
 - Redirect module (`client.Redirect`): resolves an item by any of its IDs or its title to its Simkl ID, type, season and episode (`ResolveAsync`), and creates redirect links to Simkl, the trailer, a tweet or the "mark as watched" action (`CreateRedirectUrl`).
+- Scrobble module (`client.Scrobble`): `StartAsync`, `PauseAsync`, `StopAsync` and `CheckinAsync`, with the minimum progress (`min_progress`) and rewatches (`allow_rewatch`) on stop and check-in.
 - The redirect requests use an HTTP client, which doesn't follow redirects: the default one and, with `AddSimklClient`, a second named client (`<name>.NonRedirecting`). With other clients, the target is read from the followed request.
 
 ### Added & Updated Data Models
@@ -20,6 +21,9 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklIDs.SimklID`, the Simkl ID as named by the trending and calendar files (`simkl_id`).
 - Enums `SimklTrendingPeriod`, `SimklTrendingSize`, `SimklCalendarType` and `SimklFinaleType`. `SimklMediaType` can now be used in URIs.
 - `SimklRedirect`, `SimklRedirectParameters` and the enums `SimklRedirectTarget` and `SimklRedirectItemType`.
+- `SimklScrobblePost`, `SimklScrobble`, `SimklScrobbleEpisode` and the enum `SimklScrobbleAction`.
+- `SimklRewatchStatus` has the rewatch results of a scrobble: `FirstWatch`, `TooSoon`, `NotEligible` and `ProRequired`.
+- `SimklApiConflictException.WatchedAt` and `ExpiresAt` (and `SimklErrorResponse.WatchedAt` and `ExpiresAt`), set when a scrobble was already stopped in the last hour.
 
 ### Improvements & Fixes
 
