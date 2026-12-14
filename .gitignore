@@ -253,3 +253,7 @@ _site/
 
 # Test Coverage Reports
 *.opencover.xml
+
+# Local AI agent settings
+.claude/
+.mcp.json
