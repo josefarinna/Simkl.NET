@@ -33,8 +33,10 @@ namespace SimklNET
         }
 
         private const string AuthenticationContextCacheKey = "authentication";
+        private const string CalendarContextCacheKey = "calendar";
         private const string GeneralContextCacheKey = "general";
         private const string SyncContextCacheKey = "sync";
+        private const string TrendingContextCacheKey = "trending";
 
         // NOTE: JsonSerializerOptions needs to be copied, because the constructor
         //       of JsonSerializerContext makes JsonSerializerOptions readonly,
@@ -42,8 +44,10 @@ namespace SimklNET
         //       Therefore each JsonSerializerContext gets it's own copied JsonSerializerOptions instance.
         private static readonly ContextDictionary s_jsonSerializerContexts = CreateContexts(
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
-            new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
+            new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
 
         private static readonly TypeSet s_authenticationJsonTypes = CreateTypeSet(
             typeof(SimklAuthorization),
@@ -54,12 +58,26 @@ namespace SimklNET
             typeof(SimklDevice),
             typeof(SimklDevicePost));
 
+        private static readonly TypeSet s_calendarJsonTypes = CreateTypeSet(
+            typeof(SimklCalendar),
+            typeof(SimklCalendarEntry),
+            typeof(SimklCalendarEpisode));
+
         private static readonly TypeSet s_generalJsonTypes = CreateTypeSet(
+            typeof(SimklAlternativeTitle),
+            typeof(SimklCatalogItem),
             typeof(SimklErrorResponse),
             typeof(SimklIDs),
             typeof(SimklMovie),
+            typeof(SimklRating),
+            typeof(SimklRatings),
             typeof(SimklShow),
-            typeof(SimklMemo));
+            typeof(SimklMemo),
+            typeof(SimklStudio));
+
+        private static readonly TypeSet s_trendingJsonTypes = CreateTypeSet(
+            typeof(SimklTrending),
+            typeof(SimklTrendingGenre));
 
         private static readonly TypeSet s_syncJsonTypes = CreateTypeSet(
             typeof(SimklPlaybackEpisode),
@@ -111,7 +129,9 @@ namespace SimklNET
         [
             (s_authenticationJsonTypes, AuthenticationContextCacheKey),
             (s_generalJsonTypes, GeneralContextCacheKey),
-            (s_syncJsonTypes, SyncContextCacheKey)
+            (s_syncJsonTypes, SyncContextCacheKey),
+            (s_trendingJsonTypes, TrendingContextCacheKey),
+            (s_calendarJsonTypes, CalendarContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

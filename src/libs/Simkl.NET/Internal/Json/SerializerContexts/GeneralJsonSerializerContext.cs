@@ -5,11 +5,18 @@ using System.Text.Json.Serialization;
 namespace SimklNET
 {
     [ExcludeFromCodeCoverage]
+    [JsonSerializable(typeof(SimklAlternativeTitle))]
+    [JsonSerializable(typeof(SimklCatalogItem))]
     [JsonSerializable(typeof(SimklErrorResponse))]
     [JsonSerializable(typeof(SimklIDs))]
     [JsonSerializable(typeof(SimklMovie))]
+    [JsonSerializable(typeof(SimklRating))]
+    [JsonSerializable(typeof(SimklRatings))]
     [JsonSerializable(typeof(SimklShow))]
     [JsonSerializable(typeof(SimklMemo))]
+    [JsonSerializable(typeof(SimklStudio))]
+    [JsonSerializable(typeof(IReadOnlyList<SimklCatalogItem>))]
+    [JsonSerializable(typeof(IList<SimklCatalogItem>))]
     public sealed partial class GeneralJsonSerializerContext : JsonSerializerContext
     {
     }

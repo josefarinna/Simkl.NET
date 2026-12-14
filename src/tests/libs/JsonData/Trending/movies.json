@@ -1,0 +1,123 @@
+[
+  {
+    "title": "Queen at Sea",
+    "url": "/movies/1990043/queen-at-sea",
+    "alt_titles": [
+      {
+        "name": "Королева у моря",
+        "lang": 22,
+        "type": "official"
+      },
+      {
+        "name": "퀸 앳 씨",
+        "lang": 32,
+        "type": "official"
+      }
+    ],
+    "poster": "21/2145217732675715a3",
+    "fanart": "20/2094766914d4ab9d82",
+    "logo": "21/21311727f7deabf0c4",
+    "ids": {
+      "simkl_id": 1990043,
+      "slug": "queen-at-sea",
+      "imdb": "tt27541205",
+      "tmdb": "1021848",
+      "tvdb": "377262",
+      "tvdbslug": "queen-at-sea",
+      "traktslug": "a-queen-at-sea",
+      "letterboxd": "a-queen-at-sea"
+    },
+    "release_date": "09/18/2026",
+    "rank": 53232,
+    "drop_rate": "17.4%",
+    "watched": 19,
+    "plan_to_watch": 54,
+    "watching": 1,
+    "completed": 18,
+    "ratings": {
+      "simkl": {
+        "rating": 8.2,
+        "votes": 5
+      },
+      "imdb": {
+        "rating": 7.5,
+        "votes": 1633
+      }
+    },
+    "country": "us",
+    "original_language": "en",
+    "runtime": "2h 1m",
+    "status": "ended",
+    "dvd_date": "12/11/2026",
+    "certification": "NR",
+    "director": "Lance Hammer",
+    "metadata": "September 18, 2026 • Box office $410,361",
+    "overview": "As advanced dementia erodes an older woman's ability to communicate her inner life, her husband and daughter struggle to",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "trailer": "AyYaNvtC2i0",
+    "theater": "10/30/2026"
+  },
+  {
+    "title": "Bad Day",
+    "url": "/movies/2862053/bad-day",
+    "alt_titles": [
+      {
+        "name": "Zlý deň",
+        "lang": 30,
+        "type": "official"
+      },
+      {
+        "name": "배드 데이",
+        "lang": 32,
+        "type": "official"
+      }
+    ],
+    "poster": "21/2116858960a6af00ee",
+    "fanart": "21/2107283526e4aa1355",
+    "logo": "21/21454473728e5e1135",
+    "ids": {
+      "simkl_id": 2862053,
+      "slug": "bad-day",
+      "imdb": "tt37593192",
+      "tmdb": "1515392",
+      "tvdb": "369879",
+      "tvdbslug": "bad-day-2026",
+      "letterboxd": "bad-day-1"
+    },
+    "release_date": "12/11/2026",
+    "rank": 27030,
+    "drop_rate": "0.6%",
+    "watched": 688,
+    "plan_to_watch": 327,
+    "watching": 0,
+    "completed": 723,
+    "ratings": {
+      "simkl": {
+        "rating": 6.5,
+        "votes": 90
+      },
+      "imdb": {
+        "rating": 5.8,
+        "votes": 6119
+      }
+    },
+    "country": "us",
+    "original_language": "en",
+    "runtime": "1h 43m",
+    "status": "premiere",
+    "dvd_date": "12/11/2026",
+    "certification": "PG-13",
+    "director": "Jake Szymanski",
+    "metadata": "December 11, 2026",
+    "overview": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "trailer": "zHSYXDLH4io",
+    "theater": "12/11/2026"
+  }
+]

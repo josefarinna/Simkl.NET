@@ -11,6 +11,13 @@ namespace SimklNET
         /// <summary>The Simkl ID.</summary>
         public uint? Simkl { get; set; }
 
+        /// <summary>
+        /// The Simkl ID, as named by the trending and calendar files (<c>simkl_id</c>). Only set in responses.
+        /// <para>Use <see cref="Simkl" /> in requests.</para>
+        /// </summary>
+        [JsonPropertyName("simkl_id")]
+        public uint? SimklID { get; set; }
+
         /// <summary>The Simkl slug.</summary>
         public string? Slug { get; set; }
 

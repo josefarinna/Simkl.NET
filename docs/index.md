@@ -54,6 +54,7 @@ To use **Simkl.NET**, you need a Client ID from your [Simkl app](https://simkl.c
 ## Features
 - AUTH V2: authorization code flow with PKCE and device flow
 - Complete `/sync` section, including playback sessions
+- Trending lists, DVD releases and calendars of airing episodes and movie releases
 - Record class models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.)
 - System.Text.Json source generation for reflection-free serialization
 - Native AOT (`IsAotCompatible`) and assembly trimming (`IsTrimmable`) support

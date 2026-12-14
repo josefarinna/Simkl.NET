@@ -9,6 +9,9 @@ namespace SimklNET
         {
             internal const string BaseURL = "https://api.simkl.com/";
 
+            /// <summary>The CDN with the static, public data files (trending and calendar).</summary>
+            internal const string BaseDataURL = "https://data.simkl.in/";
+
             internal const string BaseAuthorizationURL = "https://simkl.com/";
 
             internal const string RedirectUri = "urn:ietf:wg:oauth:2.0:oob";
@@ -121,6 +124,7 @@ namespace SimklNET
                     new SimklAnimeTypeJsonConverter(),
                     new SimklEditDatesErrorCodeJsonConverter(),
                     new SimklEditMemosErrorCodeJsonConverter(),
+                    new SimklFinaleTypeJsonConverter(),
                     new SimklItemTypeJsonConverter(),
                     new SimklMediaTypeJsonConverter(),
                     new SimklPlaybackItemTypeJsonConverter(),

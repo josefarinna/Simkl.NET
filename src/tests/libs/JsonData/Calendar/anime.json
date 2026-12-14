@@ -1,0 +1,79 @@
+{
+  "calendar": [
+    {
+      "simkl_id": 3029646,
+      "date": "2026-12-13T16:15:00Z",
+      "finale_type": null,
+      "episode": {
+        "season": 0,
+        "episode": 11,
+        "title": "Omake Shorts 11",
+        "runtime": 15,
+        "url": "https://simkl.com/anime/3029646/dark-summoner-to-dekite-iru/season-0/episode-11/"
+      }
+    }
+  ],
+  "metadata": {
+    "3029646": {
+      "title": "I'm Dating a Dark Summoner",
+      "url": "/anime/3029646/dark-summoner-to-dekite-iru",
+      "title_romaji": "Dark Summoner to Dekite Iru",
+      "alt_titles": [
+        {
+          "name": "ダークサモナーとデキている",
+          "lang": 25,
+          "type": "official"
+        },
+        {
+          "name": "与暗黑召唤师秘密恋爱中",
+          "lang": 27,
+          "type": "official"
+        }
+      ],
+      "poster": "20/20670891115c6c054c",
+      "fanart": "20/20808855bdfcddff18",
+      "logo": "21/21150321c6887d3165",
+      "ids": {
+        "simkl_id": 3029646,
+        "slug": "dark-summoner-to-dekite-iru",
+        "imdb": "tt43650323",
+        "anilist": "208025",
+        "mal": "63509",
+        "anidb": "19908",
+        "tmdb": "335790",
+        "tvdb": "474294",
+        "tvdbslug": "dark-summoner-to-dekiteiru-474294"
+      },
+      "release_date": "2026-10-04T16:15:00Z",
+      "rank": 4627,
+      "drop_rate": "6.6%",
+      "watched": 1012,
+      "plan_to_watch": 415,
+      "watching": 1013,
+      "completed": 0,
+      "ratings": {
+        "simkl": {
+          "rating": 6.9,
+          "votes": 42
+        },
+        "mal": {
+          "rating": 6.8,
+          "votes": 3460
+        }
+      },
+      "country": "jp",
+      "original_language": "ja",
+      "runtime": "15m",
+      "status": "ongoing",
+      "anime_type": "ona",
+      "total_episodes": 12,
+      "network": "Tokyo MX",
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "Fantasy"
+      ],
+      "trailer": "k9lQpVYUoE4"
+    }
+  }
+}

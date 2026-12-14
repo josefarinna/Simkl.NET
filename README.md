@@ -12,6 +12,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 
 - **AUTH V2**: authorization code flow with PKCE and device flow, including token refresh and revocation.
 - **Sync**: every endpoint of the Simkl `/sync` section, including playback sessions.
+- **Trending and calendar**: the trending lists (by period, type and genre), the DVD releases and the calendars of airing episodes and movie releases.
 - **Record class models**: strongly-typed `record class` models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.).
 - **System.Text.Json source generation**: reflection-free serialization with `System.Text.Json`.
 - **Native AOT and trimming**: the library is `IsAotCompatible` and `IsTrimmable`.
@@ -24,6 +25,8 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 |---|---|---|
 | **Auth** | `client.Auth` | AUTH V2: authorization code with PKCE, device flow, refresh and revoke |
 | **Sync** | `client.Sync` | Activities, library items, list status, history, memos, ratings, watched lookup and playback sessions |
+| **Trending** | `client.Trending` | Trending movies, TV shows and anime by period and genre, and the latest DVD releases |
+| **Calendar** | `client.Calendar` | Airing TV and anime episodes and movie releases, for the next days or a month |
 
 ## Supported Platforms
 

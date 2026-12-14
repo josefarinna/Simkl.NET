@@ -33,6 +33,25 @@ namespace SimklNET.Contexts
         }
 
         [Fact]
+        public void TestSimklContextHasCorrectBaseDataUri()
+        {
+            var context = new SimklDefaultContext(ClientID, ClientSecret, null);
+
+            context.BaseDataUri.AbsoluteUri.ShouldBe("https://data.simkl.in/");
+        }
+
+        [Fact]
+        public void TestSimklContextHasModules()
+        {
+            var context = new SimklDefaultContext(ClientID, ClientSecret, null);
+
+            context.Auth.ShouldNotBeNull();
+            context.Sync.ShouldNotBeNull();
+            context.Trending.ShouldNotBeNull();
+            context.Calendar.ShouldNotBeNull();
+        }
+
+        [Fact]
         public void TestSimklContextCreate()
         {
             var context = SimklContext.Create(ClientID, ClientSecret);

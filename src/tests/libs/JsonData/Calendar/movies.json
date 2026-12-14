@@ -1,0 +1,49 @@
+{
+  "calendar": [
+    {
+      "simkl_id": 3350021,
+      "date": "2026-12-13T05:00:00Z",
+      "finale_type": null
+    }
+  ],
+  "metadata": {
+    "3350021": {
+      "title": "APC Doomsday",
+      "url": "/movies/3350021/apc-doomsday",
+      "alt_titles": [],
+      "poster": "21/213198774e9b9298fb",
+      "fanart": "21/2146490729acc5c7a8",
+      "logo": null,
+      "ids": {
+        "simkl_id": 3350021,
+        "slug": "apc-doomsday",
+        "tmdb": "1842347",
+        "letterboxd": "apc-doomsday"
+      },
+      "release_date": "2026-12-13T17:00:00Z",
+      "rank": null,
+      "drop_rate": "-",
+      "watched": null,
+      "plan_to_watch": 1,
+      "watching": 0,
+      "completed": 0,
+      "ratings": {
+        "simkl": {
+          "rating": null,
+          "votes": null
+        },
+        "imdb": {
+          "rating": null,
+          "votes": 6
+        }
+      },
+      "country": null,
+      "original_language": "en",
+      "runtime": null,
+      "status": "premiere",
+      "dvd_date": "12/13/2026",
+      "genres": [],
+      "trailer": null
+    }
+  }
+}

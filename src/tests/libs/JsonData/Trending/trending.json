@@ -1,0 +1,189 @@
+{
+  "movies": [
+    {
+      "title": "Bad Day",
+      "url": "/movies/2862053/bad-day",
+      "alt_titles": [
+        {
+          "name": "Zlý deň",
+          "lang": 30,
+          "type": "official"
+        },
+        {
+          "name": "배드 데이",
+          "lang": 32,
+          "type": "official"
+        }
+      ],
+      "poster": "21/2116858960a6af00ee",
+      "fanart": "21/2107283526e4aa1355",
+      "logo": "21/21454473728e5e1135",
+      "ids": {
+        "simkl_id": 2862053,
+        "slug": "bad-day",
+        "imdb": "tt37593192",
+        "tmdb": "1515392",
+        "tvdb": "369879",
+        "tvdbslug": "bad-day-2026",
+        "letterboxd": "bad-day-1"
+      },
+      "release_date": "12/11/2026",
+      "rank": 27030,
+      "drop_rate": "0.5%",
+      "watched": 206,
+      "plan_to_watch": 329,
+      "watching": 0,
+      "completed": 728,
+      "ratings": {
+        "simkl": {
+          "rating": 6.5,
+          "votes": 90
+        },
+        "imdb": {
+          "rating": 5.8,
+          "votes": 6119
+        }
+      },
+      "country": "us",
+      "original_language": "en",
+      "runtime": "1h 43m",
+      "status": "premiere",
+      "dvd_date": "12/11/2026",
+      "certification": "PG-13",
+      "director": "Jake Szymanski",
+      "metadata": "December 11, 2026",
+      "overview": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "trailer": "zHSYXDLH4io",
+      "theater": "12/11/2026"
+    }
+  ],
+  "tv": [
+    {
+      "title": "Dexter: Resurrection",
+      "url": "/tv/2693509/dexter-resurrection",
+      "alt_titles": [
+        {
+          "name": "Декстер: Воскрешение",
+          "lang": 22,
+          "type": "official"
+        }
+      ],
+      "poster": "18/18173201769dccc96a",
+      "fanart": "17/1796784778cf8443e3",
+      "logo": "21/2114998765c6679f8c",
+      "ids": {
+        "simkl_id": 2693509,
+        "slug": "dexter-resurrection",
+        "imdb": "tt33043892",
+        "tmdb": "259909",
+        "tvdb": "452595",
+        "tvdbslug": "dexter-resurrection",
+        "traktslug": "dexter-resurrection"
+      },
+      "release_date": "07/14/2025",
+      "rank": 59,
+      "drop_rate": "1.2%",
+      "watched": 1172,
+      "plan_to_watch": 4353,
+      "watching": 15898,
+      "completed": 0,
+      "ratings": {
+        "simkl": {
+          "rating": 8.64,
+          "votes": 1541
+        },
+        "imdb": {
+          "rating": 9,
+          "votes": 172649
+        }
+      },
+      "country": "us",
+      "original_language": "en",
+      "runtime": "56m",
+      "status": "ongoing",
+      "total_episodes": 20,
+      "network": "Paramount+ with Showtime",
+      "certification": "TV-MA",
+      "metadata": "2025 - Now • Paramount+ with Showtime • 20 episodes",
+      "overview": "Dexter Morgan awakens from a ten-week coma, and as he begins a painful recovery, he learns his son Harrison Morgan has f",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "trailer": "84o1Q6fB20k"
+    }
+  ],
+  "anime": [
+    {
+      "title": "Overgeared",
+      "url": "/anime/3140896/tempal-item-no-chikara",
+      "title_romaji": "Tempal: Item no Chikara",
+      "alt_titles": [
+        {
+          "name": "テムパル~アイテムの力~",
+          "lang": 25,
+          "type": "official"
+        }
+      ],
+      "poster": "20/20754203d60227fb37",
+      "fanart": "20/200987230c5080f167",
+      "logo": "21/21149867933578972c",
+      "ids": {
+        "simkl_id": 3140896,
+        "slug": "tempal-item-no-chikara",
+        "mal": "64340",
+        "imdb": "tt43691353",
+        "anidb": "20077",
+        "tmdb": "324502",
+        "tvdb": "478752",
+        "tvdbslug": "tempal-item-no-chikara",
+        "traktslug": "overgeared"
+      },
+      "release_date": "09/27/2026",
+      "rank": 1203,
+      "drop_rate": "0.8%",
+      "watched": 934,
+      "plan_to_watch": 929,
+      "watching": 3737,
+      "completed": 784,
+      "ratings": {
+        "simkl": {
+          "rating": 8.02,
+          "votes": 251
+        },
+        "mal": {
+          "rating": 7.8,
+          "votes": 30071
+        }
+      },
+      "country": "jp",
+      "original_language": "ja",
+      "runtime": "25m",
+      "status": "ended",
+      "anime_type": "tv",
+      "total_episodes": 12,
+      "network": "Tokyo MX",
+      "certification": "PG-13",
+      "studios": [
+        {
+          "id": 24,
+          "name": "J.C.Staff"
+        }
+      ],
+      "season_name_year": "Summer 2026",
+      "metadata": "2026 - 2026 • Tokyo MX • 12 episodes",
+      "overview": "Shin Youngwoo (a.k.a. Grid), an unlucky man in life and a low-level player in the popular VR game \"Satisfy,\" finds a pow",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy"
+      ],
+      "trailer": "sOT9Jp8Sdj0"
+    }
+  ]
+}

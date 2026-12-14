@@ -1,0 +1,159 @@
+{
+  "calendar": [
+    {
+      "simkl_id": 2074549,
+      "date": "2026-12-13T05:00:00Z",
+      "finale_type": null,
+      "episode": {
+        "season": 4,
+        "episode": 13,
+        "title": "Episode 13",
+        "runtime": 20,
+        "url": "https://simkl.com/tv/2074549/24-stjerners-julekalender-no/season-4/episode-13/"
+      }
+    },
+    {
+      "simkl_id": 1984173,
+      "date": "2026-12-13T09:00:00Z",
+      "finale_type": 2,
+      "episode": {
+        "season": 2026,
+        "episode": 43,
+        "title": "TBA",
+        "runtime": null,
+        "url": "https://simkl.com/tv/1984173/sunday-with-laura-kuenssberg/season-2026/episode-43/"
+      }
+    },
+    {
+      "simkl_id": 3372557,
+      "date": "2026-12-13T13:00:00Z",
+      "finale_type": null,
+      "episode": {
+        "season": 1,
+        "episode": 2,
+        "title": "Australia Remembers - National Commemoration Service",
+        "runtime": 119,
+        "url": "https://simkl.com/tv/3372557/bondi-one-year-on/season-1/episode-2/"
+      }
+    }
+  ],
+  "metadata": {
+    "2074549": {
+      "title": "24-stjerners julekalender (NO)",
+      "url": "/tv/2074549/24-stjerners-julekalender-no",
+      "alt_titles": [
+        {
+          "name": "24-stjerners julekalender",
+          "lang": 9,
+          "type": "original"
+        }
+      ],
+      "poster": "16/16949047b81854aebe",
+      "fanart": "13/13451541d00d37160b",
+      "logo": null,
+      "ids": {
+        "simkl_id": 2074549,
+        "slug": "24-stjerners-julekalender-no",
+        "imdb": "tt24077200",
+        "tmdb": "214756",
+        "tvdb": "427954",
+        "tvdbslug": "24-stjerners-julekalender",
+        "traktslug": "24-stjerners-julekalender"
+      },
+      "release_date": "2022-12-01T05:00:00Z",
+      "rank": 30078,
+      "drop_rate": "9.4%",
+      "watched": 29,
+      "plan_to_watch": null,
+      "watching": 29,
+      "completed": 0,
+      "ratings": {
+        "simkl": {
+          "rating": 6,
+          "votes": 2
+        },
+        "imdb": {
+          "rating": 6.8,
+          "votes": 238
+        }
+      },
+      "country": "no",
+      "original_language": "no",
+      "runtime": "20m",
+      "status": "ongoing",
+      "total_episodes": 96,
+      "network": "NRK1",
+      "genres": [
+        "Comedy",
+        "Game Show",
+        "Reality"
+      ],
+      "trailer": null
+    },
+    "1984173": {
+      "title": "Sunday with Laura Kuenssberg",
+      "url": "/tv/1984173/sunday-with-laura-kuenssberg",
+      "alt_titles": [],
+      "poster": "18/18757493ce618f5c22",
+      "fanart": "21/210024256a287fc0ca",
+      "logo": "21/2124502572fad2f36e",
+      "ids": {
+        "simkl_id": 1984173,
+        "slug": "sunday-with-laura-kuenssberg",
+        "imdb": "tt22784502",
+        "tmdb": "209415",
+        "tvdb": "424106",
+        "tvdbslug": "sunday-with-laura-kuenssberg",
+        "traktslug": "sunday-with-laura-kuenssberg"
+      },
+      "release_date": "2022-09-04T09:00:00Z",
+      "rank": 66209,
+      "drop_rate": "0%",
+      "watched": 9,
+      "plan_to_watch": 1,
+      "watching": 9,
+      "completed": 0,
+      "ratings": {
+        "simkl": {
+          "rating": 4,
+          "votes": 1
+        },
+        "imdb": {
+          "rating": 4,
+          "votes": 48
+        }
+      },
+      "country": "gb",
+      "original_language": "en",
+      "runtime": "59m",
+      "status": "ongoing",
+      "total_episodes": 187,
+      "network": "BBC One",
+      "genres": [
+        "Documentary",
+        "News",
+        "Talk Show"
+      ],
+      "trailer": "MO_HeFfkT4M"
+    },
+    "3372557": {
+      "title": "Bondi: One Year On",
+      "poster": null,
+      "release_date": "2026-12-05",
+      "rank": 0,
+      "ratings": {
+        "simkl": {
+          "rating": null,
+          "votes": null
+        }
+      },
+      "url": "https://simkl.com/tv/3372557/bondi-one-year-on",
+      "ids": {
+        "simkl_id": 3372557,
+        "slug": "bondi-one-year-on",
+        "tmdb": null,
+        "imdb": null
+      }
+    }
+  }
+}

@@ -98,6 +98,12 @@ namespace SimklNET
         /// <summary>Provides access to the sync module. See <seealso cref="SimklSyncModule" />.</summary>
         public SimklSyncModule Sync => _context.Sync;
 
+        /// <summary>Provides access to the trending module. See <seealso cref="SimklTrendingModule" />.</summary>
+        public SimklTrendingModule Trending => _context.Trending;
+
+        /// <summary>Provides access to the calendar module. See <seealso cref="SimklCalendarModule" />.</summary>
+        public SimklCalendarModule Calendar => _context.Calendar;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

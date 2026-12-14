@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Action",
+    "slug": "action",
+    "count": 500
+  },
+  {
+    "name": "Adventure",
+    "slug": "adventure",
+    "count": 500
+  },
+  {
+    "name": "Animation",
+    "slug": "animation",
+    "count": 500
+  }
+]

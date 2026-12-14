@@ -4,6 +4,20 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.2.0] - Unreleased
 
+### New Features & API Endpoints
+
+- Trending module (`client.Trending`): trending movies, TV shows and anime of today, this week or this month (`GetTrendingAsync`, `GetTrendingItemsAsync`), the trending lists by genre (`GetGenresAsync`, `GetTrendingByGenreAsync`) and the latest DVD releases (`GetDVDReleasesAsync`).
+- Calendar module (`client.Calendar`): airing TV and anime episodes and movie releases from yesterday to the next 33 days (`GetCalendarAsync`) or of a month (`GetMonthCalendarAsync`), from the v2 calendar files.
+- Requests for the static files of `data.simkl.in`, which carry the same `client_id`, `app-name`, `app-version` and `User-Agent` as the API requests.
+
+### Added & Updated Data Models
+
+- `SimklCatalogItem`: a movie, TV show or anime with its metadata and statistics, with `SimklAlternativeTitle`, `SimklRatings`, `SimklRating` and `SimklStudio`.
+- `SimklTrending` and `SimklTrendingGenre`.
+- `SimklCalendar` (with `GetItem`), `SimklCalendarEntry` and `SimklCalendarEpisode`.
+- `SimklIDs.SimklID`, the Simkl ID as named by the trending and calendar files (`simkl_id`).
+- Enums `SimklTrendingPeriod`, `SimklTrendingSize`, `SimklCalendarType` and `SimklFinaleType`. `SimklMediaType` can now be used in URIs.
+
 ## [0.1.0] - 2026-12-13
 
 First version of Simkl.NET, a .NET wrapper for the [Simkl API](https://api.simkl.org/).

@@ -10,6 +10,9 @@ namespace SimklNET
 
         internal virtual string ObjectID => string.Empty;
 
+        /// <summary>Whether the request reads a static file from the data CDN (<c>data.simkl.in</c>), instead of the API.</summary>
+        internal virtual bool IsDataRequest => false;
+
         internal abstract void BuildUri();
 
         internal virtual void Validate() { }

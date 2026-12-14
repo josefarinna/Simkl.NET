@@ -142,7 +142,10 @@ namespace SimklNET
                 + $"&{Constants.Request.QueryParameters.AppName}={Uri.EscapeDataString(context.AppName)}"
                 + $"&{Constants.Request.QueryParameters.AppVersion}={Uri.EscapeDataString(context.AppVersion)}";
 
-            request.RequestUri = new Uri($"{requestUri}{separator}{requiredQueryParameters}", UriKind.Relative);
+            var relativeUri = new Uri($"{requestUri}{separator}{requiredQueryParameters}", UriKind.Relative);
+
+            // Data files are on another host, so they get an absolute URI, which the HttpClient uses instead of its base address.
+            request.RequestUri = request.IsDataRequest ? new Uri(context.BaseDataUri, relativeUri) : relativeUri;
         }
 
         private static void AddRequestMessageHeaders(SimklContext context, RequestBase request)

@@ -38,6 +38,15 @@ namespace SimklNET.Enums
         }
 
         [Fact]
+        public void TestSimklMediaTypeToURI()
+        {
+            SimklMediaType.Movie.ToURI().ShouldBe("movies");
+            SimklMediaType.TV.ToURI().ShouldBe("tv");
+            SimklMediaType.Anime.ToURI().ShouldBe("anime");
+            SimklMediaType.Unspecified.AsPathParameter().ShouldBeEmpty();
+        }
+
+        [Fact]
         public void TestSimklMediaTypeJsonConverter()
         {
             var converter = new SimklMediaTypeJsonConverter();

@@ -78,12 +78,20 @@ namespace SimklNET
         /// <summary>Provides access to the sync module. See <seealso cref="SimklSyncModule" />.</summary>
         public SimklSyncModule Sync { get; }
 
+        /// <summary>Provides access to the trending module. See <seealso cref="SimklTrendingModule" />.</summary>
+        public SimklTrendingModule Trending { get; }
+
+        /// <summary>Provides access to the calendar module. See <seealso cref="SimklCalendarModule" />.</summary>
+        public SimklCalendarModule Calendar { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
         internal Uri BaseUri { get; set; }
 
         internal Uri BaseAuthorizationUri { get; set; }
+
+        internal Uri BaseDataUri { get; set; }
 
         internal HttpClientProvider HttpClientProvider { get; set; }
 
@@ -108,11 +116,14 @@ namespace SimklNET
             AppVersion = Constants.Api.AppVersion;
             BaseUri = new Uri(Constants.Api.BaseURL);
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
+            BaseDataUri = new Uri(Constants.Api.BaseDataURL);
             HttpClientProvider = new DefaultHttpClientProvider();
             UserAgent = !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
 
             Auth = new SimklAuthModule(this);
             Sync = new SimklSyncModule(this);
+            Trending = new SimklTrendingModule(this);
+            Calendar = new SimklCalendarModule(this);
         }
 
         internal HttpClient GetHttpClient() => HttpClientProvider.GetHttpClient(this);

@@ -39,3 +39,32 @@ Access this module via [`SimklClient.Sync`](xref:SimklNET.SimklClient.Sync).
 | `GetWatchedAsync` | Looks up whether the user watched the given items |
 | `GetPlaybackAsync` | Gets the paused playback sessions |
 | `RemovePlaybackAsync` | Removes a paused playback session |
+
+## Trending
+
+This module contains all methods of the Simkl API [Trending](https://api.simkl.org/api-reference/trending) section. None of them require OAuth authorization.
+
+The lists are static files on Simkl's CDN (`data.simkl.in`): they do not count against any rate limit and are cached for up to one hour. Simkl requires an attribution ("Trending on Simkl") wherever the data is shown.
+
+Access this module via [`SimklClient.Trending`](xref:SimklNET.SimklClient.Trending).
+
+| Method | Description |
+|---|---|
+| `GetTrendingAsync` | Gets the trending movies, TV shows and anime of today, this week or this month, in one response |
+| `GetTrendingItemsAsync` | Gets the trending movies, TV shows or anime of today, this week or this month |
+| `GetGenresAsync` | Gets the genres with a trending list of this month |
+| `GetTrendingByGenreAsync` | Gets the trending items of a genre this month |
+| `GetDVDReleasesAsync` | Gets the movies with the latest DVD and digital releases |
+
+## Calendar
+
+This module contains all methods of the Simkl API [Calendar](https://api.simkl.org/api-reference/calendar) section. None of them require OAuth authorization.
+
+The calendars are static files on Simkl's CDN (`data.simkl.in`), regenerated every 6 hours. Each calendar has its entries (`Calendar`) and the titles they belong to (`Metadata`); `SimklCalendar.GetItem` gets the title of an entry.
+
+Access this module via [`SimklClient.Calendar`](xref:SimklNET.SimklClient.Calendar).
+
+| Method | Description |
+|---|---|
+| `GetCalendarAsync` | Gets the airing TV or anime episodes, or the movie releases, from yesterday to the next 33 days |
+| `GetMonthCalendarAsync` | Gets the calendar of a month, from July 2024 to three months from now |

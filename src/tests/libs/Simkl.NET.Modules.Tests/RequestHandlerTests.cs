@@ -208,6 +208,36 @@ namespace SimklNET
             requestUri.ShouldBe($"{BaseUrl}sync/playback?limit=5&client_id={TestConstants.ClientID}&app-name={DefaultAppName}&app-version={DefaultAppVersion}");
         }
 
+        [Fact]
+        public async Task TestDataRequestUsesDataHostWithRequiredQueryParametersAndNoAuthorization()
+        {
+            const string CalendarUri = "calendar/v2/tv.json";
+
+            string? requestUri = null;
+            string? userAgent = null;
+            bool hasAuthorizationHeader = true;
+
+            SimklClient client = ModuleTestUtility.GetDataClient(CalendarUri, request =>
+            {
+                requestUri = request.RequestUri?.ToString();
+                userAgent = request.Headers.UserAgent.ToString();
+                hasAuthorizationHeader = request.Headers.Authorization != null;
+                return CreateResponse(HttpStatusCode.OK, "{}");
+            });
+
+            client.Authorization = TestConstants.MockAuthorization;
+            client.AppName = "my-app";
+            client.AppVersion = "1.2";
+            client.UserAgent = "MyApp/1.2";
+
+            SimklResponse<SimklCalendar> response = await client.Calendar.GetCalendarAsync(SimklCalendarType.TV, TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            requestUri.ShouldBe($"https://data.simkl.in/{CalendarUri}?client_id={TestConstants.ClientID}&app-name=my-app&app-version=1.2");
+            userAgent.ShouldBe("MyApp/1.2");
+            hasAuthorizationHeader.ShouldBeFalse();
+        }
+
         [Theory]
         [InlineData(true, true)]
         [InlineData(false, true)]
