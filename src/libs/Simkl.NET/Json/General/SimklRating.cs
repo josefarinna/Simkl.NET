@@ -8,5 +8,8 @@ namespace SimklNET
 
         /// <summary>The number of votes.</summary>
         public uint? Votes { get; set; }
+
+        /// <summary>The rank on the site. Only set for the MyAnimeList rating of a text search.</summary>
+        public uint? Rank { get; set; }
     }
 }

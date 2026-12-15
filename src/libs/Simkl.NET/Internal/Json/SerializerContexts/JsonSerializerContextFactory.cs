@@ -38,6 +38,7 @@ namespace SimklNET
         private const string PlaybackContextCacheKey = "playback";
         private const string RedirectContextCacheKey = "redirect";
         private const string ScrobbleContextCacheKey = "scrobble";
+        private const string SearchContextCacheKey = "search";
         private const string SyncContextCacheKey = "sync";
         private const string TrendingContextCacheKey = "trending";
 
@@ -52,6 +53,7 @@ namespace SimklNET
             new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(ScrobbleContextCacheKey, new ScrobbleJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(SearchContextCacheKey, new SearchJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
 
@@ -92,6 +94,15 @@ namespace SimklNET
             typeof(SimklScrobble),
             typeof(SimklScrobbleEpisode),
             typeof(SimklScrobblePost));
+
+        private static readonly TypeSet s_searchJsonTypes = CreateTypeSet(
+            typeof(SimklRandomItem),
+            typeof(SimklSearchFileEpisode),
+            typeof(SimklSearchFilePost),
+            typeof(SimklSearchFileResult),
+            typeof(SimklSearchIDResult),
+            typeof(SimklSearchMALEntry),
+            typeof(SimklSearchResult));
 
         private static readonly TypeSet s_trendingJsonTypes = CreateTypeSet(
             typeof(SimklTrending),
@@ -150,7 +161,8 @@ namespace SimklNET
             (s_calendarJsonTypes, CalendarContextCacheKey),
             (s_redirectJsonTypes, RedirectContextCacheKey),
             (s_scrobbleJsonTypes, ScrobbleContextCacheKey),
-            (s_playbackJsonTypes, PlaybackContextCacheKey)
+            (s_playbackJsonTypes, PlaybackContextCacheKey),
+            (s_searchJsonTypes, SearchContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

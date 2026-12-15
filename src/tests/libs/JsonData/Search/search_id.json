@@ -1,0 +1,30 @@
+[
+  {
+    "type": "anime",
+    "title": "Naruto",
+    "poster": "11/11151378cbbf3e93e9",
+    "year": 2002,
+    "status": "ended",
+    "ids": {
+      "simkl": 39508,
+      "slug": "naruto"
+    },
+    "total_episodes": 220,
+    "anime_type": "tv",
+    "mal": {
+      "id": 20,
+      "type": "tv"
+    }
+  },
+  {
+    "type": "movie",
+    "title": "Inception",
+    "poster": "13/134621776735ba40e1",
+    "year": 2010,
+    "status": "released",
+    "ids": {
+      "simkl": 472214,
+      "slug": "inception"
+    }
+  }
+]

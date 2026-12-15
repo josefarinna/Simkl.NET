@@ -93,6 +93,9 @@ namespace SimklNET
         /// <summary>Provides access to the playback module. See <seealso cref="SimklPlaybackModule" />.</summary>
         public SimklPlaybackModule Playback { get; }
 
+        /// <summary>Provides access to the search module. See <seealso cref="SimklSearchModule" />.</summary>
+        public SimklSearchModule Search { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -136,6 +139,7 @@ namespace SimklNET
             Redirect = new SimklRedirectModule(this);
             Scrobble = new SimklScrobbleModule(this);
             Playback = new SimklPlaybackModule(this);
+            Search = new SimklSearchModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

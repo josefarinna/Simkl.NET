@@ -113,6 +113,9 @@ namespace SimklNET
         /// <summary>Provides access to the playback module. See <seealso cref="SimklPlaybackModule" />.</summary>
         public SimklPlaybackModule Playback => _context.Playback;
 
+        /// <summary>Provides access to the search module. See <seealso cref="SimklSearchModule" />.</summary>
+        public SimklSearchModule Search => _context.Search;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

@@ -1,0 +1,24 @@
+{
+  "type": "episode",
+  "episode": {
+    "title": "Crocodile",
+    "season": 1,
+    "episode": 2,
+    "multipart": false,
+    "ids": {
+      "simkl": 741913
+    }
+  },
+  "show": {
+    "title": "Dexter",
+    "year": 2006,
+    "ids": {
+      "simkl": 9197,
+      "tvdbslug": "dexter",
+      "tmdbtv": "1405",
+      "trakttvslug": "dexter",
+      "imdb": "tt0773262",
+      "tvdb": "79349"
+    }
+  }
+}

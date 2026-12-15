@@ -47,6 +47,52 @@ namespace SimklNET
                 response.SimklHeaders, response.ResponseMessage.Headers, response.ResponseMessage.Content?.Headers);
         }
 
+        /// <summary>
+        /// Executes a request, whose response is an array, a single item, <c>null</c> or an object with an <c>error</c> (like a random pick
+        /// without a match). A single item is returned as a list with one item, <c>null</c> and errors as an empty list.
+        /// </summary>
+        internal static async Task<SimklListResponse<TResponseContentType>> ExecuteItemsRequestAsync<TResponseContentType>(
+            SimklContext context, RequestBase request, CancellationToken cancellationToken = default)
+            where TResponseContentType : class
+        {
+            using var response = (ContentRequestResponse)await ExecuteRequestAsync(true, context, request, cancellationToken).ConfigureAwait(false);
+
+            IReadOnlyList<TResponseContentType>? responseContent = null;
+
+            if (response.ResponseMessage.StatusCode != HttpStatusCode.NoContent)
+            {
+                responseContent =
+                    await response.ResponseContentStream.ReadAsJsonItemsAsync<TResponseContentType>(cancellationToken).ConfigureAwait(false);
+            }
+
+            return SimklListResponse<TResponseContentType>.Create(response.ResponseMessage.StatusCode, responseContent,
+                response.SimklHeaders, response.ResponseMessage.Headers, response.ResponseMessage.Content?.Headers);
+        }
+
+        /// <summary>
+        /// Executes a request, whose response is a single item, or <c>null</c> or an empty array without a match (like a search by file).
+        /// Without a match, the response has no content.
+        /// </summary>
+        internal static async Task<SimklResponse<TResponseContentType>> ExecuteOptionalItemRequestAsync<TResponseContentType>(
+            SimklContext context, RequestBase request, CancellationToken cancellationToken = default)
+            where TResponseContentType : class
+        {
+            using var response = (ContentRequestResponse)await ExecuteRequestAsync(true, context, request, cancellationToken).ConfigureAwait(false);
+
+            TResponseContentType? responseContent = null;
+
+            if (response.ResponseMessage.StatusCode != HttpStatusCode.NoContent)
+            {
+                IReadOnlyList<TResponseContentType> items =
+                    await response.ResponseContentStream.ReadAsJsonItemsAsync<TResponseContentType>(cancellationToken).ConfigureAwait(false);
+
+                responseContent = items.Count > 0 ? items[0] : null;
+            }
+
+            return SimklResponse<TResponseContentType>.Create(response.ResponseMessage.StatusCode, responseContent,
+                response.SimklHeaders, response.ResponseMessage.Headers, response.ResponseMessage.Content?.Headers);
+        }
+
         internal static async Task<SimklPagedResponse<TResponseContentType>> ExecutePagedListRequestAsync<TResponseContentType>(
             SimklContext context, RequestBase request, Func<uint?, uint?, RequestBase>? requestBuilder, CancellationToken cancellationToken = default)
         {

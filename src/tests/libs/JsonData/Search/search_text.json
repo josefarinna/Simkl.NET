@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Inception",
+    "year": 2010,
+    "endpoint_type": "movies",
+    "poster": "13/134621776735ba40e1",
+    "all_titles": [
+      "Inception",
+      "El Origen",
+      "Origine"
+    ],
+    "url": "/movies/472214/inception",
+    "rank": 19,
+    "ratings": {
+      "simkl": {
+        "rating": 8.6,
+        "votes": 15681
+      },
+      "imdb": {
+        "rating": 8.8,
+        "votes": 2898363
+      }
+    },
+    "ids": {
+      "simkl_id": 472214,
+      "slug": "inception",
+      "tmdb": "27205"
+    }
+  },
+  {
+    "title": "Dexter: Resurrection",
+    "year": 2025,
+    "endpoint_type": "tv",
+    "poster": "18/18173201769dccc96a",
+    "url": "/tv/2693509/dexter-resurrection",
+    "ep_count": 20,
+    "rank": 59,
+    "status": "airing",
+    "ratings": {
+      "simkl": {
+        "rating": 8.6,
+        "votes": 1545
+      },
+      "imdb": {
+        "rating": 9,
+        "votes": 172954
+      }
+    },
+    "ids": {
+      "simkl_id": 2693509,
+      "slug": "dexter-resurrection",
+      "tmdb": "259909"
+    }
+  },
+  {
+    "title": "Naruto Shippuuden",
+    "title_en": "Naruto Shippuden S2",
+    "title_romaji": "Naruto Shippuuden",
+    "year": 2007,
+    "endpoint_type": "anime",
+    "type": "tv",
+    "poster": "46/467803453a7a86db6",
+    "all_titles": [
+      "Naruto Shippuuden",
+      "NARUTO -ナルト- 疾風伝"
+    ],
+    "url": "/anime/40053/naruto-shippuuden",
+    "ep_count": 500,
+    "rank": 650,
+    "status": "ended",
+    "ratings": {
+      "simkl": {
+        "rating": 8.2,
+        "votes": 10356
+      },
+      "imdb": {
+        "rating": 7.7,
+        "votes": 22126
+      },
+      "mal": {
+        "rating": 8,
+        "votes": 2186268,
+        "rank": 729
+      }
+    },
+    "ids": {
+      "simkl_id": 40053,
+      "slug": "naruto-shippuuden",
+      "tmdb": "31910"
+    }
+  }
+]

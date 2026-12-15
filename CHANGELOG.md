@@ -12,6 +12,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Redirect module (`client.Redirect`): resolves an item by any of its IDs or its title to its Simkl ID, type, season and episode (`ResolveAsync`), and creates redirect links to Simkl, the trailer, a tweet or the "mark as watched" action (`CreateRedirectUrl`).
 - Scrobble module (`client.Scrobble`): `StartAsync`, `PauseAsync`, `StopAsync` and `CheckinAsync`, with the minimum progress (`min_progress`) and rewatches (`allow_rewatch`) on stop and check-in.
 - Playback module (`client.Playback`): the paused playback sessions (`GetSessionsAsync`, `RemoveSessionAsync`), which were in the sync module, as in the Simkl API documentation.
+- Search module (`client.Search`): search by text with paging (`SearchByTextAsync`), by any ID or the exact title (`SearchByIDAsync`), by file name (`SearchByFileAsync`) and random picks with filters (`GetRandomAsync`).
 - The redirect requests use an HTTP client, which doesn't follow redirects: the default one and, with `AddSimklClient`, a second named client (`<name>.NonRedirecting`). With other clients, the target is read from the followed request.
 
 ### Added & Updated Data Models
@@ -25,6 +26,9 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklScrobblePost`, `SimklScrobble`, `SimklScrobbleEpisode` and the enum `SimklScrobbleAction`.
 - `SimklRewatchStatus` has the rewatch results of a scrobble: `FirstWatch`, `TooSoon`, `NotEligible` and `ProRequired`.
 - `SimklApiConflictException.WatchedAt` and `ExpiresAt` (and `SimklErrorResponse.WatchedAt` and `ExpiresAt`), set when a scrobble was already stopped in the last hour.
+
+- `SimklSearchResult`, `SimklSearchIDResult`, `SimklSearchMALEntry`, `SimklSearchFileResult`, `SimklSearchFileEpisode`, `SimklSearchFilePost`, `SimklRandomItem`, `SimklSearchIDParameters`, `SimklRandomParameters` and the enums `SimklSearchType`, `SimklSearchSortOrder`, `SimklSearchIDType`, `SimklSearchFileType` and `SimklRandomService`.
+- `SimklRating.Rank`: the MyAnimeList rank in the ratings of a text search.
 
 ### Breaking Changes
 

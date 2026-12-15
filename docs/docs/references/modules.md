@@ -111,3 +111,18 @@ Access this module via [`SimklClient.Playback`](xref:SimklNET.SimklClient.Playba
 |---|---|
 | `GetSessionsAsync` | Gets the paused playback sessions, optionally filtered by type and pause date |
 | `RemoveSessionAsync` | Removes a paused playback session |
+
+## Search
+
+This module contains all methods of the Simkl API [Search](https://api.simkl.org/api-reference/search) section. All of them require OAuth authorization; the search by file needs the `SimklAccessScope.ReadWrite` scope.
+
+Prefer IDs over text: when you have any ID, use `SearchByIDAsync` (or the [Redirect](#redirect) module) and cache the found Simkl IDs. The search by file is for the files a player opens, not for scanning whole libraries, which Simkl throttles.
+
+Access this module via [`SimklClient.Search`](xref:SimklNET.SimklClient.Search).
+
+| Method | Description |
+|---|---|
+| `SearchByTextAsync` | Searches movies, TV shows and anime by their titles, with paging, sorting and optional extended info |
+| `SearchByIDAsync` | Finds an item by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniList, ...) or its exact title |
+| `SearchByFileAsync` | Recognizes the movie, TV show or episode of a file name |
+| `GetRandomAsync` | Picks random items, filtered by service, type, genres, country, years, ratings and rank |
