@@ -202,7 +202,7 @@ namespace SimklNET
                 return CreateResponse(HttpStatusCode.OK, "[]");
             });
 
-            SimklListResponse<SimklPlaybackSession> response = await client.Sync.GetPlaybackAsync(limit: 5, cancellationToken: TestContext.Current.CancellationToken);
+            SimklListResponse<SimklPlaybackSession> response = await client.Playback.GetSessionsAsync(limit: 5, cancellationToken: TestContext.Current.CancellationToken);
 
             response.IsSuccess.ShouldBeTrue();
             requestUri.ShouldBe($"{BaseUrl}sync/playback?limit=5&client_id={TestConstants.ClientID}&app-name={DefaultAppName}&app-version={DefaultAppVersion}");

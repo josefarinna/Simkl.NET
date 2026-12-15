@@ -4,7 +4,7 @@
 
 ## Response Types
 
-- [`SimklResponse`](xref:SimklNET.SimklResponse) for Simkl responses without content, e.g. [`RemovePlaybackAsync`](xref:SimklNET.SimklSyncModule.RemovePlaybackAsync(System.UInt32,System.Threading.CancellationToken))
+- [`SimklResponse`](xref:SimklNET.SimklResponse) for Simkl responses without content, e.g. [`RemoveSessionAsync`](xref:SimklNET.SimklPlaybackModule.RemoveSessionAsync(System.UInt32,System.Threading.CancellationToken))
 - [`SimklResponse<TContentType>`](xref:SimklNET.SimklResponse`1) for Simkl responses that return a single object, where `TContentType` is the type of that object
 - [`SimklListResponse<TContentType>`](xref:SimklNET.SimklListResponse`1) for Simkl responses that return a list of objects, where `TContentType` is the type of a list item. It can be enumerated and indexed directly.
 
@@ -38,7 +38,7 @@ using SimklNET;
 
 try
 {
-    SimklListResponse<SimklPlaybackSession> playbackResponse = await client.Sync.GetPlaybackAsync(SimklPlaybackItemType.Movie);
+    SimklListResponse<SimklPlaybackSession> playbackResponse = await client.Playback.GetSessionsAsync(SimklPlaybackItemType.Movie);
 
     if (playbackResponse.IsSuccess && playbackResponse.HasValue)
     {

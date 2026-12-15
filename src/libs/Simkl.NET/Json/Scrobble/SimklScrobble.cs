@@ -7,7 +7,7 @@ namespace SimklNET
     {
         /// <summary>
         /// The ID of the playback event. <c>0</c> after a start.
-        /// <para>After a stop, which saved a paused playback, it is the ID for <see cref="SimklSyncModule.RemovePlaybackAsync(uint, CancellationToken)" />.</para>
+        /// <para>After a stop, which saved a paused playback, it is the ID for <see cref="SimklPlaybackModule.RemoveSessionAsync(uint, CancellationToken)" />.</para>
         /// </summary>
         [JsonPropertyName("id")]
         public uint? ID { get; set; }

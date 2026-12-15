@@ -1,4 +1,4 @@
-namespace SimklNET.Json.Sync
+namespace SimklNET.Json.Playback
 {
     public sealed class SimklPlaybackSessionTests
     {
@@ -20,7 +20,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklPlaybackSessionsFromJson()
         {
-            IReadOnlyList<SimklPlaybackSession>? sessions = await TestUtility.DeserializeJsonListAsync<SimklPlaybackSession>("Sync\\playback.json");
+            IReadOnlyList<SimklPlaybackSession>? sessions = await TestUtility.DeserializeJsonListAsync<SimklPlaybackSession>("Playback\\playback.json");
 
             sessions.ShouldNotBeNull();
             sessions.Count.ShouldBe(3);

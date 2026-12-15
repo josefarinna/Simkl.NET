@@ -2,9 +2,9 @@
 using System.Net.Http;
 #endif
 
-namespace SimklNET.GetRequests.Sync
+namespace SimklNET.GetRequests.Playback
 {
-    public sealed class SyncPlaybackGetRequestTests
+    public sealed class PlaybackGetRequestTests
     {
         private const string URIPath = "sync/playback";
 
@@ -18,10 +18,10 @@ namespace SimklNET.GetRequests.Sync
         [InlineData(null, null, null, null, "2026-10-31T00:00:00Z", $"{URIPath}?date_to=2026-10-31T00:00:00.000Z")]
         [InlineData(SimklPlaybackItemType.Episode, 5, true, "2026-10-01T00:00:00Z", "2026-10-31T00:00:00Z",
                     $"{URIPath}/episodes?limit=5&hide_watched=true&date_from=2026-10-01T00:00:00.000Z&date_to=2026-10-31T00:00:00.000Z")]
-        public void TestSyncPlaybackGetRequestHasValidURIPath(SimklPlaybackItemType? type, int? limit, bool? hideWatched, string? dateFrom, string? dateTo,
+        public void TestPlaybackGetRequestHasValidURIPath(SimklPlaybackItemType? type, int? limit, bool? hideWatched, string? dateFrom, string? dateTo,
             string expectedURIPath)
         {
-            var request = new SyncPlaybackGetRequest
+            var request = new PlaybackGetRequest
             {
                 Type = type,
                 Limit = (uint?)limit,
@@ -35,16 +35,16 @@ namespace SimklNET.GetRequests.Sync
         }
 
         [Fact]
-        public void TestSyncPlaybackGetRequestHasValidOAuthRequirement()
+        public void TestPlaybackGetRequestHasValidOAuthRequirement()
         {
-            var request = new SyncPlaybackGetRequest();
+            var request = new PlaybackGetRequest();
             request.OAuthRequirement.ShouldBe(SimklOAuthRequirement.Required);
         }
 
         [Fact]
-        public void TestSyncPlaybackGetRequestIsGetRequest()
+        public void TestPlaybackGetRequestIsGetRequest()
         {
-            var request = new SyncPlaybackGetRequest();
+            var request = new PlaybackGetRequest();
             request.Method.ShouldBe(HttpMethod.Get);
         }
     }

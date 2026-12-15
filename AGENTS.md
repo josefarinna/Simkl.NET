@@ -10,7 +10,8 @@ This file provides comprehensive context regarding the architecture, code struct
 
 ### Scope
 - **Authentication**: AUTH V2 only (OAuth 2.0 Authorization Code flow with PKCE, Device flow, token refresh and revocation). AUTH V1 is not supported.
-- **Sync**: every `/sync` endpoint, including playback sessions.
+- **Sync**: every `/sync` endpoint except the playback sessions.
+- **Playback**: the paused playback sessions (`GET /sync/playback[/{type}]`, `DELETE /sync/playback/{id}`), in their own module `client.Playback`, as the Simkl documentation has a separate Playback section.
 - **Trending and Calendar**: the static files of the CDN `https://data.simkl.in/` (trending lists, genres, DVD releases and the v2 calendars). Their requests override `IsDataRequest`, so `RequestHandler` sends them to `SimklContext.BaseDataUri` instead of the API; module tests mock them with `ModuleTestUtility.GetDataClient(...)`.
 - **Scrobble**: every `/scrobble` endpoint (start, pause, stop, checkin), with OAuth. Their requests set `SimklRequestObjectType.Scrobble`, so `RequestErrorHandler` maps the 404 (`id_err`) to an item not found and the 409 of a repeated stop to `SimklApiConflictException` with `WatchedAt` and `ExpiresAt`, read from the 409 body `{watched_at, expires_at}` into `SimklErrorResponse`.
 - **Redirect**: `GET /redirect`, which answers with a 301/302 to the target. `RedirectGetRequest` overrides `FollowsRedirects`, so `RequestHandler` sends it with `HttpClientProvider.GetNonRedirectingHttpClient` (a second shared handler by default, a second named client `<name>.NonRedirecting` with `AddSimklClient`) and reads the target from the `Location` header (or from the followed request, with clients that follow redirects). `RedirectLocationParser` reads the Simkl ID, type, season and episode from the simkl.com URL. Module tests mock the redirect with `ModuleTestUtility.GetClient(uri, responseFactory)`, because it has no JSON body.
@@ -136,7 +137,7 @@ Whenever creating or modifying functionality, **unit tests MUST be written or up
 
 ### 1. API Modules Tests (`Simkl.NET.Modules.Tests/<ModuleName>/`)
 Every API endpoint method must be tested following the same convention in all modules:
-- **Main Theory**: The main test is `Test<Method>` (or `Test<Method>WithID` for endpoints with an identifier, such as `RemovePlaybackAsync`), a `[Theory]` whose `[InlineData]` rows cover the request without optional parameters, **each optional parameter alone**, and **one row with all of them together**. Do not add rows or facts for intermediate combinations: the URI building of every combination is already tested in `Simkl.NET.Requests.Tests`.
+- **Main Theory**: The main test is `Test<Method>` (or `Test<Method>WithID` for endpoints with an identifier, such as `RemoveSessionAsync`), a `[Theory]` whose `[InlineData]` rows cover the request without optional parameters, **each optional parameter alone**, and **one row with all of them together**. Do not add rows or facts for intermediate combinations: the URI building of every combination is already tested in `Simkl.NET.Requests.Tests`.
 - **Parameters that are not constants**: `[InlineData]` only accepts constants, so dates are passed as ISO strings and converted with `TestUtility.ParseUTCDateTime(...)`, and arrays as `new uint[] { ... }`.
 - **Authorization**: Sync endpoints require OAuth: mock them with the `Authorization: Bearer` header and test that a missing authorization is not sent.
 - **Device polling**: Test `authorization_pending`, `slow_down`, `expired_token` and `invalid_client` responses of the device token endpoint.

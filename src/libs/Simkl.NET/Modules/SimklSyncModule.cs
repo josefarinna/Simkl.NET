@@ -1,7 +1,8 @@
 namespace SimklNET
 {
     /// <summary>
-    /// Provides access to the user's library: last activities, items, history, ratings, memos, watched status and paused playbacks.
+    /// Provides access to the user's library: last activities, items, history, ratings, memos and watched status.
+    /// The paused playbacks are in <see cref="SimklClient.Playback" />.
     /// <para>All methods require an authorization. See <see cref="SimklClient.Authorization" />.</para>
     /// <para>This module contains all methods of the <see href="https://api.simkl.org/api-reference/sync">Simkl API Documentation - Sync</see> section.</para>
     /// </summary>
@@ -227,50 +228,5 @@ namespace SimklNET
         public Task<SimklListResponse<SimklSyncWatchedItem>> GetWatchedAsync(IEnumerable<SimklSyncWatchedLookupItem> items,
             SimklWatchedExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
             => GetWatchedImplAsync(items, extendedInfo, cancellationToken);
-
-        /// <summary>Gets the user's paused playback sessions.</summary>
-        /// <param name="type">Only sessions of this type. If not set, sessions of all types are returned.</param>
-        /// <param name="dateFrom">Only sessions paused after this time.</param>
-        /// <param name="dateTo">Only sessions paused before this time.</param>
-        /// <param name="hideWatched">Whether sessions of already watched items are hidden. Simkl hides them by default.</param>
-        /// <param name="limit">The maximum number of sessions.</param>
-        /// <param name="cancellationToken">
-        /// Propagates notification that the request should be canceled.
-        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
-        /// </param>
-        /// <returns>A <see cref="SimklListResponse{TResponseContentType}" /> with the <see cref="SimklPlaybackSession" />s.</returns>
-        /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
-        /// <remarks>
-        /// OAuth authorization is required.
-        /// <para><see href="https://api.simkl.org/api-reference/simkl/get-playback-sessions-all">Simkl API Documentation: Get paused playback (all types)</see></para>
-        /// <para><see href="https://api.simkl.org/api-reference/simkl/get-playback-sessions">Simkl API Documentation: Get paused playback (one type)</see></para>
-        /// </remarks>
-        public Task<SimklListResponse<SimklPlaybackSession>> GetPlaybackAsync(SimklPlaybackItemType? type = null, DateTime? dateFrom = null, DateTime? dateTo = null,
-            bool? hideWatched = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => RequestHandler.ExecuteListRequestAsync<SimklPlaybackSession>(_context, new SyncPlaybackGetRequest
-            {
-                Type = type,
-                Limit = limit,
-                HideWatched = hideWatched,
-                DateFrom = dateFrom,
-                DateTo = dateTo
-            }, cancellationToken);
-
-        /// <summary>Removes a paused playback session.</summary>
-        /// <param name="playbackID">The ID of the playback session. See <see cref="SimklPlaybackSession.ID" />.</param>
-        /// <param name="cancellationToken">
-        /// Propagates notification that the request should be canceled.
-        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
-        /// </param>
-        /// <returns>A <see cref="SimklResponse" />.</returns>
-        /// <exception cref="SimklApiNotFoundException">Thrown, if no playback session with the given ID exists.</exception>
-        /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
-        /// <exception cref="SimklRequestValidationException">Thrown, if the given ID is zero.</exception>
-        /// <remarks>
-        /// OAuth authorization is required, with the <see cref="SimklAccessScope.ReadWrite" /> scope.
-        /// <para><see href="https://api.simkl.org/api-reference/simkl/delete-playback">Simkl API Documentation: Delete playback</see></para>
-        /// </remarks>
-        public Task<SimklResponse> RemovePlaybackAsync(uint playbackID, CancellationToken cancellationToken = default)
-            => RequestHandler.ExecuteNoContentRequestAsync(_context, new SyncPlaybackDeleteRequest { PlaybackID = playbackID }, cancellationToken);
     }
 }

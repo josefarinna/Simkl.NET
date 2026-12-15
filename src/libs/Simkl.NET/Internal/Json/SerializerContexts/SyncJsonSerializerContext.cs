@@ -5,8 +5,6 @@ using System.Text.Json.Serialization;
 namespace SimklNET
 {
     [ExcludeFromCodeCoverage]
-    [JsonSerializable(typeof(SimklPlaybackEpisode))]
-    [JsonSerializable(typeof(SimklPlaybackSession))]
     [JsonSerializable(typeof(SimklSyncActivities))]
     [JsonSerializable(typeof(SimklSyncAddedListItems))]
     [JsonSerializable(typeof(SimklSyncAddedResponse))]
@@ -52,8 +50,6 @@ namespace SimklNET
     [JsonSerializable(typeof(IList<SimklSyncWatchedItem>))]
     [JsonSerializable(typeof(IReadOnlyList<SimklSyncWatchedLookupItem>))]
     [JsonSerializable(typeof(IList<SimklSyncWatchedLookupItem>))]
-    [JsonSerializable(typeof(IReadOnlyList<SimklPlaybackSession>))]
-    [JsonSerializable(typeof(IList<SimklPlaybackSession>))]
     public sealed partial class SyncJsonSerializerContext : JsonSerializerContext
     {
     }

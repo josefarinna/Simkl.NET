@@ -110,6 +110,9 @@ namespace SimklNET
         /// <summary>Provides access to the scrobble module. See <seealso cref="SimklScrobbleModule" />.</summary>
         public SimklScrobbleModule Scrobble => _context.Scrobble;
 
+        /// <summary>Provides access to the playback module. See <seealso cref="SimklPlaybackModule" />.</summary>
+        public SimklPlaybackModule Playback => _context.Playback;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

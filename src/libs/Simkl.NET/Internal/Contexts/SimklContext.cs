@@ -90,6 +90,9 @@ namespace SimklNET
         /// <summary>Provides access to the scrobble module. See <seealso cref="SimklScrobbleModule" />.</summary>
         public SimklScrobbleModule Scrobble { get; }
 
+        /// <summary>Provides access to the playback module. See <seealso cref="SimklPlaybackModule" />.</summary>
+        public SimklPlaybackModule Playback { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -132,6 +135,7 @@ namespace SimklNET
             Calendar = new SimklCalendarModule(this);
             Redirect = new SimklRedirectModule(this);
             Scrobble = new SimklScrobbleModule(this);
+            Playback = new SimklPlaybackModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

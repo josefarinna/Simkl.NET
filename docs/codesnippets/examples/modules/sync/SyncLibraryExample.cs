@@ -51,7 +51,7 @@ internal static class SyncLibraryExample
             Console.WriteLine();
 
             #region GetPlayback
-            SimklListResponse<SimklPlaybackSession> playbackResponse = await client.Sync.GetPlaybackAsync();
+            SimklListResponse<SimklPlaybackSession> playbackResponse = await client.Playback.GetSessionsAsync();
 
             foreach (SimklPlaybackSession session in playbackResponse)
             {

@@ -7,7 +7,7 @@ namespace SimklNET
     /// resume → <see cref="StartAsync" />, pause → <see cref="PauseAsync" />, stop or close → <see cref="StopAsync" />,
     /// natural end → <see cref="StopAsync" /> with progress 100, next episode → <see cref="StopAsync" /> and <see cref="StartAsync" />.
     /// Seeking needs no request. A stop at or above 80% (or the minimum progress) marks the item as watched; below it saves a
-    /// paused playback, which any device can resume (see <see cref="SimklSyncModule.GetPlaybackAsync" />).
+    /// paused playback, which any device can resume (see <see cref="SimklPlaybackModule.GetSessionsAsync" />).
     /// </para>
     /// <para>This module contains all methods of the <see href="https://api.simkl.org/api-reference/scrobble">Simkl API Documentation - Scrobble</see> section.</para>
     /// </summary>

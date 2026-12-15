@@ -37,8 +37,8 @@ Access this module via [`SimklClient.Sync`](xref:SimklNET.SimklClient.Sync).
 | `AddRatingsAsync` | Adds or updates ratings (1 - 10) |
 | `RemoveRatingsAsync` | Removes ratings |
 | `GetWatchedAsync` | Looks up whether the user watched the given items |
-| `GetPlaybackAsync` | Gets the paused playback sessions |
-| `RemovePlaybackAsync` | Removes a paused playback session |
+
+The paused playback sessions are in the [Playback](#playback) module.
 
 ## Trending
 
@@ -86,7 +86,7 @@ Access this module via [`SimklClient.Redirect`](xref:SimklNET.SimklClient.Redire
 
 This module contains all methods of the Simkl API [Scrobble](https://api.simkl.org/api-reference/scrobble) section. All of them require OAuth authorization with the `SimklAccessScope.ReadWrite` scope.
 
-Send one request per player event, never on a timer: play or resume → `StartAsync`, pause → `PauseAsync`, stop, close or end → `StopAsync`, next episode → `StopAsync` and `StartAsync`. Seeking needs no request. A stop at or above 80% (or the `minProgress` you pass) marks the item as watched; below it, the progress is saved as a paused playback, which any device can read with `client.Sync.GetPlaybackAsync` and resume with `StartAsync`.
+Send one request per player event, never on a timer: play or resume → `StartAsync`, pause → `PauseAsync`, stop, close or end → `StopAsync`, next episode → `StopAsync` and `StartAsync`. Seeking needs no request. A stop at or above 80% (or the `minProgress` you pass) marks the item as watched; below it, the progress is saved as a paused playback, which any device can read with `client.Playback.GetSessionsAsync` and resume with `StartAsync`.
 
 A stop of an item, which was already scrobbled in the last hour, throws a `SimklApiConflictException` with `WatchedAt` and `ExpiresAt`: treat it as already watched. Simkl locks the scrobbles of a user for 20 seconds while one runs; a request in that time throws a `SimklApiBadRequestException` with `Error` `RATE_LIMIT`, which is retried shortly.
 
@@ -98,3 +98,16 @@ Access this module via [`SimklClient.Scrobble`](xref:SimklNET.SimklClient.Scrobb
 | `PauseAsync` | Saves the progress as a paused playback, which can be resumed on any device |
 | `StopAsync` | Stops the playback: marks the item as watched from the minimum progress (with optional rewatches), or saves a paused playback |
 | `CheckinAsync` | Checks in an item: Simkl marks it as watched, when its runtime has passed |
+
+## Playback
+
+This module contains all methods of the Simkl API [Playback](https://api.simkl.org/api-reference/playback) section. All of them require OAuth authorization.
+
+A playback session is a saved pause point ("Continue Watching"), not watch history: the [Scrobble](#scrobble) module creates it with `PauseAsync`, or with `StopAsync` below the watched threshold. Simkl keeps one session per item and deletes them after 7 days (Free), 30 days (PRO) or 90 days (VIP). To sync them across devices, only fetch them again when `SimklSyncMediaActivities.Playback` of `client.Sync.GetActivitiesAsync` changed.
+
+Access this module via [`SimklClient.Playback`](xref:SimklNET.SimklClient.Playback).
+
+| Method | Description |
+|---|---|
+| `GetSessionsAsync` | Gets the paused playback sessions, optionally filtered by type and pause date |
+| `RemoveSessionAsync` | Removes a paused playback session |

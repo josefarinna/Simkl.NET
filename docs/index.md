@@ -53,9 +53,10 @@ To use **Simkl.NET**, you need a Client ID from your [Simkl app](https://simkl.c
 
 ## Features
 - AUTH V2: authorization code flow with PKCE and device flow
-- Complete `/sync` section, including playback sessions
+- Complete `/sync` section
 - Trending lists, DVD releases and calendars of airing episodes and movie releases
 - Scrobble: start, pause, stop and check-in of the playback
+- Playback: the paused playback sessions
 - Redirect: resolution of external IDs (IMDB, TMDB, TVDB, MAL, ...) to Simkl IDs and redirect links
 - Record class models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.)
 - System.Text.Json source generation for reflection-free serialization

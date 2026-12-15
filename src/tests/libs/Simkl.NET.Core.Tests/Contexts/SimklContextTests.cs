@@ -51,6 +51,7 @@ namespace SimklNET.Contexts
             context.Calendar.ShouldNotBeNull();
             context.Redirect.ShouldNotBeNull();
             context.Scrobble.ShouldNotBeNull();
+            context.Playback.ShouldNotBeNull();
         }
 
         [Fact]

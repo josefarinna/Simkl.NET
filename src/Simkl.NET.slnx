@@ -2,7 +2,6 @@
   <Folder Name="/SolutionItems/" />
   <Folder Name="/SolutionItems/Changelogs/">
     <File Path="../CHANGELOG.md" />
-    <File Path="../Changelogs/CHANGELOG-v1.md" />
   </Folder>
   <Folder Name="/SolutionItems/Contributing/">
     <File Path="../CODE_OF_CONDUCT.md" />

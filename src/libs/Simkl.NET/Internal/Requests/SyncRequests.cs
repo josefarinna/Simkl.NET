@@ -65,25 +65,6 @@ namespace SimklNET
         internal DateTime? DateFrom { get; set; }
     }
 
-    [SimklGetRequest("sync/playback", OAuthRequirement = SimklOAuthRequirement.Required)]
-    internal sealed partial class SyncPlaybackGetRequest
-    {
-        [SimklRequestParameter]
-        internal SimklPlaybackItemType? Type { get; set; }
-
-        [SimklRequestQuery("limit")]
-        internal uint? Limit { get; set; }
-
-        [SimklRequestQuery("hide_watched")]
-        internal bool? HideWatched { get; set; }
-
-        [SimklRequestQuery("date_from")]
-        internal DateTime? DateFrom { get; set; }
-
-        [SimklRequestQuery("date_to")]
-        internal DateTime? DateTo { get; set; }
-    }
-
     // -------------------------------------------------------
     // POST Requests
     // -------------------------------------------------------
@@ -152,20 +133,5 @@ namespace SimklNET
         // Without a query name, the enum builds the query itself, which joins combined flags.
         [SimklRequestQuery]
         internal SimklWatchedExtendedInfo? ExtendedInfo { get; set; }
-    }
-
-    // -------------------------------------------------------
-    // DELETE Requests
-    // -------------------------------------------------------
-
-    [SimklDeleteRequest("sync/playback", OAuthRequirement = SimklOAuthRequirement.Required)]
-    internal sealed partial class SyncPlaybackDeleteRequest
-    {
-        [SimklRequestParameter]
-        internal required uint PlaybackID { get; set; }
-
-        internal override SimklRequestObjectType RequestObjectType => SimklRequestObjectType.Playback;
-
-        internal override string ObjectID => PlaybackID.ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 }

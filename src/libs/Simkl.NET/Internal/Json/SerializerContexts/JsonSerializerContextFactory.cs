@@ -35,6 +35,7 @@ namespace SimklNET
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarContextCacheKey = "calendar";
         private const string GeneralContextCacheKey = "general";
+        private const string PlaybackContextCacheKey = "playback";
         private const string RedirectContextCacheKey = "redirect";
         private const string ScrobbleContextCacheKey = "scrobble";
         private const string SyncContextCacheKey = "sync";
@@ -48,6 +49,7 @@ namespace SimklNET
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(ScrobbleContextCacheKey, new ScrobbleJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -79,6 +81,10 @@ namespace SimklNET
             typeof(SimklMemo),
             typeof(SimklStudio));
 
+        private static readonly TypeSet s_playbackJsonTypes = CreateTypeSet(
+            typeof(SimklPlaybackEpisode),
+            typeof(SimklPlaybackSession));
+
         private static readonly TypeSet s_redirectJsonTypes = CreateTypeSet(
             typeof(SimklRedirect));
 
@@ -92,8 +98,6 @@ namespace SimklNET
             typeof(SimklTrendingGenre));
 
         private static readonly TypeSet s_syncJsonTypes = CreateTypeSet(
-            typeof(SimklPlaybackEpisode),
-            typeof(SimklPlaybackSession),
             typeof(SimklSyncActivities),
             typeof(SimklSyncAddedListItems),
             typeof(SimklSyncAddedResponse),
@@ -145,7 +149,8 @@ namespace SimklNET
             (s_trendingJsonTypes, TrendingContextCacheKey),
             (s_calendarJsonTypes, CalendarContextCacheKey),
             (s_redirectJsonTypes, RedirectContextCacheKey),
-            (s_scrobbleJsonTypes, ScrobbleContextCacheKey)
+            (s_scrobbleJsonTypes, ScrobbleContextCacheKey),
+            (s_playbackJsonTypes, PlaybackContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

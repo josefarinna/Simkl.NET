@@ -28,7 +28,7 @@ If you want to catch a specific exception, the usage looks like this:
 ```csharp
 try
 {
-    SimklResponse response = await client.Sync.RemovePlaybackAsync(playbackID);
+    SimklResponse response = await client.Playback.RemoveSessionAsync(playbackID);
 }
 catch (SimklApiNotFoundException ex) // The playback session does not exist
 {

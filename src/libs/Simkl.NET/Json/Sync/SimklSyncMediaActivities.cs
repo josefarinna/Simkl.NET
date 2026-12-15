@@ -11,7 +11,7 @@ namespace SimklNET
         /// <summary>The last rating change.</summary>
         public DateTime? RatedAt { get; set; }
 
-        /// <summary>The last playback activity.</summary>
+        /// <summary>The last playback activity. See <see cref="SimklPlaybackModule.GetSessionsAsync" />.</summary>
         public DateTime? Playback { get; set; }
 
         /// <summary>The last change of the "plan to watch" list.</summary>
