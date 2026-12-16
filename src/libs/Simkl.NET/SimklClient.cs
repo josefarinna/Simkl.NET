@@ -116,6 +116,9 @@ namespace SimklNET
         /// <summary>Provides access to the search module. See <seealso cref="SimklSearchModule" />.</summary>
         public SimklSearchModule Search => _context.Search;
 
+        /// <summary>Provides access to the custom lists module. See <seealso cref="SimklCustomListsModule" />.</summary>
+        public SimklCustomListsModule CustomLists => _context.CustomLists;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

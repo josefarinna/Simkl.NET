@@ -1,0 +1,38 @@
+{
+  "id": 259709,
+  "name": "Simkl.NET test",
+  "slug": "simkl-net-test",
+  "description": {
+    "short": "Test list",
+    "full": "Created by the Simkl.NET tests"
+  },
+  "media_type": "movies",
+  "type": "regular",
+  "privacy": "private",
+  "display_number": false,
+  "user": {
+    "id": 123456,
+    "name": "Simkl User",
+    "avatar": "https://simkl.in/avatars/123456/123456_100.jpg"
+  },
+  "counts": {
+    "items": 0,
+    "likes": 0,
+    "followers": 0,
+    "comments": 0,
+    "collaborators": 0
+  },
+  "top_items": [],
+  "sort": [
+    "rank",
+    "asc"
+  ],
+  "updated_at": "2026-12-15T22:59:58Z",
+  "created_at": "2026-12-15T22:59:58Z",
+  "tags": [
+    "test"
+  ],
+  "private_tags": [],
+  "note": "private note",
+  "collaborators": []
+}

@@ -1,0 +1,19 @@
+{
+  "deleted": 1,
+  "not_found": [],
+  "lists": {
+    "movies": {
+      "id": 259717,
+      "counts": {
+        "items": 0,
+        "likes": 0,
+        "followers": 0,
+        "comments": 0,
+        "collaborators": 0
+      },
+      "updated_at": "2026-12-15T23:31:26Z"
+    },
+    "tv": null,
+    "anime": null
+  }
+}

@@ -4,6 +4,8 @@ namespace SimklNET
     {
         None,
         Playback,
-        Scrobble
+        Scrobble,
+        CustomList,
+        User
     }
 }

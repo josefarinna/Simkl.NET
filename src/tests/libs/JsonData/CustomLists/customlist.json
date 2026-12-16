@@ -1,0 +1,180 @@
+{
+  "id": 259709,
+  "name": "Simkl.NET test",
+  "slug": "simkl-net-test",
+  "description": {
+    "short": "Test list",
+    "full": "Created by the Simkl.NET tests"
+  },
+  "media_type": "movies",
+  "type": "regular",
+  "privacy": "private",
+  "display_number": false,
+  "user": {
+    "id": 123456,
+    "name": "Simkl User",
+    "avatar": "https://simkl.in/avatars/123456/123456_100.jpg"
+  },
+  "counts": {
+    "items": 3,
+    "likes": 0,
+    "followers": 0,
+    "comments": 0,
+    "collaborators": 1
+  },
+  "top_items": [],
+  "sort": [
+    "rank",
+    "asc"
+  ],
+  "updated_at": "2026-12-15T23:26:42Z",
+  "created_at": "2026-12-15T22:59:58Z",
+  "tags": [
+    "test"
+  ],
+  "private_tags": [],
+  "note": "private note",
+  "collaborators": [
+    {
+      "user": {
+        "id": 654321,
+        "name": "Collaborator",
+        "avatar": "https://simkl.in/avatars/654321/654321_100.jpg"
+      },
+      "permissions": [
+        "add",
+        "delete",
+        "rearrange"
+      ]
+    }
+  ],
+  "collection": {
+    "name": "Sci-fi",
+    "lists": [
+      {
+        "id": 259710,
+        "name": "Sci-fi shows",
+        "media_type": "tv"
+      }
+    ]
+  },
+  "pagination": {
+    "page": 1,
+    "limit": 2,
+    "total_items": 3,
+    "total_pages": 2
+  },
+  "items": [
+    {
+      "note": {
+        "public": "Great"
+      },
+      "title": "Inception",
+      "year": 2010,
+      "type": "movie",
+      "poster": "13/134621776735ba40e1",
+      "fanart": "12/12560139622dc9c7e6",
+      "runtime": 148,
+      "ids": {
+        "simkl_id": 472214,
+        "slug": "inception",
+        "imdb": "tt1375666",
+        "tmdb": "27205",
+        "tvdb": "113",
+        "tvdbslug": "inception",
+        "traktslug": "inception-2010",
+        "letterboxd": "inception"
+      },
+      "rank": 19,
+      "position": 1,
+      "user_position": 3,
+      "ratings": {
+        "simkl": {
+          "rating": 8.6,
+          "votes": 15681,
+          "drop_rate": "0.1%"
+        },
+        "imdb": {
+          "rating": 8.8,
+          "votes": 2897941
+        }
+      },
+      "watched": 77917,
+      "plan_to_watch": 6335,
+      "watching": 451,
+      "completed": 77491,
+      "hold": 0,
+      "dropped": 71,
+      "status": "ended",
+      "release_date": "2010-07-15T17:00:00Z",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Crime",
+        "Science Fiction",
+        "Thriller"
+      ],
+      "origin_countries": [
+        "us"
+      ],
+      "original_language": "en",
+      "metadata": "July 15, 2010 • Budget $160M • Box office $839M",
+      "budget": 160000000,
+      "box_office": 839030630,
+      "dvd_date": "2010-12-03T05:00:00Z"
+    },
+    {
+      "note": {},
+      "title": "The Matrix",
+      "year": 1999,
+      "type": "movie",
+      "poster": "80/8008234e702d8ed33",
+      "fanart": "12/12560269d5c490d440",
+      "runtime": 136,
+      "ids": {
+        "simkl_id": 53992,
+        "slug": "the-matrix",
+        "imdb": "tt0133093",
+        "tmdb": "603",
+        "tvdb": "169",
+        "tvdbslug": "the-matrix",
+        "traktslug": "the-matrix-1999",
+        "letterboxd": "the-matrix"
+      },
+      "rank": 32,
+      "position": 2,
+      "user_position": 2,
+      "ratings": {
+        "simkl": {
+          "rating": 8.64,
+          "votes": 13477,
+          "drop_rate": "0.1%"
+        },
+        "imdb": {
+          "rating": 8.7,
+          "votes": 2300136
+        }
+      },
+      "watched": 47555,
+      "plan_to_watch": 4459,
+      "watching": 361,
+      "completed": 47222,
+      "hold": 0,
+      "dropped": 47,
+      "status": "ended",
+      "release_date": "1999-03-31T17:00:00Z",
+      "genres": [
+        "Action",
+        "Science Fiction"
+      ],
+      "origin_countries": [
+        "us"
+      ],
+      "original_language": "en",
+      "metadata": "March 31, 1999 • Budget $63M • Box office $463M",
+      "budget": 63000000,
+      "box_office": 463517383,
+      "dvd_date": "1999-11-25T05:00:00Z"
+    }
+  ]
+}

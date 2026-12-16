@@ -1,0 +1,26 @@
+{
+  "deleted": 1,
+  "not_found": [
+    {
+      "ids": {
+        "simkl": 1
+      }
+    },
+    {
+      "ids": {
+        "simkl": 9197
+      }
+    }
+  ],
+  "list": {
+    "id": 259709,
+    "counts": {
+      "items": 2,
+      "likes": 0,
+      "followers": 0,
+      "comments": 0,
+      "collaborators": 0
+    },
+    "updated_at": "2026-12-15T23:27:34Z"
+  }
+}

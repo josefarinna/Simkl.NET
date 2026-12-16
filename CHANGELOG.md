@@ -2,7 +2,7 @@
 
 All notable changes to Simkl.NET are documented in this file.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-16
 
 ### New Features & API Endpoints
 
@@ -13,6 +13,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Scrobble module (`client.Scrobble`): `StartAsync`, `PauseAsync`, `StopAsync` and `CheckinAsync`, with the minimum progress (`min_progress`) and rewatches (`allow_rewatch`) on stop and check-in.
 - Playback module (`client.Playback`): the paused playback sessions (`GetSessionsAsync`, `RemoveSessionAsync`), which were in the sync module, as in the Simkl API documentation.
 - Search module (`client.Search`): search by text with paging (`SearchByTextAsync`), by any ID or the exact title (`SearchByIDAsync`), by file name (`SearchByFileAsync`) and random picks with filters (`GetRandomAsync`).
+- Custom lists module (`client.CustomLists`, beta, Simkl PRO or VIP): read a list with a page of its titles (`GetListAsync`) and the lists of a user (`GetUserListsAsync`), create, edit and delete lists (`CreateListAsync`, `UpdateListAsync`, `DeleteListAsync`), add and remove titles (`AddItemsAsync`, `RemoveItemsAsync`) and favorites (`AddFavoritesAsync`, `RemoveFavoritesAsync`).
 - The redirect requests use an HTTP client, which doesn't follow redirects: the default one and, with `AddSimklClient`, a second named client (`<name>.NonRedirecting`). With other clients, the target is read from the followed request.
 
 ### Added & Updated Data Models
@@ -29,6 +30,8 @@ All notable changes to Simkl.NET are documented in this file.
 
 - `SimklSearchResult`, `SimklSearchIDResult`, `SimklSearchMALEntry`, `SimklSearchFileResult`, `SimklSearchFileEpisode`, `SimklSearchFilePost`, `SimklRandomItem`, `SimklSearchIDParameters`, `SimklRandomParameters` and the enums `SimklSearchType`, `SimklSearchSortOrder`, `SimklSearchIDType`, `SimklSearchFileType` and `SimklRandomService`.
 - `SimklRating.Rank`: the MyAnimeList rank in the ratings of a text search.
+- `SimklCustomList`, `SimklCustomLists`, `SimklCustomListItem`, `SimklCustomListDescription`, `SimklCustomListUser`, `SimklCustomListCounts`, `SimklCustomListTopItem`, `SimklCustomListCollaborator`, `SimklCustomListCollectionInfo`, `SimklCustomListCollectionEntry`, `SimklCustomListPagination`, `SimklCustomListItemNote`, `SimklCustomListItemsResponse`, `SimklCustomListSummary`, `SimklFavoriteLists`, `SimklCustomListWrongTypeItem`, the posts `SimklCustomListPost`, `SimklCustomListCollaboratorPost`, `SimklCustomListItemsPost`, `SimklCustomListItemPost` and `SimklCustomListSeasonPost`, and the enums `SimklCustomListMediaType`, `SimklCustomListType`, `SimklCustomListPrivacy`, `SimklCustomListRole`, `SimklCustomListAccessRight`, `SimklCustomListsSortOrder` and `SimklSortDirection`.
+- `SimklRating.DropRate`: the share of users who dropped a title, in the Simkl ratings of the titles of a custom list.
 
 ### Breaking Changes
 

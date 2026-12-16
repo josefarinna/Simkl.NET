@@ -1,0 +1,28 @@
+{
+  "added": 1,
+  "updated": 0,
+  "existing": 0,
+  "not_found": [
+    {
+      "ids": {
+        "simkl": 99999999
+      }
+    }
+  ],
+  "wrong_type": [],
+  "lists": {
+    "movies": {
+      "id": 259717,
+      "counts": {
+        "items": 1,
+        "likes": 0,
+        "followers": 0,
+        "comments": 0,
+        "collaborators": 0
+      },
+      "updated_at": "2026-12-15T23:31:24Z"
+    },
+    "tv": null,
+    "anime": null
+  }
+}

@@ -96,6 +96,9 @@ namespace SimklNET
         /// <summary>Provides access to the search module. See <seealso cref="SimklSearchModule" />.</summary>
         public SimklSearchModule Search { get; }
 
+        /// <summary>Provides access to the custom lists module. See <seealso cref="SimklCustomListsModule" />.</summary>
+        public SimklCustomListsModule CustomLists { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -140,6 +143,7 @@ namespace SimklNET
             Scrobble = new SimklScrobbleModule(this);
             Playback = new SimklPlaybackModule(this);
             Search = new SimklSearchModule(this);
+            CustomLists = new SimklCustomListsModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

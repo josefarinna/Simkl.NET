@@ -16,6 +16,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 - **Scrobble**: start, pause, stop and check-in of the playback, which mark items as watched and save paused playbacks.
 - **Playback**: the paused playback sessions, which any device can resume.
 - **Search**: by text (paged), by any ID, by file name, and random picks.
+- **Custom lists**: read, create, edit and delete custom lists, their titles and the favorites (beta, Simkl PRO or VIP).
 - **Redirect**: resolves IMDB, TMDB, TVDB, MAL and other IDs to Simkl IDs, and creates links to Simkl, trailers, tweets and the "mark as watched" action.
 - **Record class models**: strongly-typed `record class` models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.).
 - **System.Text.Json source generation**: reflection-free serialization with `System.Text.Json`.
@@ -34,6 +35,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 | **Scrobble** | `client.Scrobble` | Start, pause, stop and check-in of the playback of movies and episodes |
 | **Playback** | `client.Playback` | Paused playback sessions (get, remove) |
 | **Search** | `client.Search` | Search by text, by ID and by file name, and random picks |
+| **Custom lists** | `client.CustomLists` | Custom lists of the users and their titles, and the favorites |
 | **Redirect** | `client.Redirect` | Resolves any ID or title to its Simkl ID, and creates redirect links to Simkl |
 
 ## Supported Platforms

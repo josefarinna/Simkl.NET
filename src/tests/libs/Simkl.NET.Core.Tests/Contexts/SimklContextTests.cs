@@ -53,6 +53,7 @@ namespace SimklNET.Contexts
             context.Scrobble.ShouldNotBeNull();
             context.Playback.ShouldNotBeNull();
             context.Search.ShouldNotBeNull();
+            context.CustomLists.ShouldNotBeNull();
         }
 
         [Fact]

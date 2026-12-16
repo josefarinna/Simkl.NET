@@ -126,3 +126,23 @@ Access this module via [`SimklClient.Search`](xref:SimklNET.SimklClient.Search).
 | `SearchByIDAsync` | Finds an item by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniList, ...) or its exact title |
 | `SearchByFileAsync` | Recognizes the movie, TV show or episode of a file name |
 | `GetRandomAsync` | Picks random items, filtered by service, type, genres, country, years, ratings and rank |
+
+## Custom Lists
+
+This module contains all methods of the Simkl API [Lists](https://api.simkl.org/api-reference/lists) section. All of them require OAuth authorization, and the writes the `SimklAccessScope.ReadWrite` scope.
+
+Custom lists are in beta and need a Simkl PRO or VIP account. Send the writes one at a time, at most one per second: a concurrent write fails with `rate_limit`. Use the `custom_lists` activities of `client.Sync.GetActivitiesAsync` to know when to read the lists again.
+
+Access this module via [`SimklClient.CustomLists`](xref:SimklNET.SimklClient.CustomLists).
+
+| Method | Description |
+|---|---|
+| `GetListAsync` | Gets a list with a page of its titles, sorted and with optional extended info |
+| `GetUserListsAsync` | Gets the lists of a user, or the lists that the user follows or collaborates on |
+| `CreateListAsync` | Creates a list |
+| `UpdateListAsync` | Edits the settings of a list |
+| `DeleteListAsync` | Deletes a list |
+| `AddItemsAsync` | Adds titles to a list, or moves them and changes their notes |
+| `RemoveItemsAsync` | Removes titles from a list |
+| `AddFavoritesAsync` | Adds titles to the favorites |
+| `RemoveFavoritesAsync` | Removes titles from the favorites |

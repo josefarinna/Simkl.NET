@@ -75,6 +75,8 @@ namespace SimklNET
             {
                 SimklRequestObjectType.Playback => new SimklApiNotFoundException($"Playback Not Found - no playback session with ID {parameters.ObjectID}", parameters),
                 SimklRequestObjectType.Scrobble => new SimklApiNotFoundException("Item Not Found - Simkl could not match the IDs or the title of the scrobbled item", parameters),
+                SimklRequestObjectType.CustomList => new SimklApiNotFoundException($"List Not Found - no custom list with ID {parameters.ObjectID}", parameters),
+                SimklRequestObjectType.User => new SimklApiNotFoundException($"User Not Found - no user with ID {parameters.ObjectID}", parameters),
                 _ => new SimklApiNotFoundException(GetNotFoundMessage(parameters.ReasonPhrase), parameters)
             };
 

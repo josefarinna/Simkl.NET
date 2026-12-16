@@ -34,6 +34,7 @@ namespace SimklNET
 
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarContextCacheKey = "calendar";
+        private const string CustomListContextCacheKey = "customlist";
         private const string GeneralContextCacheKey = "general";
         private const string PlaybackContextCacheKey = "playback";
         private const string RedirectContextCacheKey = "redirect";
@@ -49,6 +50,7 @@ namespace SimklNET
         private static readonly ContextDictionary s_jsonSerializerContexts = CreateContexts(
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(CustomListContextCacheKey, new CustomListJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -70,6 +72,29 @@ namespace SimklNET
             typeof(SimklCalendar),
             typeof(SimklCalendarEntry),
             typeof(SimklCalendarEpisode));
+
+        private static readonly TypeSet s_customListJsonTypes = CreateTypeSet(
+            typeof(SimklCustomList),
+            typeof(SimklCustomListCollaborator),
+            typeof(SimklCustomListCollaboratorPost),
+            typeof(SimklCustomListCollectionInfo),
+            typeof(SimklCustomListCollectionEntry),
+            typeof(SimklCustomListCounts),
+            typeof(SimklCustomListDescription),
+            typeof(SimklCustomListItem),
+            typeof(SimklCustomListItemNote),
+            typeof(SimklCustomListItemPost),
+            typeof(SimklCustomListItemsPost),
+            typeof(SimklCustomListItemsResponse),
+            typeof(SimklCustomListPagination),
+            typeof(SimklCustomListPost),
+            typeof(SimklCustomLists),
+            typeof(SimklCustomListSeasonPost),
+            typeof(SimklCustomListSummary),
+            typeof(SimklCustomListTopItem),
+            typeof(SimklCustomListUser),
+            typeof(SimklCustomListWrongTypeItem),
+            typeof(SimklFavoriteLists));
 
         private static readonly TypeSet s_generalJsonTypes = CreateTypeSet(
             typeof(SimklAlternativeTitle),
@@ -162,7 +187,8 @@ namespace SimklNET
             (s_redirectJsonTypes, RedirectContextCacheKey),
             (s_scrobbleJsonTypes, ScrobbleContextCacheKey),
             (s_playbackJsonTypes, PlaybackContextCacheKey),
-            (s_searchJsonTypes, SearchContextCacheKey)
+            (s_searchJsonTypes, SearchContextCacheKey),
+            (s_customListJsonTypes, CustomListContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

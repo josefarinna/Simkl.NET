@@ -1,0 +1,116 @@
+{
+  "id": 259715,
+  "name": "Simkl.NET test anime",
+  "slug": "simkl-net-test-anime",
+  "description": {
+    "short": null,
+    "full": null
+  },
+  "media_type": "anime",
+  "type": "regular",
+  "privacy": "private",
+  "display_number": false,
+  "user": {
+    "id": 123456,
+    "name": "Simkl User",
+    "avatar": "https://simkl.in/avatars/123456/123456_100.jpg"
+  },
+  "counts": {
+    "items": 1,
+    "likes": 0,
+    "followers": 0,
+    "comments": 0,
+    "collaborators": 0
+  },
+  "top_items": [],
+  "sort": [
+    "position",
+    "asc"
+  ],
+  "updated_at": "2026-12-15T23:28:56Z",
+  "created_at": "2026-12-15T23:28:52Z",
+  "tags": [],
+  "private_tags": [],
+  "note": null,
+  "collaborators": [],
+  "collection": null,
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total_items": 1,
+    "total_pages": 1
+  },
+  "items": [
+    {
+      "note": {},
+      "title": "Naruto",
+      "year": 2002,
+      "type": "anime",
+      "poster": "11/11151378cbbf3e93e9",
+      "fanart": "40/405770604d1fedb",
+      "runtime": 5500,
+      "ids": {
+        "simkl_id": 39508,
+        "slug": "naruto",
+        "imdb": "tt0409591",
+        "mal": "20",
+        "anilist": "20",
+        "kitsu": "11",
+        "anidb": "239",
+        "tmdb": "46260",
+        "tvdb": "78857",
+        "tvdbslug": "naruto",
+        "traktslug": "naruto"
+      },
+      "rank": 650,
+      "position": 1,
+      "user_position": 1,
+      "ratings": {
+        "simkl": {
+          "rating": 8.17,
+          "votes": 10356,
+          "drop_rate": "2.2%"
+        },
+        "mal": {
+          "rating": 8,
+          "votes": 2186268
+        }
+      },
+      "watched": 43152,
+      "plan_to_watch": 3708,
+      "watching": 15656,
+      "completed": 27514,
+      "hold": 777,
+      "dropped": 976,
+      "status": "ended",
+      "release_date": "2002-10-03T10:30:00Z",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy",
+        "Fantasy",
+        "Martial Arts",
+        "Shounen",
+        "Super Power"
+      ],
+      "origin_countries": [
+        "jp"
+      ],
+      "original_language": "ja",
+      "metadata": "2002 - 2007 • TV Tokyo • 220 episodes",
+      "year_start_end": "2002 - 2007",
+      "total_episodes": 220,
+      "runtime_episode": 25,
+      "network": "TV Tokyo",
+      "next_episode_date": null,
+      "anime_type": "tv",
+      "mapped_tvdb_seasons": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}
