@@ -1,0 +1,38 @@
+{
+  "user": {
+    "name": "Simkl User",
+    "joined_at": "2015-03-14T10:20:30Z",
+    "gender": "",
+    "avatar": "https://simkl.in/avatars/123456/123456_100.jpg",
+    "bio": "Movie fan",
+    "loc": "Paris",
+    "age": "30 years"
+  },
+  "account": {
+    "id": 123456,
+    "timezone": "Europe/Paris",
+    "type": "vip",
+    "anime_title_language": "romaji"
+  },
+  "preferences": {
+    "hide_anime": false,
+    "spoilers": {
+      "hide_episode_images": true,
+      "hide_episode_titles": false,
+      "hide_episode_descriptions": true,
+      "hide_ratings": false
+    },
+    "default_watched_date": {
+      "tv": "released",
+      "anime": "now",
+      "movies": "ask"
+    },
+    "dashboard": {
+      "my_list": {
+        "premieres_days": -1,
+        "sort": "last_watched",
+        "up_next_when_empty": true
+      }
+    }
+  }
+}

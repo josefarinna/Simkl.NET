@@ -37,6 +37,7 @@ namespace SimklNET
         private const string CustomListContextCacheKey = "customlist";
         private const string GeneralContextCacheKey = "general";
         private const string RatingsContextCacheKey = "ratings";
+        private const string UserContextCacheKey = "user";
         private const string PlaybackContextCacheKey = "playback";
         private const string RedirectContextCacheKey = "redirect";
         private const string ScrobbleContextCacheKey = "scrobble";
@@ -53,6 +54,7 @@ namespace SimklNET
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CustomListContextCacheKey, new CustomListJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RatingsContextCacheKey, new RatingsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(UserContextCacheKey, new UserJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -101,6 +103,23 @@ namespace SimklNET
         private static readonly TypeSet s_ratingsJsonTypes = CreateTypeSet(
             typeof(SimklWatchlistRatings),
             typeof(SimklWatchlistRating));
+
+        private static readonly TypeSet s_userJsonTypes = CreateTypeSet(
+            typeof(SimklUserAccount),
+            typeof(SimklUserDashboardSettings),
+            typeof(SimklUserDefaultWatchedDates),
+            typeof(SimklUserMovieListStats),
+            typeof(SimklUserMovieStats),
+            typeof(SimklUserMyListSettings),
+            typeof(SimklUserPreferences),
+            typeof(SimklUserProfile),
+            typeof(SimklUserRecentlyWatched),
+            typeof(SimklUserSettings),
+            typeof(SimklUserShowListStats),
+            typeof(SimklUserShowStats),
+            typeof(SimklUserSpoilerSettings),
+            typeof(SimklUserStats),
+            typeof(SimklUserWeekStats));
 
         private static readonly TypeSet s_generalJsonTypes = CreateTypeSet(
             typeof(SimklAlternativeTitle),
@@ -195,7 +214,8 @@ namespace SimklNET
             (s_playbackJsonTypes, PlaybackContextCacheKey),
             (s_searchJsonTypes, SearchContextCacheKey),
             (s_customListJsonTypes, CustomListContextCacheKey),
-            (s_ratingsJsonTypes, RatingsContextCacheKey)
+            (s_ratingsJsonTypes, RatingsContextCacheKey),
+            (s_userJsonTypes, UserContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

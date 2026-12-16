@@ -55,6 +55,7 @@ namespace SimklNET.Contexts
             context.Search.ShouldNotBeNull();
             context.CustomLists.ShouldNotBeNull();
             context.Ratings.ShouldNotBeNull();
+            context.Users.ShouldNotBeNull();
         }
 
         [Fact]

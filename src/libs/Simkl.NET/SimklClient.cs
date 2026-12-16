@@ -122,6 +122,9 @@ namespace SimklNET
         /// <summary>Provides access to the ratings module. See <seealso cref="SimklRatingsModule" />.</summary>
         public SimklRatingsModule Ratings => _context.Ratings;
 
+        /// <summary>Provides access to the users module. See <seealso cref="SimklUsersModule" />.</summary>
+        public SimklUsersModule Users => _context.Users;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

@@ -102,6 +102,9 @@ namespace SimklNET
         /// <summary>Provides access to the ratings module. See <seealso cref="SimklRatingsModule" />.</summary>
         public SimklRatingsModule Ratings { get; }
 
+        /// <summary>Provides access to the users module. See <seealso cref="SimklUsersModule" />.</summary>
+        public SimklUsersModule Users { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -148,6 +151,7 @@ namespace SimklNET
             Search = new SimklSearchModule(this);
             CustomLists = new SimklCustomListsModule(this);
             Ratings = new SimklRatingsModule(this);
+            Users = new SimklUsersModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

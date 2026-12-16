@@ -1,0 +1,88 @@
+{
+  "total_mins": 245310,
+  "movies": {
+    "total_mins": 38450,
+    "plantowatch": {
+      "mins": 12600,
+      "count": 105
+    },
+    "dropped": {
+      "mins": 480,
+      "count": 4
+    },
+    "completed": {
+      "mins": 38450,
+      "count": 312
+    }
+  },
+  "tv": {
+    "total_mins": 150240,
+    "watching": {
+      "watched_episodes_count": 820,
+      "count": 25,
+      "left_to_watch_episodes": 310,
+      "left_to_watch_mins": 14250,
+      "total_episodes_count": 1130
+    },
+    "hold": {
+      "watched_episodes_count": 40,
+      "count": 3,
+      "left_to_watch_episodes": 85,
+      "left_to_watch_mins": 3900,
+      "total_episodes_count": 125
+    },
+    "plantowatch": {
+      "watched_episodes_count": 0,
+      "count": 18,
+      "left_to_watch_episodes": 640,
+      "left_to_watch_mins": 29100,
+      "total_episodes_count": 640
+    },
+    "dropped": {
+      "watched_episodes_count": 12,
+      "count": 2
+    },
+    "completed": {
+      "watched_episodes_count": 2560,
+      "count": 96
+    }
+  },
+  "anime": {
+    "total_mins": 56620,
+    "watching": {
+      "watched_episodes_count": 150,
+      "count": 6,
+      "left_to_watch_episodes": 90,
+      "left_to_watch_mins": 2160,
+      "total_episodes_count": 240
+    },
+    "hold": {
+      "watched_episodes_count": 0,
+      "count": 0,
+      "left_to_watch_episodes": 0,
+      "left_to_watch_mins": 0,
+      "total_episodes_count": 0
+    },
+    "plantowatch": {
+      "watched_episodes_count": 0,
+      "count": 9,
+      "left_to_watch_episodes": 204,
+      "left_to_watch_mins": 4896,
+      "total_episodes_count": 204
+    },
+    "dropped": {
+      "watched_episodes_count": 3,
+      "count": 1
+    },
+    "completed": {
+      "watched_episodes_count": 2210,
+      "count": 70
+    }
+  },
+  "watched_last_week": {
+    "total_mins": 845,
+    "movies_mins": 240,
+    "tv_mins": 485,
+    "anime_mins": 120
+  }
+}

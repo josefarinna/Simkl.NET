@@ -158,3 +158,17 @@ Access this module via [`SimklClient.Ratings`](xref:SimklNET.SimklClient.Ratings
 | Method | Description |
 |---|---|
 | `GetWatchlistRatingsAsync` | Gets the ratings of the titles in the user's lists, filtered by type and list status, with optional rank, release status, year and link |
+
+## Users
+
+This module contains all methods of the Simkl API [Users](https://api.simkl.org/api-reference/users) section. All of them require OAuth authorization.
+
+The settings rarely change: cache them, and get them again only when the `settings` activity of `client.Sync.GetActivitiesAsync` changes. The statistics are computed on each request, which makes them the most expensive request of the Simkl API: only get them when the user asks for them. Both methods with a user ID take the numeric Simkl user ID; for the authorized user, use `Account.ID` of the settings.
+
+Access this module via [`SimklClient.Users`](xref:SimklNET.SimklClient.Users).
+
+| Method | Description |
+|---|---|
+| `GetSettingsAsync` | Gets the profile, account and preferences of the authorized user |
+| `GetStatsAsync` | Gets the watched time and the number of movies, TV shows, anime and episodes in each list of a user |
+| `GetRecentlyWatchedAsync` | Gets the title that a user watched last, with its poster and fanart |
