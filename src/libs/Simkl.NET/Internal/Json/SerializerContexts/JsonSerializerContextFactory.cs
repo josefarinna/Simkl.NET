@@ -34,6 +34,7 @@ namespace SimklNET
 
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarContextCacheKey = "calendar";
+        private const string ChangesContextCacheKey = "changes";
         private const string CustomListContextCacheKey = "customlist";
         private const string GeneralContextCacheKey = "general";
         private const string RatingsContextCacheKey = "ratings";
@@ -52,6 +53,7 @@ namespace SimklNET
         private static readonly ContextDictionary s_jsonSerializerContexts = CreateContexts(
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(ChangesContextCacheKey, new ChangesJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CustomListContextCacheKey, new CustomListJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RatingsContextCacheKey, new RatingsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(UserContextCacheKey, new UserJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -76,6 +78,9 @@ namespace SimklNET
             typeof(SimklCalendar),
             typeof(SimklCalendarEntry),
             typeof(SimklCalendarEpisode));
+
+        private static readonly TypeSet s_changesJsonTypes = CreateTypeSet(
+            typeof(SimklChanges));
 
         private static readonly TypeSet s_customListJsonTypes = CreateTypeSet(
             typeof(SimklCustomList),
@@ -215,7 +220,8 @@ namespace SimklNET
             (s_searchJsonTypes, SearchContextCacheKey),
             (s_customListJsonTypes, CustomListContextCacheKey),
             (s_ratingsJsonTypes, RatingsContextCacheKey),
-            (s_userJsonTypes, UserContextCacheKey)
+            (s_userJsonTypes, UserContextCacheKey),
+            (s_changesJsonTypes, ChangesContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

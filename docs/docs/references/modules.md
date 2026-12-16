@@ -172,3 +172,15 @@ Access this module via [`SimklClient.Users`](xref:SimklNET.SimklClient.Users).
 | `GetSettingsAsync` | Gets the profile, account and preferences of the authorized user |
 | `GetStatsAsync` | Gets the watched time and the number of movies, TV shows, anime and episodes in each list of a user |
 | `GetRecentlyWatchedAsync` | Gets the title that a user watched last, with its poster and fanart |
+
+## Changes
+
+This module contains the method of the Simkl API [Changes](https://api.simkl.org/api-reference/simkl/get-changes) section. It requires OAuth authorization.
+
+Use it to refresh the titles in the user's lists: get the changes since the last call, keep the IDs of the active items of the user (watching, plan to watch, on hold) and get only those details again. Call it at most once a day per user, on a user event such as the app start or a manual refresh, never on a background timer. Simkl returns the changes of the last 14 days at most, leaves out the items changed in the last 5 minutes and caps a response at 50,000 IDs.
+
+Access this module via [`SimklClient.Changes`](xref:SimklNET.SimklClient.Changes).
+
+| Method | Description |
+|---|---|
+| `GetChangesAsync` | Gets the Simkl IDs of the movies, TV shows and anime whose metadata changed since a date |

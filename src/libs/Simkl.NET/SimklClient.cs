@@ -125,6 +125,9 @@ namespace SimklNET
         /// <summary>Provides access to the users module. See <seealso cref="SimklUsersModule" />.</summary>
         public SimklUsersModule Users => _context.Users;
 
+        /// <summary>Provides access to the changes module. See <seealso cref="SimklChangesModule" />.</summary>
+        public SimklChangesModule Changes => _context.Changes;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

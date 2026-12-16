@@ -19,6 +19,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 - **Custom lists**: read, create, edit and delete custom lists, their titles and the favorites (beta, Simkl PRO or VIP).
 - **Ratings**: the community ratings of the titles in the user's lists.
 - **Users**: the settings of the authorized user, the watch statistics and the recently watched title of a user.
+- **Changes**: the movies, TV shows and anime whose metadata changed recently, to refresh the titles in the user's lists.
 - **Redirect**: resolves IMDB, TMDB, TVDB, MAL and other IDs to Simkl IDs, and creates links to Simkl, trailers, tweets and the "mark as watched" action.
 - **Record class models**: strongly-typed `record class` models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.).
 - **System.Text.Json source generation**: reflection-free serialization with `System.Text.Json`.
@@ -40,6 +41,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 | **Custom lists** | `client.CustomLists` | Custom lists of the users and their titles, and the favorites |
 | **Ratings** | `client.Ratings` | Simkl, IMDB and MyAnimeList ratings of the titles in the user's lists |
 | **Users** | `client.Users` | User settings, watch statistics and recently watched title |
+| **Changes** | `client.Changes` | Simkl IDs of the catalog items whose metadata changed recently |
 | **Redirect** | `client.Redirect` | Resolves any ID or title to its Simkl ID, and creates redirect links to Simkl |
 
 ## Supported Platforms
