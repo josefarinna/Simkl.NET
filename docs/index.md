@@ -59,6 +59,7 @@ To use **Simkl.NET**, you need a Client ID from your [Simkl app](https://simkl.c
 - Playback: the paused playback sessions
 - Search: by text, by ID, by file name and random picks
 - Custom lists: read, create, edit and delete lists, their titles and the favorites
+- Ratings: the community ratings of the titles in the user's lists
 - Redirect: resolution of external IDs (IMDB, TMDB, TVDB, MAL, ...) to Simkl IDs and redirect links
 - Record class models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.)
 - System.Text.Json source generation for reflection-free serialization

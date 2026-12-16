@@ -36,6 +36,7 @@ namespace SimklNET
         private const string CalendarContextCacheKey = "calendar";
         private const string CustomListContextCacheKey = "customlist";
         private const string GeneralContextCacheKey = "general";
+        private const string RatingsContextCacheKey = "ratings";
         private const string PlaybackContextCacheKey = "playback";
         private const string RedirectContextCacheKey = "redirect";
         private const string ScrobbleContextCacheKey = "scrobble";
@@ -51,6 +52,7 @@ namespace SimklNET
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CustomListContextCacheKey, new CustomListJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(RatingsContextCacheKey, new RatingsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -95,6 +97,10 @@ namespace SimklNET
             typeof(SimklCustomListUser),
             typeof(SimklCustomListWrongTypeItem),
             typeof(SimklFavoriteLists));
+
+        private static readonly TypeSet s_ratingsJsonTypes = CreateTypeSet(
+            typeof(SimklWatchlistRatings),
+            typeof(SimklWatchlistRating));
 
         private static readonly TypeSet s_generalJsonTypes = CreateTypeSet(
             typeof(SimklAlternativeTitle),
@@ -188,7 +194,8 @@ namespace SimklNET
             (s_scrobbleJsonTypes, ScrobbleContextCacheKey),
             (s_playbackJsonTypes, PlaybackContextCacheKey),
             (s_searchJsonTypes, SearchContextCacheKey),
-            (s_customListJsonTypes, CustomListContextCacheKey)
+            (s_customListJsonTypes, CustomListContextCacheKey),
+            (s_ratingsJsonTypes, RatingsContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

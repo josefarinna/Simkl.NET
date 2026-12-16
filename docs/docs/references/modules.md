@@ -146,3 +146,15 @@ Access this module via [`SimklClient.CustomLists`](xref:SimklNET.SimklClient.Cus
 | `RemoveItemsAsync` | Removes titles from a list |
 | `AddFavoritesAsync` | Adds titles to the favorites |
 | `RemoveFavoritesAsync` | Removes titles from the favorites |
+
+## Ratings
+
+This module contains all methods of the Simkl API [Ratings](https://api.simkl.org/api-reference/ratings) section. It requires OAuth authorization.
+
+It returns the community ratings (Simkl, IMDB and MyAnimeList) of the titles in the user's lists. The user's own ratings are in the [Sync](#sync) module, and the ratings of a single title in its details.
+
+Access this module via [`SimklClient.Ratings`](xref:SimklNET.SimklClient.Ratings).
+
+| Method | Description |
+|---|---|
+| `GetWatchlistRatingsAsync` | Gets the ratings of the titles in the user's lists, filtered by type and list status, with optional rank, release status, year and link |

@@ -2,6 +2,16 @@
 
 All notable changes to Simkl.NET are documented in this file.
 
+## [0.3.0] - Unreleased
+
+### New Features & API Endpoints
+
+- Ratings module (`client.Ratings`): the Simkl, IMDB and MyAnimeList ratings of the titles in the user's lists, filtered by type and list status, with the rank, release status, year and link (`GetWatchlistRatingsAsync`).
+
+### Added & Updated Data Models
+
+- `SimklWatchlistRatings`, `SimklWatchlistRating` and the enums `SimklRatingsType` and `SimklRatingsFields`.
+
 ## [0.2.0] - 2026-12-16
 
 ### New Features & API Endpoints
