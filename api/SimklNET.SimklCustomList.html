@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklCustomList | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklCustomList | Simkl.NET ">
+    
+    <meta name="description" content="A custom list of a Simkl user.  , , ,  and  are only set for a single list;  and  only by ; ,  and  only by .">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklCustomList">
+
+
+
+  <h1 id="SimklNET_SimklCustomList" data-uid="SimklNET.SimklCustomList" class="text-break">Class SimklCustomList</h1>
+  <div class="markdown level0 summary"><p>A custom list of a Simkl user.</p>
+<p>
+<a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Tags">Tags</a>, <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_PrivateTags">PrivateTags</a>, <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Note">Note</a>, <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Collaborators">Collaborators</a> and <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Collection">Collection</a> are only set
+for a single list; <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Pagination">Pagination</a> and <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Items">Items</a> only by <a class="xref" href="SimklNET.SimklCustomListsModule.html#SimklNET_SimklCustomListsModule_GetListAsync_System_UInt32_System_String_System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_">GetListAsync(uint, string?, SimklSortDirection?, bool?, uint?, uint?, CancellationToken)</a>;
+<a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Role">Role</a>, <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Pinned">Pinned</a> and <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Permissions">Permissions</a> only by <a class="xref" href="SimklNET.SimklCustomListsModule.html#SimklNET_SimklCustomListsModule_GetUserListsAsync_System_UInt32_System_Nullable_SimklNET_SimklCustomListsSortOrder__System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_">GetUserListsAsync(uint, SimklCustomListsSortOrder?, SimklSortDirection?, bool?, bool?, uint?, uint?, CancellationToken)</a>.
+</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">SimklCustomList</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>&gt;</div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklCustomList_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public record SimklCustomList : IEquatable&lt;SimklCustomList&gt;</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList__ctor_" data-uid="SimklNET.SimklCustomList.#ctor*"></a>
+  <h4 id="SimklNET_SimklCustomList__ctor" data-uid="SimklNET.SimklCustomList.#ctor">SimklCustomList()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomList()</code></pre>
+  </div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList__ctor_" data-uid="SimklNET.SimklCustomList.#ctor*"></a>
+  <h4 id="SimklNET_SimklCustomList__ctor_SimklNET_SimklCustomList_" data-uid="SimklNET.SimklCustomList.#ctor(SimklNET.SimklCustomList)">SimklCustomList(SimklCustomList)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected SimklCustomList(SimklCustomList original)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">original</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Collaborators_" data-uid="SimklNET.SimklCustomList.Collaborators*"></a>
+  <h4 id="SimklNET_SimklCustomList_Collaborators" data-uid="SimklNET.SimklCustomList.Collaborators">Collaborators</h4>
+  <div class="markdown level1 summary"><p>The collaborators.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklCustomListCollaborator&gt;? Collaborators { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklCustomListCollaborator.html">SimklCustomListCollaborator</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Collection_" data-uid="SimklNET.SimklCustomList.Collection*"></a>
+  <h4 id="SimklNET_SimklCustomList_Collection" data-uid="SimklNET.SimklCustomList.Collection">Collection</h4>
+  <div class="markdown level1 summary"><p>The collection of the list, if it belongs to one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListCollectionInfo? Collection { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListCollectionInfo.html">SimklCustomListCollectionInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Counts_" data-uid="SimklNET.SimklCustomList.Counts*"></a>
+  <h4 id="SimklNET_SimklCustomList_Counts" data-uid="SimklNET.SimklCustomList.Counts">Counts</h4>
+  <div class="markdown level1 summary"><p>The counts of titles, likes, followers, comments and collaborators.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListCounts? Counts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListCounts.html">SimklCustomListCounts</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_CreatedAt_" data-uid="SimklNET.SimklCustomList.CreatedAt*"></a>
+  <h4 id="SimklNET_SimklCustomList_CreatedAt" data-uid="SimklNET.SimklCustomList.CreatedAt">CreatedAt</h4>
+  <div class="markdown level1 summary"><p>The creation time, in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? CreatedAt { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Description_" data-uid="SimklNET.SimklCustomList.Description*"></a>
+  <h4 id="SimklNET_SimklCustomList_Description" data-uid="SimklNET.SimklCustomList.Description">Description</h4>
+  <div class="markdown level1 summary"><p>The description.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListDescription? Description { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListDescription.html">SimklCustomListDescription</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_DisplayNumber_" data-uid="SimklNET.SimklCustomList.DisplayNumber*"></a>
+  <h4 id="SimklNET_SimklCustomList_DisplayNumber" data-uid="SimklNET.SimklCustomList.DisplayNumber">DisplayNumber</h4>
+  <div class="markdown level1 summary"><p>Whether the titles are shown with their numbers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? DisplayNumber { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_EqualityContract_" data-uid="SimklNET.SimklCustomList.EqualityContract*"></a>
+  <h4 id="SimklNET_SimklCustomList_EqualityContract" data-uid="SimklNET.SimklCustomList.EqualityContract">EqualityContract</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual Type EqualityContract { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_ID_" data-uid="SimklNET.SimklCustomList.ID*"></a>
+  <h4 id="SimklNET_SimklCustomList_ID" data-uid="SimklNET.SimklCustomList.ID">ID</h4>
+  <div class="markdown level1 summary"><p>The list ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;id&quot;)]
+public uint? ID { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Items_" data-uid="SimklNET.SimklCustomList.Items*"></a>
+  <h4 id="SimklNET_SimklCustomList_Items" data-uid="SimklNET.SimklCustomList.Items">Items</h4>
+  <div class="markdown level1 summary"><p>The titles of the page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklCustomListItem&gt;? Items { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklCustomListItem.html">SimklCustomListItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_MediaType_" data-uid="SimklNET.SimklCustomList.MediaType*"></a>
+  <h4 id="SimklNET_SimklCustomList_MediaType" data-uid="SimklNET.SimklCustomList.MediaType">MediaType</h4>
+  <div class="markdown level1 summary"><p>The type of the titles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListMediaType? MediaType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListMediaType.html">SimklCustomListMediaType</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Name_" data-uid="SimklNET.SimklCustomList.Name*"></a>
+  <h4 id="SimklNET_SimklCustomList_Name" data-uid="SimklNET.SimklCustomList.Name">Name</h4>
+  <div class="markdown level1 summary"><p>The name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Name { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Note_" data-uid="SimklNET.SimklCustomList.Note*"></a>
+  <h4 id="SimklNET_SimklCustomList_Note" data-uid="SimklNET.SimklCustomList.Note">Note</h4>
+  <div class="markdown level1 summary"><p>The private note of the owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Note { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Pagination_" data-uid="SimklNET.SimklCustomList.Pagination*"></a>
+  <h4 id="SimklNET_SimklCustomList_Pagination" data-uid="SimklNET.SimklCustomList.Pagination">Pagination</h4>
+  <div class="markdown level1 summary"><p>The page of the <a class="xref" href="SimklNET.SimklCustomList.html#SimklNET_SimklCustomList_Items">Items</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListPagination? Pagination { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListPagination.html">SimklCustomListPagination</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Permissions_" data-uid="SimklNET.SimklCustomList.Permissions*"></a>
+  <h4 id="SimklNET_SimklCustomList_Permissions" data-uid="SimklNET.SimklCustomList.Permissions">Permissions</h4>
+  <div class="markdown level1 summary"><p>What the authorized user can change in the list. Only set for the lists of the authorized user.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklCustomListAccessRight&gt;? Permissions { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklCustomListAccessRight.html">SimklCustomListAccessRight</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Pinned_" data-uid="SimklNET.SimklCustomList.Pinned*"></a>
+  <h4 id="SimklNET_SimklCustomList_Pinned" data-uid="SimklNET.SimklCustomList.Pinned">Pinned</h4>
+  <div class="markdown level1 summary"><p>Whether the list is pinned. Only set for the lists of the authorized user.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? Pinned { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Privacy_" data-uid="SimklNET.SimklCustomList.Privacy*"></a>
+  <h4 id="SimklNET_SimklCustomList_Privacy" data-uid="SimklNET.SimklCustomList.Privacy">Privacy</h4>
+  <div class="markdown level1 summary"><p>Who can see the list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListPrivacy? Privacy { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListPrivacy.html">SimklCustomListPrivacy</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_PrivateTags_" data-uid="SimklNET.SimklCustomList.PrivateTags*"></a>
+  <h4 id="SimklNET_SimklCustomList_PrivateTags" data-uid="SimklNET.SimklCustomList.PrivateTags">PrivateTags</h4>
+  <div class="markdown level1 summary"><p>The private tags of the owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt;? PrivateTags { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Role_" data-uid="SimklNET.SimklCustomList.Role*"></a>
+  <h4 id="SimklNET_SimklCustomList_Role" data-uid="SimklNET.SimklCustomList.Role">Role</h4>
+  <div class="markdown level1 summary"><p>The role of the user in the list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListRole? Role { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListRole.html">SimklCustomListRole</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Slug_" data-uid="SimklNET.SimklCustomList.Slug*"></a>
+  <h4 id="SimklNET_SimklCustomList_Slug" data-uid="SimklNET.SimklCustomList.Slug">Slug</h4>
+  <div class="markdown level1 summary"><p>The slug of the name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Slug { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Sort_" data-uid="SimklNET.SimklCustomList.Sort*"></a>
+  <h4 id="SimklNET_SimklCustomList_Sort" data-uid="SimklNET.SimklCustomList.Sort">Sort</h4>
+  <div class="markdown level1 summary"><p>The default sort of the titles: the sort token, like <code>rank</code> or <code>position</code>, and the direction (<code>asc</code> or <code>desc</code>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt;? Sort { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Tags_" data-uid="SimklNET.SimklCustomList.Tags*"></a>
+  <h4 id="SimklNET_SimklCustomList_Tags" data-uid="SimklNET.SimklCustomList.Tags">Tags</h4>
+  <div class="markdown level1 summary"><p>The public tags.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt;? Tags { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_TopItems_" data-uid="SimklNET.SimklCustomList.TopItems*"></a>
+  <h4 id="SimklNET_SimklCustomList_TopItems" data-uid="SimklNET.SimklCustomList.TopItems">TopItems</h4>
+  <div class="markdown level1 summary"><p>Up to 5 titles as a preview. Only set by <a class="xref" href="SimklNET.SimklCustomListsModule.html#SimklNET_SimklCustomListsModule_GetUserListsAsync_System_UInt32_System_Nullable_SimklNET_SimklCustomListsSortOrder__System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_">GetUserListsAsync(uint, SimklCustomListsSortOrder?, SimklSortDirection?, bool?, bool?, uint?, uint?, CancellationToken)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklCustomListTopItem&gt;? TopItems { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklCustomListTopItem.html">SimklCustomListTopItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Type_" data-uid="SimklNET.SimklCustomList.Type*"></a>
+  <h4 id="SimklNET_SimklCustomList_Type" data-uid="SimklNET.SimklCustomList.Type">Type</h4>
+  <div class="markdown level1 summary"><p>The list type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListType? Type { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListType.html">SimklCustomListType</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_UpdatedAt_" data-uid="SimklNET.SimklCustomList.UpdatedAt*"></a>
+  <h4 id="SimklNET_SimklCustomList_UpdatedAt" data-uid="SimklNET.SimklCustomList.UpdatedAt">UpdatedAt</h4>
+  <div class="markdown level1 summary"><p>The last change, in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime? UpdatedAt { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_User_" data-uid="SimklNET.SimklCustomList.User*"></a>
+  <h4 id="SimklNET_SimklCustomList_User" data-uid="SimklNET.SimklCustomList.User">User</h4>
+  <div class="markdown level1 summary"><p>The owner.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListUser? User { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListUser.html">SimklCustomListUser</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Equals_" data-uid="SimklNET.SimklCustomList.Equals*"></a>
+  <h4 id="SimklNET_SimklCustomList_Equals_SimklNET_SimklCustomList_" data-uid="SimklNET.SimklCustomList.Equals(SimklNET.SimklCustomList)">Equals(SimklCustomList?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual bool Equals(SimklCustomList? other)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">other</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_Equals_" data-uid="SimklNET.SimklCustomList.Equals*"></a>
+  <h4 id="SimklNET_SimklCustomList_Equals_System_Object_" data-uid="SimklNET.SimklCustomList.Equals(System.Object)">Equals(object?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td><span class="parametername">obj</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_GetHashCode_" data-uid="SimklNET.SimklCustomList.GetHashCode*"></a>
+  <h4 id="SimklNET_SimklCustomList_GetHashCode" data-uid="SimklNET.SimklCustomList.GetHashCode">GetHashCode()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_PrintMembers_" data-uid="SimklNET.SimklCustomList.PrintMembers*"></a>
+  <h4 id="SimklNET_SimklCustomList_PrintMembers_System_Text_StringBuilder_" data-uid="SimklNET.SimklCustomList.PrintMembers(System.Text.StringBuilder)">PrintMembers(StringBuilder)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool PrintMembers(StringBuilder builder)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></td>
+        <td><span class="parametername">builder</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_ToString_" data-uid="SimklNET.SimklCustomList.ToString*"></a>
+  <h4 id="SimklNET_SimklCustomList_ToString" data-uid="SimklNET.SimklCustomList.ToString">ToString()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
+  <h3 id="operators">Operators
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_op_Equality_" data-uid="SimklNET.SimklCustomList.op_Equality*"></a>
+  <h4 id="SimklNET_SimklCustomList_op_Equality_SimklNET_SimklCustomList_SimklNET_SimklCustomList_" data-uid="SimklNET.SimklCustomList.op_Equality(SimklNET.SimklCustomList,SimklNET.SimklCustomList)">operator ==(SimklCustomList?, SimklCustomList?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(SimklCustomList? left, SimklCustomList? right)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">left</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">right</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomList_op_Inequality_" data-uid="SimklNET.SimklCustomList.op_Inequality*"></a>
+  <h4 id="SimklNET_SimklCustomList_op_Inequality_SimklNET_SimklCustomList_SimklNET_SimklCustomList_" data-uid="SimklNET.SimklCustomList.op_Inequality(SimklNET.SimklCustomList,SimklNET.SimklCustomList)">operator !=(SimklCustomList?, SimklCustomList?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(SimklCustomList? left, SimklCustomList? right)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">left</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></td>
+        <td><span class="parametername">right</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable&lt;T&gt;</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/CustomLists/SimklCustomList.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

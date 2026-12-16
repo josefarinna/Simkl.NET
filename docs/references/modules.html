@@ -176,13 +176,217 @@
 <td><code>GetWatchedAsync</code></td>
 <td>Looks up whether the user watched the given items</td>
 </tr>
+</tbody>
+</table>
+<p>The paused playback sessions are in the <a href="#playback">Playback</a> module.</p>
+<h2 id="trending">Trending</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/trending">Trending</a> section. None of them require OAuth authorization.</p>
+<p>The lists are static files on Simkl's CDN (<code>data.simkl.in</code>): they do not count against any rate limit and are cached for up to one hour. Simkl requires an attribution (&quot;Trending on Simkl&quot;) wherever the data is shown.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Trending"><code>SimklClient.Trending</code></a>.</p>
+<table>
+<thead>
 <tr>
-<td><code>GetPlaybackAsync</code></td>
-<td>Gets the paused playback sessions</td>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetTrendingAsync</code></td>
+<td>Gets the trending movies, TV shows and anime of today, this week or this month, in one response</td>
 </tr>
 <tr>
-<td><code>RemovePlaybackAsync</code></td>
+<td><code>GetTrendingItemsAsync</code></td>
+<td>Gets the trending movies, TV shows or anime of today, this week or this month</td>
+</tr>
+<tr>
+<td><code>GetGenresAsync</code></td>
+<td>Gets the genres with a trending list of this month</td>
+</tr>
+<tr>
+<td><code>GetTrendingByGenreAsync</code></td>
+<td>Gets the trending items of a genre this month</td>
+</tr>
+<tr>
+<td><code>GetDVDReleasesAsync</code></td>
+<td>Gets the movies with the latest DVD and digital releases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="calendar">Calendar</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/calendar">Calendar</a> section. None of them require OAuth authorization.</p>
+<p>The calendars are static files on Simkl's CDN (<code>data.simkl.in</code>), regenerated every 6 hours. Each calendar has its entries (<code>Calendar</code>) and the titles they belong to (<code>Metadata</code>); <code>SimklCalendar.GetItem</code> gets the title of an entry.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Calendar"><code>SimklClient.Calendar</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetCalendarAsync</code></td>
+<td>Gets the airing TV or anime episodes, or the movie releases, from yesterday to the next 33 days</td>
+</tr>
+<tr>
+<td><code>GetMonthCalendarAsync</code></td>
+<td>Gets the calendar of a month, from July 2024 to three months from now</td>
+</tr>
+</tbody>
+</table>
+<h2 id="redirect">Redirect</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/redirect">Redirect &amp; deep-linking</a> section. None of them require OAuth authorization.</p>
+<p>The redirect finds an item by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniDB, AniList, Kitsu, ...) or by its title, and redirects to its page on simkl.com, its trailer, a prefilled tweet or the action that marks it as watched. Simkl blocks clients that send more than a few thousand redirect requests a day, so cache the resolved Simkl IDs instead of mapping IDs in bulk.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Redirect"><code>SimklClient.Redirect</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ResolveAsync</code></td>
+<td>Reads the target of the redirect without following it: the URL and, for a page on simkl.com, the Simkl ID, type, season and episode</td>
+</tr>
+<tr>
+<td><code>CreateRedirectUrl</code></td>
+<td>Creates the URL of the redirect, for a link that the user opens in a browser (required for <code>SimklRedirectTarget.Watched</code>, which needs the user's Simkl session)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scrobble">Scrobble</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/scrobble">Scrobble</a> section. All of them require OAuth authorization with the <code>SimklAccessScope.ReadWrite</code> scope.</p>
+<p>Send one request per player event, never on a timer: play or resume → <code>StartAsync</code>, pause → <code>PauseAsync</code>, stop, close or end → <code>StopAsync</code>, next episode → <code>StopAsync</code> and <code>StartAsync</code>. Seeking needs no request. A stop at or above 80% (or the <code>minProgress</code> you pass) marks the item as watched; below it, the progress is saved as a paused playback, which any device can read with <code>client.Playback.GetSessionsAsync</code> and resume with <code>StartAsync</code>.</p>
+<p>A stop of an item, which was already scrobbled in the last hour, throws a <code>SimklApiConflictException</code> with <code>WatchedAt</code> and <code>ExpiresAt</code>: treat it as already watched. Simkl locks the scrobbles of a user for 20 seconds while one runs; a request in that time throws a <code>SimklApiBadRequestException</code> with <code>Error</code> <code>RATE_LIMIT</code>, which is retried shortly.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Scrobble"><code>SimklClient.Scrobble</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartAsync</code></td>
+<td>Starts or resumes the playback of a movie or an episode, shown as &quot;watching now&quot;</td>
+</tr>
+<tr>
+<td><code>PauseAsync</code></td>
+<td>Saves the progress as a paused playback, which can be resumed on any device</td>
+</tr>
+<tr>
+<td><code>StopAsync</code></td>
+<td>Stops the playback: marks the item as watched from the minimum progress (with optional rewatches), or saves a paused playback</td>
+</tr>
+<tr>
+<td><code>CheckinAsync</code></td>
+<td>Checks in an item: Simkl marks it as watched, when its runtime has passed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="playback">Playback</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/playback">Playback</a> section. All of them require OAuth authorization.</p>
+<p>A playback session is a saved pause point (&quot;Continue Watching&quot;), not watch history: the <a href="#scrobble">Scrobble</a> module creates it with <code>PauseAsync</code>, or with <code>StopAsync</code> below the watched threshold. Simkl keeps one session per item and deletes them after 7 days (Free), 30 days (PRO) or 90 days (VIP). To sync them across devices, only fetch them again when <code>SimklSyncMediaActivities.Playback</code> of <code>client.Sync.GetActivitiesAsync</code> changed.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Playback"><code>SimklClient.Playback</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetSessionsAsync</code></td>
+<td>Gets the paused playback sessions, optionally filtered by type and pause date</td>
+</tr>
+<tr>
+<td><code>RemoveSessionAsync</code></td>
 <td>Removes a paused playback session</td>
+</tr>
+</tbody>
+</table>
+<h2 id="search">Search</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/search">Search</a> section. All of them require OAuth authorization; the search by file needs the <code>SimklAccessScope.ReadWrite</code> scope.</p>
+<p>Prefer IDs over text: when you have any ID, use <code>SearchByIDAsync</code> (or the <a href="#redirect">Redirect</a> module) and cache the found Simkl IDs. The search by file is for the files a player opens, not for scanning whole libraries, which Simkl throttles.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_Search"><code>SimklClient.Search</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SearchByTextAsync</code></td>
+<td>Searches movies, TV shows and anime by their titles, with paging, sorting and optional extended info</td>
+</tr>
+<tr>
+<td><code>SearchByIDAsync</code></td>
+<td>Finds an item by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniList, ...) or its exact title</td>
+</tr>
+<tr>
+<td><code>SearchByFileAsync</code></td>
+<td>Recognizes the movie, TV show or episode of a file name</td>
+</tr>
+<tr>
+<td><code>GetRandomAsync</code></td>
+<td>Picks random items, filtered by service, type, genres, country, years, ratings and rank</td>
+</tr>
+</tbody>
+</table>
+<h2 id="custom-lists">Custom Lists</h2>
+<p>This module contains all methods of the Simkl API <a href="https://api.simkl.org/api-reference/lists">Lists</a> section. All of them require OAuth authorization, and the writes the <code>SimklAccessScope.ReadWrite</code> scope.</p>
+<p>Custom lists are in beta and need a Simkl PRO or VIP account. Send the writes one at a time, at most one per second: a concurrent write fails with <code>rate_limit</code>. Use the <code>custom_lists</code> activities of <code>client.Sync.GetActivitiesAsync</code> to know when to read the lists again.</p>
+<p>Access this module via <a class="xref" href="../../api/SimklNET.SimklClient.html#SimklNET_SimklClient_CustomLists"><code>SimklClient.CustomLists</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetListAsync</code></td>
+<td>Gets a list with a page of its titles, sorted and with optional extended info</td>
+</tr>
+<tr>
+<td><code>GetUserListsAsync</code></td>
+<td>Gets the lists of a user, or the lists that the user follows or collaborates on</td>
+</tr>
+<tr>
+<td><code>CreateListAsync</code></td>
+<td>Creates a list</td>
+</tr>
+<tr>
+<td><code>UpdateListAsync</code></td>
+<td>Edits the settings of a list</td>
+</tr>
+<tr>
+<td><code>DeleteListAsync</code></td>
+<td>Deletes a list</td>
+</tr>
+<tr>
+<td><code>AddItemsAsync</code></td>
+<td>Adds titles to a list, or moves them and changes their notes</td>
+</tr>
+<tr>
+<td><code>RemoveItemsAsync</code></td>
+<td>Removes titles from a list</td>
+</tr>
+<tr>
+<td><code>AddFavoritesAsync</code></td>
+<td>Adds titles to the favorites</td>
+</tr>
+<tr>
+<td><code>RemoveFavoritesAsync</code></td>
+<td>Removes titles from the favorites</td>
 </tr>
 </tbody>
 </table>

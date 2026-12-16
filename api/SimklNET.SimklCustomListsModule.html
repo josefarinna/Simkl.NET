@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklCustomListsModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklCustomListsModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the custom lists of the users: reading, creating, editing and deleting lists, their titles and the favorites.  Custom lists are in beta and need a Simkl PRO or VIP account. The writes need the  scope: send them one at a time, at most one per second (a concurrent write fails with a , whose  is rate_limit). The limits of the owner&#39;s plan apply: a full list, too many lists or too many titles throw a  with max_items, max_lists or max_items_total.  To sync the lists, check  of  first. This module contains all methods of the Simkl API Documentation - Lists section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklCustomListsModule">
+
+
+
+  <h1 id="SimklNET_SimklCustomListsModule" data-uid="SimklNET.SimklCustomListsModule" class="text-break">Class SimklCustomListsModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the custom lists of the users: reading, creating, editing and deleting lists, their titles and the favorites.</p>
+<p>
+Custom lists are in beta and need a Simkl PRO or VIP account. The writes need the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope:
+send them one at a time, at most one per second (a concurrent write fails with a <a class="xref" href="SimklNET.SimklApiBadRequestException.html">SimklApiBadRequestException</a>,
+whose <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_Error">Error</a> is <code>rate_limit</code>). The limits of the owner's plan apply: a full list, too many lists or
+too many titles throw a <a class="xref" href="SimklNET.SimklApiForbiddenException.html">SimklApiForbiddenException</a> with <code>max_items</code>, <code>max_lists</code> or <code>max_items_total</code>.
+</p>
+<p>To sync the lists, check <a class="xref" href="SimklNET.SimklSyncCustomListsActivities.html">SimklSyncCustomListsActivities</a> of <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_GetActivitiesAsync_System_Threading_CancellationToken_">GetActivitiesAsync(CancellationToken)</a> first.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/lists">Simkl API Documentation - Lists</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklCustomListsModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklCustomListsModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklCustomListsModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule__ctor_" data-uid="SimklNET.SimklCustomListsModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklCustomListsModule.#ctor(SimklNET.SimklContext)">SimklCustomListsModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklCustomListsModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_AddFavoritesAsync_" data-uid="SimklNET.SimklCustomListsModule.AddFavoritesAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_AddFavoritesAsync_SimklNET_SimklCustomListItemsPost_System_Nullable_System_Boolean__System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.AddFavoritesAsync(SimklNET.SimklCustomListItemsPost,System.Nullable{System.Boolean},System.Threading.CancellationToken)">AddFavoritesAsync(SimklCustomListItemsPost, bool?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Adds titles to the favorites of the user. Each title goes to the favorite list of its media type, which Simkl creates with the first favorite.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomListItemsResponse&gt;&gt; AddFavoritesAsync(SimklCustomListItemsPost itemsPost, bool? allowReorder = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListItemsPost.html">SimklCustomListItemsPost</a></td>
+        <td><span class="parametername">itemsPost</span></td>
+        <td><p>The titles.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">allowReorder</span></td>
+        <td><p>Whether existing titles are moved to their posted order.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_AddFavoritesAsync_SimklNET_SimklCustomListItemsPost_System_Nullable_System_Boolean__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/add-favorites">Simkl API Documentation: Add favorites</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">itemsPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if no title, more than 1000 titles, or a title without an ID and a title are posted.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_AddItemsAsync_" data-uid="SimklNET.SimklCustomListsModule.AddItemsAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_AddItemsAsync_System_UInt32_SimklNET_SimklCustomListItemsPost_System_Nullable_System_Boolean__System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.AddItemsAsync(System.UInt32,SimklNET.SimklCustomListItemsPost,System.Nullable{System.Boolean},System.Threading.CancellationToken)">AddItemsAsync(uint, SimklCustomListItemsPost, bool?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Adds titles to a custom list, or moves titles and changes their notes.</p>
+<p>New titles are added at the end, in the posted order. Existing titles only move with <a class="xref" href="SimklNET.SimklCustomListItemPost.html#SimklNET_SimklCustomListItemPost_UserPosition">UserPosition</a> or <code class="paramref">allowReorder</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomListItemsResponse&gt;&gt; AddItemsAsync(uint listID, SimklCustomListItemsPost itemsPost, bool? allowReorder = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">listID</span></td>
+        <td><p>The list ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListItemsPost.html">SimklCustomListItemsPost</a></td>
+        <td><span class="parametername">itemsPost</span></td>
+        <td><p>The titles.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">allowReorder</span></td>
+        <td><p>Whether existing titles are moved to their posted order.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_AddItemsAsync_System_UInt32_SimklNET_SimklCustomListItemsPost_System_Nullable_System_Boolean__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope. Auto and recommendation lists can't be changed.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/add-list-items">Simkl API Documentation: Add titles to a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listID</code> is zero, or <code class="paramref">itemsPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if no title, more than 1000 titles, or a title without an ID and a title are posted.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the list doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_CreateListAsync_" data-uid="SimklNET.SimklCustomListsModule.CreateListAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_CreateListAsync_SimklNET_SimklCustomListPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.CreateListAsync(SimklNET.SimklCustomListPost,System.Threading.CancellationToken)">CreateListAsync(SimklCustomListPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Creates a custom list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomList&gt;&gt; CreateListAsync(SimklCustomListPost listPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListPost.html">SimklCustomListPost</a></td>
+        <td><span class="parametername">listPost</span></td>
+        <td><p>The settings of the list. <a class="xref" href="SimklNET.SimklCustomListPost.html#SimklNET_SimklCustomListPost_Name">Name</a> and <a class="xref" href="SimklNET.SimklCustomListPost.html#SimklNET_SimklCustomListPost_MediaType">MediaType</a> are required.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the created <a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_CreateListAsync_SimklNET_SimklCustomListPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/create-list">Simkl API Documentation: Create a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the name or the media type is missing, or a setting is invalid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_DeleteListAsync_" data-uid="SimklNET.SimklCustomListsModule.DeleteListAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_DeleteListAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.DeleteListAsync(System.UInt32,System.Threading.CancellationToken)">DeleteListAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Deletes a custom list with its titles, likes, follows and comments. It can't be undone.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; DeleteListAsync(uint listID, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">listID</span></td>
+        <td><p>The list ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_DeleteListAsync_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope. Recommendation lists can't be deleted.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/delete-list">Simkl API Documentation: Delete a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listID</code> is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the list doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_GetListAsync_" data-uid="SimklNET.SimklCustomListsModule.GetListAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_GetListAsync_System_UInt32_System_String_System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.GetListAsync(System.UInt32,System.String,System.Nullable{SimklNET.SimklSortDirection},System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetListAsync(uint, string?, SimklSortDirection?, bool?, uint?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets a custom list with a page of its titles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomList&gt;&gt; GetListAsync(uint listID, string? sort = null, SimklSortDirection? direction = null, bool? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">listID</span></td>
+        <td><p>The list ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">sort</span></td>
+        <td><p>The sort token of the titles, like <code>position</code>, <code>rank</code>, <code>title</code> or <code>user-rating</code>. If not set, the list's default sort is used.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSortDirection.html">SimklSortDirection</a>?</td>
+        <td><span class="parametername">direction</span></td>
+        <td><p>The sort direction. If <code class="paramref">sort</code> is set, Simkl's default is <a class="xref" href="SimklNET.SimklSortDirection.html#SimklNET_SimklSortDirection_Descending">Descending</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">extendedInfo</span></td>
+        <td><p>Whether the titles have their overview.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>The page. Simkl's default is 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of titles per page (1-500). Simkl's default is 50.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>, its pagination and its titles.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_GetListAsync_System_UInt32_System_String_System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-list">Simkl API Documentation: Get a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listID</code> is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the list doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails, e.g. with a <a class="xref" href="SimklNET.SimklApiForbiddenException.html">SimklApiForbiddenException</a> for a private list.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_GetUserListsAsync_" data-uid="SimklNET.SimklCustomListsModule.GetUserListsAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_GetUserListsAsync_System_UInt32_System_Nullable_SimklNET_SimklCustomListsSortOrder__System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.GetUserListsAsync(System.UInt32,System.Nullable{SimklNET.SimklCustomListsSortOrder},System.Nullable{SimklNET.SimklSortDirection},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetUserListsAsync(uint, SimklCustomListsSortOrder?, SimklSortDirection?, bool?, bool?, uint?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the custom lists of a user, without their titles.</p>
+<p>The lists of the authorized user include its unlisted and private lists; other users only show their public lists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomLists&gt;&gt; GetUserListsAsync(uint userID, SimklCustomListsSortOrder? sort = null, SimklSortDirection? direction = null, bool? followed = null, bool? collaborations = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">userID</span></td>
+        <td><p>The user ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListsSortOrder.html">SimklCustomListsSortOrder</a>?</td>
+        <td><span class="parametername">sort</span></td>
+        <td><p>The sort of the lists. Simkl's default is <a class="xref" href="SimklNET.SimklCustomListsSortOrder.html#SimklNET_SimklCustomListsSortOrder_Updated">Updated</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSortDirection.html">SimklSortDirection</a>?</td>
+        <td><span class="parametername">direction</span></td>
+        <td><p>The sort direction.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">followed</span></td>
+        <td><p>Whether the lists, which the user follows, are returned instead.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">collaborations</span></td>
+        <td><p>Whether the lists, on which the user collaborates, are returned instead. Only for the authorized user.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>The page. Simkl's default is 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of lists per page (1-500). Simkl's default is 50.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomLists.html">SimklCustomLists</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomLists.html">SimklCustomLists</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_GetUserListsAsync_System_UInt32_System_Nullable_SimklNET_SimklCustomListsSortOrder__System_Nullable_SimklNET_SimklSortDirection__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-user-lists">Simkl API Documentation: Get the lists of a user</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">userID</code> is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the user doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_RemoveFavoritesAsync_" data-uid="SimklNET.SimklCustomListsModule.RemoveFavoritesAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_RemoveFavoritesAsync_SimklNET_SimklCustomListItemsPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.RemoveFavoritesAsync(SimklNET.SimklCustomListItemsPost,System.Threading.CancellationToken)">RemoveFavoritesAsync(SimklCustomListItemsPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes titles from the favorites of the user.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomListItemsResponse&gt;&gt; RemoveFavoritesAsync(SimklCustomListItemsPost itemsPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListItemsPost.html">SimklCustomListItemsPost</a></td>
+        <td><span class="parametername">itemsPost</span></td>
+        <td><p>The titles.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_RemoveFavoritesAsync_SimklNET_SimklCustomListItemsPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/remove-favorites">Simkl API Documentation: Remove favorites</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">itemsPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if no title, more than 1000 titles, or a title without an ID and a title are posted.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_RemoveItemsAsync_" data-uid="SimklNET.SimklCustomListsModule.RemoveItemsAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_RemoveItemsAsync_System_UInt32_SimklNET_SimklCustomListItemsPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.RemoveItemsAsync(System.UInt32,SimklNET.SimklCustomListItemsPost,System.Threading.CancellationToken)">RemoveItemsAsync(uint, SimklCustomListItemsPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes titles from a custom list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomListItemsResponse&gt;&gt; RemoveItemsAsync(uint listID, SimklCustomListItemsPost itemsPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">listID</span></td>
+        <td><p>The list ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListItemsPost.html">SimklCustomListItemsPost</a></td>
+        <td><span class="parametername">itemsPost</span></td>
+        <td><p>The titles.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCustomListItemsResponse.html">SimklCustomListItemsResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_RemoveItemsAsync_System_UInt32_SimklNET_SimklCustomListItemsPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/remove-list-items">Simkl API Documentation: Remove titles from a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listID</code> is zero, or <code class="paramref">itemsPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if no title, more than 1000 titles, or a title without an ID and a title are posted.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the list doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklCustomListsModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCustomListsModule_UpdateListAsync_" data-uid="SimklNET.SimklCustomListsModule.UpdateListAsync*"></a>
+  <h4 id="SimklNET_SimklCustomListsModule_UpdateListAsync_System_UInt32_SimklNET_SimklCustomListPost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklCustomListsModule.UpdateListAsync(System.UInt32,SimklNET.SimklCustomListPost,System.Threading.CancellationToken)">UpdateListAsync(uint, SimklCustomListPost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Edits the settings of a custom list. The settings, which are not set, are kept.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklCustomList&gt;&gt; UpdateListAsync(uint listID, SimklCustomListPost listPost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">listID</span></td>
+        <td><p>The list ID.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklCustomListPost.html">SimklCustomListPost</a></td>
+        <td><span class="parametername">listPost</span></td>
+        <td><p>The settings to change. <a class="xref" href="SimklNET.SimklCustomListPost.html#SimklNET_SimklCustomListPost_MediaType">MediaType</a> can't be changed.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the edited <a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCustomListsModule_UpdateListAsync_System_UInt32_SimklNET_SimklCustomListPost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope. A collaborator needs the permission of each setting.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/update-list">Simkl API Documentation: Update a list</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">listID</code> is zero, or <code class="paramref">listPost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the media type is set, or a setting is invalid.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if the list doesn't exist.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklCustomListsModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

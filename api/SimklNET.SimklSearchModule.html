@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklSearchModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklSearchModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the search methods: by text, by ID, by file name and random picks.  Prefer IDs over text: when you have any ID, use  or , and cache the found Simkl IDs instead of searching the same items again.  All methods require an authorization. See . This module contains all methods of the Simkl API Documentation - Search section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklSearchModule">
+
+
+
+  <h1 id="SimklNET_SimklSearchModule" data-uid="SimklNET.SimklSearchModule" class="text-break">Class SimklSearchModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the search methods: by text, by ID, by file name and random picks.</p>
+<p>
+Prefer IDs over text: when you have any ID, use <a class="xref" href="SimklNET.SimklSearchModule.html#SimklNET_SimklSearchModule_SearchByIDAsync_SimklNET_SimklSearchIDParameters_System_Threading_CancellationToken_">SearchByIDAsync(SimklSearchIDParameters, CancellationToken)</a> or <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</a>,
+and cache the found Simkl IDs instead of searching the same items again.
+</p>
+<p>All methods require an authorization. See <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a>.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/search">Simkl API Documentation - Search</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklSearchModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklSearchModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklSearchModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklSearchModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSearchModule__ctor_" data-uid="SimklNET.SimklSearchModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklSearchModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklSearchModule.#ctor(SimklNET.SimklContext)">SimklSearchModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklSearchModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklSearchModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSearchModule_GetRandomAsync_" data-uid="SimklNET.SimklSearchModule.GetRandomAsync*"></a>
+  <h4 id="SimklNET_SimklSearchModule_GetRandomAsync_SimklNET_SimklRandomParameters_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSearchModule.GetRandomAsync(SimklNET.SimklRandomParameters,System.UInt32,System.Threading.CancellationToken)">GetRandomAsync(SimklRandomParameters?, uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Picks random movies, TV shows or anime, optionally filtered by service, type, genres, country, years, ratings and rank.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklRandomItem&gt;&gt; GetRandomAsync(SimklRandomParameters? parameters = null, uint limit = 1, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRandomParameters.html">SimklRandomParameters</a></td>
+        <td><span class="parametername">parameters</span></td>
+        <td><p>The filters. Without filters, Simkl picks from its whole catalog.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of items (1-50). Defaults to 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklRandomItem.html">SimklRandomItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklRandomItem.html">SimklRandomItem</a>s. It is empty, if no item matches the filters.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSearchModule_GetRandomAsync_SimklNET_SimklRandomParameters_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/search-random">Simkl API Documentation: Random pick</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><p>Thrown, if <code class="paramref">limit</code> is not between 1 and 50, or a rating is above 10.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklSearchModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSearchModule_SearchByFileAsync_" data-uid="SimklNET.SimklSearchModule.SearchByFileAsync*"></a>
+  <h4 id="SimklNET_SimklSearchModule_SearchByFileAsync_SimklNET_SimklSearchFilePost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSearchModule.SearchByFileAsync(SimklNET.SimklSearchFilePost,System.Threading.CancellationToken)">SearchByFileAsync(SimklSearchFilePost, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Recognizes the movie, TV show or episode of a file name, like <code>Dexter.S01E02.720p.HDTV.mkv</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklSearchFileResult&gt;&gt; SearchByFileAsync(SimklSearchFilePost filePost, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSearchFilePost.html">SimklSearchFilePost</a></td>
+        <td><span class="parametername">filePost</span></td>
+        <td><p>The file name.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklSearchFileResult.html">SimklSearchFileResult</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSearchFileResult.html">SimklSearchFileResult</a>. It has no content without a match.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSearchModule_SearchByFileAsync_SimklNET_SimklSearchFilePost_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.
+Use it for the files a player opens, not to scan whole libraries: Simkl throttles that.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/search-by-file">Simkl API Documentation: Find by file name</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">filePost</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></td>
+        <td><p>Thrown, if the file name is not set, or the part is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklSearchModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSearchModule_SearchByIDAsync_" data-uid="SimklNET.SimklSearchModule.SearchByIDAsync*"></a>
+  <h4 id="SimklNET_SimklSearchModule_SearchByIDAsync_SimklNET_SimklSearchIDParameters_System_Threading_CancellationToken_" data-uid="SimklNET.SimklSearchModule.SearchByIDAsync(SimklNET.SimklSearchIDParameters,System.Threading.CancellationToken)">SearchByIDAsync(SimklSearchIDParameters, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Finds a movie, TV show or anime by any of its IDs (Simkl, IMDB, TMDB, TVDB, MAL, AniList, ...) or by its exact title.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklSearchIDResult&gt;&gt; SearchByIDAsync(SimklSearchIDParameters parameters, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSearchIDParameters.html">SimklSearchIDParameters</a></td>
+        <td><span class="parametername">parameters</span></td>
+        <td><p>The IDs or the title of the item.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklSearchIDResult.html">SimklSearchIDResult</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the found <a class="xref" href="SimklNET.SimklSearchIDResult.html">SimklSearchIDResult</a>. It is empty without a match.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSearchModule_SearchByIDAsync_SimklNET_SimklSearchIDParameters_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required. Send these requests one after the other, not in parallel loops, which hit the rate limits.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/search-by-id">Simkl API Documentation: Find by external ID</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><p>Thrown, if <code class="paramref">parameters</code> is null.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>Thrown, if <code class="paramref">parameters</code> has neither an ID nor the title.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklSearchModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklSearchModule_SearchByTextAsync_" data-uid="SimklNET.SimklSearchModule.SearchByTextAsync*"></a>
+  <h4 id="SimklNET_SimklSearchModule_SearchByTextAsync_System_String_SimklNET_SimklSearchType_System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklSearchSortOrder__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklSearchModule.SearchByTextAsync(System.String,SimklNET.SimklSearchType,System.Nullable{System.Boolean},System.Nullable{SimklNET.SimklSearchSortOrder},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">SearchByTextAsync(string, SimklSearchType, bool?, SimklSearchSortOrder?, uint?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Searches movies, TV shows and anime by their titles, including alternative titles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklPagedResponse&lt;SimklSearchResult&gt;&gt; SearchByTextAsync(string query, SimklSearchType type = SimklSearchType.All, bool? extendedInfo = null, SimklSearchSortOrder? sort = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">query</span></td>
+        <td><p>The search text. Required.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSearchType.html">SimklSearchType</a></td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the items. Defaults to <a class="xref" href="SimklNET.SimklSearchType.html#SimklNET_SimklSearchType_All">All</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">extendedInfo</span></td>
+        <td><p>Whether the results have the extended info: all titles, URL, episode count, rank, status and ratings.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSearchSortOrder.html">SimklSearchSortOrder</a>?</td>
+        <td><span class="parametername">sort</span></td>
+        <td><p>The order of the results. Simkl's default is <a class="xref" href="SimklNET.SimklSearchSortOrder.html#SimklNET_SimklSearchSortOrder_Relevance">Relevance</a>.
+<a class="xref" href="SimklNET.SimklSearchSortOrder.html#SimklNET_SimklSearchSortOrder_LastAirDate">LastAirDate</a> is not supported by movie searches.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>The page (1-20). Simkl's default is 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of results per page (1-50). Simkl's default is 10.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;<a class="xref" href="SimklNET.SimklSearchResult.html">SimklSearchResult</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklSearchResult.html">SimklSearchResult</a>s. It is empty without a match.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklSearchModule_SearchByTextAsync_System_String_SimklNET_SimklSearchType_System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklSearchSortOrder__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/search-by-text">Simkl API Documentation: Search by text</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">query</code> is null, empty or whitespace, or <code class="paramref">type</code> is unspecified.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklSearchModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

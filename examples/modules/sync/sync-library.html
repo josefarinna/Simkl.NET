@@ -111,7 +111,7 @@ foreach (SimklSyncLibraryItem item in showsResponse.Content?.Shows ?? [])
     Console.WriteLine($&quot;{item.Show?.Title} ({item.Show?.Year}): {item.WatchedEpisodesCount}/{item.TotalEpisodesCount} episodes, next {item.NextToWatch}&quot;);
 }
 </code></pre><h2 id="get-paused-playback-sessions">Get Paused Playback Sessions</h2>
-<pre><code class="lang-csharp">SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Sync.GetPlaybackAsync();
+<pre><code class="lang-csharp">SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Playback.GetSessionsAsync();
 
 foreach (SimklPlaybackSession session in playbackResponse)
 {
@@ -175,7 +175,7 @@ internal static class SyncLibraryExample
             Console.WriteLine();
 
             #region GetPlayback
-            SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Sync.GetPlaybackAsync();
+            SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Playback.GetSessionsAsync();
 
             foreach (SimklPlaybackSession session in playbackResponse)
             {

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklTrendingModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklTrendingModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the trending movies, TV shows and anime, the trending lists by genre and the latest DVD and digital releases.  The lists are static files on Simkl&#39;s CDN (data.simkl.in): they need no authorization, do not count against any rate limit, and are cached for up to one hour. Today&#39;s lists are regenerated every hour, the others once a day.  Simkl requires an attribution (&quot;Trending on Simkl&quot;) wherever the data is shown. This module contains all methods of the Simkl API Documentation - Trending section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklTrendingModule">
+
+
+
+  <h1 id="SimklNET_SimklTrendingModule" data-uid="SimklNET.SimklTrendingModule" class="text-break">Class SimklTrendingModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the trending movies, TV shows and anime, the trending lists by genre and the latest DVD and digital releases.</p>
+<p>
+The lists are static files on Simkl's CDN (<code>data.simkl.in</code>): they need no authorization, do not count against any rate limit,
+and are cached for up to one hour. Today's lists are regenerated every hour, the others once a day.
+</p>
+<p>Simkl requires an attribution ("Trending on Simkl") wherever the data is shown.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation - Trending</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklTrendingModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklTrendingModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklTrendingModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule__ctor_" data-uid="SimklNET.SimklTrendingModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklTrendingModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklTrendingModule.#ctor(SimklNET.SimklContext)">SimklTrendingModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklTrendingModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule_GetDVDReleasesAsync_" data-uid="SimklNET.SimklTrendingModule.GetDVDReleasesAsync*"></a>
+  <h4 id="SimklNET_SimklTrendingModule_GetDVDReleasesAsync_SimklNET_SimklTrendingSize_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTrendingModule.GetDVDReleasesAsync(SimklNET.SimklTrendingSize,System.Threading.CancellationToken)">GetDVDReleasesAsync(SimklTrendingSize, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the movies with the latest DVD and digital releases.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklCatalogItem&gt;&gt; GetDVDReleasesAsync(SimklTrendingSize size = SimklTrendingSize.Top100, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTrendingSize.html">SimklTrendingSize</a></td>
+        <td><span class="parametername">size</span></td>
+        <td><p>The number of movies.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklTrendingModule_GetDVDReleasesAsync_SimklNET_SimklTrendingSize_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation: Trending</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">size</code> is unspecified.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule_GetGenresAsync_" data-uid="SimklNET.SimklTrendingModule.GetGenresAsync*"></a>
+  <h4 id="SimklNET_SimklTrendingModule_GetGenresAsync_SimklNET_SimklMediaType_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTrendingModule.GetGenresAsync(SimklNET.SimklMediaType,System.Threading.CancellationToken)">GetGenresAsync(SimklMediaType, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the genres with a trending list of this month, sorted by name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklTrendingGenre&gt;&gt; GetGenresAsync(SimklMediaType type, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a></td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklTrendingGenre.html">SimklTrendingGenre</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklTrendingGenre.html">SimklTrendingGenre</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklTrendingModule_GetGenresAsync_SimklNET_SimklMediaType_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p>The genres include adult genres (<code>erotica</code>, <code>hentai</code>), which general-audience apps should skip.</p>
+<p><a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation: Trending</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">type</code> is unspecified.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule_GetTrendingAsync_" data-uid="SimklNET.SimklTrendingModule.GetTrendingAsync*"></a>
+  <h4 id="SimklNET_SimklTrendingModule_GetTrendingAsync_SimklNET_SimklTrendingPeriod_SimklNET_SimklTrendingSize_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTrendingModule.GetTrendingAsync(SimklNET.SimklTrendingPeriod,SimklNET.SimklTrendingSize,System.Threading.CancellationToken)">GetTrendingAsync(SimklTrendingPeriod, SimklTrendingSize, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the trending movies, TV shows and anime of a period in one response.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklTrending&gt;&gt; GetTrendingAsync(SimklTrendingPeriod period, SimklTrendingSize size = SimklTrendingSize.Top100, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTrendingPeriod.html">SimklTrendingPeriod</a></td>
+        <td><span class="parametername">period</span></td>
+        <td><p>The time period.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTrendingSize.html">SimklTrendingSize</a></td>
+        <td><span class="parametername">size</span></td>
+        <td><p>The number of items of each type.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklTrending.html">SimklTrending</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklTrending.html">SimklTrending</a> lists.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklTrendingModule_GetTrendingAsync_SimklNET_SimklTrendingPeriod_SimklNET_SimklTrendingSize_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation: Trending</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">period</code> or <code class="paramref">size</code> is unspecified.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule_GetTrendingByGenreAsync_" data-uid="SimklNET.SimklTrendingModule.GetTrendingByGenreAsync*"></a>
+  <h4 id="SimklNET_SimklTrendingModule_GetTrendingByGenreAsync_SimklNET_SimklMediaType_System_String_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTrendingModule.GetTrendingByGenreAsync(SimklNET.SimklMediaType,System.String,System.Threading.CancellationToken)">GetTrendingByGenreAsync(SimklMediaType, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the trending items of one type and genre this month, up to 500, sorted by the number of watchers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklCatalogItem&gt;&gt; GetTrendingByGenreAsync(SimklMediaType type, string genre, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a></td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">genre</span></td>
+        <td><p>The genre slug. Take it from <a class="xref" href="SimklNET.SimklTrendingModule.html#SimklNET_SimklTrendingModule_GetGenresAsync_SimklNET_SimklMediaType_System_Threading_CancellationToken_">GetGenresAsync(SimklMediaType, CancellationToken)</a>, as the slugs differ between the types.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the trending <a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklTrendingModule_GetTrendingByGenreAsync_SimklNET_SimklMediaType_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation: Trending</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if there is no trending list for the given genre.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">type</code> is unspecified, or <code class="paramref">genre</code> is null, empty or contains spaces.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklTrendingModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklTrendingModule_GetTrendingItemsAsync_" data-uid="SimklNET.SimklTrendingModule.GetTrendingItemsAsync*"></a>
+  <h4 id="SimklNET_SimklTrendingModule_GetTrendingItemsAsync_SimklNET_SimklMediaType_SimklNET_SimklTrendingPeriod_SimklNET_SimklTrendingSize_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTrendingModule.GetTrendingItemsAsync(SimklNET.SimklMediaType,SimklNET.SimklTrendingPeriod,SimklNET.SimklTrendingSize,System.Threading.CancellationToken)">GetTrendingItemsAsync(SimklMediaType, SimklTrendingPeriod, SimklTrendingSize, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the trending items of one type in a period, sorted by rank.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklCatalogItem&gt;&gt; GetTrendingItemsAsync(SimklMediaType type, SimklTrendingPeriod period, SimklTrendingSize size = SimklTrendingSize.Top100, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a></td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTrendingPeriod.html">SimklTrendingPeriod</a></td>
+        <td><span class="parametername">period</span></td>
+        <td><p>The time period.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklTrendingSize.html">SimklTrendingSize</a></td>
+        <td><span class="parametername">size</span></td>
+        <td><p>The number of items.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the trending <a class="xref" href="SimklNET.SimklCatalogItem.html">SimklCatalogItem</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklTrendingModule_GetTrendingItemsAsync_SimklNET_SimklMediaType_SimklNET_SimklTrendingPeriod_SimklNET_SimklTrendingSize_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/trending">Simkl API Documentation: Trending</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">type</code>, <code class="paramref">period</code> or <code class="paramref">size</code> is unspecified.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklTrendingModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

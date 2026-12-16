@@ -2,967 +2,1663 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.AuthenticationJsonSerializerContext.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.BaseModule.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.CalendarJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.CustomListJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.GeneralJsonSerializerContext.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.ISimklPagedResponseHeaders.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.ISimklResponseHeaders.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.PlaybackJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.RedirectJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.ScrobbleJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SearchJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessScope.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessScopeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessScopeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenGrantType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenGrantTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenGrantTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAccessTokenTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAllItemsExtendedInfo.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAllItemsExtendedInfoExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAllItemsExtendedInfoJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAlternativeTitle.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAnimeType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAnimeTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAnimeTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiAuthenticationDeviceException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiAuthenticationException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiAuthenticationOAuthException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiAuthorizationException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiBadGatewayException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiBadRequestException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiClientIDFailedException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiCloudflareException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiConflictException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiForbiddenException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiGatewayTimeoutException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiMethodNotAllowedException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiNotFoundException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiRateLimitException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiServerException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklApiServerUnavailableException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthModule.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthorization.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthorizationPollPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthorizationPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthorizationRefreshPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklAuthorizationRevokePost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendar.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarEntry.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarEpisode.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCalendarTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCatalogItem.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklClient.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklContext.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomList.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListAccessRight.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListAccessRightExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListAccessRightJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListCollaborator.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListCollaboratorPost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListCollectionEntry.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListCollectionInfo.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListCounts.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListDescription.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListItem.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListItemNote.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListItemPost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListItemsPost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListItemsResponse.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListMediaType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListMediaTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListMediaTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListPagination.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListPost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListPrivacy.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListPrivacyExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListPrivacyJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListRole.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListRoleExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListRoleJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListSeasonPost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListSummary.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListTopItem.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListUser.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListWrongTypeItem.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomLists.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListsModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListsSortOrder.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListsSortOrderExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklCustomListsSortOrderJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklDefaultContext.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklDevice.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklDevicePost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditDatesErrorCode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditDatesErrorCodeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditDatesErrorCodeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditMemosErrorCode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditMemosErrorCodeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklEditMemosErrorCodeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklErrorResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklFavoriteLists.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklFinaleType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklFinaleTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklFinaleTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklIDs.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklIncludeAllEpisodes.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklIncludeAllEpisodesExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklIncludeAllEpisodesJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklItemType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklItemTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklItemTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklListResponse-1.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklMediaType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklMediaTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklMediaTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklMemo.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklMovie.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPagedResponse-1.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPkce.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPkceChallenge.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackEpisode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackItemType.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackItemTypeExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackItemTypeJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPlaybackSession.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklPostValidationException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRandomItem.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRandomParameters.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRandomService.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRandomServiceExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRandomServiceJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRating.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRatings.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirect.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectItemType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectItemTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectItemTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectParameters.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectTarget.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectTargetExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRedirectTargetJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRequestValidationException.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklResponse-1.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklResponseHeaders.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRewatchStatus.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRewatchStatusExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklRewatchStatusJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobble.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobbleAction.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobbleActionExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobbleActionJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobbleEpisode.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobbleModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklScrobblePost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFileEpisode.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFilePost.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFileResult.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFileType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFileTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchFileTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchIDParameters.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchIDResult.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchIDType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchIDTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchIDTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchMALEntry.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchResult.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchSortOrder.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchSortOrderExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchSortOrderJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchType.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchTypeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSearchTypeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklShow.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSortDirection.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSortDirectionExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSortDirectionJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklStudio.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncActivities.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncAddToListPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncAddToListResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncAddedListItems.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncAddedResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncAllItems.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncCounts.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncCustomListActivities.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncCustomListsActivities.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncDeletedResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditDatesError.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditDatesErrorDetails.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditDatesResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditMemosError.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditMemosErrorDetails.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEditMemosResponse.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEpisode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncEpisodeIDs.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncHistoryEpisode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncHistoryItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncHistoryPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncLibraryEpisode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncLibraryItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncLibrarySeason.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncListItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncMediaActivities.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncMemoItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncMemosPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncModule.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncNextToWatchInfo.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncNotFound.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncRatingItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncRatingsPost.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncSeason.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncSettingsActivities.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncStatusItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncStatusResult.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncTVDBEpisodeNumber.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncWatchedEpisode.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncWatchedItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncWatchedLookupItem.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklSyncWatchedSeason.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTokenTypeHint.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTokenTypeHintExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTokenTypeHintJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrending.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingGenre.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingModule.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingPeriod.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingPeriodExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingPeriodJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingSize.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingSizeExtensions.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklTrendingSizeJsonConverter.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchedExtendedInfo.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchedExtendedInfoExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchedExtendedInfoJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchedResult.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchlistStatus.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchlistStatusExtensions.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SimklWatchlistStatusJsonConverter.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.SyncJsonSerializerContext.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.1</priority>
+  </url>
+  <url>
+    <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.TrendingJsonSerializerContext.html</loc>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/api/SimklNET.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/essentials/async.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/essentials/auth.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/essentials/exceptionhandling.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/essentials/nullhandling.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/essentials/responses.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/getstarted/basicsetup.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/getstarted/configuration.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/getstarted/installation.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/index.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/references/building.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/references/modules.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/references/namespaces.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/references/requestparameters.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/utilities/dependencyinjection.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/docs/utilities/serialization.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/examples/auth/device-authentication.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/examples/auth/oauth-authentication.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/examples/index.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/examples/modules/sync/sync-library.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/examples/serialization/serialize-authorization.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://josefarinna.github.io/Simkl.NET/index.html</loc>
-    <lastmod>2026-12-13T10:48:22+00:00</lastmod>
+    <lastmod>2026-12-16T01:24:37+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>

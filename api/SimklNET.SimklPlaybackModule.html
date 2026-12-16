@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklPlaybackModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklPlaybackModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the user&#39;s paused playback sessions, which any device can resume (&amp;quot;Continue Watching&amp;quot;).  A playback session is a saved pause point, not watch history.  creates it at any progress, and  below the watched threshold (80% by default). Simkl keeps one session per item: a new pause replaces the previous one. Sessions expire after 7 days (Free), 30 days (PRO) or 90 days (VIP).   To sync them across devices, check  of  and only fetch the sessions again when it changed.  All methods require an authorization. See . This module contains all methods of the Simkl API Documentation - Playback section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklPlaybackModule">
+
+
+
+  <h1 id="SimklNET_SimklPlaybackModule" data-uid="SimklNET.SimklPlaybackModule" class="text-break">Class SimklPlaybackModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the user's paused playback sessions, which any device can resume (&quot;Continue Watching&quot;).</p>
+<p>
+A playback session is a saved pause point, not watch history. <a class="xref" href="SimklNET.SimklScrobbleModule.html#SimklNET_SimklScrobbleModule_PauseAsync_SimklNET_SimklScrobblePost_System_Threading_CancellationToken_">PauseAsync(SimklScrobblePost, CancellationToken)</a> creates it at any progress,
+and <a class="xref" href="SimklNET.SimklScrobbleModule.html#SimklNET_SimklScrobbleModule_StopAsync_SimklNET_SimklScrobblePost_System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken_">StopAsync(SimklScrobblePost, bool?, uint?, CancellationToken)</a> below the watched threshold (80% by default). Simkl keeps one session per item: a new
+pause replaces the previous one. Sessions expire after 7 days (Free), 30 days (PRO) or 90 days (VIP).
+</p>
+<p>
+To sync them across devices, check <a class="xref" href="SimklNET.SimklSyncMediaActivities.html#SimklNET_SimklSyncMediaActivities_Playback">Playback</a> of <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_GetActivitiesAsync_System_Threading_CancellationToken_">GetActivitiesAsync(CancellationToken)</a>
+and only fetch the sessions again when it changed.
+</p>
+<p>All methods require an authorization. See <a class="xref" href="SimklNET.SimklClient.html#SimklNET_SimklClient_Authorization">Authorization</a>.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/playback">Simkl API Documentation - Playback</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklPlaybackModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklPlaybackModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklPlaybackModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklPlaybackModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPlaybackModule__ctor_" data-uid="SimklNET.SimklPlaybackModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklPlaybackModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklPlaybackModule.#ctor(SimklNET.SimklContext)">SimklPlaybackModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklPlaybackModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklPlaybackModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPlaybackModule_GetSessionsAsync_" data-uid="SimklNET.SimklPlaybackModule.GetSessionsAsync*"></a>
+  <h4 id="SimklNET_SimklPlaybackModule_GetSessionsAsync_System_Nullable_SimklNET_SimklPlaybackItemType__System_Nullable_System_DateTime__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklPlaybackModule.GetSessionsAsync(System.Nullable{SimklNET.SimklPlaybackItemType},System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetSessionsAsync(SimklPlaybackItemType?, DateTime?, DateTime?, bool?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the user's paused playback sessions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklPlaybackSession&gt;&gt; GetSessionsAsync(SimklPlaybackItemType? type = null, DateTime? dateFrom = null, DateTime? dateTo = null, bool? hideWatched = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPlaybackItemType.html">SimklPlaybackItemType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>Only sessions of this type. If not set, sessions of all types are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateFrom</span></td>
+        <td><p>Only sessions paused at or after this time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">dateTo</span></td>
+        <td><p>Only sessions paused before this time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td><span class="parametername">hideWatched</span></td>
+        <td><p>Whether the sessions of items that were watched after the pause are hidden. Simkl hides them by default.
+Sessions of rewatches are always returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The maximum number of sessions (1-10000). Simkl's default is 10000.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklPlaybackSession.html">SimklPlaybackSession</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklPlaybackModule_GetSessionsAsync_System_Nullable_SimklNET_SimklPlaybackItemType__System_Nullable_System_DateTime__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-playback-sessions-all">Simkl API Documentation: Get paused playback (all types)</a></p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-playback-sessions">Simkl API Documentation: Get paused playback (one type)</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Modules/SimklPlaybackModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklPlaybackModule_RemoveSessionAsync_" data-uid="SimklNET.SimklPlaybackModule.RemoveSessionAsync*"></a>
+  <h4 id="SimklNET_SimklPlaybackModule_RemoveSessionAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklPlaybackModule.RemoveSessionAsync(System.UInt32,System.Threading.CancellationToken)">RemoveSessionAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes a paused playback session.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&gt; RemoveSessionAsync(uint playbackID, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">playbackID</span></td>
+        <td><p>The ID of the playback session. See <a class="xref" href="SimklNET.SimklPlaybackSession.html#SimklNET_SimklPlaybackSession_ID">ID</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse.html">SimklResponse</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklPlaybackModule_RemoveSessionAsync_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required, with the <a class="xref" href="SimklNET.SimklAccessScope.html#SimklNET_SimklAccessScope_ReadWrite">ReadWrite</a> scope.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/delete-playback">Simkl API Documentation: Delete playback</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiNotFoundException.html">SimklApiNotFoundException</a></td>
+        <td><p>Thrown, if no playback session with the given ID exists.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if the given ID is zero.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Internal/Modules/SimklPlaybackModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

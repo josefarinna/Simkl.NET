@@ -82,7 +82,7 @@
 <p><strong>Simkl.NET</strong> has three response types.</p>
 <h2 id="response-types">Response Types</h2>
 <ul>
-<li><a class="xref" href="../../api/SimklNET.SimklResponse.html"><code>SimklResponse</code></a> for Simkl responses without content, e.g. <a class="xref" href="../../api/SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_RemovePlaybackAsync_System_UInt32_System_Threading_CancellationToken_"><code>RemovePlaybackAsync</code></a></li>
+<li><a class="xref" href="../../api/SimklNET.SimklResponse.html"><code>SimklResponse</code></a> for Simkl responses without content, e.g. <a class="xref" href="../../api/SimklNET.SimklPlaybackModule.html#SimklNET_SimklPlaybackModule_RemoveSessionAsync_System_UInt32_System_Threading_CancellationToken_"><code>RemoveSessionAsync</code></a></li>
 <li><a class="xref" href="../../api/SimklNET.SimklResponse-1.html"><code>SimklResponse&lt;TContentType&gt;</code></a> for Simkl responses that return a single object, where <code>TContentType</code> is the type of that object</li>
 <li><a class="xref" href="../../api/SimklNET.SimklListResponse-1.html"><code>SimklListResponse&lt;TContentType&gt;</code></a> for Simkl responses that return a list of objects, where <code>TContentType</code> is the type of a list item. It can be enumerated and indexed directly.</li>
 </ul>
@@ -111,7 +111,7 @@
 
 try
 {
-    SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Sync.GetPlaybackAsync(SimklPlaybackItemType.Movie);
+    SimklListResponse&lt;SimklPlaybackSession&gt; playbackResponse = await client.Playback.GetSessionsAsync(SimklPlaybackItemType.Movie);
 
     if (playbackResponse.IsSuccess &amp;&amp; playbackResponse.HasValue)
     {
