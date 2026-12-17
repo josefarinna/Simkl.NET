@@ -48,7 +48,7 @@ namespace SimklNET
         /// <summary>The Anime News Network ID.</summary>
         public uint? AnimeNewsNetworkID { get; set; }
 
-        /// <summary>The Crunchyroll ID: an episode ID or the slug of the series.</summary>
+        /// <summary>The Crunchyroll ID: the ID of the series (e.g. <c>GRMG8ZQZR</c>) or of an episode. Simkl does not find the slug of a series.</summary>
         public string? CrunchyrollID { get; set; }
 
         /// <summary>The Netflix ID. Supported by Simkl in beta.</summary>
@@ -57,13 +57,13 @@ namespace SimklNET
         /// <summary>The Hulu ID.</summary>
         public uint? HuluID { get; set; }
 
-        /// <summary>The Trakt slug.</summary>
+        /// <summary>The Trakt slug of a TV show or an anime (e.g. <c>dexter</c>). Simkl does not find the slugs of movies.</summary>
         public string? TraktSlug { get; set; }
 
         /// <summary>The Letterboxd slug (e.g. <c>inception</c>).</summary>
         public string? LetterboxdID { get; set; }
 
-        /// <summary>The MyDramaList ID.</summary>
+        /// <summary>The MyDramaList ID (e.g. <c>18452</c>), without the slug.</summary>
         public string? MyDramaListID { get; set; }
 
         /// <summary>The title of the movie, TV show or anime.</summary>

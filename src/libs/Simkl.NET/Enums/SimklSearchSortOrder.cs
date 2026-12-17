@@ -21,7 +21,7 @@ namespace SimklNET
         /// <summary>Alphabetically by title.</summary>
         Title,
 
-        /// <summary>The best ranked items first.</summary>
+        /// <summary>The best ranked items first. Not supported with <see cref="SimklSearchType.All" />, which Simkl answers with status 400.</summary>
         Rank
     }
 }

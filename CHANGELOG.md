@@ -19,13 +19,14 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklChanges` and the enum `SimklChangesType`.
 - `SimklShowDetails` (with `SimklAiringSchedule`, `SimklTrailer`, `SimklListStats`, `SimklRelatedItem` and `SimklFranchise`), `SimklEpisode`, `SimklAiringItem`, `SimklAiringEpisode`, `SimklBrowseItem`, `SimklTVGenresParameters` and the enums `SimklEpisodeType`, `SimklTrailerType`, `SimklAiringSortOrder`, `SimklPremieresFilter`, `SimklPremieresTVType`, `SimklBestFilter`, `SimklBestTVType`, `SimklGenresTVType` and `SimklGenresSortOrder`.
 - `SimklAnimeDetails` (with `SimklAnimeRelation`), `SimklAnimeGenresParameters` and the enums `SimklPremieresAnimeType`, `SimklBestAnimeType` and `SimklGenresAnimeType`.
-- `SimklIDs` has the IDs `TMDBMovie`, `TMDBTV`, `TVDBTV`, `TVDBTVSlug`, `TVDBMovieSlug` and `TraktMovieSlug`, which Simkl returns for some anime.
+- `SimklIDs.MDL`, the MyDramaList ID.
 
 ### Improvements & Fixes
 
 - A paged response, which Simkl answers with `null`, has an empty list as content instead of no content.
 - `HasNextPage` of a paged response is `false` from page 20, the last page that Simkl returns, so a loop over the pages doesn't get page 20 again and again.
 - A rating, which Simkl returns as `"-"`, is read as `null` instead of failing.
+- The TMDB, TVDB, Trakt and Letterboxd IDs, which Simkl names differently for some anime and in the search by file (like `moviedb` or `tmdbtv`), are read into `SimklIDs.TMDB`, `TVDB`, `TVDBSlug`, `TraktSlug` and `Letterboxd`.
 
 ## [0.2.0] - 2026-12-16
 

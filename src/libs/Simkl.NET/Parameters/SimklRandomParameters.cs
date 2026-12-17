@@ -12,16 +12,16 @@ namespace SimklNET
         /// <summary>The type of the item. If not set, Simkl picks a type first.</summary>
         public SimklMediaType? Type { get; set; }
 
-        /// <summary>The genre slugs, like <c>horror</c> or <c>science-fiction</c>. The item has one of them.</summary>
+        /// <summary>The genre slugs, like <c>horror</c> or <c>science-fiction</c>. The item has one of them. Simkl ignores unknown genres.</summary>
         public IEnumerable<string>? Genres { get; set; }
 
-        /// <summary>The two-letter code of the country of origin, like <c>us</c>.</summary>
+        /// <summary>The two-letter code of the country of origin, like <c>us</c>. Simkl documents this filter, but currently ignores it.</summary>
         public string? Country { get; set; }
 
-        /// <summary>The earliest release year.</summary>
+        /// <summary>The earliest release year. Simkl's default is 1990.</summary>
         public uint? YearFrom { get; set; }
 
-        /// <summary>The latest release year.</summary>
+        /// <summary>The latest release year. Set <see cref="YearFrom" /> too for years before 1990, which find nothing without it.</summary>
         public uint? YearTo { get; set; }
 
         /// <summary>The lowest rating (0-10): the IMDB rating for movies and TV shows, the MyAnimeList rating for anime.</summary>

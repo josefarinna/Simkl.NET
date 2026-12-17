@@ -1,0 +1,15 @@
+{
+  "type": "show",
+  "show": {
+    "title": "Breaking Bad",
+    "year": 2008,
+    "ids": {
+      "simkl": 11121,
+      "tmdbtv": "1396",
+      "tvdbslug": "breaking-bad",
+      "imdb": "tt0903747",
+      "trakttvslug": "breaking-bad",
+      "tvdb": "81189"
+    }
+  }
+}

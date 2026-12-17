@@ -19,7 +19,8 @@ namespace SimklNET
         /// </param>
         /// <param name="sort">
         /// The order of the results. Simkl's default is <see cref="SimklSearchSortOrder.Relevance" />.
-        /// <see cref="SimklSearchSortOrder.LastAirDate" /> is not supported by movie searches.
+        /// <see cref="SimklSearchSortOrder.LastAirDate" /> is not supported by movie searches,
+        /// and <see cref="SimklSearchSortOrder.Rank" /> not with <see cref="SimklSearchType.All" />: Simkl answers them with status 400.
         /// </param>
         /// <param name="page">The page (1-20). Simkl's default is 1.</param>
         /// <param name="limit">The number of results per page (1-50). Simkl's default is 10.</param>
@@ -32,6 +33,10 @@ namespace SimklNET
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <remarks>
         /// OAuth authorization is required.
+        /// <para>
+        /// If <paramref name="query" /> is a number, Simkl can add an unrelated item as the first result, which can have another type
+        /// and is not counted by <paramref name="limit" />.
+        /// </para>
         /// <para><see href="https://api.simkl.org/api-reference/simkl/search-by-text">Simkl API Documentation: Search by text</see></para>
         /// </remarks>
         public Task<SimklPagedResponse<SimklSearchResult>> SearchByTextAsync(string query, SimklSearchType type = SimklSearchType.All,

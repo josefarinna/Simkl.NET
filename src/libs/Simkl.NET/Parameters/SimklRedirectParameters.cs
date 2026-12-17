@@ -42,7 +42,7 @@ namespace SimklNET
         /// <summary>The Anime-Planet slug (e.g. <c>one-piece</c>).</summary>
         public string? AnimePlanetID { get; set; }
 
-        /// <summary>The Crunchyroll ID: an episode ID or the slug of the series (e.g. <c>sword-art-online</c>).</summary>
+        /// <summary>The Crunchyroll ID: the ID of the series (e.g. <c>GRMG8ZQZR</c>) or of an episode. Simkl does not find the slug of a series.</summary>
         public string? CrunchyrollID { get; set; }
 
         /// <summary>The Netflix ID (<c>movieid</c>). Supported by Simkl in beta.</summary>

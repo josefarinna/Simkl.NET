@@ -67,24 +67,6 @@ namespace SimklNET.Json.Anime
             anime.AnimeType.ShouldBe(SimklAnimeType.MusicVideo);
         }
 
-        [Fact]
-        public void TestSimklIDsOfAnime()
-        {
-            const string Json = "{\"tmdbm\":\"51482\",\"tmdbtv\":\"39218\",\"tvdbtv\":\"173271\",\"tvdbtvslug\":\"cyborg-009-2001\","
-                + "\"tvdbmslug\":\"lostin-starlight\",\"traktmslug\":\"lost-in-starlight-2025\"}";
-
-            SimklIDs? ids = JsonSerializer.Deserialize<SimklIDs>(Json, Constants.Json.JsonOptions);
-
-            ids.ShouldNotBeNull();
-            ids.TMDBMovie.ShouldBe("51482");
-            ids.TMDBTV.ShouldBe("39218");
-            ids.TVDBTV.ShouldBe("173271");
-            ids.TVDBTVSlug.ShouldBe("cyborg-009-2001");
-            ids.TVDBMovieSlug.ShouldBe("lostin-starlight");
-            ids.TraktMovieSlug.ShouldBe("lost-in-starlight-2025");
-            TestUtility.SerializeObject(ids).ShouldBe(Json);
-        }
-
         private static void AssertAnime(SimklAnimeDetails? anime)
         {
             anime.ShouldNotBeNull();

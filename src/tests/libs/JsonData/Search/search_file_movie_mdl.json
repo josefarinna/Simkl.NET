@@ -1,0 +1,18 @@
+{
+  "type": "movie",
+  "movie": {
+    "title": "Attack on Titan",
+    "year": 2015,
+    "ids": {
+      "simkl": 424716,
+      "imdb": "tt2072230",
+      "tvdbmslug": "attack-on-titan",
+      "tvdbm": "6286",
+      "letterslug": "attack-on-titan",
+      "boxd": "9mIc",
+      "traktmslug": "attack-on-titan-2015",
+      "mdl": "9624",
+      "moviedb": "295830"
+    }
+  }
+}
