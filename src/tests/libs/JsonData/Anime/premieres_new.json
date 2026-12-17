@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Gekijouban Kusuriya no Hitorigoto: Bouhi no Hihou",
+    "year": 2026,
+    "date": "2026-12-11T00:00:00+09:00",
+    "url": "/anime/2909050/gekijouban-kusuriya-no-hitorigoto-bouhi-no-hihou",
+    "poster": "21/210141234566595941",
+    "ids": {
+      "simkl_id": 2909050,
+      "slug": "gekijouban-kusuriya-no-hitorigoto-bouhi-no-hihou"
+    },
+    "anime_type": "movie",
+    "rank": 3649,
+    "ratings": {
+      "simkl": {
+        "rating": 8.9,
+        "votes": 10
+      },
+      "mal": {
+        "rating": 7.5,
+        "votes": 193
+      }
+    }
+  },
+  {
+    "title": "Ray (Chou Kaguya-hime! Version)",
+    "year": 2026,
+    "date": "2026-01-31T00:00:00+09:00",
+    "url": "/anime/3016732/ray-chou-kaguya-hime-version",
+    "poster": "19/1949802482c4f7a701",
+    "ids": {
+      "simkl_id": 3016732,
+      "slug": "ray-chou-kaguya-hime-version"
+    },
+    "anime_type": "music video",
+    "rank": null,
+    "ratings": {
+      "simkl": {
+        "rating": 8.6,
+        "votes": 11
+      },
+      "mal": {
+        "rating": 7.7,
+        "votes": 671
+      }
+    }
+  }
+]

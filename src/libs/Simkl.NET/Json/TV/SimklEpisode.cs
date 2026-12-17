@@ -14,10 +14,10 @@ namespace SimklNET
         /// <summary>The runtime in minutes.</summary>
         public uint? Runtime { get; set; }
 
-        /// <summary>The season number. Specials have season 0.</summary>
+        /// <summary>The season number. Specials have season 0, and the regular episodes of anime have none.</summary>
         public uint? Season { get; set; }
 
-        /// <summary>The episode number in the season.</summary>
+        /// <summary>The episode number in the season, or of the anime.</summary>
         [JsonPropertyName("episode")]
         public uint? Number { get; set; }
 
@@ -26,6 +26,10 @@ namespace SimklNET
 
         /// <summary>Whether the episode is a finale. <see langword="null" />, if it is no finale.</summary>
         public SimklFinaleType? FinaleType { get; set; }
+
+        /// <summary>The TVDB season and episode numbers. Only set for anime episodes, which Simkl can map to TVDB.</summary>
+        [JsonPropertyName("tvdb")]
+        public SimklSyncTVDBEpisodeNumber? TVDB { get; set; }
 
         /// <summary>Whether the episode has aired.</summary>
         public bool? Aired { get; set; }

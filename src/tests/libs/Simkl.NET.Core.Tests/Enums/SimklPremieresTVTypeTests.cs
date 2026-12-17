@@ -9,7 +9,8 @@ namespace SimklNET.Enums
         {
             SimklPremieresTVType.Unspecified.ToJson().ShouldBeNull();
             SimklPremieresTVType.Series.ToJson().ShouldBe("series");
-            SimklPremieresTVType.Documentary.ToJson().ShouldBe("documentary");
+            SimklPremieresTVType.Documentary.ToJson().ShouldBe("documentaries");
+            SimklPremieresTVType.Entertainment.ToJson().ShouldBe("entertainment");
             ((SimklPremieresTVType)99).ToJson().ShouldBeNull();
         }
 
@@ -17,7 +18,8 @@ namespace SimklNET.Enums
         public void TestSimklPremieresTVTypeFromJson()
         {
             "series".ToSimklPremieresTVType().ShouldBe(SimklPremieresTVType.Series);
-            "documentary".ToSimklPremieresTVType().ShouldBe(SimklPremieresTVType.Documentary);
+            "documentaries".ToSimklPremieresTVType().ShouldBe(SimklPremieresTVType.Documentary);
+            "entertainment".ToSimklPremieresTVType().ShouldBe(SimklPremieresTVType.Entertainment);
 
             string? nullValue = null;
             nullValue.ToSimklPremieresTVType().ShouldBe(SimklPremieresTVType.Unspecified);
@@ -31,6 +33,7 @@ namespace SimklNET.Enums
             SimklPremieresTVType.Unspecified.DisplayName().ShouldBe("Unspecified");
             SimklPremieresTVType.Series.DisplayName().ShouldBe("Series");
             SimklPremieresTVType.Documentary.DisplayName().ShouldBe("Documentary");
+            SimklPremieresTVType.Entertainment.DisplayName().ShouldBe("Entertainment");
             ((SimklPremieresTVType)99).DisplayName().ShouldBe("99");
         }
 
@@ -38,7 +41,8 @@ namespace SimklNET.Enums
         public void TestSimklPremieresTVTypeToURI()
         {
             SimklPremieresTVType.Series.ToURI().ShouldBe("series");
-            SimklPremieresTVType.Documentary.ToURI().ShouldBe("documentary");
+            SimklPremieresTVType.Documentary.ToURI().ShouldBe("documentaries");
+            SimklPremieresTVType.Entertainment.ToURI().ShouldBe("entertainment");
         }
 
         [Fact]
@@ -46,7 +50,8 @@ namespace SimklNET.Enums
         {
             SimklPremieresTVType.Unspecified.AsQuery().ShouldBe(string.Empty);
             SimklPremieresTVType.Series.AsQuery().ShouldBe("type=series");
-            SimklPremieresTVType.Documentary.AsQuery().ShouldBe("type=documentary");
+            SimklPremieresTVType.Documentary.AsQuery().ShouldBe("type=documentaries");
+            SimklPremieresTVType.Entertainment.AsQuery().ShouldBe("type=entertainment");
         }
 
         [Fact]

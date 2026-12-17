@@ -63,6 +63,7 @@ To use **Simkl.NET**, you need a Client ID from your [Simkl app](https://simkl.c
 - Users: settings, watch statistics and recently watched title
 - Changes: the catalog items whose metadata changed recently
 - TV: details and episodes of TV shows, and the airing, premiering, top-rated and filtered TV shows
+- Anime: details and episodes of anime, and the airing, premiering, top-rated and filtered anime
 - Redirect: resolution of external IDs (IMDB, TMDB, TVDB, MAL, ...) to Simkl IDs and redirect links
 - Record class models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.)
 - System.Text.Json source generation for reflection-free serialization

@@ -10,7 +10,11 @@ namespace SimklNET
         /// <summary>Series.</summary>
         Series,
 
-        /// <summary>Documentaries.</summary>
-        Documentary
+        /// <summary>Documentaries. Sent as <c>documentaries</c>, because Simkl ignores the documented <c>documentary</c>.</summary>
+        [SimklEnumMember(JsonValue = "documentaries")]
+        Documentary,
+
+        /// <summary>Entertainment shows. The Simkl API documentation doesn't list this type.</summary>
+        Entertainment
     }
 }

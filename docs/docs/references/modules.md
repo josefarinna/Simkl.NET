@@ -201,3 +201,20 @@ Access this module via [`SimklClient.TV`](xref:SimklNET.SimklClient.TV).
 | `GetPremieresAsync` | Gets the recent or upcoming premieres from the US and Canada, with paging |
 | `GetBestAsync` | Gets up to 60 top-rated, most voted or most watched TV shows |
 | `GetByGenreAsync` | Gets the TV shows of a genre, type, country, network and year, sorted and with paging |
+
+## Anime
+
+This module contains all methods of the Simkl API [Anime](https://api.simkl.org/api-reference/anime) section. The details and episodes of an anime don't require OAuth authorization; the lists do.
+
+All IDs are Simkl IDs: if you only have a MAL, AniDB, AniList, Kitsu or TVDB ID, resolve it with the [Redirect](#redirect) module first. The episodes of anime are numbered without seasons, as on AniDB; `SimklEpisode.TVDB` has the season and episode numbers of TVDB.
+
+Access this module via [`SimklClient.Anime`](xref:SimklNET.SimklClient.Anime).
+
+| Method | Description |
+|---|---|
+| `GetAnimeAsync` | Gets the full details of an anime, with its studios, related anime, alternative titles, ratings, trailers and recommendations |
+| `GetEpisodesAsync` | Gets all episodes and specials of an anime |
+| `GetAiringAsync` | Gets the anime with an episode that airs today or on another day |
+| `GetPremieresAsync` | Gets the recent or upcoming premieres, with paging |
+| `GetBestAsync` | Gets up to 60 top-rated, most voted or most watched anime |
+| `GetByGenreAsync` | Gets the anime of a genre, type, network and year, sorted and with paging |

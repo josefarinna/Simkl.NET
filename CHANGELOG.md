@@ -10,6 +10,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Users module (`client.Users`): the profile, account and preferences of the authorized user (`GetSettingsAsync`), the watch statistics of a user (`GetStatsAsync`) and the title that a user watched last (`GetRecentlyWatchedAsync`).
 - Changes module (`client.Changes`): the Simkl IDs of the movies, TV shows and anime whose metadata changed since a date (`GetChangesAsync`).
 - TV module (`client.TV`): the details (`GetShowAsync`) and episodes (`GetEpisodesAsync`) of a TV show, and the airing (`GetAiringAsync`), premiering (`GetPremieresAsync`) and top-rated (`GetBestAsync`) TV shows, or those of a genre, type, country, network and year (`GetByGenreAsync`).
+- Anime module (`client.Anime`): the details (`GetAnimeAsync`) and episodes (`GetEpisodesAsync`) of an anime, and the airing (`GetAiringAsync`), premiering (`GetPremieresAsync`) and top-rated (`GetBestAsync`) anime, or those of a genre, type, network and year (`GetByGenreAsync`).
 
 ### Added & Updated Data Models
 
@@ -17,11 +18,14 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklUserSettings` (with `SimklUserProfile`, `SimklUserAccount`, `SimklUserPreferences`, `SimklUserSpoilerSettings`, `SimklUserDefaultWatchedDates`, `SimklUserDashboardSettings` and `SimklUserMyListSettings`), `SimklUserStats` (with `SimklUserMovieStats`, `SimklUserMovieListStats`, `SimklUserShowStats`, `SimklUserShowListStats` and `SimklUserWeekStats`), `SimklUserRecentlyWatched` and the enums `SimklAccountType`, `SimklAnimeTitleLanguage`, `SimklDefaultWatchedDate` and `SimklMyListSortOrder`.
 - `SimklChanges` and the enum `SimklChangesType`.
 - `SimklShowDetails` (with `SimklAiringSchedule`, `SimklTrailer`, `SimklListStats`, `SimklRelatedItem` and `SimklFranchise`), `SimklEpisode`, `SimklAiringItem`, `SimklAiringEpisode`, `SimklBrowseItem`, `SimklTVGenresParameters` and the enums `SimklEpisodeType`, `SimklTrailerType`, `SimklAiringSortOrder`, `SimklPremieresFilter`, `SimklPremieresTVType`, `SimklBestFilter`, `SimklBestTVType`, `SimklGenresTVType` and `SimklGenresSortOrder`.
+- `SimklAnimeDetails` (with `SimklAnimeRelation`), `SimklAnimeGenresParameters` and the enums `SimklPremieresAnimeType`, `SimklBestAnimeType` and `SimklGenresAnimeType`.
+- `SimklIDs` has the IDs `TMDBMovie`, `TMDBTV`, `TVDBTV`, `TVDBTVSlug`, `TVDBMovieSlug` and `TraktMovieSlug`, which Simkl returns for some anime.
 
 ### Improvements & Fixes
 
 - A paged response, which Simkl answers with `null`, has an empty list as content instead of no content.
 - `HasNextPage` of a paged response is `false` from page 20, the last page that Simkl returns, so a loop over the pages doesn't get page 20 again and again.
+- A rating, which Simkl returns as `"-"`, is read as `null` instead of failing.
 
 ## [0.2.0] - 2026-12-16
 

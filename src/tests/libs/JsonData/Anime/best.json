@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Shingeki no Kyojin",
+    "year": 2013,
+    "poster": "23/23563e7856a42e5",
+    "url": "/anime/39687/shingeki-no-kyojin",
+    "votes": 3136955,
+    "ids": {
+      "simkl_id": 39687,
+      "slug": "shingeki-no-kyojin"
+    },
+    "ratings": {
+      "simkl": {
+        "rating": 8.7,
+        "votes": 16101
+      },
+      "mal": {
+        "rating": 8.6,
+        "votes": 3136955
+      }
+    }
+  },
+  {
+    "title": "Black Clover 2nd Season",
+    "year": 2026,
+    "poster": "20/2078648994378599b2",
+    "url": "/anime/2829490/black-clover-2nd-season",
+    "watched": 3326,
+    "ids": {
+      "simkl_id": 2829490,
+      "slug": "black-clover-2nd-season"
+    },
+    "ratings": {
+      "simkl": {
+        "rating": 8.8,
+        "votes": 241
+      },
+      "mal": {
+        "rating": 8.9,
+        "votes": 29417
+      }
+    }
+  },
+  {
+    "title": "Fangkai Nage Nuwu",
+    "year": 2026,
+    "poster": "18/18927308878bb38e9e",
+    "url": "/anime/2932224/fangkai-nage-nuwu",
+    "ids": {
+      "simkl_id": 2932224,
+      "slug": "fangkai-nage-nuwu"
+    },
+    "ratings": {
+      "simkl": {
+        "rating": 8.3,
+        "votes": 218
+      },
+      "mal": {
+        "rating": "-",
+        "votes": 0
+      }
+    }
+  }
+]

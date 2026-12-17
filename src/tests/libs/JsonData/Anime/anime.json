@@ -1,0 +1,207 @@
+{
+  "title": "Shingeki no Kyojin",
+  "year": 2013,
+  "type": "anime",
+  "ids": {
+    "simkl": 39687,
+    "slug": "shingeki-no-kyojin",
+    "anidb": "9541",
+    "mal": "16498",
+    "imdb": "tt2560140",
+    "anilist": "16498",
+    "kitsu": "7442",
+    "tmdb": "1429",
+    "tvdb": "267440",
+    "tvdbslug": "attack-on-titan",
+    "traktslug": "attack-on-titan"
+  },
+  "year_start_end": "2013 - 2013",
+  "en_title": "Attack on Titan",
+  "alt_titles": [
+    {
+      "name": "進撃の巨人",
+      "lang": 25,
+      "type": "official"
+    },
+    {
+      "name": "進撃の巨人 attack on titan",
+      "lang": 25,
+      "type": "official"
+    }
+  ],
+  "anime_type": "tv",
+  "mapped_tvdb_seasons": [
+    1
+  ],
+  "studios": [
+    {
+      "id": 724,
+      "name": "Wit Studio"
+    }
+  ],
+  "season_name_year": "Spring 2013",
+  "rank": 116,
+  "droprate": "0.8%",
+  "poster": "23/23563e7856a42e5",
+  "fanart": "23/23575f8af8a01be",
+  "logo": "21/211130039695ed542b",
+  "first_aired": "2013-04-06T15:30:00Z",
+  "last_aired": "2013-09-27T15:30:00Z",
+  "airs": {
+    "day": "Saturday",
+    "time": "12:30 AM",
+    "timezone": "Asia/Tokyo"
+  },
+  "runtime": 25,
+  "certification": "R",
+  "overview": "Several hundred years ago, humans were nearly exterminated by titans. Titans are typically several stories tall, seem to have no intelligence, devour human beings and, worst of all, seem to do it for the pleasure rather than as a food source. A small percentage of humanity survived by walling themselves in a city protected by extremely high walls, even taller than the biggest of titans.<br><br>Flash forward to the present and the city has not seen a titan in over 100 years. Teenage boy Eren and his foster sister Mikasa witness something horrific as the city walls are destroyed by a super titan that appears out of thin air. As the smaller titans flood the city, the two kids watch in horror as their mother is eaten alive. Eren vows that he will murder every single titan and take revenge for all of mankind.<br><br>Note: The last episode received a pre-airing in Tokyo, Marunouchi Piccadilly 1 theater. TV broadcast took place after midnight, a few hours later.",
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Gore",
+    "Horror",
+    "Military",
+    "Shounen"
+  ],
+  "country": "JP",
+  "original_language": "ja",
+  "total_episodes": 25,
+  "status": "ended",
+  "status_additional": null,
+  "network": "NHK",
+  "ratings": {
+    "simkl": {
+      "rating": 8.7,
+      "votes": 16101
+    },
+    "mal": {
+      "rating": 8.6,
+      "votes": 3136955,
+      "rank": 129
+    }
+  },
+  "trailers": [
+    {
+      "name": "Curious About Attack on Titan? Start Here!",
+      "youtube": "v5_10A9lyXQ",
+      "size": 1080,
+      "type": "featurette"
+    },
+    {
+      "name": "Official English Subtitled Trailer 3",
+      "youtube": "luYOt2-c2TI",
+      "size": 1080,
+      "type": "trailer"
+    }
+  ],
+  "users_stats": {
+    "watching": 27692,
+    "plan_to_watch": 16047,
+    "completed": 54645,
+    "hold": 544,
+    "dropped": 628,
+    "total": 99556
+  },
+  "users_recommendations": [
+    {
+      "title": "Koutetsujou no Kabaneri",
+      "en_title": "Kabaneri of the Iron Fortress",
+      "year": 2016,
+      "poster": "11/1132671814388ec64d",
+      "fanart": "31/3139424d5cd235117",
+      "logo": "21/212641618f1f967b87",
+      "type": "anime",
+      "anime_type": "tv",
+      "users_percent": "15%",
+      "users_count": 109,
+      "ids": {
+        "simkl": 441598,
+        "slug": "koutetsujou-no-kabaneri",
+        "mal": "28623",
+        "imdb": "tt5556656",
+        "anilist": "21196",
+        "kitsu": "10036",
+        "anidb": "10951",
+        "tmdb": "65945",
+        "tvdb": "305082",
+        "tvdbslug": "kabaneri-of-the-iron-fortress",
+        "traktslug": "kabaneri-of-the-iron-fortress"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "title": "Shingeki no Kyojin Season 2",
+      "en_title": "Attack on Titan Season 2",
+      "year": 2017,
+      "poster": "70/7098975f8b45ba7bc",
+      "fanart": "11/11422118eba2682553",
+      "logo": null,
+      "anime_type": "tv",
+      "relation_type": "sequel",
+      "is_direct": true,
+      "ids": {
+        "simkl": 439744,
+        "slug": "shingeki-no-kyojin-season-2",
+        "mal": "25777",
+        "anilist": "20958",
+        "kitsu": "8671",
+        "anidb": "10944",
+        "imdb": "tt2560140",
+        "tmdb": "1429",
+        "tvdb": "267440"
+      }
+    },
+    {
+      "title": "Gekijouban Shingeki no Kyojin",
+      "en_title": "Attack on Titan: Wings of Freedom",
+      "year": 2014,
+      "poster": "11/11484270cf3af5ec4e",
+      "fanart": "16/16439243e2a077eabd",
+      "logo": "21/21238485dedcc02822",
+      "anime_type": "movie",
+      "relation_type": "summary",
+      "is_direct": true,
+      "ids": {
+        "simkl": 49394,
+        "slug": "gekijouban-shingeki-no-kyojin",
+        "imdb": "tt3646946",
+        "mal": "23777",
+        "anidb": "10583",
+        "tmdb": "330081",
+        "tvdb": "7398",
+        "tvdbslug": "attack-on-titan-the-wings-of-freedom",
+        "traktslug": "attack-on-titan-crimson-bow-and-arrow-2014",
+        "letterboxd": "attack-on-titan-wings-of-freedom"
+      }
+    }
+  ],
+  "similar": [
+    {
+      "title": "Hagane no Renkinjutsushi",
+      "en_title": "Fullmetal Alchemist",
+      "year": 2003,
+      "poster": "33/337523c0f69f4ab",
+      "fanart": "64/646806299597470f",
+      "logo": "21/21112035392b05b10e",
+      "type": "anime",
+      "anime_type": "tv",
+      "ids": {
+        "simkl": 37429,
+        "slug": "hagane-no-renkinjutsushi",
+        "mal": "121",
+        "imdb": "tt0421357",
+        "anilist": "121",
+        "kitsu": "100",
+        "anidb": "979",
+        "tmdb": "37863",
+        "tvdb": "75579",
+        "tvdbslug": "fullmetal-alchemist",
+        "traktslug": "fullmetal-alchemist"
+      }
+    }
+  ],
+  "franchises": []
+}

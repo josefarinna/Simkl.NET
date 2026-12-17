@@ -8,6 +8,10 @@ namespace SimklNET
         /// <summary>The title.</summary>
         public string? Title { get; set; }
 
+        /// <summary>The English title. Only set for anime, if it differs from <see cref="Title" />.</summary>
+        [JsonPropertyName("en_title")]
+        public string? EnglishTitle { get; set; }
+
         /// <summary>The release year.</summary>
         public int? Year { get; set; }
 
@@ -22,6 +26,9 @@ namespace SimklNET
 
         /// <summary>The type, which can differ from the type of the requested title.</summary>
         public SimklMediaType? Type { get; set; }
+
+        /// <summary>The anime type. Only set for anime.</summary>
+        public SimklAnimeType? AnimeType { get; set; }
 
         /// <summary>
         /// The share of this title in all recommendations, like <c>24%</c>. Only set for recommendations,

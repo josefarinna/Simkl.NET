@@ -8,7 +8,7 @@ namespace SimklNET.TVModule
         [InlineData(SimklPremieresFilter.New, SimklPremieresTVType.Series, null, null, "tv/premieres/new?type=series")]
         [InlineData(SimklPremieresFilter.New, null, 2U, null, "tv/premieres/new?page=2")]
         [InlineData(SimklPremieresFilter.New, null, null, 10U, "tv/premieres/new?limit=10")]
-        [InlineData(SimklPremieresFilter.Soon, SimklPremieresTVType.Documentary, 2U, 10U, "tv/premieres/soon?type=documentary&page=2&limit=10")]
+        [InlineData(SimklPremieresFilter.Soon, SimklPremieresTVType.Documentary, 2U, 10U, "tv/premieres/soon?type=documentaries&page=2&limit=10")]
         public async Task TestGetPremieres(SimklPremieresFilter filter, SimklPremieresTVType? type, uint? page, uint? limit, string requestUri)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\premieres_new.json");

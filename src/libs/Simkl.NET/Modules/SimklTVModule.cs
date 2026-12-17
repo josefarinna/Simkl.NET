@@ -76,7 +76,7 @@ namespace SimklNET
         /// <para>For other countries, use <see cref="GetByGenreAsync" /> with <see cref="SimklTVGenresParameters.Country" />.</para>
         /// </summary>
         /// <param name="filter">Whether the recent or the upcoming premieres are returned. Defaults to <see cref="SimklPremieresFilter.New" />.</param>
-        /// <param name="type">The type of the TV shows. Simkl's default is all types.</param>
+        /// <param name="type">The type of the TV shows. Simkl's default is series, without documentaries and entertainment shows.</param>
         /// <param name="page">The page (1-20). Simkl's default is 1.</param>
         /// <param name="limit">The number of TV shows per page (1-60). Simkl's default is 60.</param>
         /// <param name="cancellationToken">
@@ -96,7 +96,7 @@ namespace SimklNET
 
         /// <summary>Gets up to 60 top-rated, most voted or most watched TV shows.</summary>
         /// <param name="filter">The top list. Defaults to <see cref="SimklBestFilter.All" />.</param>
-        /// <param name="type">The type of the TV shows. Simkl's default is all types.</param>
+        /// <param name="type">The type of the TV shows. Simkl's default is series, without documentaries and entertainment shows.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>

@@ -111,6 +111,9 @@ namespace SimklNET
         /// <summary>Provides access to the TV module. See <seealso cref="SimklTVModule" />.</summary>
         public SimklTVModule TV { get; }
 
+        /// <summary>Provides access to the anime module. See <seealso cref="SimklAnimeModule" />.</summary>
+        public SimklAnimeModule Anime { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -160,6 +163,7 @@ namespace SimklNET
             Users = new SimklUsersModule(this);
             Changes = new SimklChangesModule(this);
             TV = new SimklTVModule(this);
+            Anime = new SimklAnimeModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

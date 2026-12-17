@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 namespace SimklNET
 {
     /// <summary>The full details of a TV show. A property is <see langword="null" />, if Simkl has no data for it.</summary>
+    /// <seealso cref="SimklAnimeDetails" />
     public record class SimklShowDetails
     {
         /// <summary>The title.</summary>
@@ -11,7 +12,7 @@ namespace SimklNET
         /// <summary>The year, in which the show first aired.</summary>
         public int? Year { get; set; }
 
-        /// <summary>The type. Always <see cref="SimklItemType.Show" /> for TV shows.</summary>
+        /// <summary>The type. <see cref="SimklItemType.Show" /> for TV shows and <see cref="SimklItemType.Anime" /> for anime.</summary>
         public SimklItemType? Type { get; set; }
 
         /// <summary>The IDs. <see cref="SimklIDs.Simkl" /> is always set.</summary>
@@ -78,7 +79,7 @@ namespace SimklNET
         /// <summary>The number of aired and announced episodes.</summary>
         public uint? TotalEpisodes { get; set; }
 
-        /// <summary>The airing years as display text, like <c>2011-2019</c>, or <c>2011-</c> for a running show.</summary>
+        /// <summary>The airing years as display text, like <c>2011 - 2019</c>, or <c>2025 - Now</c> for a running show.</summary>
         public string? YearStartEnd { get; set; }
 
         /// <summary>The average ratings on Simkl and IMDB.</summary>

@@ -6,7 +6,7 @@ namespace SimklNET
         /// <summary>The Simkl rating. Always set.</summary>
         public SimklRating? Simkl { get; set; }
 
-        /// <summary>The IMDb rating. Only set for movies and TV shows.</summary>
+        /// <summary>The IMDb rating. Set for movies and TV shows, and for some anime.</summary>
         public SimklRating? IMDB { get; set; }
 
         /// <summary>The MyAnimeList rating. Only set for anime.</summary>

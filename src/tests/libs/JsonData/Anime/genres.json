@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Shingeki no Kyojin",
+    "year": 2013,
+    "date": "2013-04-07T00:00:00+09:00",
+    "url": "/anime/39687/shingeki-no-kyojin",
+    "poster": "23/23563e7856a42e5",
+    "fanart": "23/23575f8af8a01be",
+    "ids": {
+      "simkl_id": 39687,
+      "slug": "shingeki-no-kyojin"
+    },
+    "anime_type": "tv",
+    "rank": 116,
+    "ratings": {
+      "simkl": {
+        "rating": 8.7,
+        "votes": 16101
+      },
+      "mal": {
+        "rating": 8.6,
+        "votes": 3136955
+      }
+    }
+  }
+]

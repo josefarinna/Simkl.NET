@@ -32,6 +32,7 @@ namespace SimklNET
             throw new NotSupportedException($"Json type {jsonObjectType.FullName} has no registered json serializer context.");
         }
 
+        private const string AnimeContextCacheKey = "anime";
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarContextCacheKey = "calendar";
         private const string ChangesContextCacheKey = "changes";
@@ -52,6 +53,7 @@ namespace SimklNET
         //       which results in InvalidOperationException on multiple calls.
         //       Therefore each JsonSerializerContext gets it's own copied JsonSerializerOptions instance.
         private static readonly ContextDictionary s_jsonSerializerContexts = CreateContexts(
+            new(AnimeContextCacheKey, new AnimeJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(CalendarContextCacheKey, new CalendarJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(ChangesContextCacheKey, new ChangesJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -66,6 +68,10 @@ namespace SimklNET
             new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(TVContextCacheKey, new TVJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
+
+        private static readonly TypeSet s_animeJsonTypes = CreateTypeSet(
+            typeof(SimklAnimeDetails),
+            typeof(SimklAnimeRelation));
 
         private static readonly TypeSet s_authenticationJsonTypes = CreateTypeSet(
             typeof(SimklAuthorization),
@@ -171,6 +177,7 @@ namespace SimklNET
             typeof(SimklAiringSchedule),
             typeof(SimklBrowseItem),
             typeof(SimklEpisode),
+            typeof(SimklFranchise),
             typeof(SimklListStats),
             typeof(SimklRelatedItem),
             typeof(SimklShowDetails),
@@ -235,7 +242,8 @@ namespace SimklNET
             (s_ratingsJsonTypes, RatingsContextCacheKey),
             (s_userJsonTypes, UserContextCacheKey),
             (s_changesJsonTypes, ChangesContextCacheKey),
-            (s_tvJsonTypes, TVContextCacheKey)
+            (s_tvJsonTypes, TVContextCacheKey),
+            (s_animeJsonTypes, AnimeContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

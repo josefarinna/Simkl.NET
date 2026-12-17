@@ -11,7 +11,10 @@ namespace SimklNET
         /// <summary>The release year.</summary>
         public int? Year { get; set; }
 
-        /// <summary>The release date, in UTC. Not set in top lists.</summary>
+        /// <summary>
+        /// The release date, in UTC. Not set in top lists.
+        /// <para>Simkl returns midnight of the release day: in Japan for anime, so the UTC date of an anime is the day before.</para>
+        /// </summary>
         [JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
         public DateTime? Date { get; set; }
 
@@ -28,13 +31,16 @@ namespace SimklNET
         [JsonPropertyName("ids")]
         public SimklIDs? IDs { get; set; }
 
+        /// <summary>The anime type. Only set for anime, but not in top lists.</summary>
+        public SimklAnimeType? AnimeType { get; set; }
+
         /// <summary>The Simkl rank. Not set in top lists and for upcoming premieres, and <see langword="null" />, if the title is not ranked.</summary>
         public uint? Rank { get; set; }
 
         /// <summary>The average ratings on Simkl and other sites. Not set for upcoming premieres.</summary>
         public SimklRatings? Ratings { get; set; }
 
-        /// <summary>The number of votes on IMDB. Only set by <see cref="SimklBestFilter.Voted" />.</summary>
+        /// <summary>The number of votes on IMDB, or on MyAnimeList for anime. Only set by <see cref="SimklBestFilter.Voted" />.</summary>
         public uint? Votes { get; set; }
 
         /// <summary>The number of users who watched the title this month. Only set by <see cref="SimklBestFilter.Watched" />.</summary>

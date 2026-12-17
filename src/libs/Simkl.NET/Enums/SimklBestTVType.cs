@@ -10,7 +10,7 @@ namespace SimklNET
         /// <summary>Series.</summary>
         Series,
 
-        /// <summary>Documentaries.</summary>
+        /// <summary>Documentaries. Simkl currently returns no TV shows for this type.</summary>
         Documentary,
 
         /// <summary>Entertainment shows.</summary>

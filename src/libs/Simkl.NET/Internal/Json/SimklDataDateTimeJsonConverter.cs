@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace SimklNET
 {
     /// <summary>
-    /// Converts the dates of the data files (trending and calendar) and of the TV endpoints to UTC. They are ISO 8601 timestamps
+    /// Converts the dates of the data files (trending and calendar) and of the TV and anime endpoints to UTC. They are ISO 8601 timestamps
     /// (<c>2026-12-13T05:00:00Z</c>), dates only (<c>2026-12-13</c>) or US dates (<c>12/13/2026</c>); without an offset, they are in UTC.
     /// <para>Empty or unknown values are read as <see langword="null" />. Values are written as ISO 8601 timestamps.</para>
     /// </summary>

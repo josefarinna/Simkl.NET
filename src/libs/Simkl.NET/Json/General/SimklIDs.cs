@@ -79,5 +79,29 @@ namespace SimklNET
         /// <summary>The Trakt slug.</summary>
         [JsonPropertyName("traktslug")]
         public string? TraktSlug { get; set; }
+
+        /// <summary>The TMDB movie ID of an anime. Only set in responses.</summary>
+        [JsonPropertyName("tmdbm")]
+        public string? TMDBMovie { get; set; }
+
+        /// <summary>The TMDB TV ID of an anime movie. Only set in responses.</summary>
+        [JsonPropertyName("tmdbtv")]
+        public string? TMDBTV { get; set; }
+
+        /// <summary>The TVDB series ID of an anime movie. Only set in responses.</summary>
+        [JsonPropertyName("tvdbtv")]
+        public string? TVDBTV { get; set; }
+
+        /// <summary>The TVDB series slug of an anime movie. Only set in responses.</summary>
+        [JsonPropertyName("tvdbtvslug")]
+        public string? TVDBTVSlug { get; set; }
+
+        /// <summary>The TVDB movie slug of an anime. Only set in responses.</summary>
+        [JsonPropertyName("tvdbmslug")]
+        public string? TVDBMovieSlug { get; set; }
+
+        /// <summary>The Trakt movie slug of an anime. Only set in responses.</summary>
+        [JsonPropertyName("traktmslug")]
+        public string? TraktMovieSlug { get; set; }
     }
 }

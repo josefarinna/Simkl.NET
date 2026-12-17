@@ -24,7 +24,7 @@ namespace SimklNET.GetRequests.TV
         [Theory]
         [InlineData(SimklPremieresFilter.New, null, null, null, "tv/premieres/new")]
         [InlineData(SimklPremieresFilter.Soon, null, null, null, "tv/premieres/soon")]
-        [InlineData(SimklPremieresFilter.New, SimklPremieresTVType.Documentary, null, null, "tv/premieres/new?type=documentary")]
+        [InlineData(SimklPremieresFilter.New, SimklPremieresTVType.Documentary, null, null, "tv/premieres/new?type=documentaries")]
         [InlineData(SimklPremieresFilter.New, null, 2U, null, "tv/premieres/new?page=2")]
         [InlineData(SimklPremieresFilter.New, null, null, 10U, "tv/premieres/new?limit=10")]
         [InlineData(SimklPremieresFilter.Soon, SimklPremieresTVType.Series, 2U, 10U, "tv/premieres/soon?type=series&page=2&limit=10")]

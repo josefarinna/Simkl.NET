@@ -21,6 +21,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 - **Users**: the settings of the authorized user, the watch statistics and the recently watched title of a user.
 - **Changes**: the movies, TV shows and anime whose metadata changed recently, to refresh the titles in the user's lists.
 - **TV**: the details and episodes of TV shows, and the airing, premiering and top-rated TV shows, or those of a genre, country, network and year.
+- **Anime**: the details (with studios, related anime and alternative titles) and episodes of anime, and the airing, premiering and top-rated anime, or those of a genre, type, network and year.
 - **Redirect**: resolves IMDB, TMDB, TVDB, MAL and other IDs to Simkl IDs, and creates links to Simkl, trailers, tweets and the "mark as watched" action.
 - **Record class models**: strongly-typed `record class` models (`SimklSyncAllItems`, `SimklSyncHistoryPost`, `SimklPlaybackSession`, etc.).
 - **System.Text.Json source generation**: reflection-free serialization with `System.Text.Json`.
@@ -44,6 +45,7 @@ To use it, you need a Client ID from your [Simkl app](https://simkl.com/settings
 | **Users** | `client.Users` | User settings, watch statistics and recently watched title |
 | **Changes** | `client.Changes` | Simkl IDs of the catalog items whose metadata changed recently |
 | **TV** | `client.TV` | Details and episodes of TV shows, and lists of airing, premiering, top-rated and filtered TV shows |
+| **Anime** | `client.Anime` | Details and episodes of anime, and lists of airing, premiering, top-rated and filtered anime |
 | **Redirect** | `client.Redirect` | Resolves any ID or title to its Simkl ID, and creates redirect links to Simkl |
 
 ## Supported Platforms

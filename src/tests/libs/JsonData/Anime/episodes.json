@@ -1,0 +1,68 @@
+[
+  {
+    "title": "To You, 2000 Years in the Future: The Fall of Zhiganshina (1)",
+    "description": "After 100 years, peace is broken by the appearance of a fifty meter tall Titan.",
+    "runtime": 25,
+    "episode": 1,
+    "type": "episode",
+    "aired": true,
+    "img": "26/26148581d640c58b8",
+    "date": "2013-04-07T00:30:00+09:00",
+    "ratings": {
+      "imdb": {
+        "rating": 9.2,
+        "votes": 60964
+      }
+    },
+    "ids": {
+      "simkl_id": 958466
+    },
+    "tvdb": {
+      "season": 1,
+      "episode": 1
+    }
+  },
+  {
+    "title": "That Day: The Fall of Zhiganshina (2)",
+    "description": "As Titans continue to rampage, the townspeople gather at the inner gate. But a new Titan breaks through and this one is unlike the others.",
+    "runtime": 25,
+    "episode": 2,
+    "type": "episode",
+    "aired": true,
+    "img": "26/2614860d56b63e7b6",
+    "date": "2013-04-14T00:30:00+09:00",
+    "ratings": {
+      "imdb": {
+        "rating": 8.5,
+        "votes": 44345
+      }
+    },
+    "ids": {
+      "simkl_id": 958465
+    },
+    "tvdb": {
+      "season": 1,
+      "episode": 2
+    }
+  },
+  {
+    "title": "Since That Day",
+    "description": "A recap of episodes 1 to 13.",
+    "runtime": 25,
+    "season": 0,
+    "episode": 1,
+    "type": "special",
+    "aired": true,
+    "img": "17/174776484b210247fe",
+    "date": "2013-07-07T00:30:00+09:00",
+    "ratings": {
+      "imdb": {
+        "rating": 8.4,
+        "votes": 8788
+      }
+    },
+    "ids": {
+      "simkl_id": 958479
+    }
+  }
+]

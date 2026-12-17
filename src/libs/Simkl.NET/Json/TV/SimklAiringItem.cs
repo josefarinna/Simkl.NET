@@ -30,5 +30,8 @@ namespace SimklNET
 
         /// <summary>The episode.</summary>
         public SimklAiringEpisode? Episode { get; set; }
+
+        /// <summary>The anime type. Only set for anime.</summary>
+        public SimklAnimeType? AnimeType { get; set; }
     }
 }
