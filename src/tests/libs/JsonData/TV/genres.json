@@ -1,0 +1,25 @@
+[
+  {
+    "title": "Game of Thrones",
+    "year": 2011,
+    "date": "2011-04-17T00:00:00-05:00",
+    "url": "/tv/17465/game-of-thrones",
+    "poster": "57/5742576cd8f59fcb0",
+    "fanart": "65/651722dcefb6fc87",
+    "ids": {
+      "simkl_id": 17465,
+      "slug": "game-of-thrones"
+    },
+    "rank": 18,
+    "ratings": {
+      "simkl": {
+        "rating": 8.7,
+        "votes": 11832
+      },
+      "imdb": {
+        "rating": 9.2,
+        "votes": 2614875
+      }
+    }
+  }
+]

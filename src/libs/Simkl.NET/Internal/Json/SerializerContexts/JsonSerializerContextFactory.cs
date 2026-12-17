@@ -45,6 +45,7 @@ namespace SimklNET
         private const string SearchContextCacheKey = "search";
         private const string SyncContextCacheKey = "sync";
         private const string TrendingContextCacheKey = "trending";
+        private const string TVContextCacheKey = "tv";
 
         // NOTE: JsonSerializerOptions needs to be copied, because the constructor
         //       of JsonSerializerContext makes JsonSerializerOptions readonly,
@@ -63,7 +64,8 @@ namespace SimklNET
             new(ScrobbleContextCacheKey, new ScrobbleJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(SearchContextCacheKey, new SearchJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(SyncContextCacheKey, new SyncJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
-            new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
+            new(TrendingContextCacheKey, new TrendingJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(TVContextCacheKey, new TVJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))));
 
         private static readonly TypeSet s_authenticationJsonTypes = CreateTypeSet(
             typeof(SimklAuthorization),
@@ -163,6 +165,17 @@ namespace SimklNET
             typeof(SimklTrending),
             typeof(SimklTrendingGenre));
 
+        private static readonly TypeSet s_tvJsonTypes = CreateTypeSet(
+            typeof(SimklAiringEpisode),
+            typeof(SimklAiringItem),
+            typeof(SimklAiringSchedule),
+            typeof(SimklBrowseItem),
+            typeof(SimklEpisode),
+            typeof(SimklListStats),
+            typeof(SimklRelatedItem),
+            typeof(SimklShowDetails),
+            typeof(SimklTrailer));
+
         private static readonly TypeSet s_syncJsonTypes = CreateTypeSet(
             typeof(SimklSyncActivities),
             typeof(SimklSyncAddedListItems),
@@ -221,7 +234,8 @@ namespace SimklNET
             (s_customListJsonTypes, CustomListContextCacheKey),
             (s_ratingsJsonTypes, RatingsContextCacheKey),
             (s_userJsonTypes, UserContextCacheKey),
-            (s_changesJsonTypes, ChangesContextCacheKey)
+            (s_changesJsonTypes, ChangesContextCacheKey),
+            (s_tvJsonTypes, TVContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER

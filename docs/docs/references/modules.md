@@ -184,3 +184,20 @@ Access this module via [`SimklClient.Changes`](xref:SimklNET.SimklClient.Changes
 | Method | Description |
 |---|---|
 | `GetChangesAsync` | Gets the Simkl IDs of the movies, TV shows and anime whose metadata changed since a date |
+
+## TV
+
+This module contains all methods of the Simkl API [TV](https://api.simkl.org/api-reference/tv) section. The details and episodes of a TV show don't require OAuth authorization; the lists do.
+
+All IDs are Simkl IDs: if you only have an IMDB, TMDB or TVDB ID, resolve it with the [Redirect](#redirect) module first. For widgets and home screens, prefer the [Calendar](#calendar) module to `GetAiringAsync`, and for the most watched TV shows of a genre this month, `client.Trending.GetTrendingByGenreAsync` to `GetByGenreAsync`: those files are cached and don't count against any rate limit.
+
+Access this module via [`SimklClient.TV`](xref:SimklNET.SimklClient.TV).
+
+| Method | Description |
+|---|---|
+| `GetShowAsync` | Gets the full details of a TV show, with its ratings, trailers, recommendations and similar titles |
+| `GetEpisodesAsync` | Gets all episodes and specials of a TV show |
+| `GetAiringAsync` | Gets the TV shows with an episode that airs today or on another day |
+| `GetPremieresAsync` | Gets the recent or upcoming premieres from the US and Canada, with paging |
+| `GetBestAsync` | Gets up to 60 top-rated, most voted or most watched TV shows |
+| `GetByGenreAsync` | Gets the TV shows of a genre, type, country, network and year, sorted and with paging |

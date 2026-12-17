@@ -108,6 +108,9 @@ namespace SimklNET
         /// <summary>Provides access to the changes module. See <seealso cref="SimklChangesModule" />.</summary>
         public SimklChangesModule Changes { get; }
 
+        /// <summary>Provides access to the TV module. See <seealso cref="SimklTVModule" />.</summary>
+        public SimklTVModule TV { get; }
+
         public static SimklContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new SimklDefaultContext(clientID, clientSecret, userAgent);
 
@@ -156,6 +159,7 @@ namespace SimklNET
             Ratings = new SimklRatingsModule(this);
             Users = new SimklUsersModule(this);
             Changes = new SimklChangesModule(this);
+            TV = new SimklTVModule(this);
         }
 
         internal HttpClient GetHttpClient(bool followRedirects = true)

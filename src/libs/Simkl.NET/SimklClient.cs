@@ -128,6 +128,9 @@ namespace SimklNET
         /// <summary>Provides access to the changes module. See <seealso cref="SimklChangesModule" />.</summary>
         public SimklChangesModule Changes => _context.Changes;
 
+        /// <summary>Provides access to the TV module. See <seealso cref="SimklTVModule" />.</summary>
+        public SimklTVModule TV => _context.TV;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

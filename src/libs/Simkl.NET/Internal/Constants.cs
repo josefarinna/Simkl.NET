@@ -132,6 +132,7 @@ namespace SimklNET
                     new SimklDefaultWatchedDateJsonConverter(),
                     new SimklEditDatesErrorCodeJsonConverter(),
                     new SimklEditMemosErrorCodeJsonConverter(),
+                    new SimklEpisodeTypeJsonConverter(),
                     new SimklFinaleTypeJsonConverter(),
                     new SimklItemTypeJsonConverter(),
                     new SimklMediaTypeJsonConverter(),
@@ -141,6 +142,7 @@ namespace SimklNET
                     new SimklScrobbleActionJsonConverter(),
                     new SimklSearchFileTypeJsonConverter(),
                     new SimklTokenTypeHintJsonConverter(),
+                    new SimklTrailerTypeJsonConverter(),
                     new SimklWatchlistStatusJsonConverter()
                 }
             };

@@ -102,8 +102,9 @@ namespace SimklNET
 
             if (response.ResponseMessage.StatusCode != HttpStatusCode.NoContent)
             {
+                // Simkl answers with null instead of an empty array, if nothing matches the filters (like those of the TV shows by genre).
                 responseContent =
-                    await response.ResponseContentStream.ReadAsJsonArrayAsync<TResponseContentType>(cancellationToken).ConfigureAwait(false);
+                    await response.ResponseContentStream.ReadAsJsonArrayAsync<TResponseContentType>(cancellationToken).ConfigureAwait(false) ?? [];
             }
 
             var pagedResponse = SimklPagedResponse<TResponseContentType>.Create(response.ResponseMessage.StatusCode, responseContent,

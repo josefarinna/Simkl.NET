@@ -1,0 +1,196 @@
+{
+  "title": "Game of Thrones",
+  "year": 2011,
+  "type": "show",
+  "ids": {
+    "simkl": 17465,
+    "slug": "game-of-thrones",
+    "tvdb": "121361",
+    "tvdbslug": "game-of-thrones",
+    "imdb": "tt0944947",
+    "tmdb": "1399",
+    "traktslug": "game-of-thrones"
+  },
+  "rank": 6,
+  "droprate": "1.2%",
+  "poster": "57/5742576cd8f59fcb0",
+  "fanart": "65/651708e80d87bb93",
+  "logo": "21/21109223c7ff854557",
+  "runtime": 52,
+  "certification": "TV-MA",
+  "country": "US",
+  "original_language": "en",
+  "overview": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north.",
+  "genres": [
+    "Drama",
+    "Fantasy",
+    "Adventure"
+  ],
+  "network": "HBO",
+  "status": "ended",
+  "status_additional": null,
+  "first_aired": "2011-04-18T01:00:00Z",
+  "last_aired": "2019-05-20T01:00:00Z",
+  "airs": {
+    "day": "Sunday",
+    "time": "09:00 PM",
+    "timezone": "America/New_York"
+  },
+  "total_episodes": 73,
+  "year_start_end": "2011-2019",
+  "ratings": {
+    "simkl": {
+      "rating": 9.1,
+      "votes": 1270
+    },
+    "imdb": {
+      "rating": 9.2,
+      "votes": 2287000
+    }
+  },
+  "trailers": [
+    {
+      "name": "Game of Thrones | Official Series Trailer",
+      "youtube": "KPLWWIOCOOQ",
+      "size": 1080,
+      "type": "trailer"
+    },
+    {
+      "name": "Official Trailer",
+      "youtube": "BpJYNVhGf1s",
+      "size": 720,
+      "type": "trailer"
+    },
+    {
+      "name": "Iron Throne Preview",
+      "youtube": "hhqRmcsWqac",
+      "size": 720,
+      "type": "teaser"
+    },
+    {
+      "name": "Inside Game of Thrones",
+      "youtube": "nf5YvIn6XB8",
+      "size": 360,
+      "type": "featurette"
+    },
+    {
+      "name": "Inside Game of Thrones: A Story in Camera Work",
+      "youtube": "y2ZJ3lTaREY",
+      "size": 1080,
+      "type": "behind_the_scenes"
+    },
+    {
+      "name": "Inside Game of Thrones: A Story in Prosthetics",
+      "youtube": "f3MUpuRF6Ck",
+      "size": 720,
+      "type": "behind_the_scenes"
+    },
+    {
+      "name": "Opening Credits",
+      "youtube": "s7L2PVdrb_8",
+      "size": 720,
+      "type": "opening_credits"
+    }
+  ],
+  "users_stats": {
+    "watching": 39021,
+    "plan_to_watch": 28050,
+    "completed": 64002,
+    "hold": 571,
+    "dropped": 1368,
+    "total": 133012
+  },
+  "users_recommendations": [
+    {
+      "title": "Breaking Bad",
+      "year": 2008,
+      "poster": "97/978264e8bbc2303",
+      "fanart": "97/97857fa360b6cc6",
+      "logo": "21/21108183af2f5fb20e",
+      "type": "tv",
+      "users_percent": null,
+      "users_count": 0,
+      "ids": {
+        "simkl": 11121,
+        "slug": "breaking-bad",
+        "imdb": "tt0903747",
+        "tmdb": "1396",
+        "tvdb": "81189",
+        "tvdbslug": "breaking-bad",
+        "traktslug": "breaking-bad"
+      }
+    },
+    {
+      "title": "The Walking Dead",
+      "year": 2010,
+      "poster": "16/16913426086fc13",
+      "fanart": "51/518059498bc819bba",
+      "logo": "21/21105103991ecf6994",
+      "type": "tv",
+      "users_percent": null,
+      "users_count": 0,
+      "ids": {
+        "simkl": 2090,
+        "slug": "the-walking-dead",
+        "imdb": "tt1520211",
+        "tmdb": "1402",
+        "tvdb": "153021",
+        "tvdbslug": "the-walking-dead",
+        "traktslug": "the-walking-dead"
+      }
+    }
+  ],
+  "similar": [
+    {
+      "title": "House of the Dragon",
+      "year": 2022,
+      "poster": "12/127230752d75bc8c3a",
+      "fanart": "86/8617468ba214d5cc4",
+      "logo": "21/211502412a8bc520e2",
+      "type": "tv",
+      "ids": {
+        "simkl": 1197910,
+        "slug": "house-of-the-dragon",
+        "imdb": "tt11198330",
+        "tmdb": "94997",
+        "tvdb": "371572",
+        "tvdbslug": "house-of-the-dragon",
+        "traktslug": "house-of-the-dragon"
+      }
+    },
+    {
+      "title": "A Knight of the Seven Kingdoms",
+      "year": 2026,
+      "poster": "19/191060957912f3ab36",
+      "fanart": "18/183985097f39a8bad9",
+      "logo": "21/21150247c79f5bd98d",
+      "type": "tv",
+      "ids": {
+        "simkl": 2140901,
+        "slug": "a-knight-of-the-seven-kingdoms",
+        "imdb": "tt27497448",
+        "tmdb": "224372",
+        "tvdb": "433631",
+        "tvdbslug": "a-knight-of-the-seven-kingdoms-the-hedge-knight",
+        "traktslug": "a-knight-of-the-seven-kingdoms"
+      }
+    },
+    {
+      "title": "The Dragon Prince",
+      "year": 2018,
+      "poster": "10/10504142ed3459ad08",
+      "fanart": "69/69367049f4d21ef68",
+      "logo": "21/21279087bfb9533763",
+      "type": "tv",
+      "ids": {
+        "simkl": 858282,
+        "slug": "the-dragon-prince",
+        "imdb": "tt8688814",
+        "tmdb": "81046",
+        "tvdb": "350123",
+        "tvdbslug": "the-dragon-prince",
+        "traktslug": "the-dragon-prince"
+      }
+    }
+  ]
+}

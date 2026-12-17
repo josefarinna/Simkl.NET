@@ -57,6 +57,7 @@ namespace SimklNET.Contexts
             context.Ratings.ShouldNotBeNull();
             context.Users.ShouldNotBeNull();
             context.Changes.ShouldNotBeNull();
+            context.TV.ShouldNotBeNull();
         }
 
         [Fact]

@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Breaking Bad",
+    "year": 2008,
+    "poster": "97/978343d5161a724",
+    "url": "/tv/11121/breaking-bad",
+    "votes": 2615298,
+    "ids": {
+      "simkl_id": 11121,
+      "slug": "breaking-bad"
+    },
+    "ratings": {
+      "simkl": {
+        "rating": 9.2,
+        "votes": 11657
+      },
+      "imdb": {
+        "rating": 9.5,
+        "votes": 2615298
+      }
+    }
+  },
+  {
+    "title": "The Boys",
+    "year": 2019,
+    "poster": "19/196289114d7f60aa05",
+    "url": "/tv/967226/the-boys",
+    "watched": 6412,
+    "ids": {
+      "simkl_id": 967226,
+      "slug": "the-boys"
+    },
+    "ratings": {
+      "simkl": {
+        "rating": 8.3,
+        "votes": 6051
+      },
+      "imdb": {
+        "rating": 8.6,
+        "votes": 870349
+      }
+    }
+  }
+]

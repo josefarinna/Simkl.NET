@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Days Gone Bye",
+    "description": "Rick searches for his family after emerging from a coma into a world terrorized by the walking dead. Morgan and Duane, whom he meets along the way, help teach Rick the new rules for survival.",
+    "runtime": 67,
+    "season": 1,
+    "episode": 1,
+    "type": "episode",
+    "finale_type": null,
+    "aired": true,
+    "img": "33/33039065126ec2470",
+    "date": "2010-10-31T05:00:00.000Z",
+    "ratings": {
+      "imdb": {
+        "rating": 9.2,
+        "votes": 42187
+      }
+    },
+    "ids": {
+      "simkl_id": 310766
+    }
+  },
+  {
+    "title": "The Iron Throne",
+    "description": "The fate of the Seven Kingdoms is at stake as the final chapter of Game of Thrones is written.",
+    "runtime": 78,
+    "season": 8,
+    "episode": 6,
+    "type": "episode",
+    "finale_type": 3,
+    "aired": true,
+    "img": "80/807142085d4db12f4",
+    "date": "2019-05-19T21:00:00-04:00",
+    "ratings": {
+      "imdb": {
+        "rating": 4,
+        "votes": 310781
+      }
+    },
+    "ids": {
+      "simkl_id": 4262296
+    }
+  },
+  {
+    "title": "Behind The Dead (100 Episodes Special)",
+    "description": "Andrew Lincoln, Norman Reedus, and the rest of the cast and crew reflect on the history and celebrate reaching the 100th episode of The Walking Dead.",
+    "runtime": 45,
+    "season": 0,
+    "episode": 39,
+    "type": "special",
+    "finale_type": null,
+    "aired": true,
+    "img": "62/6243336c0ad8db221",
+    "date": "2017-10-19T21:00:00-04:00",
+    "ratings": {
+      "imdb": {
+        "rating": null,
+        "votes": null
+      }
+    },
+    "ids": {
+      "simkl_id": 2527432
+    }
+  }
+]

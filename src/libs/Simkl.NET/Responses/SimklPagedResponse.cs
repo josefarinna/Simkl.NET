@@ -6,7 +6,10 @@ namespace SimklNET
     {
         private const string MISSING_REQUEST_CONTEXT_MESSAGE = "paged response has no request context to retrieve another page";
 
-        /// <summary>The Simkl "X-Pagination-Page-Count" header.</summary>
+        // Simkl answers with page 20 for every later page, even if the page count is higher.
+        private const uint MAX_PAGE = 20;
+
+        /// <summary>The Simkl "X-Pagination-Page-Count" header. It can be higher than 20, but Simkl only returns the first 20 pages.</summary>
         public uint? PageCount => SimklHeaders?.PageCount;
 
         /// <summary>The Simkl "X-Pagination-Item-Count" header.</summary>
@@ -15,8 +18,8 @@ namespace SimklNET
         /// <summary>Returns whether the response can retrieve the previous page.</summary>
         public bool HasPreviousPage => Page.HasValue && PageCount.HasValue && Page.Value > 1;
 
-        /// <summary>Returns whether the response can retrieve the next page.</summary>
-        public bool HasNextPage => Page.HasValue && PageCount.HasValue && Page.Value < PageCount.Value;
+        /// <summary>Returns whether the response can retrieve the next page. Simkl only returns the first 20 pages.</summary>
+        public bool HasNextPage => Page.HasValue && PageCount.HasValue && Page.Value < Math.Min(PageCount.Value, MAX_PAGE);
 
         /// <summary>Implicit conversion to bool for this response.</summary>
         /// <param name="response">The <see cref="SimklPagedResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>

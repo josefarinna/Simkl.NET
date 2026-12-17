@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Men on a Mission",
+    "year": 2026,
+    "date": "2026-05-16T09:00:00-04:00",
+    "poster": "83/8303720832bdd35c5",
+    "rank": 3728,
+    "url": "/tv/584618/men-on-a-mission",
+    "ids": {
+      "simkl_id": 584618,
+      "slug": "men-on-a-mission"
+    },
+    "episode": {
+      "season": 12,
+      "episode": 18,
+      "url": "/tv/584618/men-on-a-mission/season-12/episode-18/"
+    }
+  },
+  {
+    "title": "Silence, ça pousse !",
+    "year": 2026,
+    "date": null,
+    "poster": "10/1004590825e591792b",
+    "rank": null,
+    "url": "/tv/2587369/silence-%C3%A7a-pousse",
+    "ids": {
+      "simkl_id": 2587369,
+      "slug": "silence-%C3%A7a-pousse"
+    },
+    "episode": {
+      "season": 2025,
+      "episode": 36,
+      "url": "/tv/2587369/silence-%C3%A7a-pousse/season-2025/episode-36/"
+    }
+  }
+]
