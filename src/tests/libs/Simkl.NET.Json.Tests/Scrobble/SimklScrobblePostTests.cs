@@ -70,6 +70,35 @@ namespace SimklNET.Json.Scrobble
         }
 
         [Fact]
+        public void TestSimklScrobblePostEpisodeWithTMDBIDToJson()
+        {
+            var post = new SimklScrobblePost
+            {
+                Progress = 1,
+                Show = new SimklShow { IDs = new SimklIDs { Simkl = 11121 } },
+                Episode = new SimklScrobbleEpisode { IDs = new SimklIDs { TMDB = "62086" } }
+            };
+
+            Should.NotThrow(post.Validate);
+            TestUtility.SerializeObject(post)
+                .ShouldBe("""{"progress":1,"show":{"ids":{"simkl":11121}},"episode":{"ids":{"tmdb":"62086"}}}""");
+        }
+
+        [Fact]
+        public void TestSimklScrobblePostWithTMDBSeasonsToJson()
+        {
+            var post = new SimklScrobblePost
+            {
+                Progress = 1,
+                Show = new SimklShow { IDs = new SimklIDs { Simkl = 2779 }, UseTMDBSeasons = true },
+                Episode = new SimklScrobbleEpisode { Season = 3, Number = 2 }
+            };
+
+            TestUtility.SerializeObject(post)
+                .ShouldBe("""{"progress":1,"show":{"ids":{"simkl":2779},"use_tmdb_seasons":true},"episode":{"season":3,"number":2}}""");
+        }
+
+        [Fact]
         public void TestSimklScrobblePostValidate()
         {
             var ids = new SimklIDs { Simkl = 1 };

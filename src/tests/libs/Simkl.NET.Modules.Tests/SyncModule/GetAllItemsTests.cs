@@ -23,8 +23,8 @@ namespace SimklNET.SyncModule
         [InlineData(null, null, null, null, null, null, null, null, null, null, null, true, null, $"{GetAllItemsUri}?anime_type=movies")]
         [InlineData(null, null, null, null, null, null, null, null, null, null, null, null, SimklAllItemsExtendedInfo.Full, $"{GetAllItemsUri}?extended=full")]
         [InlineData(SimklItemType.Anime, SimklWatchlistStatus.Watching, DateFrom, true, true, true, true, true,
-                    SimklIncludeAllEpisodes.Yes, true, true, true, SimklAllItemsExtendedInfo.FullAnimeSeasons,
-                    $"{GetAllItemsUri}/anime/watching?date_from={DateFromQuery}&extended=full_anime_seasons&allow_rewatch=yes&next_watch_info=yes&episode_watched_at=yes" +
+                    SimklIncludeAllEpisodes.Yes, true, true, true, SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.FullSeasonsTMDB,
+                    $"{GetAllItemsUri}/anime/watching?date_from={DateFromQuery}&extended=full_anime_seasons,full_seasons_tmdb&allow_rewatch=yes&next_watch_info=yes&episode_watched_at=yes" +
                     "&episode_tvdb_id=yes&episode_runtime=yes&include_all_episodes=yes&memos=yes&language=en&anime_type=movies")]
         public async Task TestGetAllItems(SimklItemType? type, SimklWatchlistStatus? status, string? dateFrom,
             bool? allowRewatch, bool? includeNextWatchInfo, bool? includeEpisodeWatchedAt, bool? includeEpisodeTVDBIDs, bool? includeEpisodeRuntime,

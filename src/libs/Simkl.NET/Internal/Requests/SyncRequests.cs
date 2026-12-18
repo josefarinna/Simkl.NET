@@ -21,7 +21,7 @@ namespace SimklNET
         [SimklRequestQuery("date_from")]
         internal DateTime? DateFrom { get; set; }
 
-        [SimklRequestQuery("extended")]
+        [SimklRequestQuery]
         internal SimklAllItemsExtendedInfo? ExtendedInfo { get; set; }
 
         [SimklRequestQuery("allow_rewatch")]

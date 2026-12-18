@@ -88,6 +88,7 @@ namespace SimklNET.Json.Sync
             post.Shows[0].Seasons![0].Episodes.ShouldNotBeNull();
             post.Shows[0].Seasons![0].Episodes!.Count.ShouldBe(1);
             post.Shows[0].Seasons![0].Episodes![0].Number.ShouldBe(1);
+            post.Shows[0].UseTMDBSeasons.ShouldBe(true);
 
             post.Anime.ShouldNotBeNull();
             post.Anime.Count.ShouldBe(1);
@@ -120,7 +121,8 @@ namespace SimklNET.Json.Sync
                         Status = SimklWatchlistStatus.Completed,
                         Rating = 10,
                         Memo = new SimklMemo { Text = "Only for me", IsPrivate = true },
-                        Seasons = [new SimklSyncSeason { Number = 1, Episodes = [new SimklSyncEpisode { Number = 1 }] }]
+                        Seasons = [new SimklSyncSeason { Number = 1, Episodes = [new SimklSyncEpisode { Number = 1 }] }],
+                        UseTMDBSeasons = true
                     }
                 ],
                 Anime =

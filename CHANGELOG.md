@@ -20,6 +20,11 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklShowDetails` (with `SimklAiringSchedule`, `SimklTrailer`, `SimklListStats`, `SimklRelatedItem` and `SimklFranchise`), `SimklEpisode`, `SimklAiringItem`, `SimklAiringEpisode`, `SimklBrowseItem`, `SimklTVGenresParameters` and the enums `SimklEpisodeType`, `SimklTrailerType`, `SimklAiringSortOrder`, `SimklPremieresFilter`, `SimklPremieresTVType`, `SimklBestFilter`, `SimklBestTVType`, `SimklGenresTVType` and `SimklGenresSortOrder`.
 - `SimklAnimeDetails` (with `SimklAnimeRelation`), `SimklAnimeGenresParameters` and the enums `SimklPremieresAnimeType`, `SimklBestAnimeType` and `SimklGenresAnimeType`.
 - `SimklIDs.MDL`, the MyDramaList ID.
+- TMDB episodes: `SimklSyncHistoryItem.UseTMDBSeasons` and `SimklShow.UseTMDBSeasons` (scrobble) send TMDB season and episode numbers, and the TMDB episode ID (`SimklIDs.TMDB` of the episode) identifies an episode in the history and in scrobbles. `SimklAllItemsExtendedInfo.FullSeasonsTMDB` returns the TMDB numbers of each episode in `SimklSyncLibraryEpisode.TMDB` (`SimklSyncEpisodeNumber`, the new base of `SimklSyncTVDBEpisodeNumber`).
+
+### Breaking Changes
+
+- `SimklAllItemsExtendedInfo` is a `[Flags]` enumeration, so its values can be combined (e.g. `FullAnimeSeasons | FullSeasonsTMDB`): `SimklIDsOnly` is now 4 and `IDsOnly` 8, so code compiled against an earlier version must be recompiled.
 
 ### Improvements & Fixes
 

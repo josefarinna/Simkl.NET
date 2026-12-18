@@ -15,7 +15,9 @@ namespace SimklNET
         /// <summary>The anime.</summary>
         public IList<SimklSyncHistoryItem>? Anime { get; set; }
 
-        /// <summary>Top level episodes, each with the show it belongs to. Not used to edit watch dates.</summary>
+        /// <summary>
+        /// Top level episodes, each with the show it belongs to, or only with the TMDB, TVDB or AniDB ID of the episode. Not used to edit watch dates.
+        /// </summary>
         public IList<SimklSyncHistoryEpisode>? Episodes { get; set; }
 
         /// <summary>Validates the post data.</summary>

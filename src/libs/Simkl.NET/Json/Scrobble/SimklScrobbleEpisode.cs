@@ -29,8 +29,10 @@ namespace SimklNET
         public int? TVDBNumber { get; set; }
 
         /// <summary>
-        /// The episode IDs. Only <see cref="SimklIDs.TVDB" /> and <see cref="SimklIDs.AniDB" /> are used.
+        /// The episode IDs. Only <see cref="SimklIDs.TMDB" />, <see cref="SimklIDs.TVDB" /> and <see cref="SimklIDs.AniDB" /> are used,
+        /// and the show or anime is still required: Simkl answers <c>404</c> if the episode is not one of its episodes.
         /// They take precedence over <see cref="Season" /> and <see cref="Number" />, but can be re-issued, so prefer the numbers.
+        /// <para>For TMDB numbers instead of TMDB IDs, set <see cref="SimklShow.UseTMDBSeasons" /> of the show.</para>
         /// </summary>
         [JsonPropertyName("ids")]
         public SimklIDs? IDs { get; set; }

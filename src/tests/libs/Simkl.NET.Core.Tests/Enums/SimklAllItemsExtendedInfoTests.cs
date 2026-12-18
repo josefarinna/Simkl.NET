@@ -12,6 +12,7 @@ namespace SimklNET.Enums
             SimklAllItemsExtendedInfo.FullAnimeSeasons.ToJson().ShouldBe("full_anime_seasons");
             SimklAllItemsExtendedInfo.SimklIDsOnly.ToJson().ShouldBe("simkl_ids_only");
             SimklAllItemsExtendedInfo.IDsOnly.ToJson().ShouldBe("ids_only");
+            SimklAllItemsExtendedInfo.FullSeasonsTMDB.ToJson().ShouldBe("full_seasons_tmdb");
             ((SimklAllItemsExtendedInfo)99).ToJson().ShouldBeNull();
         }
 
@@ -22,6 +23,7 @@ namespace SimklNET.Enums
             "full_anime_seasons".ToSimklAllItemsExtendedInfo().ShouldBe(SimklAllItemsExtendedInfo.FullAnimeSeasons);
             "simkl_ids_only".ToSimklAllItemsExtendedInfo().ShouldBe(SimklAllItemsExtendedInfo.SimklIDsOnly);
             "ids_only".ToSimklAllItemsExtendedInfo().ShouldBe(SimklAllItemsExtendedInfo.IDsOnly);
+            "full_seasons_tmdb".ToSimklAllItemsExtendedInfo().ShouldBe(SimklAllItemsExtendedInfo.FullSeasonsTMDB);
 
             string? nullValue = null;
             nullValue.ToSimklAllItemsExtendedInfo().ShouldBe(SimklAllItemsExtendedInfo.Unspecified);
@@ -37,7 +39,9 @@ namespace SimklNET.Enums
             SimklAllItemsExtendedInfo.FullAnimeSeasons.DisplayName().ShouldBe("Full with Anime Seasons");
             SimklAllItemsExtendedInfo.SimklIDsOnly.DisplayName().ShouldBe("Simkl IDs Only");
             SimklAllItemsExtendedInfo.IDsOnly.DisplayName().ShouldBe("IDs Only");
-            ((SimklAllItemsExtendedInfo)99).DisplayName().ShouldBe("99");
+            SimklAllItemsExtendedInfo.FullSeasonsTMDB.DisplayName().ShouldBe("Full with TMDB Seasons");
+            (SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.FullSeasonsTMDB).DisplayName()
+                .ShouldBe("Full with Anime Seasons, Full with TMDB Seasons");
         }
 
         [Fact]
@@ -47,6 +51,33 @@ namespace SimklNET.Enums
             SimklAllItemsExtendedInfo.FullAnimeSeasons.ToURI().ShouldBe("full_anime_seasons");
             SimklAllItemsExtendedInfo.SimklIDsOnly.ToURI().ShouldBe("simkl_ids_only");
             SimklAllItemsExtendedInfo.IDsOnly.ToURI().ShouldBe("ids_only");
+            SimklAllItemsExtendedInfo.FullSeasonsTMDB.ToURI().ShouldBe("full_seasons_tmdb");
+        }
+
+        [Fact]
+        public void TestSimklAllItemsExtendedInfoAsQuery()
+        {
+            SimklAllItemsExtendedInfo.Unspecified.AsQuery().ShouldBe(string.Empty);
+            SimklAllItemsExtendedInfo.Full.AsQuery().ShouldBe("extended=full");
+            SimklAllItemsExtendedInfo.FullAnimeSeasons.AsQuery().ShouldBe("extended=full_anime_seasons");
+            SimklAllItemsExtendedInfo.SimklIDsOnly.AsQuery().ShouldBe("extended=simkl_ids_only");
+            SimklAllItemsExtendedInfo.IDsOnly.AsQuery().ShouldBe("extended=ids_only");
+            SimklAllItemsExtendedInfo.FullSeasonsTMDB.AsQuery().ShouldBe("extended=full_seasons_tmdb");
+            (SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.FullSeasonsTMDB).AsQuery()
+                .ShouldBe("extended=full_anime_seasons,full_seasons_tmdb");
+            (SimklAllItemsExtendedInfo.Full | SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.SimklIDsOnly
+                | SimklAllItemsExtendedInfo.IDsOnly | SimklAllItemsExtendedInfo.FullSeasonsTMDB).AsQuery()
+                .ShouldBe("extended=full,full_anime_seasons,simkl_ids_only,ids_only,full_seasons_tmdb");
+        }
+
+        [Fact]
+        public void TestSimklAllItemsExtendedInfoHasFlagSet()
+        {
+            SimklAllItemsExtendedInfo value = SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.FullSeasonsTMDB;
+
+            value.HasFlagSet(SimklAllItemsExtendedInfo.FullAnimeSeasons).ShouldBeTrue();
+            value.HasFlagSet(SimklAllItemsExtendedInfo.FullSeasonsTMDB).ShouldBeTrue();
+            value.HasFlagSet(SimklAllItemsExtendedInfo.Full).ShouldBeFalse();
         }
 
         [Fact]

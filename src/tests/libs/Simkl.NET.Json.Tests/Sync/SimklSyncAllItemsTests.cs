@@ -72,11 +72,15 @@ namespace SimklNET.Json.Sync
             show.Seasons[0].Episodes![0].Number.ShouldBe(1);
             show.Seasons[0].Episodes![0].WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-04T19:00:00Z"));
             show.Seasons[0].Episodes![0].TVDB.ShouldBeNull();
+            show.Seasons[0].Episodes![0].TMDB.ShouldNotBeNull();
+            show.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(8);
+            show.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1);
             show.Seasons[0].Episodes![0].IDs.ShouldNotBeNull();
             show.Seasons[0].Episodes![0].IDs!.TVDBID.ShouldBe(9781234U);
             show.Seasons[0].Episodes![0].Runtime.ShouldBe(23);
             show.Seasons[0].Episodes![1].Number.ShouldBe(2);
             show.Seasons[0].Episodes![1].WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-04T19:40:59Z"));
+            show.Seasons[0].Episodes![1].TMDB.ShouldBeNull();
             show.Seasons[0].Episodes![1].IDs!.TVDBID.ShouldBe(9781235U);
             show.Seasons[0].Episodes![1].Runtime.ShouldBe(22);
 
@@ -130,6 +134,9 @@ namespace SimklNET.Json.Sync
             anime.Seasons[0].Episodes![0].TVDB.ShouldNotBeNull();
             anime.Seasons[0].Episodes![0].TVDB!.Season.ShouldBe(1);
             anime.Seasons[0].Episodes![0].TVDB!.Episode.ShouldBe(1);
+            anime.Seasons[0].Episodes![0].TMDB.ShouldNotBeNull();
+            anime.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(1);
+            anime.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1);
             anime.Seasons[0].Episodes![0].IDs!.TVDBID.ShouldBe(219121U);
             anime.Seasons[0].Episodes![0].Runtime.ShouldBe(30);
 

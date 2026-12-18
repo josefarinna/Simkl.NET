@@ -37,6 +37,8 @@ namespace SimklNET.GetRequests.Sync
         [InlineData(null, SimklAllItemsExtendedInfo.FullAnimeSeasons, null, null, null, null, null, null, null, null, null, $"{URIPath}?extended=full_anime_seasons")]
         [InlineData(null, SimklAllItemsExtendedInfo.SimklIDsOnly, null, null, null, null, null, null, null, null, null, $"{URIPath}?extended=simkl_ids_only")]
         [InlineData(null, SimklAllItemsExtendedInfo.IDsOnly, null, null, null, null, null, null, null, null, null, $"{URIPath}?extended=ids_only")]
+        [InlineData(null, SimklAllItemsExtendedInfo.FullSeasonsTMDB, null, null, null, null, null, null, null, null, null, $"{URIPath}?extended=full_seasons_tmdb")]
+        [InlineData(null, SimklAllItemsExtendedInfo.FullAnimeSeasons | SimklAllItemsExtendedInfo.FullSeasonsTMDB, null, null, null, null, null, null, null, null, null, $"{URIPath}?extended=full_anime_seasons,full_seasons_tmdb")]
         [InlineData(null, null, "yes", null, null, null, null, null, null, null, null, $"{URIPath}?allow_rewatch=yes")]
         [InlineData(null, null, null, "yes", null, null, null, null, null, null, null, $"{URIPath}?next_watch_info=yes")]
         [InlineData(null, null, null, null, "yes", null, null, null, null, null, null, $"{URIPath}?episode_watched_at=yes")]

@@ -41,6 +41,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklSyncSettingsActivities))]
     [JsonSerializable(typeof(SimklSyncStatusItem))]
     [JsonSerializable(typeof(SimklSyncStatusResult))]
+    [JsonSerializable(typeof(SimklSyncEpisodeNumber))]
     [JsonSerializable(typeof(SimklSyncTVDBEpisodeNumber))]
     [JsonSerializable(typeof(SimklSyncWatchedEpisode))]
     [JsonSerializable(typeof(SimklSyncWatchedItem))]

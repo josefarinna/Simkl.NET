@@ -29,7 +29,8 @@
             }
           ]
         }
-      ]
+      ],
+      "use_tmdb_seasons": true
     }
   ],
   "anime": [

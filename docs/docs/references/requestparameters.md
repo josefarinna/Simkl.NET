@@ -29,12 +29,13 @@ SimklResponse<SimklSyncAllItems> changedItems = await client.Sync.GetAllItemsAsy
 
 ## Extended Info
 
-[`SimklAllItemsExtendedInfo`](xref:SimklNET.SimklAllItemsExtendedInfo) selects how much information [`GetAllItemsAsync`](xref:SimklNET.SimklSyncModule) returns:
+[`SimklAllItemsExtendedInfo`](xref:SimklNET.SimklAllItemsExtendedInfo) is a `[Flags]` enumeration that selects how much information [`GetAllItemsAsync`](xref:SimklNET.SimklSyncModule) returns. Simkl never rejects a combination: `SimklIDsOnly` takes precedence over all other values, and `IDsOnly` over the full values. Combine `FullAnimeSeasons` and `FullSeasonsTMDB` for both the TVDB and the TMDB numbers of the anime episodes:
 
 | Value | Description |
 |------|-------------|
 | `Full` | Full information for each item. |
 | `FullAnimeSeasons` | Full information for each item, with anime seasons. |
+| `FullSeasonsTMDB` | Full information for each item, with the TMDB season and episode numbers of each episode. |
 | `SimklIDsOnly` | Only the Simkl IDs of each item. |
 | `IDsOnly` | Only the IDs of each item. |
 

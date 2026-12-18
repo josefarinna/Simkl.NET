@@ -49,5 +49,14 @@ namespace SimklNET
         /// <summary>Gets or sets, whether the season and episode numbers are TVDB numbers. Only for anime.</summary>
         [JsonPropertyName("use_tvdb_anime_seasons")]
         public bool? UseTVDBAnimeSeasons { get; set; }
+
+        /// <summary>
+        /// Gets or sets, whether the season and episode numbers are TMDB numbers, to add, remove or edit the watch dates of TMDB episodes.
+        /// <para>
+        /// Read them back with <see cref="SimklAllItemsExtendedInfo.FullSeasonsTMDB" /> in <see cref="SimklSyncModule.GetAllItemsAsync" />.
+        /// </para>
+        /// </summary>
+        [JsonPropertyName("use_tmdb_seasons")]
+        public bool? UseTMDBSeasons { get; set; }
     }
 }

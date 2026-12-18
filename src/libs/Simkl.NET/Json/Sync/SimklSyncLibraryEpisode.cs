@@ -11,9 +11,19 @@ namespace SimklNET
         /// <summary>When the user watched the episode. Only set when requested.</summary>
         public DateTime? WatchedAt { get; set; }
 
-        /// <summary>The TVDB season and episode numbers. Only set for anime with <see cref="SimklAllItemsExtendedInfo.FullAnimeSeasons" />.</summary>
+        /// <summary>
+        /// The TVDB season and episode numbers. Only set for anime with <see cref="SimklAllItemsExtendedInfo.FullAnimeSeasons" />,
+        /// which can be combined with <see cref="SimklAllItemsExtendedInfo.FullSeasonsTMDB" />.
+        /// </summary>
         [JsonPropertyName("tvdb")]
         public SimklSyncTVDBEpisodeNumber? TVDB { get; set; }
+
+        /// <summary>
+        /// The TMDB season and episode numbers, for TV shows and anime. Only set with <see cref="SimklAllItemsExtendedInfo.FullSeasonsTMDB" />,
+        /// and only for episodes that Simkl can map to TMDB.
+        /// </summary>
+        [JsonPropertyName("tmdb")]
+        public SimklSyncEpisodeNumber? TMDB { get; set; }
 
         /// <summary>The episode IDs. Only set when requested.</summary>
         [JsonPropertyName("ids")]

@@ -41,6 +41,10 @@
             {
               "number": 1,
               "watched_at": "2026-05-04T19:00:00Z",
+              "tmdb": {
+                "season": 8,
+                "episode": 1
+              },
               "ids": {
                 "tvdb_id": 9781234
               },
@@ -102,6 +106,10 @@
               "number": 1,
               "watched_at": "2026-05-16T14:02:10Z",
               "tvdb": {
+                "season": 1,
+                "episode": 1
+              },
+              "tmdb": {
                 "season": 1,
                 "episode": 1
               },

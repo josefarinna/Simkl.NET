@@ -23,5 +23,12 @@ namespace SimklNET
         /// <summary>The show IDs.</summary>
         [JsonPropertyName("ids")]
         public SimklIDs? IDs { get; set; }
+
+        /// <summary>
+        /// Gets or sets, whether the season and episode numbers of the episode are TMDB numbers.
+        /// Only used in a <see cref="SimklScrobblePost.Show" /> and never set in responses.
+        /// </summary>
+        [JsonPropertyName("use_tmdb_seasons")]
+        public bool? UseTMDBSeasons { get; set; }
     }
 }
