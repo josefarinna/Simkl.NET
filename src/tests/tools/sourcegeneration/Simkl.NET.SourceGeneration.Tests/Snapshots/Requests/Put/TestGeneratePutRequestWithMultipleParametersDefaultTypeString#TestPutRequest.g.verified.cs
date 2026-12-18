@@ -17,8 +17,6 @@ namespace SourceGeneraterTestNamespace
 
         internal required string EpisodeNumber { get; init; }
 
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
-
         internal override SimklOAuthRequirement OAuthRequirement => SimklOAuthRequirement.NotRequired;
 
         internal TestPutRequest() : base(HttpMethod.Put, (Uri?)null) { }
@@ -26,12 +24,6 @@ namespace SourceGeneraterTestNamespace
         internal override void BuildUri()
         {
             string requestUri = $"shows/{Id}/seasons/{SeasonNumber}/episodes/{EpisodeNumber}";
-
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
-            {
-                requestUri = requestUri + "?" + ExtendedInfo.Value.AsQuery();
-            }
-
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
     }

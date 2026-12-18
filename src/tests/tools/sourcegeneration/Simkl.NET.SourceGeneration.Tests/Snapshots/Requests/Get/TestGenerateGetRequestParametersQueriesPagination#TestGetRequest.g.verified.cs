@@ -9,21 +9,26 @@
 
 namespace SourceGeneraterTestNamespace
 {
-    internal sealed partial class TestPutRequest : RequestBase
+    internal sealed partial class TestGetRequest : RequestBase
     {
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
-
         internal uint? Page { get; set; }
 
         internal uint? Limit { get; set; }
 
         internal override SimklOAuthRequirement OAuthRequirement => SimklOAuthRequirement.NotRequired;
 
-        internal TestPutRequest() : base(HttpMethod.Put, (Uri?)null) { }
+        internal TestGetRequest() : base(HttpMethod.Get, (Uri?)null) { }
 
         internal override void BuildUri()
         {
             string requestUri = $"shows";
+
+            List<string> parameters = GetParameters();
+
+            if (parameters.Count > 0)
+            {
+                requestUri = requestUri + "/" + string.Join("/", parameters);
+            }
 
             List<string> queries = GetQueries();
 
@@ -35,18 +40,37 @@ namespace SourceGeneraterTestNamespace
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 
+        private List<string> GetParameters()
+        {
+            List<string> parameters = [];
+
+            if (ListType.HasValue && ListType.Value != SimklListType.Unspecified)
+            {
+                parameters.Add(ListType.Value.AsPathParameter());
+            }
+
+            parameters.Add(Country);
+
+            if (StartDate.HasValue)
+            {
+                parameters.Add(StartDate.Value.ToSimklLongDateTimeString());
+            }
+
+            return parameters;
+        }
+
         private List<string> GetQueries()
         {
             List<string> queries = [];
 
-            if (ListType.HasValue && ListType.Value != SimklListType.Unspecified)
+            if (SortOrder.HasValue && SortOrder.Value != SimklListSortOrder.Unspecified)
             {
-                queries.Add(ListType.Value.AsQuery());
+                queries.Add(SortOrder.Value.AsQuery());
             }
 
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
+            if (!string.IsNullOrWhiteSpace(Language))
             {
-                queries.Add(ExtendedInfo.Value.AsQuery());
+                queries.Add($"language={Uri.EscapeDataString(Language!)}");
             }
 
             if (Page.HasValue && Page.Value > 0)
@@ -60,6 +84,14 @@ namespace SourceGeneraterTestNamespace
             }
 
             return queries;
+        }
+
+        internal override void Validate()
+        {
+            if (string.IsNullOrWhiteSpace(Country))
+            {
+                throw new SimklRequestValidationException(nameof(Country), "Country must not be null or empty");
+            }
         }
     }
 }

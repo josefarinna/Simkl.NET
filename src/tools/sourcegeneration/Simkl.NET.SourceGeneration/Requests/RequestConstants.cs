@@ -16,7 +16,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         internal const string SimklDeleteRequestAttributeName = "SimklDeleteRequestAttribute";
 
-        internal const string SimklExtendedInfoName = "SimklExtendedInfo";
 
         internal const string SimklRequestParameterAttributeName = "SimklRequestParameterAttribute";
 
@@ -24,7 +23,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         internal const string SimklRequestPayloadAttributeName = "SimklRequestPayloadAttribute";
 
-        internal const string FullSimklExtendedInfoName = Constants.LibraryNamespace + "." + SimklExtendedInfoName;
 
         internal const string FullSimklOAuthRequirementName = Constants.LibraryNamespace + "." + SimklOAuthRequirementName;
 
@@ -44,7 +42,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         internal const string FullSimklRequestPayloadAttributeName = Constants.LibraryNamespace + "." + SimklRequestPayloadAttributeName;
 
-        internal const string SimklRequestPropertySupportsExtendedInfoName = "SupportsExtendedInfo";
 
         internal const string SimklRequestPropertySupportsPaginationName = "SupportsPagination";
 

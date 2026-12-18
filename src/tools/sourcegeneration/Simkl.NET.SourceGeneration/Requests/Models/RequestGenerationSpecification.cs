@@ -14,7 +14,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         public required string OAuthRequirementValue { get; init; }
 
-        public required bool SupportsExtendedInfo { get; init; }
 
         public required bool SupportsPagination { get; init; }
 

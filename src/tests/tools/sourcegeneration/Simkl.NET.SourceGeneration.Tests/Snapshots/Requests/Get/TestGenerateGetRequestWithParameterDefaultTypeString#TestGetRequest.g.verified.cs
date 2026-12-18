@@ -13,8 +13,6 @@ namespace SourceGeneraterTestNamespace
     {
         internal required string Id { get; init; }
 
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
-
         internal uint? Page { get; set; }
 
         internal uint? Limit { get; set; }
@@ -40,11 +38,6 @@ namespace SourceGeneraterTestNamespace
         private List<string> GetQueries()
         {
             List<string> queries = [];
-
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
-            {
-                queries.Add(ExtendedInfo.Value.AsQuery());
-            }
 
             if (Page.HasValue && Page.Value > 0)
             {

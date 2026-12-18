@@ -17,7 +17,6 @@ namespace SimklNET.SourceGeneration.Requests
         private string _httpMethodValue = string.Empty;
         private string _uriPath = string.Empty;
         private string _oauthRequirementValue = string.Empty;
-        private bool _supportsExtendedInfo;
         private bool _supportsPagination;
         private bool _hasOAuthRequirementDefined;
         private bool _hasOptionalParameters;
@@ -56,27 +55,11 @@ namespace SimklNET.SourceGeneration.Requests
             _httpMethodValue = requestGenerationSpecification.HttpMethodValue;
             _uriPath = requestGenerationSpecification.UriPath;
             _oauthRequirementValue = requestGenerationSpecification.OAuthRequirementValue;
-            _supportsExtendedInfo = requestGenerationSpecification.SupportsExtendedInfo;
             _supportsPagination = requestGenerationSpecification.SupportsPagination;
             _hasOAuthRequirementDefined = requestGenerationSpecification.HasOAuthRequirementDefined;
             _requestParameters = [.. requestGenerationSpecification.RequestParameters];
             _requestQueries = [.. requestGenerationSpecification.RequestQueries];
             _requestPayload = requestGenerationSpecification.RequestPayload;
-
-            if (_supportsExtendedInfo)
-            {
-                _requestQueries.Add(new RequestQueryGenerationSpecification
-                {
-                    Name = "ExtendedInfo",
-                    QueryName = string.Empty,
-                    SpecialType = SpecialType.None,
-                    SimklEnumTypeName = "SimklExtendedInfo",
-                    SimklEnumDefaultValue = "None",
-                    IsRequired = false,
-                    IsSimklEnum = true,
-                    UseCacheEfficientDateTime = false
-                });
-            }
 
             if (_supportsPagination)
             {
@@ -177,13 +160,10 @@ namespace SimklNET.SourceGeneration.Requests
             }
         }
 
-        /// <summary>Writes the extended info, pagination and OAuth requirement properties, each followed by an empty line.</summary>
+        /// <summary>Writes the pagination and OAuth requirement properties, each followed by an empty line.</summary>
         private void WriteOptionalProperties()
         {
             List<Action> propertyWriters = [];
-
-            if (_supportsExtendedInfo)
-                propertyWriters.Add(WriteExtendedInfoProperty);
 
             if (_supportsPagination)
                 propertyWriters.Add(WritePaginationProperties);
@@ -203,9 +183,6 @@ namespace SimklNET.SourceGeneration.Requests
             || _requestParameters.Any(x => x.IsRequired)
             || _requestQueries.Any(x => x.IsRequired)
             || (_requestPayload != null && (_requestPayload.IsRequired || _requestPayload.HasValidateMethod));
-
-        private void WriteExtendedInfoProperty()
-            => _sourceWriter.WriteLine("internal SimklExtendedInfo? ExtendedInfo { get; set; }");
 
         private void WritePaginationProperties()
         {
@@ -535,11 +512,8 @@ namespace SimklNET.SourceGeneration.Requests
 
             foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired))
             {
-                // Skip extended info enum default check handled elsewhere
-                bool skipEnumDefault = requestParameter.Name == "SimklExtendedInfo";
-
                 validations.Add(() => WriteMemberValidation(requestParameter.Name, requestParameter.IsSimklEnum, requestParameter.SimklEnumTypeName,
-                    requestParameter.SimklEnumDefaultValue, requestParameter.SpecialType, skipEnumDefault));
+                    requestParameter.SimklEnumDefaultValue, requestParameter.SpecialType));
             }
 
             foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired))
@@ -661,9 +635,9 @@ namespace SimklNET.SourceGeneration.Requests
 
         /// <summary>Writes the validation of a generated member (parameter, query or payload), depending on its type.</summary>
         private void WriteMemberValidation(string name, bool isSimklEnum, string simklEnumTypeName, string simklEnumDefaultValue,
-            SpecialType specialType, bool skipEnumDefaultCheck = false)
+            SpecialType specialType)
         {
-            if (isSimklEnum && !skipEnumDefaultCheck)
+            if (isSimklEnum)
             {
                 _sourceWriter.WriteLine($"if ({name} == {simklEnumTypeName}.{simklEnumDefaultValue})");
                 WriteValidationThrow(name, $"{name} must not be {simklEnumDefaultValue}");
@@ -702,8 +676,7 @@ namespace SimklNET.SourceGeneration.Requests
         {
             string cleanType = valueType.TrimEnd('?');
             return cleanType.StartsWith("Simkl", StringComparison.Ordinal)
-                && !cleanType.Equals("SimklId", StringComparison.Ordinal)
-                && !cleanType.Equals("SimklExtendedInfo", StringComparison.Ordinal);
+                && !cleanType.Equals("SimklId", StringComparison.Ordinal);
         }
 
         private void ParseRequestUri()

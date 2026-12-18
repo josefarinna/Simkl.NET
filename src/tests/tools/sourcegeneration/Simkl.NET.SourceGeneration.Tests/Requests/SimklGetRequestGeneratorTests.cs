@@ -22,25 +22,6 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateGetRequestWithExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklGetRequest("notes", SupportsExtendedInfo = true)]
-                    public sealed partial class TestGetRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestExtendedInfo",
-                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGenerateGetRequestWithPagination()
         {
             string source = """
@@ -86,7 +67,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("notes", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklGetRequest("notes", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestGetRequest
                     {
                     }
@@ -136,25 +117,6 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateGetRequestWithParameterExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklGetRequest("notes/{id:string}", SupportsExtendedInfo = true)]
-                    public sealed partial class TestGetRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestParameterExtendedInfo",
-                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithParameterExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGenerateGetRequestWithParameterPagination()
         {
             string source = """
@@ -200,7 +162,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("notes/{id:string}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklGetRequest("notes/{id:string}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestGetRequest
                     {
                     }
@@ -219,7 +181,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("notes/{id}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklGetRequest("notes/{id}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestGetRequest
                     {
                     }
@@ -238,7 +200,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklGetRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestGetRequest
                     {
                     }
@@ -276,7 +238,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklGetRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestGetRequest
                     {
                     }
@@ -509,14 +471,14 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateGetRequestWithCustomParameterAndExtendedInfoPagination()
+        public Task TestGenerateGetRequestWithCustomParameterAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklGetRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestGetRequest
                     {
                         [SimklRequestParameter]
@@ -527,7 +489,7 @@ namespace SimklNET.SourceGeneration.Requests
 
             return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests",
                 "SourceGeneration.GetRequestCustomParameterExtendedPagination", source, RequestTestType.GetRequest,
-                nameof(TestGenerateGetRequestWithCustomParameterAndExtendedInfoPagination));
+                nameof(TestGenerateGetRequestWithCustomParameterAndPagination));
         }
 
         [Fact]
@@ -774,14 +736,14 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateGetRequestWithCustomQueryAndExtendedInfoPagination()
+        public Task TestGenerateGetRequestWithCustomQueryAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklGetRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestGetRequest
                     {
                         [SimklRequestQuery]
@@ -791,7 +753,7 @@ namespace SimklNET.SourceGeneration.Requests
                 """;
 
             return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomQueryExtendedPagination",
-                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomQueryAndExtendedInfoPagination));
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomQueryAndPagination));
         }
 
         [Fact]
@@ -829,7 +791,7 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateGetRequestParametersQueriesExtendedInfoPagination()
+        public Task TestGenerateGetRequestParametersQueriesPagination()
         {
             string source = """
                 using System;
@@ -837,7 +799,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklGetRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklGetRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestGetRequest
                     {
                         [SimklRequestParameter]
@@ -859,8 +821,8 @@ namespace SimklNET.SourceGeneration.Requests
                 """;
 
             return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests",
-                "SourceGeneration.GetRequestCustomParametersAndQueriesMixExtendedInfoPagination", source, RequestTestType.GetRequest,
-                nameof(TestGenerateGetRequestParametersQueriesExtendedInfoPagination));
+                "SourceGeneration.GetRequestCustomParametersAndQueriesMixPagination", source, RequestTestType.GetRequest,
+                nameof(TestGenerateGetRequestParametersQueriesPagination));
         }
 
         [Fact]

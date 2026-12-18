@@ -39,20 +39,6 @@ namespace SimklNET
         Updated
     }
 
-    [SimklEnum(QueryName = "extended", HasQuerySupport = true)]
-    [Flags]
-    public enum SimklExtendedInfo
-    {
-        [SimklEnumMember(JsonValue = "")]
-        None = 0,
-
-        Metadata = 1,
-
-        Full = 2,
-
-        Min = 4
-    }
-
     public class SimklNotePost
     {
         public string? Notes { get; set; }

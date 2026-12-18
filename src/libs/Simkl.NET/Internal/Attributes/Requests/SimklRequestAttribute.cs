@@ -10,8 +10,6 @@ namespace SimklNET
 
         public string Path { get; } = path;
 
-        public bool SupportsExtendedInfo { get; set; }
-
         public bool SupportsPagination { get; set; }
 
         public SimklOAuthRequirement OAuthRequirement { get; set; }

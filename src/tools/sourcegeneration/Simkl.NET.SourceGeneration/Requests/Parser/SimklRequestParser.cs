@@ -18,7 +18,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         private string _httpMethodValue = string.Empty;
         private string _uriPath = string.Empty;
-        private bool _requestSupportsExtendedInfo;
         private bool _requestSupportsPagination;
         private bool _requestHasOAuthRequirementDefined;
         private string _requestOAuthRequirementValue = string.Empty;
@@ -396,7 +395,6 @@ namespace SimklNET.SourceGeneration.Requests
                 HttpMethodValue = _httpMethodValue,
                 UriPath = _uriPath,
                 OAuthRequirementValue = _requestOAuthRequirementValue,
-                SupportsExtendedInfo = _requestSupportsExtendedInfo,
                 SupportsPagination = _requestSupportsPagination,
                 HasOAuthRequirementDefined = _requestHasOAuthRequirementDefined,
                 RequestParameters = _requestParameters.ToImmutableEquatableArray(),
@@ -447,13 +445,6 @@ namespace SimklNET.SourceGeneration.Requests
             }
 
             var namedArguments = attributeData.NamedArguments.ToImmutableDictionary();
-
-            if (_knownRequestSymbols.SimklExtendedInfoEnumType != null
-                && namedArguments.TryGetValue(RequestConstants.SimklRequestPropertySupportsExtendedInfoName, out TypedConstant supportsExtendedInfoConstant)
-                && supportsExtendedInfoConstant.Value is bool supportsExtendedInfo)
-            {
-                _requestSupportsExtendedInfo = supportsExtendedInfo;
-            }
 
             if (namedArguments.TryGetValue(RequestConstants.SimklRequestPropertySupportsPaginationName, out TypedConstant supportsPaginationConstant)
                 && supportsPaginationConstant.Value is bool supportsPagination)

@@ -22,25 +22,6 @@
         }
 
         [Fact]
-        public Task TestGeneratePutRequestWithExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklPutRequest("notes", SupportsExtendedInfo = true)]
-                    public sealed partial class TestPutRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklPutRequestSourceGenerator>("Requests", "SourceGeneration.PutRequestExtendedInfo",
-                source, RequestTestType.PutRequest, nameof(TestGeneratePutRequestWithExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGeneratePutRequestWithPagination()
         {
             string source = """
@@ -86,7 +67,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("notes", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklPutRequest("notes", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestPutRequest
                     {
                     }
@@ -136,25 +117,6 @@
         }
 
         [Fact]
-        public Task TestGeneratePutRequestWithParameterExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklPutRequest("notes/{id:string}", SupportsExtendedInfo = true)]
-                    public sealed partial class TestPutRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklPutRequestSourceGenerator>("Requests", "SourceGeneration.PutRequestParameterExtendedInfo",
-                source, RequestTestType.PutRequest, nameof(TestGeneratePutRequestWithParameterExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGeneratePutRequestWithParameterPagination()
         {
             string source = """
@@ -200,7 +162,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("notes/{id:string}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklPutRequest("notes/{id:string}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestPutRequest
                     {
                     }
@@ -219,7 +181,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("notes/{id}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklPutRequest("notes/{id}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestPutRequest
                     {
                     }
@@ -238,7 +200,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklPutRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestPutRequest
                     {
                     }
@@ -257,7 +219,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklPutRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestPutRequest
                     {
                     }
@@ -490,14 +452,14 @@
         }
 
         [Fact]
-        public Task TestGeneratePutRequestWithCustomParameterAndExtendedInfoPagination()
+        public Task TestGeneratePutRequestWithCustomParameterAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklPutRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestPutRequest
                     {
                         [SimklRequestParameter]
@@ -508,7 +470,7 @@
 
             return TestHelper.Verify<SimklPutRequestSourceGenerator>("Requests",
                 "SourceGeneration.PutRequestCustomParameterExtendedPagination", source, RequestTestType.PutRequest,
-                nameof(TestGeneratePutRequestWithCustomParameterAndExtendedInfoPagination));
+                nameof(TestGeneratePutRequestWithCustomParameterAndPagination));
         }
 
         [Fact]
@@ -755,14 +717,14 @@
         }
 
         [Fact]
-        public Task TestGeneratePutRequestWithCustomQueryAndExtendedInfoPagination()
+        public Task TestGeneratePutRequestWithCustomQueryAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklPutRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestPutRequest
                     {
                         [SimklRequestQuery]
@@ -772,7 +734,7 @@
                 """;
 
             return TestHelper.Verify<SimklPutRequestSourceGenerator>("Requests", "SourceGeneration.PutRequestCustomQueryExtendedPagination",
-                source, RequestTestType.PutRequest, nameof(TestGeneratePutRequestWithCustomQueryAndExtendedInfoPagination));
+                source, RequestTestType.PutRequest, nameof(TestGeneratePutRequestWithCustomQueryAndPagination));
         }
 
         [Fact]
@@ -810,7 +772,7 @@
         }
 
         [Fact]
-        public Task TestGeneratePutRequestParametersQueriesExtendedInfoPagination()
+        public Task TestGeneratePutRequestParametersQueriesPagination()
         {
             string source = """
                 using System;
@@ -818,7 +780,7 @@
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklPutRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklPutRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestPutRequest
                     {
                         [SimklRequestParameter]
@@ -840,8 +802,8 @@
                 """;
 
             return TestHelper.Verify<SimklPutRequestSourceGenerator>("Requests",
-                "SourceGeneration.PutRequestCustomParametersAndQueriesMixExtendedInfoPagination", source, RequestTestType.PutRequest,
-                nameof(TestGeneratePutRequestParametersQueriesExtendedInfoPagination));
+                "SourceGeneration.PutRequestCustomParametersAndQueriesMixPagination", source, RequestTestType.PutRequest,
+                nameof(TestGeneratePutRequestParametersQueriesPagination));
         }
 
         [Fact]

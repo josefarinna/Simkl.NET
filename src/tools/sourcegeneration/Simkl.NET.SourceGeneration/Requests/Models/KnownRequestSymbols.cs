@@ -10,7 +10,6 @@ namespace SimklNET.SourceGeneration.Requests
         private OptionalValue<INamedTypeSymbol?> _simklPostRequestAttributeType;
         private OptionalValue<INamedTypeSymbol?> _simklPutRequestAttributeType;
         private OptionalValue<INamedTypeSymbol?> _simklDeleteRequestAttributeType;
-        private OptionalValue<INamedTypeSymbol?> _simklExtendedInfoEnumType;
         private OptionalValue<INamedTypeSymbol?> _simklRequestParameterAttributeType;
         private OptionalValue<INamedTypeSymbol?> _simklRequestQueryAttributeType;
         private OptionalValue<INamedTypeSymbol?> _simklRequestPayloadAttributeType;
@@ -29,9 +28,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         public INamedTypeSymbol? SimklDeleteRequestAttributeType
             => GetOrResolveType(RequestConstants.FullSimklDeleteRequestAttributeName, ref _simklDeleteRequestAttributeType);
-
-        public INamedTypeSymbol? SimklExtendedInfoEnumType
-            => GetOrResolveType(RequestConstants.FullSimklExtendedInfoName, ref _simklExtendedInfoEnumType);
 
         public INamedTypeSymbol? SimklRequestParameterAttributeType
             => GetOrResolveType(RequestConstants.FullSimklRequestParameterAttributeName, ref _simklRequestParameterAttributeType);

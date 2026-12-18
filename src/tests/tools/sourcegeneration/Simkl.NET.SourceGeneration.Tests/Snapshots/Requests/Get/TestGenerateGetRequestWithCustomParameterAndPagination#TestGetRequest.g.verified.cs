@@ -11,7 +11,9 @@ namespace SourceGeneraterTestNamespace
 {
     internal sealed partial class TestGetRequest : RequestBase
     {
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
+        internal uint? Page { get; set; }
+
+        internal uint? Limit { get; set; }
 
         internal override SimklOAuthRequirement OAuthRequirement => SimklOAuthRequirement.NotRequired;
 
@@ -19,14 +21,38 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes";
+            string requestUri = $"shows";
 
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
+            if (ListType.HasValue && ListType.Value != SimklListType.Unspecified)
             {
-                requestUri = requestUri + "?" + ExtendedInfo.Value.AsQuery();
+                requestUri = requestUri + "/" + ListType.Value.AsPathParameter();
+            }
+
+            List<string> queries = GetQueries();
+
+            if (queries.Count > 0)
+            {
+                requestUri = requestUri + "?" + string.Join("&", queries);
             }
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
+        }
+
+        private List<string> GetQueries()
+        {
+            List<string> queries = [];
+
+            if (Page.HasValue && Page.Value > 0)
+            {
+                queries.Add($"page={Page.Value}");
+            }
+
+            if (Limit.HasValue && Limit.Value > 0)
+            {
+                queries.Add($"limit={Limit.Value}");
+            }
+
+            return queries;
         }
     }
 }

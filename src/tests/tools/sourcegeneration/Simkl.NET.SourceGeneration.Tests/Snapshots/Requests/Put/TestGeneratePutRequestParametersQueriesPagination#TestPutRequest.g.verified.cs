@@ -11,8 +11,6 @@ namespace SourceGeneraterTestNamespace
 {
     internal sealed partial class TestPutRequest : RequestBase
     {
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
-
         internal uint? Page { get; set; }
 
         internal uint? Limit { get; set; }
@@ -73,11 +71,6 @@ namespace SourceGeneraterTestNamespace
             if (!string.IsNullOrWhiteSpace(Language))
             {
                 queries.Add($"language={Uri.EscapeDataString(Language!)}");
-            }
-
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
-            {
-                queries.Add(ExtendedInfo.Value.AsQuery());
             }
 
             if (Page.HasValue && Page.Value > 0)

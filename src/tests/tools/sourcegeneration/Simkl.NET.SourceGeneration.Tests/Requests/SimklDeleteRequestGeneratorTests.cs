@@ -22,25 +22,6 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateDeleteRequestWithExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklDeleteRequest("notes", SupportsExtendedInfo = true)]
-                    public sealed partial class TestDeleteRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklDeleteRequestSourceGenerator>("Requests", "SourceGeneration.DeleteRequestExtendedInfo",
-                source, RequestTestType.DeleteRequest, nameof(TestGenerateDeleteRequestWithExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGenerateDeleteRequestWithPagination()
         {
             string source = """
@@ -86,7 +67,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("notes", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklDeleteRequest("notes", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestDeleteRequest
                     {
                     }
@@ -136,25 +117,6 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateDeleteRequestWithParameterExtendedInfo()
-        {
-            string source = """
-                using SimklNET;
-                
-                namespace SourceGeneraterTestNamespace
-                {
-                    [SimklDeleteRequest("notes/{id:string}", SupportsExtendedInfo = true)]
-                    public sealed partial class TestDeleteRequest
-                    {
-                    }
-                }
-                """;
-
-            return TestHelper.Verify<SimklDeleteRequestSourceGenerator>("Requests", "SourceGeneration.DeleteRequestParameterExtendedInfo",
-                source, RequestTestType.DeleteRequest, nameof(TestGenerateDeleteRequestWithParameterExtendedInfo));
-        }
-
-        [Fact]
         public Task TestGenerateDeleteRequestWithParameterPagination()
         {
             string source = """
@@ -200,7 +162,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("notes/{id:string}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklDeleteRequest("notes/{id:string}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestDeleteRequest
                     {
                     }
@@ -219,7 +181,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("notes/{id}", SupportsExtendedInfo = true, SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
+                    [SimklDeleteRequest("notes/{id}", SupportsPagination = true, OAuthRequirement = SimklOAuthRequirement.Required)]
                     public sealed partial class TestDeleteRequest
                     {
                     }
@@ -238,7 +200,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklDeleteRequest("shows/{id}/seasons/{season_number}/episodes/{episode_number}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestDeleteRequest
                     {
                     }
@@ -258,7 +220,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", SupportsExtendedInfo = true, OAuthRequirement = SimklOAuthRequirement.NotRequired)]
+                    [SimklDeleteRequest("shows/{id:string}/seasons/{season_number:uint}/episodes/{episode_number:uint}", OAuthRequirement = SimklOAuthRequirement.NotRequired)]
                     public sealed partial class TestDeleteRequest
                     {
                     }
@@ -494,14 +456,14 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateDeleteRequestWithCustomParameterAndExtendedInfoPagination()
+        public Task TestGenerateDeleteRequestWithCustomParameterAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklDeleteRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestDeleteRequest
                     {
                         [SimklRequestParameter]
@@ -512,7 +474,7 @@ namespace SimklNET.SourceGeneration.Requests
 
             return TestHelper.Verify<SimklDeleteRequestSourceGenerator>("Requests",
                 "SourceGeneration.DeleteRequestCustomParameterExtendedPagination", source, RequestTestType.DeleteRequest,
-                nameof(TestGenerateDeleteRequestWithCustomParameterAndExtendedInfoPagination));
+                nameof(TestGenerateDeleteRequestWithCustomParameterAndPagination));
         }
 
         [Fact]
@@ -763,14 +725,14 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateDeleteRequestWithCustomQueryAndExtendedInfoPagination()
+        public Task TestGenerateDeleteRequestWithCustomQueryAndPagination()
         {
             string source = """
                 using SimklNET;
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklDeleteRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestDeleteRequest
                     {
                         [SimklRequestQuery]
@@ -781,7 +743,7 @@ namespace SimklNET.SourceGeneration.Requests
 
             return TestHelper.Verify<SimklDeleteRequestSourceGenerator>("Requests",
                 "SourceGeneration.DeleteRequestCustomQueryExtendedPagination", source, RequestTestType.DeleteRequest,
-                nameof(TestGenerateDeleteRequestWithCustomQueryAndExtendedInfoPagination));
+                nameof(TestGenerateDeleteRequestWithCustomQueryAndPagination));
         }
 
         [Fact]
@@ -820,7 +782,7 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
-        public Task TestGenerateDeleteRequestParametersQueriesExtendedInfoPagination()
+        public Task TestGenerateDeleteRequestParametersQueriesPagination()
         {
             string source = """
                 using System;
@@ -828,7 +790,7 @@ namespace SimklNET.SourceGeneration.Requests
                 
                 namespace SourceGeneraterTestNamespace
                 {
-                    [SimklDeleteRequest("shows", SupportsExtendedInfo = true, SupportsPagination = true)]
+                    [SimklDeleteRequest("shows", SupportsPagination = true)]
                     public sealed partial class TestDeleteRequest
                     {
                         [SimklRequestParameter]
@@ -850,8 +812,8 @@ namespace SimklNET.SourceGeneration.Requests
                 """;
 
             return TestHelper.Verify<SimklDeleteRequestSourceGenerator>("Requests",
-                "SourceGeneration.DeleteRequestCustomParametersAndQueriesMixExtendedInfoPagination", source, RequestTestType.DeleteRequest,
-                nameof(TestGenerateDeleteRequestParametersQueriesExtendedInfoPagination));
+                "SourceGeneration.DeleteRequestCustomParametersAndQueriesMixPagination", source, RequestTestType.DeleteRequest,
+                nameof(TestGenerateDeleteRequestParametersQueriesPagination));
         }
 
         [Fact]

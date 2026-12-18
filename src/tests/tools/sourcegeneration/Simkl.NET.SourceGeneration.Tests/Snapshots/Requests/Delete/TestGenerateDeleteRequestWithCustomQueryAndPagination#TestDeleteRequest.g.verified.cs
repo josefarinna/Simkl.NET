@@ -9,17 +9,15 @@
 
 namespace SourceGeneraterTestNamespace
 {
-    internal sealed partial class TestPostRequest : RequestBase
+    internal sealed partial class TestDeleteRequest : RequestBase
     {
-        internal SimklExtendedInfo? ExtendedInfo { get; set; }
-
         internal uint? Page { get; set; }
 
         internal uint? Limit { get; set; }
 
         internal override SimklOAuthRequirement OAuthRequirement => SimklOAuthRequirement.NotRequired;
 
-        internal TestPostRequest() : base(HttpMethod.Post, (Uri?)null) { }
+        internal TestDeleteRequest() : base(HttpMethod.Delete, (Uri?)null) { }
 
         internal override void BuildUri()
         {
@@ -42,11 +40,6 @@ namespace SourceGeneraterTestNamespace
             if (ListType.HasValue && ListType.Value != SimklListType.Unspecified)
             {
                 queries.Add(ListType.Value.AsQuery());
-            }
-
-            if (ExtendedInfo.HasValue && ExtendedInfo.Value != SimklExtendedInfo.None)
-            {
-                queries.Add(ExtendedInfo.Value.AsQuery());
             }
 
             if (Page.HasValue && Page.Value > 0)
