@@ -1,10 +1,10 @@
 name: PR labels
 
 # Labels pull requests from their Conventional Commits title, for the categories of release.yml.
-# pull_request_target gives the token write access also for pull requests from forks; it is safe
-# because the job does not check out or run any code of the pull request, it only reads the title.
+# It uses pull_request, as GitHub restricts pull_request_target on public repositories by default.
+# The token of a pull request from a fork is read-only, so those are skipped and labeled by hand.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened]
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   label:
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Add labels from the title
         run: |
