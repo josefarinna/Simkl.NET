@@ -4,6 +4,10 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.4.0] - Unreleased
 
+### Improvements & Fixes
+
+- **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
+
 ## [0.3.0] - 2026-12-19
 
 ### New Features & API Endpoints

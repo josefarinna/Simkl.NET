@@ -16,7 +16,17 @@ app.Configure(config =>
 
             _ = module.AddCommand<RunSyncModuleExampleCommand>(Constants.Commands.Modules.SyncModuleCommand)
                 .WithExample(Constants.Commands.ModuleCommand, Constants.Commands.Modules.SyncModuleCommand,
-                             Constants.Commands.Modules.Sync.Library);
+                             Constants.Commands.Modules.Sync.Library)
+                .WithExample(Constants.Commands.ModuleCommand, Constants.Commands.Modules.SyncModuleCommand,
+                             Constants.Commands.Modules.Sync.Incremental)
+                .WithExample(Constants.Commands.ModuleCommand, Constants.Commands.Modules.SyncModuleCommand,
+                             Constants.Commands.Modules.Sync.History);
+
+            _ = module.AddCommand<RunSearchModuleExampleCommand>(Constants.Commands.Modules.SearchModuleCommand)
+                .WithExample(Constants.Commands.ModuleCommand, Constants.Commands.Modules.SearchModuleCommand);
+
+            _ = module.AddCommand<RunCatalogExampleCommand>(Constants.Commands.Modules.CatalogCommand)
+                .WithExample(Constants.Commands.ModuleCommand, Constants.Commands.Modules.CatalogCommand);
         });
 
     _ = config.AddCommand<RunSerializationCommand>(Constants.Commands.SerializationCommand)

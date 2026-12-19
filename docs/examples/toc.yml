@@ -15,5 +15,13 @@
     items:
     - name: Sync Library
       href: modules/sync/sync-library.md
+    - name: Incremental Sync
+      href: modules/sync/sync-incremental.md
+    - name: Watch History and Ratings
+      href: modules/sync/sync-history.md
+  - name: Search and Resolve IDs
+    href: modules/search/search.md
+  - name: Browse the Catalog
+    href: modules/catalog/catalog.md
 - name: Serialization
   href: serialization/serialize-authorization.md
