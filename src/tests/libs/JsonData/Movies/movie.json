@@ -1,0 +1,204 @@
+{
+  "title": "Terminator 3: Rise of the Machines",
+  "year": 2003,
+  "type": "movie",
+  "ids": {
+    "simkl": 53536,
+    "slug": "terminator-3-rise-of-the-machines",
+    "tmdb": "296",
+    "imdb": "tt0181852",
+    "tvdb": "663",
+    "tvdbslug": "terminator-3-rise-of-the-machines",
+    "traktslug": "terminator-3-rise-of-the-machines-2003",
+    "letterboxd": "terminator-3-rise-of-the-machines"
+  },
+  "rank": 17483,
+  "droprate": "0.1%",
+  "poster": "65/6539476cfb917cac9",
+  "fanart": "97/9787416a4064866d5",
+  "logo": "21/211156199585feae79",
+  "released": "2003-07-02",
+  "runtime": 109,
+  "director": "Jonathan Mostow",
+  "certification": "R",
+  "budget": 200000000,
+  "revenue": 435000000,
+  "overview": "It's been 10 years since John Connor saved Earth from Judgment Day, and he's now living under the radar, steering clear of using anything Skynet can trace. That is, until he encounters T-X, a robotic assassin ordered to finish what T-1000 started. Good thing Connor's former nemesis, the Terminator, is back to aid the now-adult Connor … just like he promised.",
+  "genres": [
+    "Action",
+    "Science Fiction",
+    "Thriller"
+  ],
+  "country": "US",
+  "language": "EN",
+  "original_language": "en",
+  "alt_titles": [
+    {
+      "name": "Терминатор 3: Восстание машин",
+      "lang": 22,
+      "type": "official"
+    },
+    {
+      "name": "ターミネーター3",
+      "lang": 25,
+      "type": "official"
+    }
+  ],
+  "ratings": {
+    "simkl": {
+      "rating": 6.4,
+      "votes": 3455
+    },
+    "imdb": {
+      "rating": 6.3,
+      "votes": 443265
+    }
+  },
+  "trailers": [
+    {
+      "name": "Trailer",
+      "youtube": "zdYYI_2Tudg",
+      "size": 1080,
+      "type": "trailer"
+    },
+    {
+      "name": "Trailer",
+      "youtube": "qaAC2FdnyLg",
+      "size": null,
+      "type": "trailer"
+    }
+  ],
+  "release_dates": [
+    {
+      "iso_3166_1": "FR",
+      "results": [
+        {
+          "type": 3,
+          "release_date": "2003-08-06"
+        },
+        {
+          "type": 4,
+          "release_date": "2016-12-10"
+        },
+        {
+          "type": 5,
+          "release_date": "2004-02-06"
+        },
+        {
+          "type": 6,
+          "release_date": "2026-05-11"
+        }
+      ]
+    },
+    {
+      "iso_3166_1": "US",
+      "results": [
+        {
+          "type": 5,
+          "release_date": "2003-11-11"
+        },
+        {
+          "type": 4,
+          "release_date": "2014-05-13"
+        },
+        {
+          "type": 3,
+          "release_date": "2003-07-02"
+        },
+        {
+          "type": 1,
+          "release_date": "2003-06-30"
+        },
+        {
+          "type": 6,
+          "release_date": "2006-02-19"
+        }
+      ]
+    }
+  ],
+  "users_stats": {
+    "plan_to_watch": 1304,
+    "completed": 13210,
+    "dropped": 20,
+    "total": 14534
+  },
+  "users_recommendations": [
+    {
+      "title": "Terminator Salvation",
+      "year": 2009,
+      "poster": "57/571396881679278e5",
+      "fanart": "13/13398245187d8cf755",
+      "logo": "21/211158991b506ef80c",
+      "type": "movie",
+      "ids": {
+        "simkl": 53866,
+        "slug": "terminator-salvation",
+        "imdb": "tt0438488",
+        "tmdb": "534",
+        "tvdb": "861",
+        "tvdbslug": "terminator-salvation",
+        "traktslug": "terminator-salvation-2009",
+        "letterboxd": "terminator-salvation"
+      }
+    }
+  ],
+  "similar": [
+    {
+      "title": "The Matrix Revolutions",
+      "year": 2003,
+      "poster": "10/1026015070e9396f7f",
+      "fanart": "10/102684826df9393e35",
+      "logo": "21/21116015798691870b",
+      "type": "movie",
+      "ids": {
+        "simkl": 53996,
+        "slug": "the-matrix-revolutions",
+        "imdb": "tt0242653",
+        "tmdb": "605",
+        "tvdb": "687",
+        "tvdbslug": "the-matrix-revolutions",
+        "traktslug": "the-matrix-revolutions-2003",
+        "letterboxd": "the-matrix-revolutions"
+      }
+    }
+  ],
+  "franchises": [
+    {
+      "id": 2751,
+      "name": "Terminator Franchise (Movies)",
+      "slug": "terminator-franchise-movies",
+      "description": {
+        "short": "Time travel, cyborg assassins, iconic characters, non-stop action, groundbreaking special effects, and a lasting legacy."
+      },
+      "counts": {
+        "items": 6,
+        "likes": 50,
+        "followers": 71,
+        "comments": 0,
+        "collaborators": 0
+      },
+      "top_items": [
+        {
+          "title": "Terminator: Dark Fate",
+          "year": 2019,
+          "poster": "84/8434940732d5e6947",
+          "fanart": "85/8566116c2bc11bd04",
+          "logo": "21/212633295d849cae0f",
+          "type": "movie",
+          "ids": {
+            "simkl": 416610,
+            "slug": "terminator-dark-fate",
+            "imdb": "tt6450804",
+            "tmdb": "290859",
+            "tvdb": "8725",
+            "tvdbslug": "terminator-dark-fate",
+            "traktslug": "terminator-dark-fate-2019",
+            "letterboxd": "terminator-dark-fate"
+          }
+        }
+      ],
+      "updated_at": "2026-06-06T02:26:53Z",
+      "created_at": "2023-05-03T18:04:03Z"
+    }
+  ]
+}

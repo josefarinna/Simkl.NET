@@ -59,6 +59,7 @@ namespace SimklNET.Contexts
             context.Changes.ShouldNotBeNull();
             context.TV.ShouldNotBeNull();
             context.Anime.ShouldNotBeNull();
+            context.Movies.ShouldNotBeNull();
         }
 
         [Fact]
