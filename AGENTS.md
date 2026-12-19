@@ -131,7 +131,7 @@ Simkl.NET/
 5. **Release Process**:
    - Day-to-day work (features, fixes, Dependabot) targets `main`, whose `src/version.json` holds the next version. The CI workflows also accept a `develop` branch, but it is not used for now.
    - The version is not hard-coded anywhere else: the NuGet badge is dynamic, the install commands have no `--version`, the docs examples include the code instead of linking a tag, and `PackageReleaseNotes` is built from the computed version (`src/libs/Directory.Build.props`).
-   - To close a version: set the release date in the `## [x.y.z]` section of `CHANGELOG.md`, run `nbgv prepare-release` from `src/` to create `release-x.y.z` and bump `main` to the next minor version, then push the `vx.y.z` tag to publish NuGet and the documentation. Merge any fixes made in the release branch back into `main`.
+   - To close a version: set the release date in the `## [x.y.z]` section of `CHANGELOG.md`, run `nbgv prepare-release` from `src/` to create `release-x.y.z` and bump `main` to the next minor version (without a prerelease tag, adding its `## [x.y.z] - Unreleased` section to `CHANGELOG.md`), then push the `vx.y.z` tag to publish NuGet and the documentation. Merge any fixes made in the release branch back into `main`.
 6. **Changelog**:
    - All changes go in `CHANGELOG.md` (root).
    - The version in progress is the top section, `## [x.y.z] - Unreleased`, with `###` subsections (`New Features & API Endpoints`, `Added & Updated Data Models`, `Breaking Changes`, `Removed / Deprecated`, `Improvements & Fixes`). Every user-visible change adds a short entry there.
