@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklShowDetails | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklShowDetails | Simkl.NET ">
+    
+    <meta name="description" content="The full details of a TV show. A property is null, if Simkl has no data for it.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklShowDetails">
+
+
+
+  <h1 id="SimklNET_SimklShowDetails" data-uid="SimklNET.SimklShowDetails" class="text-break">Class SimklShowDetails</h1>
+  <div class="markdown level0 summary"><p>The full details of a TV show. A property is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if Simkl has no data for it.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">SimklShowDetails</span></div>
+      <div class="level2"><a class="xref" href="SimklNET.SimklAnimeDetails.html">SimklAnimeDetails</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a>&gt;</div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklShowDetails_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public record SimklShowDetails : IEquatable&lt;SimklShowDetails&gt;</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails__ctor_" data-uid="SimklNET.SimklShowDetails.#ctor*"></a>
+  <h4 id="SimklNET_SimklShowDetails__ctor" data-uid="SimklNET.SimklShowDetails.#ctor">SimklShowDetails()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklShowDetails()</code></pre>
+  </div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails__ctor_" data-uid="SimklNET.SimklShowDetails.#ctor*"></a>
+  <h4 id="SimklNET_SimklShowDetails__ctor_SimklNET_SimklShowDetails_" data-uid="SimklNET.SimklShowDetails.#ctor(SimklNET.SimklShowDetails)">SimklShowDetails(SimklShowDetails)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected SimklShowDetails(SimklShowDetails original)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">original</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Airs_" data-uid="SimklNET.SimklShowDetails.Airs*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Airs" data-uid="SimklNET.SimklShowDetails.Airs">Airs</h4>
+  <div class="markdown level1 summary"><p>The weekly airing schedule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklAiringSchedule? Airs { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAiringSchedule.html">SimklAiringSchedule</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Certification_" data-uid="SimklNET.SimklShowDetails.Certification*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Certification" data-uid="SimklNET.SimklShowDetails.Certification">Certification</h4>
+  <div class="markdown level1 summary"><p>The age rating, like <code>TV-MA</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Certification { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Country_" data-uid="SimklNET.SimklShowDetails.Country*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Country" data-uid="SimklNET.SimklShowDetails.Country">Country</h4>
+  <div class="markdown level1 summary"><p>The two-letter code of the country of origin, like <code>US</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Country { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_DropRate_" data-uid="SimklNET.SimklShowDetails.DropRate*"></a>
+  <h4 id="SimklNET_SimklShowDetails_DropRate" data-uid="SimklNET.SimklShowDetails.DropRate">DropRate</h4>
+  <div class="markdown level1 summary"><p>The share of users who dropped the show, like <code>1.2%</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;droprate&quot;)]
+public string? DropRate { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_EqualityContract_" data-uid="SimklNET.SimklShowDetails.EqualityContract*"></a>
+  <h4 id="SimklNET_SimklShowDetails_EqualityContract" data-uid="SimklNET.SimklShowDetails.EqualityContract">EqualityContract</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual Type EqualityContract { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Fanart_" data-uid="SimklNET.SimklShowDetails.Fanart*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Fanart" data-uid="SimklNET.SimklShowDetails.Fanart">Fanart</h4>
+  <div class="markdown level1 summary"><p>The path of the fanart image on the Simkl image server.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Fanart { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_FirstAired_" data-uid="SimklNET.SimklShowDetails.FirstAired*"></a>
+  <h4 id="SimklNET_SimklShowDetails_FirstAired" data-uid="SimklNET.SimklShowDetails.FirstAired">FirstAired</h4>
+  <div class="markdown level1 summary"><p>The air date of the first episode, in UTC.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
+public DateTime? FirstAired { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Franchises_" data-uid="SimklNET.SimklShowDetails.Franchises*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Franchises" data-uid="SimklNET.SimklShowDetails.Franchises">Franchises</h4>
+  <div class="markdown level1 summary"><p>The franchises, which the show belongs to. The Simkl API documentation doesn't list this property.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklFranchise&gt;? Franchises { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklFranchise.html">SimklFranchise</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Genres_" data-uid="SimklNET.SimklShowDetails.Genres*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Genres" data-uid="SimklNET.SimklShowDetails.Genres">Genres</h4>
+  <div class="markdown level1 summary"><p>The genres.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt;? Genres { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_IDs_" data-uid="SimklNET.SimklShowDetails.IDs*"></a>
+  <h4 id="SimklNET_SimklShowDetails_IDs" data-uid="SimklNET.SimklShowDetails.IDs">IDs</h4>
+  <div class="markdown level1 summary"><p>The IDs. <a class="xref" href="SimklNET.SimklIDs.html#SimklNET_SimklIDs_Simkl">Simkl</a> is always set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;ids&quot;)]
+public SimklIDs? IDs { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklIDs.html">SimklIDs</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_LastAired_" data-uid="SimklNET.SimklShowDetails.LastAired*"></a>
+  <h4 id="SimklNET_SimklShowDetails_LastAired" data-uid="SimklNET.SimklShowDetails.LastAired">LastAired</h4>
+  <div class="markdown level1 summary"><p>The air date of the last episode, in UTC. <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, while the show is airing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
+public DateTime? LastAired { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Logo_" data-uid="SimklNET.SimklShowDetails.Logo*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Logo" data-uid="SimklNET.SimklShowDetails.Logo">Logo</h4>
+  <div class="markdown level1 summary"><p>The path of the logo image, for <code>https://simkl.in/logos/{logo}_w.avif</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Logo { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Network_" data-uid="SimklNET.SimklShowDetails.Network*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Network" data-uid="SimklNET.SimklShowDetails.Network">Network</h4>
+  <div class="markdown level1 summary"><p>The network or streaming service, like <code>HBO</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Network { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_OriginalLanguage_" data-uid="SimklNET.SimklShowDetails.OriginalLanguage*"></a>
+  <h4 id="SimklNET_SimklShowDetails_OriginalLanguage" data-uid="SimklNET.SimklShowDetails.OriginalLanguage">OriginalLanguage</h4>
+  <div class="markdown level1 summary"><p>The lowercase two-letter code of the original language, like <code>en</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? OriginalLanguage { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Overview_" data-uid="SimklNET.SimklShowDetails.Overview*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Overview" data-uid="SimklNET.SimklShowDetails.Overview">Overview</h4>
+  <div class="markdown level1 summary"><p>The overview.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Overview { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Poster_" data-uid="SimklNET.SimklShowDetails.Poster*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Poster" data-uid="SimklNET.SimklShowDetails.Poster">Poster</h4>
+  <div class="markdown level1 summary"><p>The path of the poster image on the Simkl image server.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Poster { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Rank_" data-uid="SimklNET.SimklShowDetails.Rank*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Rank" data-uid="SimklNET.SimklShowDetails.Rank">Rank</h4>
+  <div class="markdown level1 summary"><p>The Simkl rank.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint? Rank { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Ratings_" data-uid="SimklNET.SimklShowDetails.Ratings*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Ratings" data-uid="SimklNET.SimklShowDetails.Ratings">Ratings</h4>
+  <div class="markdown level1 summary"><p>The average ratings on Simkl and IMDB.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklRatings? Ratings { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRatings.html">SimklRatings</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Runtime_" data-uid="SimklNET.SimklShowDetails.Runtime*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Runtime" data-uid="SimklNET.SimklShowDetails.Runtime">Runtime</h4>
+  <div class="markdown level1 summary"><p>The most common episode runtime in minutes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint? Runtime { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Similar_" data-uid="SimklNET.SimklShowDetails.Similar*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Similar" data-uid="SimklNET.SimklShowDetails.Similar">Similar</h4>
+  <div class="markdown level1 summary"><p>The titles with the same genres.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklRelatedItem&gt;? Similar { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklRelatedItem.html">SimklRelatedItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Status_" data-uid="SimklNET.SimklShowDetails.Status*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Status" data-uid="SimklNET.SimklShowDetails.Status">Status</h4>
+  <div class="markdown level1 summary"><p>The status: <code>tba</code>, <code>airing</code> or <code>ended</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Status { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_StatusAdditional_" data-uid="SimklNET.SimklShowDetails.StatusAdditional*"></a>
+  <h4 id="SimklNET_SimklShowDetails_StatusAdditional" data-uid="SimklNET.SimklShowDetails.StatusAdditional">StatusAdditional</h4>
+  <div class="markdown level1 summary"><p>A finer label for <a class="xref" href="SimklNET.SimklShowDetails.html#SimklNET_SimklShowDetails_Status">Status</a>: <code>rumored</code>, <code>planned</code>, <code>pilot</code>, <code>in production</code>, <code>post production</code>
+or <code>canceled</code> before the premiere, and <code>canceled</code> for an ended show, which was cut short.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? StatusAdditional { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Title_" data-uid="SimklNET.SimklShowDetails.Title*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Title" data-uid="SimklNET.SimklShowDetails.Title">Title</h4>
+  <div class="markdown level1 summary"><p>The title.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Title { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_TotalEpisodes_" data-uid="SimklNET.SimklShowDetails.TotalEpisodes*"></a>
+  <h4 id="SimklNET_SimklShowDetails_TotalEpisodes" data-uid="SimklNET.SimklShowDetails.TotalEpisodes">TotalEpisodes</h4>
+  <div class="markdown level1 summary"><p>The number of aired and announced episodes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint? TotalEpisodes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Trailers_" data-uid="SimklNET.SimklShowDetails.Trailers*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Trailers" data-uid="SimklNET.SimklShowDetails.Trailers">Trailers</h4>
+  <div class="markdown level1 summary"><p>The trailers and other videos, English ones and trailers first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklTrailer&gt;? Trailers { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklTrailer.html">SimklTrailer</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Type_" data-uid="SimklNET.SimklShowDetails.Type*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Type" data-uid="SimklNET.SimklShowDetails.Type">Type</h4>
+  <div class="markdown level1 summary"><p>The type. <a class="xref" href="SimklNET.SimklItemType.html#SimklNET_SimklItemType_Show">Show</a> for TV shows and <a class="xref" href="SimklNET.SimklItemType.html#SimklNET_SimklItemType_Anime">Anime</a> for anime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklItemType? Type { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklItemType.html">SimklItemType</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_UsersRecommendations_" data-uid="SimklNET.SimklShowDetails.UsersRecommendations*"></a>
+  <h4 id="SimklNET_SimklShowDetails_UsersRecommendations" data-uid="SimklNET.SimklShowDetails.UsersRecommendations">UsersRecommendations</h4>
+  <div class="markdown level1 summary"><p>The titles, which the users recommend to the fans of the show.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SimklRelatedItem&gt;? UsersRecommendations { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="SimklNET.SimklRelatedItem.html">SimklRelatedItem</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_UsersStats_" data-uid="SimklNET.SimklShowDetails.UsersStats*"></a>
+  <h4 id="SimklNET_SimklShowDetails_UsersStats" data-uid="SimklNET.SimklShowDetails.UsersStats">UsersStats</h4>
+  <div class="markdown level1 summary"><p>The number of users, who have the show in each of their lists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklListStats? UsersStats { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklListStats.html">SimklListStats</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Year_" data-uid="SimklNET.SimklShowDetails.Year*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Year" data-uid="SimklNET.SimklShowDetails.Year">Year</h4>
+  <div class="markdown level1 summary"><p>The year, in which the show first aired.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? Year { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_YearStartEnd_" data-uid="SimklNET.SimklShowDetails.YearStartEnd*"></a>
+  <h4 id="SimklNET_SimklShowDetails_YearStartEnd" data-uid="SimklNET.SimklShowDetails.YearStartEnd">YearStartEnd</h4>
+  <div class="markdown level1 summary"><p>The airing years as display text, like <code>2011 - 2019</code>, or <code>2025 - Now</code> for a running show.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? YearStartEnd { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Equals_" data-uid="SimklNET.SimklShowDetails.Equals*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Equals_SimklNET_SimklShowDetails_" data-uid="SimklNET.SimklShowDetails.Equals(SimklNET.SimklShowDetails)">Equals(SimklShowDetails?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual bool Equals(SimklShowDetails? other)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">other</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_Equals_" data-uid="SimklNET.SimklShowDetails.Equals*"></a>
+  <h4 id="SimklNET_SimklShowDetails_Equals_System_Object_" data-uid="SimklNET.SimklShowDetails.Equals(System.Object)">Equals(object?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td><span class="parametername">obj</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_GetHashCode_" data-uid="SimklNET.SimklShowDetails.GetHashCode*"></a>
+  <h4 id="SimklNET_SimklShowDetails_GetHashCode" data-uid="SimklNET.SimklShowDetails.GetHashCode">GetHashCode()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_PrintMembers_" data-uid="SimklNET.SimklShowDetails.PrintMembers*"></a>
+  <h4 id="SimklNET_SimklShowDetails_PrintMembers_System_Text_StringBuilder_" data-uid="SimklNET.SimklShowDetails.PrintMembers(System.Text.StringBuilder)">PrintMembers(StringBuilder)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool PrintMembers(StringBuilder builder)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></td>
+        <td><span class="parametername">builder</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_ToString_" data-uid="SimklNET.SimklShowDetails.ToString*"></a>
+  <h4 id="SimklNET_SimklShowDetails_ToString" data-uid="SimklNET.SimklShowDetails.ToString">ToString()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
+  <h3 id="operators">Operators
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_op_Equality_" data-uid="SimklNET.SimklShowDetails.op_Equality*"></a>
+  <h4 id="SimklNET_SimklShowDetails_op_Equality_SimklNET_SimklShowDetails_SimklNET_SimklShowDetails_" data-uid="SimklNET.SimklShowDetails.op_Equality(SimklNET.SimklShowDetails,SimklNET.SimklShowDetails)">operator ==(SimklShowDetails?, SimklShowDetails?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(SimklShowDetails? left, SimklShowDetails? right)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">left</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">right</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklShowDetails_op_Inequality_" data-uid="SimklNET.SimklShowDetails.op_Inequality*"></a>
+  <h4 id="SimklNET_SimklShowDetails_op_Inequality_SimklNET_SimklShowDetails_SimklNET_SimklShowDetails_" data-uid="SimklNET.SimklShowDetails.op_Inequality(SimklNET.SimklShowDetails,SimklNET.SimklShowDetails)">operator !=(SimklShowDetails?, SimklShowDetails?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(SimklShowDetails? left, SimklShowDetails? right)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">left</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></td>
+        <td><span class="parametername">right</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable&lt;T&gt;</a>
+  </div>
+  <h3 id="seealso">See Also</h3>
+  <div class="seealso">
+      <div><a class="xref" href="SimklNET.SimklAnimeDetails.html">SimklAnimeDetails</a></div>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/TV/SimklShowDetails.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -85,17 +85,25 @@
     <h3 id="classes">
 Classes
 </h3>
+      <h4><a class="xref" href="SimklNET.AnimeJsonSerializerContext.html">AnimeJsonSerializerContext</a></h4>
+      <section></section>
       <h4><a class="xref" href="SimklNET.AuthenticationJsonSerializerContext.html">AuthenticationJsonSerializerContext</a></h4>
       <section></section>
       <h4><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></h4>
       <section></section>
       <h4><a class="xref" href="SimklNET.CalendarJsonSerializerContext.html">CalendarJsonSerializerContext</a></h4>
       <section></section>
+      <h4><a class="xref" href="SimklNET.ChangesJsonSerializerContext.html">ChangesJsonSerializerContext</a></h4>
+      <section></section>
       <h4><a class="xref" href="SimklNET.CustomListJsonSerializerContext.html">CustomListJsonSerializerContext</a></h4>
       <section></section>
       <h4><a class="xref" href="SimklNET.GeneralJsonSerializerContext.html">GeneralJsonSerializerContext</a></h4>
       <section></section>
+      <h4><a class="xref" href="SimklNET.MoviesJsonSerializerContext.html">MoviesJsonSerializerContext</a></h4>
+      <section></section>
       <h4><a class="xref" href="SimklNET.PlaybackJsonSerializerContext.html">PlaybackJsonSerializerContext</a></h4>
+      <section></section>
+      <h4><a class="xref" href="SimklNET.RatingsJsonSerializerContext.html">RatingsJsonSerializerContext</a></h4>
       <section></section>
       <h4><a class="xref" href="SimklNET.RedirectJsonSerializerContext.html">RedirectJsonSerializerContext</a></h4>
       <section></section>
@@ -121,6 +129,27 @@ Classes
       <h4><a class="xref" href="SimklNET.SimklAccessTokenTypeJsonConverter.html">SimklAccessTokenTypeJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklAccessTokenType.html">SimklAccessTokenType</a>.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklAccountTypeExtensions.html">SimklAccountTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAccountType.html">SimklAccountType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAccountTypeJsonConverter.html">SimklAccountTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklAccountType.html">SimklAccountType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringEpisode.html">SimklAiringEpisode</a></h4>
+      <section><p>The airing episode of a <a class="xref" href="SimklNET.SimklAiringItem.html">SimklAiringItem</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringItem.html">SimklAiringItem</a></h4>
+      <section><p>A title with an episode, which airs on the requested day.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringSchedule.html">SimklAiringSchedule</a></h4>
+      <section><p>The weekly airing schedule of a show.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringSortOrderExtensions.html">SimklAiringSortOrderExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAiringSortOrder.html">SimklAiringSortOrder</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringSortOrderJsonConverter.html">SimklAiringSortOrderJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklAiringSortOrder.html">SimklAiringSortOrder</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklAllItemsExtendedInfoExtensions.html">SimklAllItemsExtendedInfoExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html">SimklAllItemsExtendedInfo</a>.</p>
 </section>
@@ -129,6 +158,29 @@ Classes
 </section>
       <h4><a class="xref" href="SimklNET.SimklAlternativeTitle.html">SimklAlternativeTitle</a></h4>
       <section><p>An alternative title of an item, like a localized or the original title.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeDetails.html">SimklAnimeDetails</a></h4>
+      <section><p>The full details of an anime: those of a TV show, and the data, which only anime have.
+A property is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if Simkl has no data for it.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeGenresParameters.html">SimklAnimeGenresParameters</a></h4>
+      <section><p>The filters and the order of the anime, which are browsed by genre. A filter, which is not set, matches all anime.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeModule.html">SimklAnimeModule</a></h4>
+      <section><p>Provides access to the details and episodes of anime, and to the airing, premiering, top-rated and filtered anime.</p>
+<p>
+If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simkl ID with <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</a> first.
+</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/anime">Simkl API Documentation - Anime</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeRelation.html">SimklAnimeRelation</a></h4>
+      <section><p>An anime, which is related to another anime, like its sequel.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeTitleLanguageExtensions.html">SimklAnimeTitleLanguageExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAnimeTitleLanguage.html">SimklAnimeTitleLanguage</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeTitleLanguageJsonConverter.html">SimklAnimeTitleLanguageJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklAnimeTitleLanguage.html">SimklAnimeTitleLanguage</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklAnimeTypeExtensions.html">SimklAnimeTypeExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAnimeType.html">SimklAnimeType</a>.</p>
@@ -218,6 +270,27 @@ and it is not rotated, so keep using the same refresh token.
       <h4><a class="xref" href="SimklNET.SimklAuthorizationRevokePost.html">SimklAuthorizationRevokePost</a></h4>
       <section><p>Represents the payload to revoke an access token or refresh token.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklBestAnimeTypeExtensions.html">SimklBestAnimeTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklBestAnimeType.html">SimklBestAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestAnimeTypeJsonConverter.html">SimklBestAnimeTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklBestAnimeType.html">SimklBestAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestFilterExtensions.html">SimklBestFilterExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklBestFilter.html">SimklBestFilter</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestFilterJsonConverter.html">SimklBestFilterJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklBestFilter.html">SimklBestFilter</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestTVTypeExtensions.html">SimklBestTVTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklBestTVType.html">SimklBestTVType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestTVTypeJsonConverter.html">SimklBestTVTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklBestTVType.html">SimklBestTVType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a></h4>
+      <section><p>A title of a top list, of the premieres or of a genre.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklCalendar.html">SimklCalendar</a></h4>
       <section><p>A calendar of airing episodes or movie releases.</p>
 <p>Each title appears once in <a class="xref" href="SimklNET.SimklCalendar.html#SimklNET_SimklCalendar_Metadata">Metadata</a>, while <a class="xref" href="SimklNET.SimklCalendar.html#SimklNET_SimklCalendar_Calendar">Calendar</a> can have many entries for it.</p>
@@ -248,6 +321,20 @@ This module reads the v2 files, which replace the older calendar files on 1 Febr
 Newly added titles may only have <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_Title">Title</a>, <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_Url">Url</a>, <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_Poster">Poster</a>, <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_IDs">IDs</a>,
 <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_ReleaseDate">ReleaseDate</a>, <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_Rank">Rank</a> and <a class="xref" href="SimklNET.SimklCatalogItem.html#SimklNET_SimklCatalogItem_Ratings">Ratings</a>, so expect any other property to be <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.
 </p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklChanges.html">SimklChanges</a></h4>
+      <section><p>The Simkl IDs of the catalog items whose metadata changed, grouped by type.</p>
+<p>A type is null, if none of its items changed or it was not requested. The IDs are in no particular order.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklChangesModule.html">SimklChangesModule</a></h4>
+      <section><p>Provides access to the catalog items whose metadata changed recently.</p>
+<p>This module contains the method of the <a href="https://api.simkl.org/api-reference/simkl/get-changes">Simkl API Documentation - Changes</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklChangesTypeExtensions.html">SimklChangesTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklChangesType.html">SimklChangesType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklChangesTypeJsonConverter.html">SimklChangesTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklChangesType.html">SimklChangesType</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklClient.html">SimklClient</a></h4>
       <section><p>Provides access to all functionality of this library.</p>
@@ -380,6 +467,12 @@ too many titles throw a <a class="xref" href="SimklNET.SimklApiForbiddenExceptio
 </section>
       <h4><a class="xref" href="SimklNET.SimklDefaultContext.html">SimklDefaultContext</a></h4>
       <section></section>
+      <h4><a class="xref" href="SimklNET.SimklDefaultWatchedDateExtensions.html">SimklDefaultWatchedDateExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklDefaultWatchedDate.html">SimklDefaultWatchedDate</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklDefaultWatchedDateJsonConverter.html">SimklDefaultWatchedDateJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklDefaultWatchedDate.html">SimklDefaultWatchedDate</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklDevice.html">SimklDevice</a></h4>
       <section><p>A Simkl AUTH V2 device code response.</p>
 </section>
@@ -397,6 +490,15 @@ too many titles throw a <a class="xref" href="SimklNET.SimklApiForbiddenExceptio
 </section>
       <h4><a class="xref" href="SimklNET.SimklEditMemosErrorCodeJsonConverter.html">SimklEditMemosErrorCodeJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklEditMemosErrorCode.html">SimklEditMemosErrorCode</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklEpisode.html">SimklEpisode</a></h4>
+      <section><p>An episode of an episode list.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklEpisodeTypeExtensions.html">SimklEpisodeTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklEpisodeType.html">SimklEpisodeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklEpisodeTypeJsonConverter.html">SimklEpisodeTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklEpisodeType.html">SimklEpisodeType</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklErrorResponse.html">SimklErrorResponse</a></h4>
       <section><p>The error body of a failed Simkl request.</p>
@@ -417,6 +519,27 @@ Most endpoints return <code>{error, code, message}</code>; the <code>/oauth2/*</
       <h4><a class="xref" href="SimklNET.SimklFinaleTypeJsonConverter.html">SimklFinaleTypeJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklFinaleType.html">SimklFinaleType</a>.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklFranchise.html">SimklFranchise</a></h4>
+      <section><p>A franchise of a title: a Simkl list with all its titles.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresAnimeTypeExtensions.html">SimklGenresAnimeTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklGenresAnimeType.html">SimklGenresAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresAnimeTypeJsonConverter.html">SimklGenresAnimeTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklGenresAnimeType.html">SimklGenresAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresSortOrderExtensions.html">SimklGenresSortOrderExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklGenresSortOrder.html">SimklGenresSortOrder</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresSortOrderJsonConverter.html">SimklGenresSortOrderJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklGenresSortOrder.html">SimklGenresSortOrder</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresTVTypeExtensions.html">SimklGenresTVTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklGenresTVType.html">SimklGenresTVType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresTVTypeJsonConverter.html">SimklGenresTVTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklGenresTVType.html">SimklGenresTVType</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklIDs.html">SimklIDs</a></h4>
       <section><p>The internal and external identifiers of an item.</p>
 <p>In a request, pass as many as you have: Simkl resolves them to the canonical record. <a class="xref" href="SimklNET.SimklIDs.html#SimklNET_SimklIDs_Simkl">Simkl</a> is the most reliable.</p>
@@ -436,6 +559,9 @@ Most endpoints return <code>{error, code, message}</code>; the <code>/oauth2/*</
       <h4><a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a></h4>
       <section><p>A Simkl list response with items of content type <code class="typeparamref">TResponseContentType</code>.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklListStats.html">SimklListStats</a></h4>
+      <section><p>The number of users, who have a title in each of their lists. The numbers can be up to 2 days old.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklMediaTypeExtensions.html">SimklMediaTypeExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a>.</p>
 </section>
@@ -447,6 +573,31 @@ Most endpoints return <code>{error, code, message}</code>; the <code>/oauth2/*</
 </section>
       <h4><a class="xref" href="SimklNET.SimklMovie.html">SimklMovie</a></h4>
       <section><p>A Simkl movie.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMovieDetails.html">SimklMovieDetails</a></h4>
+      <section><p>The full details of a movie. A property is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if Simkl has no data for it.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMovieGenresParameters.html">SimklMovieGenresParameters</a></h4>
+      <section><p>The filters and the order of the movies, which are browsed by genre. A filter, which is not set, matches all movies.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMovieRelease.html">SimklMovieRelease</a></h4>
+      <section><p>A release of a movie in a country.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMovieReleases.html">SimklMovieReleases</a></h4>
+      <section><p>The releases of a movie in a country.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMoviesModule.html">SimklMoviesModule</a></h4>
+      <section><p>Provides access to the details of movies and to the movies of a genre.</p>
+<p>
+If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</a> first.
+</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/movies">Simkl API Documentation - Movies</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMyListSortOrderExtensions.html">SimklMyListSortOrderExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklMyListSortOrder.html">SimklMyListSortOrder</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklMyListSortOrderJsonConverter.html">SimklMyListSortOrderJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklMyListSortOrder.html">SimklMyListSortOrder</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a></h4>
       <section><p>A Simkl paged list response with items of content type <code class="typeparamref">TResponseContentType</code>.</p>
@@ -486,6 +637,24 @@ and only fetch the sessions again when it changed.
       <h4><a class="xref" href="SimklNET.SimklPostValidationException.html">SimklPostValidationException</a></h4>
       <section><p>Exception, that will be thrown, if validation of a post object fails.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresAnimeTypeExtensions.html">SimklPremieresAnimeTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklPremieresAnimeType.html">SimklPremieresAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresAnimeTypeJsonConverter.html">SimklPremieresAnimeTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklPremieresAnimeType.html">SimklPremieresAnimeType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresFilterExtensions.html">SimklPremieresFilterExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklPremieresFilter.html">SimklPremieresFilter</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresFilterJsonConverter.html">SimklPremieresFilterJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklPremieresFilter.html">SimklPremieresFilter</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresTVTypeExtensions.html">SimklPremieresTVTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklPremieresTVType.html">SimklPremieresTVType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresTVTypeJsonConverter.html">SimklPremieresTVTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklPremieresTVType.html">SimklPremieresTVType</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklRandomItem.html">SimklRandomItem</a></h4>
       <section><p>A random movie, TV show or anime.</p>
 <p>The IDs and URLs of Netflix, Crunchyroll and Hulu are only set, if the item was picked from that service.</p>
@@ -504,6 +673,26 @@ and only fetch the sessions again when it changed.
 </section>
       <h4><a class="xref" href="SimklNET.SimklRatings.html">SimklRatings</a></h4>
       <section><p>The average ratings of an item on Simkl and other sites.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsFieldsExtensions.html">SimklRatingsFieldsExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklRatingsFields.html">SimklRatingsFields</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsFieldsJsonConverter.html">SimklRatingsFieldsJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklRatingsFields.html">SimklRatingsFields</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsModule.html">SimklRatingsModule</a></h4>
+      <section><p>Provides access to the community ratings of the titles in the user's lists.</p>
+<p>
+The user's own ratings are in <a class="xref" href="SimklNET.SimklSyncModule.html">SimklSyncModule</a>: <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_GetRatingsAsync_System_Nullable_SimklNET_SimklItemType__System_Collections_Generic_IEnumerable_System_Int32__System_Nullable_System_DateTime__System_Threading_CancellationToken_">GetRatingsAsync(SimklItemType?, IEnumerable&lt;int&gt;?, DateTime?, CancellationToken)</a>, or the user rating of the items
+of <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_GetAllItemsAsync_System_Nullable_SimklNET_SimklItemType__System_Nullable_SimklNET_SimklWatchlistStatus__System_Nullable_System_DateTime__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklIncludeAllEpisodes__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_SimklNET_SimklAllItemsExtendedInfo__System_Threading_CancellationToken_">GetAllItemsAsync(SimklItemType?, SimklWatchlistStatus?, DateTime?, bool?, bool?, bool?, bool?, bool?, SimklIncludeAllEpisodes?, bool?, bool?, bool?, SimklAllItemsExtendedInfo?, CancellationToken)</a>. The ratings of a single title are in its details.
+</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/ratings">Simkl API Documentation - Ratings</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsTypeExtensions.html">SimklRatingsTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklRatingsType.html">SimklRatingsType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsTypeJsonConverter.html">SimklRatingsTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklRatingsType.html">SimklRatingsType</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklRedirect.html">SimklRedirect</a></h4>
       <section><p>The target of a Simkl redirect, read from the <code>Location</code> header of the response.</p>
@@ -535,6 +724,15 @@ Simkl answers with a redirect to the target. <a class="xref" href="SimklNET.Simk
 </section>
       <h4><a class="xref" href="SimklNET.SimklRedirectTargetJsonConverter.html">SimklRedirectTargetJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklRedirectTarget.html">SimklRedirectTarget</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRelatedItem.html">SimklRelatedItem</a></h4>
+      <section><p>A movie, TV show or anime, which is related to a title: recommended by its viewers, or with the same genres.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklReleaseTypeExtensions.html">SimklReleaseTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklReleaseType.html">SimklReleaseType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklReleaseTypeJsonConverter.html">SimklReleaseTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklReleaseType.html">SimklReleaseType</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></h4>
       <section><p>Exception, that will be thrown, if validation of a request object fails.</p>
@@ -655,6 +853,9 @@ and cache the found Simkl IDs instead of searching the same items again.
       <h4><a class="xref" href="SimklNET.SimklShow.html">SimklShow</a></h4>
       <section><p>A Simkl TV show or anime.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklShowDetails.html">SimklShowDetails</a></h4>
+      <section><p>The full details of a TV show. A property is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if Simkl has no data for it.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklSortDirectionExtensions.html">SimklSortDirectionExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklSortDirection.html">SimklSortDirection</a>.</p>
 </section>
@@ -721,8 +922,11 @@ and cache the found Simkl IDs instead of searching the same items again.
       <h4><a class="xref" href="SimklNET.SimklSyncEpisodeIDs.html">SimklSyncEpisodeIDs</a></h4>
       <section><p>The IDs of an episode.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html">SimklSyncEpisodeNumber</a></h4>
+      <section><p>The season and episode numbers of an episode on another site, like TVDB or TMDB.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklSyncHistoryEpisode.html">SimklSyncHistoryEpisode</a></h4>
-      <section><p>A top level episode of a history request, with the show it belongs to.</p>
+      <section><p>A top level episode of a history request: with the show it belongs to, or only with the TMDB, TVDB or AniDB ID of the episode.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklSyncHistoryItem.html">SimklSyncHistoryItem</a></h4>
       <section><p>A movie, TV show or anime of a history request.</p>
@@ -804,6 +1008,15 @@ The paused playbacks are in <a class="xref" href="SimklNET.SimklClient.html#Simk
       <h4><a class="xref" href="SimklNET.SimklTokenTypeHintJsonConverter.html">SimklTokenTypeHintJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklTokenTypeHint.html">SimklTokenTypeHint</a>.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklTrailer.html">SimklTrailer</a></h4>
+      <section><p>A trailer or another video of a title.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklTrailerTypeExtensions.html">SimklTrailerTypeExtensions</a></h4>
+      <section><p>Extension methods for <a class="xref" href="SimklNET.SimklTrailerType.html">SimklTrailerType</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklTrailerTypeJsonConverter.html">SimklTrailerTypeJsonConverter</a></h4>
+      <section><p>JSON converter for <a class="xref" href="SimklNET.SimklTrailerType.html">SimklTrailerType</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklTrending.html">SimklTrending</a></h4>
       <section><p>The trending movies, TV shows and anime of a period, each sorted by rank.</p>
 </section>
@@ -831,11 +1044,77 @@ and are cached for up to one hour. Today's lists are regenerated every hour, the
       <h4><a class="xref" href="SimklNET.SimklTrendingSizeJsonConverter.html">SimklTrendingSizeJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklTrendingSize.html">SimklTrendingSize</a>.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklTVGenresParameters.html">SimklTVGenresParameters</a></h4>
+      <section><p>The filters and the order of the TV shows, which are browsed by genre. A filter, which is not set, matches all TV shows.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklTVModule.html">SimklTVModule</a></h4>
+      <section><p>Provides access to the details and episodes of TV shows, and to the airing, premiering, top-rated and filtered TV shows.</p>
+<p>
+If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</a> first.
+</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/tv">Simkl API Documentation - TV</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserAccount.html">SimklUserAccount</a></h4>
+      <section><p>The account of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserDashboardSettings.html">SimklUserDashboardSettings</a></h4>
+      <section><p>The dashboard settings of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserDefaultWatchedDates.html">SimklUserDefaultWatchedDates</a></h4>
+      <section><p>The date, which a user wants to log, when an item is marked as watched, by type.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserMovieListStats.html">SimklUserMovieListStats</a></h4>
+      <section><p>The statistics of the movies in a list of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserMovieStats.html">SimklUserMovieStats</a></h4>
+      <section><p>The movie statistics of a user, by list.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserMyListSettings.html">SimklUserMyListSettings</a></h4>
+      <section><p>The settings of the &quot;My List&quot; dashboard of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserPreferences.html">SimklUserPreferences</a></h4>
+      <section><p>The preferences of a user, which apps should follow.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserProfile.html">SimklUserProfile</a></h4>
+      <section><p>The public profile of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserRecentlyWatched.html">SimklUserRecentlyWatched</a></h4>
+      <section><p>The title, which a user watched last, as shown in the background of the profile.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserSettings.html">SimklUserSettings</a></h4>
+      <section><p>The profile, account and preferences of the authorized user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserShowListStats.html">SimklUserShowListStats</a></h4>
+      <section><p>The statistics of the TV shows or anime in a list of a user. The episodes left to watch are only set for the lists, which aren't completed or dropped.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserShowStats.html">SimklUserShowStats</a></h4>
+      <section><p>The TV show or anime statistics of a user, by list.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUsersModule.html">SimklUsersModule</a></h4>
+      <section><p>Provides access to the settings, statistics and recently watched title of the users.</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/users">Simkl API Documentation - Users</a> section.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserSpoilerSettings.html">SimklUserSpoilerSettings</a></h4>
+      <section><p>The spoilers, which a user hides.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserStats.html">SimklUserStats</a></h4>
+      <section><p>The watch statistics of a user.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklUserWeekStats.html">SimklUserWeekStats</a></h4>
+      <section><p>The watched time of a user in the last 7 days.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklWatchedExtendedInfoExtensions.html">SimklWatchedExtendedInfoExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklWatchedExtendedInfo.html">SimklWatchedExtendedInfo</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklWatchedExtendedInfoJsonConverter.html">SimklWatchedExtendedInfoJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklWatchedExtendedInfo.html">SimklWatchedExtendedInfo</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklWatchlistRating.html">SimklWatchlistRating</a></h4>
+      <section><p>The average rating of a title in the user's lists on a site.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklWatchlistRatings.html">SimklWatchlistRatings</a></h4>
+      <section><p>The community ratings of a title in the user's lists.</p>
+<p>Except <a class="xref" href="SimklNET.SimklWatchlistRatings.html#SimklNET_SimklWatchlistRatings_ID">ID</a>, the properties are only set if they were requested with <a class="xref" href="SimklNET.SimklRatingsFields.html">SimklRatingsFields</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklWatchlistStatusExtensions.html">SimklWatchlistStatusExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklWatchlistStatus.html">SimklWatchlistStatus</a>.</p>
@@ -846,6 +1125,10 @@ and are cached for up to one hour. Today's lists are regenerated every hour, the
       <h4><a class="xref" href="SimklNET.SyncJsonSerializerContext.html">SyncJsonSerializerContext</a></h4>
       <section></section>
       <h4><a class="xref" href="SimklNET.TrendingJsonSerializerContext.html">TrendingJsonSerializerContext</a></h4>
+      <section></section>
+      <h4><a class="xref" href="SimklNET.TVJsonSerializerContext.html">TVJsonSerializerContext</a></h4>
+      <section></section>
+      <h4><a class="xref" href="SimklNET.UserJsonSerializerContext.html">UserJsonSerializerContext</a></h4>
       <section></section>
     <h3 id="interfaces">
 Interfaces
@@ -869,14 +1152,41 @@ Enums
       <h4><a class="xref" href="SimklNET.SimklAccessTokenType.html">SimklAccessTokenType</a></h4>
       <section><p>Determines the type of an access token.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklAccountType.html">SimklAccountType</a></h4>
+      <section><p>Determines the plan of a Simkl account.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAiringSortOrder.html">SimklAiringSortOrder</a></h4>
+      <section><p>Determines the order of the airing episodes of a day.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html">SimklAllItemsExtendedInfo</a></h4>
       <section><p>Determines the amount of data returned for the items of the user's library.</p>
+<p>
+This enum can be used as a flag and multiple values can be combined, e.g. <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_FullAnimeSeasons">FullAnimeSeasons</a> | <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_FullSeasonsTMDB">FullSeasonsTMDB</a>
+for both the TVDB and the TMDB numbers of the episodes. Simkl never rejects a combination: <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_SimklIDsOnly">SimklIDsOnly</a> takes precedence
+over all other values, and <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_IDsOnly">IDsOnly</a> over the full values.
+</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklAnimeTitleLanguage.html">SimklAnimeTitleLanguage</a></h4>
+      <section><p>Determines the language, in which the user wants to see the titles of anime.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklAnimeType.html">SimklAnimeType</a></h4>
       <section><p>Determines the type of an anime.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklBestAnimeType.html">SimklBestAnimeType</a></h4>
+      <section><p>Determines the type of the anime of a top list.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestFilter.html">SimklBestFilter</a></h4>
+      <section><p>Determines which top list of titles is returned.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklBestTVType.html">SimklBestTVType</a></h4>
+      <section><p>Determines the type of the TV shows of a top list.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklCalendarType.html">SimklCalendarType</a></h4>
       <section><p>Determines the type of a calendar.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklChangesType.html">SimklChangesType</a></h4>
+      <section><p>Determines the types of the changed catalog items.</p>
+<p>This enum can be used as a flag and multiple values can be combined.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklCustomListAccessRight.html">SimklCustomListAccessRight</a></h4>
       <section><p>Determines what a collaborator can change in a custom list.</p>
@@ -896,14 +1206,30 @@ Enums
       <h4><a class="xref" href="SimklNET.SimklCustomListType.html">SimklCustomListType</a></h4>
       <section><p>Determines the type of a custom list.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklDefaultWatchedDate.html">SimklDefaultWatchedDate</a></h4>
+      <section><p>Determines the date, which the user wants to log, when an item is marked as watched.</p>
+<p>Apps should follow it, when they add items to the history with <a class="xref" href="SimklNET.SimklSyncModule.html#SimklNET_SimklSyncModule_AddToHistoryAsync_SimklNET_SimklSyncHistoryPost_System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Threading_CancellationToken_">AddToHistoryAsync(SimklSyncHistoryPost, bool?, bool?, CancellationToken)</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklEditDatesErrorCode.html">SimklEditDatesErrorCode</a></h4>
       <section><p>Determines why a watch date could not be edited.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklEditMemosErrorCode.html">SimklEditMemosErrorCode</a></h4>
       <section><p>Determines why a memo could not be edited.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklEpisodeType.html">SimklEpisodeType</a></h4>
+      <section><p>Determines the type of an episode.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklFinaleType.html">SimklFinaleType</a></h4>
       <section><p>Determines whether an episode is a finale. Simkl sends the numeric value.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresAnimeType.html">SimklGenresAnimeType</a></h4>
+      <section><p>Determines the type of the anime, which are browsed by genre.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresSortOrder.html">SimklGenresSortOrder</a></h4>
+      <section><p>Determines the order of the titles, which are browsed by genre.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklGenresTVType.html">SimklGenresTVType</a></h4>
+      <section><p>Determines the type of the TV shows, which are browsed by genre.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklIncludeAllEpisodes.html">SimklIncludeAllEpisodes</a></h4>
       <section><p>Determines which episodes are returned for each show or anime of the user's library.</p>
@@ -914,17 +1240,42 @@ Enums
       <h4><a class="xref" href="SimklNET.SimklMediaType.html">SimklMediaType</a></h4>
       <section><p>Determines the Simkl media type of an item.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklMyListSortOrder.html">SimklMyListSortOrder</a></h4>
+      <section><p>Determines the sort of the &quot;My List&quot; dashboard of the user.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklPlaybackItemType.html">SimklPlaybackItemType</a></h4>
       <section><p>Determines the type of a playback session.</p>
 </section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresAnimeType.html">SimklPremieresAnimeType</a></h4>
+      <section><p>Determines the type of the premiering anime.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresFilter.html">SimklPremieresFilter</a></h4>
+      <section><p>Determines whether the recent or the upcoming premieres are returned.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklPremieresTVType.html">SimklPremieresTVType</a></h4>
+      <section><p>Determines the type of the premiering TV shows.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklRandomService.html">SimklRandomService</a></h4>
       <section><p>Determines the catalog, from which a random item is picked.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsFields.html">SimklRatingsFields</a></h4>
+      <section><p>Determines the data returned with the ratings of the titles. The Simkl ID is always returned.</p>
+<p>
+This enum can be used as a flag and multiple values can be combined. The requested data replaces the default:
+combine <a class="xref" href="SimklNET.SimklRatingsFields.html#SimklNET_SimklRatingsFields_Simkl">Simkl</a> with the other values to keep the Simkl rating.
+</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklRatingsType.html">SimklRatingsType</a></h4>
+      <section><p>Determines the type of the titles, whose ratings are returned.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklRedirectItemType.html">SimklRedirectItemType</a></h4>
       <section><p>Determines the type of the item, which the Simkl redirect looks for.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklRedirectTarget.html">SimklRedirectTarget</a></h4>
       <section><p>Determines where the Simkl redirect sends to.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklReleaseType.html">SimklReleaseType</a></h4>
+      <section><p>Determines the type of a release of a movie, as on TMDB. Simkl sends the numeric value.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklRewatchStatus.html">SimklRewatchStatus</a></h4>
       <section><p>Determines the status of a rewatch.</p>
@@ -949,6 +1300,9 @@ Enums
 </section>
       <h4><a class="xref" href="SimklNET.SimklTokenTypeHint.html">SimklTokenTypeHint</a></h4>
       <section><p>Determines the type of a token, which will be revoked.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklTrailerType.html">SimklTrailerType</a></h4>
+      <section><p>Determines the type of a video of a title.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklTrendingPeriod.html">SimklTrendingPeriod</a></h4>
       <section><p>Determines the time period of a trending list.</p>

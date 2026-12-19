@@ -99,7 +99,7 @@ SimklResponse&lt;SimklSyncAllItems&gt; response = await client.Sync.GetAllItemsA
 SimklResponse&lt;SimklSyncAllItems&gt; changedItems = await client.Sync.GetAllItemsAsync(dateFrom: lastActivity);
 </code></pre>
 <h2 id="extended-info">Extended Info</h2>
-<p><a class="xref" href="../../api/SimklNET.SimklAllItemsExtendedInfo.html"><code>SimklAllItemsExtendedInfo</code></a> selects how much information <a class="xref" href="../../api/SimklNET.SimklSyncModule.html"><code>GetAllItemsAsync</code></a> returns:</p>
+<p><a class="xref" href="../../api/SimklNET.SimklAllItemsExtendedInfo.html"><code>SimklAllItemsExtendedInfo</code></a> is a <code>[Flags]</code> enumeration that selects how much information <a class="xref" href="../../api/SimklNET.SimklSyncModule.html"><code>GetAllItemsAsync</code></a> returns. Simkl never rejects a combination: <code>SimklIDsOnly</code> takes precedence over all other values, and <code>IDsOnly</code> over the full values. Combine <code>FullAnimeSeasons</code> and <code>FullSeasonsTMDB</code> for both the TVDB and the TMDB numbers of the anime episodes:</p>
 <table>
 <thead>
 <tr>
@@ -115,6 +115,10 @@ SimklResponse&lt;SimklSyncAllItems&gt; changedItems = await client.Sync.GetAllIt
 <tr>
 <td><code>FullAnimeSeasons</code></td>
 <td>Full information for each item, with anime seasons.</td>
+</tr>
+<tr>
+<td><code>FullSeasonsTMDB</code></td>
+<td>Full information for each item, with the TMDB season and episode numbers of each episode.</td>
 </tr>
 <tr>
 <td><code>SimklIDsOnly</code></td>

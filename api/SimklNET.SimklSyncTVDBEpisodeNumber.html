@@ -87,14 +87,22 @@
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><span class="xref">SimklSyncTVDBEpisodeNumber</span></div>
+    <div class="level1"><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html">SimklSyncEpisodeNumber</a></div>
+    <div class="level2"><span class="xref">SimklSyncTVDBEpisodeNumber</span></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html">SimklSyncEpisodeNumber</a>&gt;</div>
     <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="SimklNET.SimklSyncTVDBEpisodeNumber.html">SimklSyncTVDBEpisodeNumber</a>&gt;</div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_Season">SimklSyncEpisodeNumber.Season</a>
+    </div>
+    <div>
+      <a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_Episode">SimklSyncEpisodeNumber.Episode</a>
+    </div>
     <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
     </div>
@@ -112,13 +120,13 @@
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklSyncTVDBEpisodeNumber_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public record SimklSyncTVDBEpisodeNumber : IEquatable&lt;SimklSyncTVDBEpisodeNumber&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">public record SimklSyncTVDBEpisodeNumber : SimklSyncEpisodeNumber, IEquatable&lt;SimklSyncEpisodeNumber&gt;, IEquatable&lt;SimklSyncTVDBEpisodeNumber&gt;</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber__ctor_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.#ctor*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber__ctor" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.#ctor">SimklSyncTVDBEpisodeNumber()</h4>
@@ -130,7 +138,7 @@
   </div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber__ctor_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.#ctor*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber__ctor_SimklNET_SimklSyncTVDBEpisodeNumber_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.#ctor(SimklNET.SimklSyncTVDBEpisodeNumber)">SimklSyncTVDBEpisodeNumber(SimklSyncTVDBEpisodeNumber)</h4>
@@ -161,35 +169,7 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklSyncTVDBEpisodeNumber_Episode_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Episode*"></a>
-  <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_Episode" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Episode">Episode</h4>
-  <div class="markdown level1 summary"><p>The TVDB episode number.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int? Episode { get; set; }</code></pre>
-  </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_EqualityContract_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.EqualityContract*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_EqualityContract" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.EqualityContract">EqualityContract</h4>
@@ -197,7 +177,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected virtual Type EqualityContract { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">protected override Type EqualityContract { get; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -214,20 +194,40 @@
       </tr>
     </tbody>
   </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_EqualityContract">SimklSyncEpisodeNumber.EqualityContract</a></div>
+  <h3 id="methods">Methods
+</h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
-  <a id="SimklNET_SimklSyncTVDBEpisodeNumber_Season_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Season*"></a>
-  <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_Season" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Season">Season</h4>
-  <div class="markdown level1 summary"><p>The TVDB season number.</p>
-</div>
+  <a id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals*"></a>
+  <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_SimklNET_SimklSyncEpisodeNumber_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals(SimklNET.SimklSyncEpisodeNumber)">Equals(SimklSyncEpisodeNumber?)</h4>
+  <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int? Season { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public override sealed bool Equals(SimklSyncEpisodeNumber? other)</code></pre>
   </div>
-  <h5 class="propertyValue">Property Value</h5>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html">SimklSyncEpisodeNumber</a></td>
+        <td><span class="parametername">other</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
     <thead>
       <tr>
@@ -237,16 +237,16 @@
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-  <h3 id="methods">Methods
-</h3>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_Equals_SimklNET_SimklSyncEpisodeNumber_">SimklSyncEpisodeNumber.Equals(SimklSyncEpisodeNumber?)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_SimklNET_SimklSyncTVDBEpisodeNumber_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals(SimklNET.SimklSyncTVDBEpisodeNumber)">Equals(SimklSyncTVDBEpisodeNumber?)</h4>
@@ -290,7 +290,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_Equals_System_Object_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.Equals(System.Object)">Equals(object?)</h4>
@@ -333,10 +333,10 @@
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_Equals_System_Object_">SimklSyncEpisodeNumber.Equals(object?)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_GetHashCode_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.GetHashCode*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_GetHashCode" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.GetHashCode">GetHashCode()</h4>
@@ -362,10 +362,10 @@
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_GetHashCode">SimklSyncEpisodeNumber.GetHashCode()</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_PrintMembers_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.PrintMembers*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_PrintMembers_System_Text_StringBuilder_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.PrintMembers(System.Text.StringBuilder)">PrintMembers(StringBuilder)</h4>
@@ -373,7 +373,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected virtual bool PrintMembers(StringBuilder builder)</code></pre>
+    <pre><code class="lang-csharp hljs">protected override bool PrintMembers(StringBuilder builder)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -407,9 +407,11 @@
       </tr>
     </tbody>
   </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_PrintMembers_System_Text_StringBuilder_">SimklSyncEpisodeNumber.PrintMembers(StringBuilder)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_ToString_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.ToString*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_ToString" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.ToString">ToString()</h4>
@@ -435,12 +437,12 @@
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
+  <div><a class="xref" href="SimklNET.SimklSyncEpisodeNumber.html#SimklNET_SimklSyncEpisodeNumber_ToString">SimklSyncEpisodeNumber.ToString()</a></div>
   <h3 id="operators">Operators
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_op_Equality_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.op_Equality*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_op_Equality_SimklNET_SimklSyncTVDBEpisodeNumber_SimklNET_SimklSyncTVDBEpisodeNumber_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.op_Equality(SimklNET.SimklSyncTVDBEpisodeNumber,SimklNET.SimklSyncTVDBEpisodeNumber)">operator ==(SimklSyncTVDBEpisodeNumber?, SimklSyncTVDBEpisodeNumber?)</h4>
@@ -489,7 +491,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklSyncTVDBEpisodeNumber_op_Inequality_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.op_Inequality*"></a>
   <h4 id="SimklNET_SimklSyncTVDBEpisodeNumber_op_Inequality_SimklNET_SimklSyncTVDBEpisodeNumber_SimklNET_SimklSyncTVDBEpisodeNumber_" data-uid="SimklNET.SimklSyncTVDBEpisodeNumber.op_Inequality(SimklNET.SimklSyncTVDBEpisodeNumber,SimklNET.SimklSyncTVDBEpisodeNumber)">operator !=(SimklSyncTVDBEpisodeNumber?, SimklSyncTVDBEpisodeNumber?)</h4>
@@ -540,6 +542,9 @@
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable&lt;T&gt;</a>
   </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable&lt;T&gt;</a>
+  </div>
 
 </article>
           </div>
@@ -549,7 +554,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Sync/SimklSyncTVDBEpisodeNumber.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

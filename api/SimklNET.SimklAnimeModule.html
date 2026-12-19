@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SimklAnimeModule | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SimklAnimeModule | Simkl.NET ">
+    
+    <meta name="description" content="Provides access to the details and episodes of anime, and to the airing, premiering, top-rated and filtered anime.  If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simkl ID with  first.  This module contains all methods of the Simkl API Documentation - Anime section.">
+      <link rel="shortcut icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="SimklNET.SimklAnimeModule">
+
+
+
+  <h1 id="SimklNET_SimklAnimeModule" data-uid="SimklNET.SimklAnimeModule" class="text-break">Class SimklAnimeModule</h1>
+  <div class="markdown level0 summary"><p>Provides access to the details and episodes of anime, and to the airing, premiering, top-rated and filtered anime.</p>
+<p>
+If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simkl ID with <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</a> first.
+</p>
+<p>This module contains all methods of the <a href="https://api.simkl.org/api-reference/anime">Simkl API Documentation - Anime</a> section.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
+    <div class="level2"><span class="xref">SimklAnimeModule</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
+  <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
+  <h5 id="SimklNET_SimklAnimeModule_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SimklAnimeModule : BaseModule</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule__ctor_" data-uid="SimklNET.SimklAnimeModule.#ctor*"></a>
+  <h4 id="SimklNET_SimklAnimeModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklAnimeModule.#ctor(SimklNET.SimklContext)">SimklAnimeModule(SimklContext)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimklAnimeModule(SimklContext context)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
+        <td><span class="parametername">context</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetAiringAsync_" data-uid="SimklNET.SimklAnimeModule.GetAiringAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetAiringAsync_System_Nullable_System_DateTime__System_Nullable_SimklNET_SimklAiringSortOrder__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetAiringAsync(System.Nullable{System.DateTime},System.Nullable{SimklNET.SimklAiringSortOrder},System.Threading.CancellationToken)">GetAiringAsync(DateTime?, SimklAiringSortOrder?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the anime with an episode, which airs on a day.</p>
+<p>
+Simkl doesn't cache this request: for widgets, home screens or anything, which is loaded on launch or by a timer,
+use <a class="xref" href="SimklNET.SimklCalendarModule.html#SimklNET_SimklCalendarModule_GetCalendarAsync_SimklNET_SimklCalendarType_System_Threading_CancellationToken_">GetCalendarAsync(SimklCalendarType, CancellationToken)</a> instead.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklAiringItem&gt;&gt; GetAiringAsync(DateTime? date = null, SimklAiringSortOrder? sort = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>?</td>
+        <td><span class="parametername">date</span></td>
+        <td><p>The day. Its time and time zone are ignored. Simkl's default is today.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAiringSortOrder.html">SimklAiringSortOrder</a>?</td>
+        <td><span class="parametername">sort</span></td>
+        <td><p>The order of the anime. Simkl's default is <a class="xref" href="SimklNET.SimklAiringSortOrder.html#SimklNET_SimklAiringSortOrder_Time">Time</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklAiringItem.html">SimklAiringItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklAiringItem.html">SimklAiringItem</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetAiringAsync_System_Nullable_System_DateTime__System_Nullable_SimklNET_SimklAiringSortOrder__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-anime-airing">Simkl API Documentation: Anime airing today, tomorrow, or on a specific date</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetAnimeAsync_" data-uid="SimklNET.SimklAnimeModule.GetAnimeAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetAnimeAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetAnimeAsync(System.UInt32,System.Threading.CancellationToken)">GetAnimeAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the full details of an anime: overview, status, schedule, ratings, images, IDs, trailers, studios, related anime,
+alternative titles, recommendations and similar titles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklResponse&lt;SimklAnimeDetails&gt;&gt; GetAnimeAsync(uint animeID, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">animeID</span></td>
+        <td><p>The Simkl ID of the anime.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse</a>&lt;<a class="xref" href="SimklNET.SimklAnimeDetails.html">SimklAnimeDetails</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklResponse-1.html">SimklResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklAnimeDetails.html">SimklAnimeDetails</a>,
+or without a value, if no title has the ID.
+The ID of a TV show returns its details, with <a class="xref" href="SimklNET.SimklItemType.html#SimklNET_SimklItemType_Show">Show</a> as type.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetAnimeAsync_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-anime">Simkl API Documentation: Get anime details</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">animeID</code> is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetBestAsync_" data-uid="SimklNET.SimklAnimeModule.GetBestAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetBestAsync_SimklNET_SimklBestFilter_System_Nullable_SimklNET_SimklBestAnimeType__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetBestAsync(SimklNET.SimklBestFilter,System.Nullable{SimklNET.SimklBestAnimeType},System.Threading.CancellationToken)">GetBestAsync(SimklBestFilter, SimklBestAnimeType?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets up to 60 top-rated, most voted or most watched anime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklBrowseItem&gt;&gt; GetBestAsync(SimklBestFilter filter = SimklBestFilter.All, SimklBestAnimeType? type = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklBestFilter.html">SimklBestFilter</a></td>
+        <td><span class="parametername">filter</span></td>
+        <td><p>The top list. Defaults to <a class="xref" href="SimklNET.SimklBestFilter.html#SimklNET_SimklBestFilter_All">All</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklBestAnimeType.html">SimklBestAnimeType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the anime. Simkl's default is all types.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>s.
+It is empty, if no anime of the list has the <code class="paramref">type</code>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetBestAsync_SimklNET_SimklBestFilter_System_Nullable_SimklNET_SimklBestAnimeType__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-best-anime">Simkl API Documentation: Top-rated anime</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">filter</code> is unspecified.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetByGenreAsync_" data-uid="SimklNET.SimklAnimeModule.GetByGenreAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetByGenreAsync_SimklNET_SimklAnimeGenresParameters_System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetByGenreAsync(SimklNET.SimklAnimeGenresParameters,System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetByGenreAsync(SimklAnimeGenresParameters?, uint?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the anime of a genre, type, network and year.</p>
+<p>
+For the most watched anime of a genre this month, prefer <a class="xref" href="SimklNET.SimklTrendingModule.html#SimklNET_SimklTrendingModule_GetTrendingByGenreAsync_SimklNET_SimklMediaType_System_String_System_Threading_CancellationToken_">GetTrendingByGenreAsync(SimklMediaType, string, CancellationToken)</a>,
+which has more details and doesn't count against any rate limit.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklPagedResponse&lt;SimklBrowseItem&gt;&gt; GetByGenreAsync(SimklAnimeGenresParameters? parameters = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklAnimeGenresParameters.html">SimklAnimeGenresParameters</a></td>
+        <td><span class="parametername">parameters</span></td>
+        <td><p>The filters and the order. Without them, the most popular anime of this month are returned.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>The page (1-20). Simkl's default is 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of anime per page (1-60). Simkl's default is 60.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;<a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>s.
+It is empty, if no anime matches the filters. Simkl ignores an unknown genre or network.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetByGenreAsync_SimklNET_SimklAnimeGenresParameters_System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-anime-genres">Simkl API Documentation: Browse anime by genre</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if a filter of <code class="paramref">parameters</code> is empty or contains spaces, or the type or the order is unspecified.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetEpisodesAsync_" data-uid="SimklNET.SimklAnimeModule.GetEpisodesAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetEpisodesAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetEpisodesAsync(System.UInt32,System.Threading.CancellationToken)">GetEpisodesAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets all episodes and specials of an anime. The episodes are numbered without seasons, as on AniDB.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklListResponse&lt;SimklEpisode&gt;&gt; GetEpisodesAsync(uint animeID, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">animeID</span></td>
+        <td><p>The Simkl ID of the anime.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse</a>&lt;<a class="xref" href="SimklNET.SimklEpisode.html">SimklEpisode</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklListResponse-1.html">SimklListResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklEpisode.html">SimklEpisode</a>s. It is empty, if no anime has the ID.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetEpisodesAsync_System_UInt32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is not required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-anime-episodes">Simkl API Documentation: List episodes for an anime</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">animeID</code> is zero.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklAnimeModule_GetPremieresAsync_" data-uid="SimklNET.SimklAnimeModule.GetPremieresAsync*"></a>
+  <h4 id="SimklNET_SimklAnimeModule_GetPremieresAsync_SimklNET_SimklPremieresFilter_System_Nullable_SimklNET_SimklPremieresAnimeType__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetPremieresAsync(SimklNET.SimklPremieresFilter,System.Nullable{SimklNET.SimklPremieresAnimeType},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetPremieresAsync(SimklPremieresFilter, SimklPremieresAnimeType?, uint?, uint?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Gets the anime, which premiered recently or premiere in the next weeks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;SimklPagedResponse&lt;SimklBrowseItem&gt;&gt; GetPremieresAsync(SimklPremieresFilter filter = SimklPremieresFilter.New, SimklPremieresAnimeType? type = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPremieresFilter.html">SimklPremieresFilter</a></td>
+        <td><span class="parametername">filter</span></td>
+        <td><p>Whether the recent or the upcoming premieres are returned. Defaults to <a class="xref" href="SimklNET.SimklPremieresFilter.html#SimklNET_SimklPremieresFilter_New">New</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklPremieresAnimeType.html">SimklPremieresAnimeType</a>?</td>
+        <td><span class="parametername">type</span></td>
+        <td><p>The type of the anime. Simkl's default is all types.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>The page (1-20). Simkl's default is 1.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>The number of anime per page (1-60). Simkl's default is 60.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Propagates notification that the request should be canceled.</p>
+<p>If provided, the exception <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a> should be catched.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse</a>&lt;<a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>&gt;&gt;</td>
+        <td><p>A <a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a> with the <a class="xref" href="SimklNET.SimklBrowseItem.html">SimklBrowseItem</a>s.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklAnimeModule_GetPremieresAsync_SimklNET_SimklPremieresFilter_System_Nullable_SimklNET_SimklPremieresAnimeType__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>OAuth authorization is required.</p>
+<p><a href="https://api.simkl.org/api-reference/simkl/get-anime-premieres">Simkl API Documentation: Anime premieres (new + upcoming)</a></p>
+</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklRequestValidationException.html">SimklRequestValidationException</a></td>
+        <td><p>Thrown, if <code class="paramref">filter</code> is unspecified.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></td>
+        <td><p>Thrown, if the request fails.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklAnimeModule.cs" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

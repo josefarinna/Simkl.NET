@@ -18,6 +18,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.AnimeJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.AnimeJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.AnimeJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.AuthenticationJsonSerializerContext.yml",
       "output": {
         ".html": {
@@ -56,6 +70,20 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.CalendarJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.ChangesJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.ChangesJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.ChangesJsonSerializerContext",
       "Summary": null
     },
     {
@@ -116,6 +144,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.MoviesJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.MoviesJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.MoviesJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.PlaybackJsonSerializerContext.yml",
       "output": {
         ".html": {
@@ -126,6 +168,20 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.PlaybackJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.RatingsJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.RatingsJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.RatingsJsonSerializerContext",
       "Summary": null
     },
     {
@@ -298,6 +354,132 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccountType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccountType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccountType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccountType.yml\" sourcestartlinenumber=\"1\">Determines the plan of a Simkl account.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccountTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccountTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccountTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccountTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAccountType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAccountTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAccountTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAccountTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAccountTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAccountType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringEpisode.yml\" sourcestartlinenumber=\"1\">The airing episode of a <xref href=\"SimklNET.SimklAiringItem\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringItem.yml\" sourcestartlinenumber=\"1\">A title with an episode, which airs on the requested day.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringSchedule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringSchedule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringSchedule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringSchedule.yml\" sourcestartlinenumber=\"1\">The weekly airing schedule of a show.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringSortOrder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringSortOrder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringSortOrder",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringSortOrder.yml\" sourcestartlinenumber=\"1\">Determines the order of the airing episodes of a day.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringSortOrderExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringSortOrderExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringSortOrderExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringSortOrderExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAiringSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAiringSortOrderJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAiringSortOrderJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAiringSortOrderJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAiringSortOrderJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAiringSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklAllItemsExtendedInfo.yml",
       "output": {
         ".html": {
@@ -308,7 +490,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.SimklAllItemsExtendedInfo",
-      "Summary": "<p sourcefile=\"api/SimklNET.SimklAllItemsExtendedInfo.yml\" sourcestartlinenumber=\"1\">Determines the amount of data returned for the items of the user's library.</p>\n"
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAllItemsExtendedInfo.yml\" sourcestartlinenumber=\"1\">Determines the amount of data returned for the items of the user's library.</p>\n<p>\nThis enum can be used as a flag and multiple values can be combined, e.g. <xref href=\"SimklNET.SimklAllItemsExtendedInfo.FullAnimeSeasons\" data-throw-if-not-resolved=\"false\"></xref> | <xref href=\"SimklNET.SimklAllItemsExtendedInfo.FullSeasonsTMDB\" data-throw-if-not-resolved=\"false\"></xref>\nfor both the TVDB and the TMDB numbers of the episodes. Simkl never rejects a combination: <xref href=\"SimklNET.SimklAllItemsExtendedInfo.SimklIDsOnly\" data-throw-if-not-resolved=\"false\"></xref> takes precedence\nover all other values, and <xref href=\"SimklNET.SimklAllItemsExtendedInfo.IDsOnly\" data-throw-if-not-resolved=\"false\"></xref> over the full values.\n</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -351,6 +533,104 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklAlternativeTitle",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklAlternativeTitle.yml\" sourcestartlinenumber=\"1\">An alternative title of an item, like a localized or the original title.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeDetails",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeDetails.yml\" sourcestartlinenumber=\"1\">The full details of an anime: those of a TV show, and the data, which only anime have.\nA property is <a href=\"https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null\">null</a>, if Simkl has no data for it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeGenresParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeGenresParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeGenresParameters",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeGenresParameters.yml\" sourcestartlinenumber=\"1\">The filters and the order of the anime, which are browsed by genre. A filter, which is not set, matches all anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeModule.yml\" sourcestartlinenumber=\"1\">Provides access to the details and episodes of anime, and to the airing, premiering, top-rated and filtered anime.</p>\n<p>\nIf you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simkl ID with <xref href=\"SimklNET.SimklRedirectModule.ResolveAsync(SimklNET.SimklRedirectParameters%2cSimklNET.SimklRedirectTarget%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref> first.\n</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/anime\">Simkl API Documentation - Anime</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeRelation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeRelation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeRelation",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeRelation.yml\" sourcestartlinenumber=\"1\">An anime, which is related to another anime, like its sequel.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeTitleLanguage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeTitleLanguage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeTitleLanguage",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeTitleLanguage.yml\" sourcestartlinenumber=\"1\">Determines the language, in which the user wants to see the titles of anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeTitleLanguageExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeTitleLanguageExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeTitleLanguageExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeTitleLanguageExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklAnimeTitleLanguage\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklAnimeTitleLanguageJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklAnimeTitleLanguageJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklAnimeTitleLanguageJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklAnimeTitleLanguageJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklAnimeTitleLanguage\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -718,6 +998,146 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestAnimeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestAnimeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestAnimeType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestAnimeType.yml\" sourcestartlinenumber=\"1\">Determines the type of the anime of a top list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestAnimeTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestAnimeTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestAnimeTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestAnimeTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklBestAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestAnimeTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestAnimeTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestAnimeTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestAnimeTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklBestAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestFilter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestFilter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestFilter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestFilter.yml\" sourcestartlinenumber=\"1\">Determines which top list of titles is returned.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestFilterExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestFilterExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestFilterExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestFilterExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklBestFilter\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestFilterJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestFilterJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestFilterJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestFilterJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklBestFilter\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestTVType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestTVType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestTVType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestTVType.yml\" sourcestartlinenumber=\"1\">Determines the type of the TV shows of a top list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestTVTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestTVTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestTVTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestTVTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklBestTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBestTVTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBestTVTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBestTVTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBestTVTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklBestTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklBrowseItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklBrowseItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklBrowseItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklBrowseItem.yml\" sourcestartlinenumber=\"1\">A title of a top list, of the premieres or of a genre.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklCalendar.yml",
       "output": {
         ".html": {
@@ -827,6 +1247,76 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklCatalogItem",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklCatalogItem.yml\" sourcestartlinenumber=\"1\">A movie, TV show or anime of the Simkl catalog, with its metadata and statistics, as listed by the trending and calendar files.</p>\n<p>\nNewly added titles may only have <xref href=\"SimklNET.SimklCatalogItem.Title\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"SimklNET.SimklCatalogItem.Url\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"SimklNET.SimklCatalogItem.Poster\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"SimklNET.SimklCatalogItem.IDs\" data-throw-if-not-resolved=\"false\"></xref>,\n<xref href=\"SimklNET.SimklCatalogItem.ReleaseDate\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"SimklNET.SimklCatalogItem.Rank\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklCatalogItem.Ratings\" data-throw-if-not-resolved=\"false\"></xref>, so expect any other property to be <a href=\"https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null\">null</a>.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklChanges.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklChanges.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklChanges",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklChanges.yml\" sourcestartlinenumber=\"1\">The Simkl IDs of the catalog items whose metadata changed, grouped by type.</p>\n<p>A type is null, if none of its items changed or it was not requested. The IDs are in no particular order.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklChangesModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklChangesModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklChangesModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklChangesModule.yml\" sourcestartlinenumber=\"1\">Provides access to the catalog items whose metadata changed recently.</p>\n<p>This module contains the method of the <a href=\"https://api.simkl.org/api-reference/simkl/get-changes\">Simkl API Documentation - Changes</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklChangesType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklChangesType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklChangesType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklChangesType.yml\" sourcestartlinenumber=\"1\">Determines the types of the changed catalog items.</p>\n<p>This enum can be used as a flag and multiple values can be combined.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklChangesTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklChangesTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklChangesTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklChangesTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklChangesType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklChangesTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklChangesTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklChangesTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklChangesTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklChangesType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1418,6 +1908,48 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDefaultWatchedDate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDefaultWatchedDate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDefaultWatchedDate",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklDefaultWatchedDate.yml\" sourcestartlinenumber=\"1\">Determines the date, which the user wants to log, when an item is marked as watched.</p>\n<p>Apps should follow it, when they add items to the history with <xref href=\"SimklNET.SimklSyncModule.AddToHistoryAsync(SimklNET.SimklSyncHistoryPost%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDefaultWatchedDateExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDefaultWatchedDateExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDefaultWatchedDateExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklDefaultWatchedDateExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklDefaultWatchedDate\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklDefaultWatchedDateJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklDefaultWatchedDateJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklDefaultWatchedDateJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklDefaultWatchedDateJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklDefaultWatchedDate\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklDevice.yml",
       "output": {
         ".html": {
@@ -1530,6 +2062,62 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEpisode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEpisode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEpisode",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEpisode.yml\" sourcestartlinenumber=\"1\">An episode of an episode list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEpisodeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEpisodeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEpisodeType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEpisodeType.yml\" sourcestartlinenumber=\"1\">Determines the type of an episode.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEpisodeTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEpisodeTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEpisodeTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEpisodeTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklEpisodeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklEpisodeTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklEpisodeTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklEpisodeTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklEpisodeTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklEpisodeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklErrorResponse.yml",
       "output": {
         ".html": {
@@ -1611,6 +2199,146 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklFinaleTypeJsonConverter",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklFinaleTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklFinaleType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklFranchise.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklFranchise.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklFranchise",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklFranchise.yml\" sourcestartlinenumber=\"1\">A franchise of a title: a Simkl list with all its titles.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresAnimeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresAnimeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresAnimeType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresAnimeType.yml\" sourcestartlinenumber=\"1\">Determines the type of the anime, which are browsed by genre.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresAnimeTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresAnimeTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresAnimeTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresAnimeTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklGenresAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresAnimeTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresAnimeTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresAnimeTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresAnimeTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklGenresAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresSortOrder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresSortOrder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresSortOrder",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresSortOrder.yml\" sourcestartlinenumber=\"1\">Determines the order of the titles, which are browsed by genre.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresSortOrderExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresSortOrderExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresSortOrderExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresSortOrderExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklGenresSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresSortOrderJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresSortOrderJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresSortOrderJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresSortOrderJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklGenresSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresTVType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresTVType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresTVType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresTVType.yml\" sourcestartlinenumber=\"1\">Determines the type of the TV shows, which are browsed by genre.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresTVTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresTVTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresTVTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresTVTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklGenresTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklGenresTVTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklGenresTVTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklGenresTVTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklGenresTVTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklGenresTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1726,6 +2454,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklListStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklListStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklListStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklListStats.yml\" sourcestartlinenumber=\"1\">The number of users, who have a title in each of their lists. The numbers can be up to 2 days old.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklMediaType.yml",
       "output": {
         ".html": {
@@ -1793,6 +2535,118 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklMovie",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklMovie.yml\" sourcestartlinenumber=\"1\">A Simkl movie.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMovieDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMovieDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMovieDetails",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMovieDetails.yml\" sourcestartlinenumber=\"1\">The full details of a movie. A property is <a href=\"https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null\">null</a>, if Simkl has no data for it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMovieGenresParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMovieGenresParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMovieGenresParameters",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMovieGenresParameters.yml\" sourcestartlinenumber=\"1\">The filters and the order of the movies, which are browsed by genre. A filter, which is not set, matches all movies.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMovieRelease.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMovieRelease.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMovieRelease",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMovieRelease.yml\" sourcestartlinenumber=\"1\">A release of a movie in a country.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMovieReleases.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMovieReleases.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMovieReleases",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMovieReleases.yml\" sourcestartlinenumber=\"1\">The releases of a movie in a country.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMoviesModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMoviesModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMoviesModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMoviesModule.yml\" sourcestartlinenumber=\"1\">Provides access to the details of movies and to the movies of a genre.</p>\n<p>\nIf you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <xref href=\"SimklNET.SimklRedirectModule.ResolveAsync(SimklNET.SimklRedirectParameters%2cSimklNET.SimklRedirectTarget%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref> first.\n</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/movies\">Simkl API Documentation - Movies</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMyListSortOrder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMyListSortOrder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMyListSortOrder",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMyListSortOrder.yml\" sourcestartlinenumber=\"1\">Determines the sort of the &quot;My List&quot; dashboard of the user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMyListSortOrderExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMyListSortOrderExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMyListSortOrderExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMyListSortOrderExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklMyListSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklMyListSortOrderJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklMyListSortOrderJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklMyListSortOrderJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklMyListSortOrderJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklMyListSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1936,6 +2790,132 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresAnimeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresAnimeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresAnimeType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresAnimeType.yml\" sourcestartlinenumber=\"1\">Determines the type of the premiering anime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresAnimeTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresAnimeTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresAnimeTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresAnimeTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklPremieresAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresAnimeTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresAnimeTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresAnimeTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresAnimeTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklPremieresAnimeType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresFilter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresFilter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresFilter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresFilter.yml\" sourcestartlinenumber=\"1\">Determines whether the recent or the upcoming premieres are returned.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresFilterExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresFilterExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresFilterExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresFilterExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklPremieresFilter\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresFilterJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresFilterJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresFilterJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresFilterJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklPremieresFilter\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresTVType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresTVType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresTVType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresTVType.yml\" sourcestartlinenumber=\"1\">Determines the type of the premiering TV shows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresTVTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresTVTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresTVTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresTVTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklPremieresTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklPremieresTVTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklPremieresTVTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklPremieresTVTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklPremieresTVTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklPremieresTVType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklRandomItem.yml",
       "output": {
         ".html": {
@@ -2031,6 +3011,104 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklRatings",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklRatings.yml\" sourcestartlinenumber=\"1\">The average ratings of an item on Simkl and other sites.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsFields.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsFields.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsFields",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsFields.yml\" sourcestartlinenumber=\"1\">Determines the data returned with the ratings of the titles. The Simkl ID is always returned.</p>\n<p>\nThis enum can be used as a flag and multiple values can be combined. The requested data replaces the default:\ncombine <xref href=\"SimklNET.SimklRatingsFields.Simkl\" data-throw-if-not-resolved=\"false\"></xref> with the other values to keep the Simkl rating.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsFieldsExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsFieldsExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsFieldsExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsFieldsExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklRatingsFields\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsFieldsJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsFieldsJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsFieldsJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsFieldsJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklRatingsFields\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsModule.yml\" sourcestartlinenumber=\"1\">Provides access to the community ratings of the titles in the user's lists.</p>\n<p>\nThe user's own ratings are in <xref href=\"SimklNET.SimklSyncModule\" data-throw-if-not-resolved=\"false\"></xref>: <xref href=\"SimklNET.SimklSyncModule.GetRatingsAsync(System.Nullable%7bSimklNET.SimklItemType%7d%2cSystem.Collections.Generic.IEnumerable%7bSystem.Int32%7d%2cSystem.Nullable%7bSystem.DateTime%7d%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>, or the user rating of the items\nof <xref href=\"SimklNET.SimklSyncModule.GetAllItemsAsync(System.Nullable%7bSimklNET.SimklItemType%7d%2cSystem.Nullable%7bSimklNET.SimklWatchlistStatus%7d%2cSystem.Nullable%7bSystem.DateTime%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSimklNET.SimklIncludeAllEpisodes%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSimklNET.SimklAllItemsExtendedInfo%7d%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>. The ratings of a single title are in its details.\n</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/ratings\">Simkl API Documentation - Ratings</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsType.yml\" sourcestartlinenumber=\"1\">Determines the type of the titles, whose ratings are returned.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklRatingsType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRatingsTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRatingsTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRatingsTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRatingsTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklRatingsType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -2157,6 +3235,62 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklRedirectTargetJsonConverter",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklRedirectTargetJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklRedirectTarget\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklRelatedItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklRelatedItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklRelatedItem",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklRelatedItem.yml\" sourcestartlinenumber=\"1\">A movie, TV show or anime, which is related to a title: recommended by its viewers, or with the same genres.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklReleaseType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklReleaseType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklReleaseType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklReleaseType.yml\" sourcestartlinenumber=\"1\">Determines the type of a release of a movie, as on TMDB. Simkl sends the numeric value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklReleaseTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklReleaseTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklReleaseTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklReleaseTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklReleaseType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklReleaseTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklReleaseTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklReleaseTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklReleaseTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklReleaseType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -2650,6 +3784,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklShowDetails.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklShowDetails.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklShowDetails",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklShowDetails.yml\" sourcestartlinenumber=\"1\">The full details of a TV show. A property is <a href=\"https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null\">null</a>, if Simkl has no data for it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklSortDirection.yml",
       "output": {
         ".html": {
@@ -2958,6 +4106,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklSyncEpisodeNumber.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklSyncEpisodeNumber.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklSyncEpisodeNumber",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncEpisodeNumber.yml\" sourcestartlinenumber=\"1\">The season and episode numbers of an episode on another site, like TVDB or TMDB.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklSyncHistoryEpisode.yml",
       "output": {
         ".html": {
@@ -2968,7 +4130,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.SimklSyncHistoryEpisode",
-      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncHistoryEpisode.yml\" sourcestartlinenumber=\"1\">A top level episode of a history request, with the show it belongs to.</p>\n"
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklSyncHistoryEpisode.yml\" sourcestartlinenumber=\"1\">A top level episode of a history request: with the show it belongs to, or only with the TMDB, TVDB or AniDB ID of the episode.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -3294,6 +4456,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTVGenresParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTVGenresParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTVGenresParameters",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTVGenresParameters.yml\" sourcestartlinenumber=\"1\">The filters and the order of the TV shows, which are browsed by genre. A filter, which is not set, matches all TV shows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTVModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTVModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTVModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTVModule.yml\" sourcestartlinenumber=\"1\">Provides access to the details and episodes of TV shows, and to the airing, premiering, top-rated and filtered TV shows.</p>\n<p>\nIf you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <xref href=\"SimklNET.SimklRedirectModule.ResolveAsync(SimklNET.SimklRedirectParameters%2cSimklNET.SimklRedirectTarget%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref> first.\n</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/tv\">Simkl API Documentation - TV</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklTokenTypeHint.yml",
       "output": {
         ".html": {
@@ -3333,6 +4523,62 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklTokenTypeHintJsonConverter",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklTokenTypeHintJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklTokenTypeHint\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTrailer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTrailer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTrailer",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTrailer.yml\" sourcestartlinenumber=\"1\">A trailer or another video of a title.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTrailerType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTrailerType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTrailerType",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTrailerType.yml\" sourcestartlinenumber=\"1\">Determines the type of a video of a title.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTrailerTypeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTrailerTypeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTrailerTypeExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTrailerTypeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for <xref href=\"SimklNET.SimklTrailerType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklTrailerTypeJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklTrailerTypeJsonConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklTrailerTypeJsonConverter",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklTrailerTypeJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklTrailerType\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -3462,6 +4708,230 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserAccount.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserAccount.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserAccount",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserAccount.yml\" sourcestartlinenumber=\"1\">The account of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserDashboardSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserDashboardSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserDashboardSettings",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserDashboardSettings.yml\" sourcestartlinenumber=\"1\">The dashboard settings of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserDefaultWatchedDates.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserDefaultWatchedDates.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserDefaultWatchedDates",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserDefaultWatchedDates.yml\" sourcestartlinenumber=\"1\">The date, which a user wants to log, when an item is marked as watched, by type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserMovieListStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserMovieListStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserMovieListStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserMovieListStats.yml\" sourcestartlinenumber=\"1\">The statistics of the movies in a list of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserMovieStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserMovieStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserMovieStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserMovieStats.yml\" sourcestartlinenumber=\"1\">The movie statistics of a user, by list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserMyListSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserMyListSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserMyListSettings",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserMyListSettings.yml\" sourcestartlinenumber=\"1\">The settings of the &quot;My List&quot; dashboard of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserPreferences.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserPreferences.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserPreferences",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserPreferences.yml\" sourcestartlinenumber=\"1\">The preferences of a user, which apps should follow.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserProfile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserProfile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserProfile",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserProfile.yml\" sourcestartlinenumber=\"1\">The public profile of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserRecentlyWatched.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserRecentlyWatched.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserRecentlyWatched",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserRecentlyWatched.yml\" sourcestartlinenumber=\"1\">The title, which a user watched last, as shown in the background of the profile.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserSettings",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserSettings.yml\" sourcestartlinenumber=\"1\">The profile, account and preferences of the authorized user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserShowListStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserShowListStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserShowListStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserShowListStats.yml\" sourcestartlinenumber=\"1\">The statistics of the TV shows or anime in a list of a user. The episodes left to watch are only set for the lists, which aren't completed or dropped.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserShowStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserShowStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserShowStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserShowStats.yml\" sourcestartlinenumber=\"1\">The TV show or anime statistics of a user, by list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserSpoilerSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserSpoilerSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserSpoilerSettings",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserSpoilerSettings.yml\" sourcestartlinenumber=\"1\">The spoilers, which a user hides.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserStats.yml\" sourcestartlinenumber=\"1\">The watch statistics of a user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUserWeekStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUserWeekStats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUserWeekStats",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUserWeekStats.yml\" sourcestartlinenumber=\"1\">The watched time of a user in the last 7 days.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklUsersModule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklUsersModule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklUsersModule",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklUsersModule.yml\" sourcestartlinenumber=\"1\">Provides access to the settings, statistics and recently watched title of the users.</p>\n<p>This module contains all methods of the <a href=\"https://api.simkl.org/api-reference/users\">Simkl API Documentation - Users</a> section.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklWatchedExtendedInfo.yml",
       "output": {
         ".html": {
@@ -3515,6 +4985,34 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklWatchedResult",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchedResult.yml\" sourcestartlinenumber=\"1\">Determines the watched status of a looked up item.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchlistRating.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchlistRating.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchlistRating",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchlistRating.yml\" sourcestartlinenumber=\"1\">The average rating of a title in the user's lists on a site.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklWatchlistRatings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklWatchlistRatings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklWatchlistRatings",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklWatchlistRatings.yml\" sourcestartlinenumber=\"1\">The community ratings of a title in the user's lists.</p>\n<p>Except <xref href=\"SimklNET.SimklWatchlistRatings.ID\" data-throw-if-not-resolved=\"false\"></xref>, the properties are only set if they were requested with <xref href=\"SimklNET.SimklRatingsFields\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -3574,6 +5072,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.TVJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.TVJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.TVJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.TrendingJsonSerializerContext.yml",
       "output": {
         ".html": {
@@ -3584,6 +5096,20 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.TrendingJsonSerializerContext",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.UserJsonSerializerContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.UserJsonSerializerContext.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.UserJsonSerializerContext",
       "Summary": null
     },
     {

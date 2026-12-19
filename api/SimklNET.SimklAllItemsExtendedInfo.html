@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Enum SimklAllItemsExtendedInfo | Simkl.NET ">
     
-    <meta name="description" content="Determines the amount of data returned for the items of the user&#39;s library.">
+    <meta name="description" content="Determines the amount of data returned for the items of the user&#39;s library.  This enum can be used as a flag and multiple values can be combined, e.g.  |  for both the TVDB and the TMDB numbers of the episodes. Simkl never rejects a combination:  takes precedence over all other values, and  over the full values.">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -83,13 +83,19 @@
 
   <h1 id="SimklNET_SimklAllItemsExtendedInfo" data-uid="SimklNET.SimklAllItemsExtendedInfo" class="text-break">Enum SimklAllItemsExtendedInfo</h1>
   <div class="markdown level0 summary"><p>Determines the amount of data returned for the items of the user's library.</p>
+<p>
+This enum can be used as a flag and multiple values can be combined, e.g. <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_FullAnimeSeasons">FullAnimeSeasons</a> | <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_FullSeasonsTMDB">FullSeasonsTMDB</a>
+for both the TVDB and the TMDB numbers of the episodes. Simkl never rejects a combination: <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_SimklIDsOnly">SimklIDsOnly</a> takes precedence
+over all other values, and <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_IDsOnly">IDsOnly</a> over the full values.
+</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <h6><strong>Namespace</strong>: <a class="xref" href="SimklNET.html">SimklNET</a></h6>
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklAllItemsExtendedInfo_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum SimklAllItemsExtendedInfo</code></pre>
+    <pre><code class="lang-csharp hljs">[Flags]
+public enum SimklAllItemsExtendedInfo</code></pre>
   </div>
   <h3 id="fields">Fields
 </h3>
@@ -108,17 +114,22 @@
       </tr>
       <tr>
         <td id="SimklNET_SimklAllItemsExtendedInfo_FullAnimeSeasons">FullAnimeSeasons</td>
-        <td><p>Full information for each item, with anime seasons.</p>
+        <td><p>Full information for each item, with anime seasons. Includes <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_Full">Full</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td id="SimklNET_SimklAllItemsExtendedInfo_FullSeasonsTMDB">FullSeasonsTMDB</td>
+        <td><p>Full information for each item, with the TMDB season and episode numbers of each episode. Includes <a class="xref" href="SimklNET.SimklAllItemsExtendedInfo.html#SimklNET_SimklAllItemsExtendedInfo_Full">Full</a>.</p>
 </td>
       </tr>
       <tr>
         <td id="SimklNET_SimklAllItemsExtendedInfo_IDsOnly">IDsOnly</td>
-        <td><p>Only the IDs of each item.</p>
+        <td><p>Only the IDs of each item. Takes precedence over the full values.</p>
 </td>
       </tr>
       <tr>
         <td id="SimklNET_SimklAllItemsExtendedInfo_SimklIDsOnly">SimklIDsOnly</td>
-        <td><p>Only the Simkl IDs of each item.</p>
+        <td><p>Only the Simkl IDs of each item. Takes precedence over all other values.</p>
 </td>
       </tr>
       <tr>
@@ -136,6 +147,9 @@
       <a class="xref" href="SimklNET.SimklAllItemsExtendedInfoExtensions.html#SimklNET_SimklAllItemsExtendedInfoExtensions_DisplayName_SimklNET_SimklAllItemsExtendedInfo_">SimklAllItemsExtendedInfoExtensions.DisplayName(SimklAllItemsExtendedInfo)</a>
   </div>
   <div>
+      <a class="xref" href="SimklNET.SimklAllItemsExtendedInfoExtensions.html#SimklNET_SimklAllItemsExtendedInfoExtensions_HasFlagSet_SimklNET_SimklAllItemsExtendedInfo_SimklNET_SimklAllItemsExtendedInfo_">SimklAllItemsExtendedInfoExtensions.HasFlagSet(SimklAllItemsExtendedInfo, SimklAllItemsExtendedInfo)</a>
+  </div>
+  <div>
       <a class="xref" href="SimklNET.SimklAllItemsExtendedInfoExtensions.html#SimklNET_SimklAllItemsExtendedInfoExtensions_ToJson_SimklNET_SimklAllItemsExtendedInfo_">SimklAllItemsExtendedInfoExtensions.ToJson(SimklAllItemsExtendedInfo)</a>
   </div>
   <div>
@@ -149,7 +163,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.2.0/src/libs/Simkl.NET/Enums/SimklAllItemsExtendedInfo.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Enums/SimklAllItemsExtendedInfo.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
