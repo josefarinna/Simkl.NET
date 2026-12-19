@@ -39,6 +39,14 @@ namespace SimklNET
             if (Progress is < 0 or > 100 || (Progress.HasValue && float.IsNaN(Progress.Value)))
                 throw new SimklPostValidationException(nameof(Progress), "progress must be between 0 and 100");
 
+            ValidateMediaItem();
+
+            if (Episode != null)
+                ValidateEpisode(Episode);
+        }
+
+        private void ValidateMediaItem()
+        {
             if (Movie != null)
             {
                 if (Episode != null)
@@ -57,9 +65,6 @@ namespace SimklNET
             {
                 ValidateItem(nameof(Anime), Anime!.Title, Anime.IDs);
             }
-
-            if (Episode != null)
-                ValidateEpisode(Episode);
         }
 
         private static void ValidateItem(string name, string? title, SimklIDs? ids)
