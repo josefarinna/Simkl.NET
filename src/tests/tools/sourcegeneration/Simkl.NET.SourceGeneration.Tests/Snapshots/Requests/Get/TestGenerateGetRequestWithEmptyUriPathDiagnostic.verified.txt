@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
+    internal sealed class SimklGetRequestAttribute(string path) : SimklRequestAttribute(HttpMethod.Get, path)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+    {
+*/
+ : (7,26)-(7,50),
+      Message: URI path for Simkl request is null, empty or not of type 'string'.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1007,
+        Title: Invalid URI path for Simkl request,
+        MessageFormat: URI path for Simkl request is null, empty or not of type 'string'.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

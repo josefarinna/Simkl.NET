@@ -1,0 +1,23 @@
+{
+  Diagnostics: [
+    {
+      Location: /*
+        [SimklRequestPayload]
+        public string? OtherPayload { get; set; }
+                       ^^^^^^^^^^^^
+    }
+*/
+ : (11,23)-(11,35),
+      Message: SimklRequestPayloadAttribute is declared more than once. Only one is allowed.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1011,
+        Title: Multiple request payloads declared,
+        MessageFormat: SimklRequestPayloadAttribute is declared more than once. Only one is allowed.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

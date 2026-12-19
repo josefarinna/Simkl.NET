@@ -119,6 +119,7 @@ namespace SimklNET.AuthModule
         }
 
         [Theory]
+        [InlineData(HttpStatusCode.BadRequest, typeof(SimklApiAuthenticationOAuthException))]
         [InlineData(HttpStatusCode.Unauthorized, typeof(SimklApiAuthenticationOAuthException))]
         [InlineData(HttpStatusCode.NotFound, typeof(SimklApiNotFoundException))]
         public async Task TestRevokeAuthorizationThrowsApiException(HttpStatusCode statusCode, Type exceptionType)

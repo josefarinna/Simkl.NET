@@ -121,6 +121,25 @@ namespace SimklNET.RedirectModule
         }
 
         [Fact]
+        public async Task TestResolveWithSpacesInLocation()
+        {
+            // A location with unescaped spaces and surrounding whitespace, as Simkl sends for a title search.
+            SimklClient client = ModuleTestUtility.GetClient("redirect?to=simkl&title=the+office", _ =>
+            {
+                var response = new HttpResponseMessage(HttpStatusCode.Found);
+                response.Headers.TryAddWithoutValidation("Location", " https://simkl.com/search/?type=all&q=the office ");
+                return response;
+            });
+
+            SimklResponse<SimklRedirect> response = await client.Redirect.ResolveAsync(new SimklRedirectParameters { Title = "the office" },
+                cancellationToken: TestContext.Current.CancellationToken);
+
+            response.Content.ShouldNotBeNull();
+            response.Content.Url.ShouldBe("https://simkl.com/search/?type=all&q=the%20office");
+            response.Content.SimklID.ShouldBeNull();
+        }
+
+        [Fact]
         public async Task TestResolveWithFollowedRedirect()
         {
             const string Location = "https://simkl.com/movies/472214/inception";

@@ -10,7 +10,6 @@ namespace SimklNET.SourceGeneration.Enums
     internal sealed class SimklEnumDeclarationParser
     {
         private readonly KnownEnumSymbols _knownEnumSymbols;
-        private readonly bool _compilationContainsSimklEnumTypes;
         private INamedTypeSymbol? _enumDeclarationSymbol;
         private Location? _enumDeclarationLocation;
         private bool _hasFlagsAttribute;
@@ -26,17 +25,12 @@ namespace SimklNET.SourceGeneration.Enums
         public SimklEnumDeclarationParser(KnownEnumSymbols knownEnumSymbols)
         {
             _knownEnumSymbols = knownEnumSymbols;
-            _compilationContainsSimklEnumTypes = _knownEnumSymbols.SimklEnumAttributeType != null;
         }
 
         public EnumGenerationSpecification? ParseSimklEnumDeclaration(EnumDeclarationSyntax enumDeclaration,
             SemanticModel semanticModel, CancellationToken cancellationToken)
         {
-            if (!_compilationContainsSimklEnumTypes)
-            {
-                return null;
-            }
-
+            // The generator only parses enums with the SimklEnum attribute, so the compilation contains the attribute type.
             cancellationToken.ThrowIfCancellationRequested();
 
             GetEnumSymbolAndLocation(enumDeclaration, semanticModel, cancellationToken);

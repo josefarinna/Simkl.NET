@@ -1119,5 +1119,72 @@ namespace SimklNET.SourceGeneration.Requests
             return TestHelper.Verify<SimklPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestWithOptionalPayloadValidate",
                 source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithOptionalPayloadValidate));
         }
+
+        [Fact]
+        public Task TestGeneratePostRequestWithPayloadAlreadyDeclaredDiagnostic()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklPostRequest("notes")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [SimklRequestPayload]
+                        public string? Payload { get; set; }
+
+                        [SimklRequestPayload]
+                        public string? OtherPayload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestPayloadAlreadyDeclaredDiagnostic",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithPayloadAlreadyDeclaredDiagnostic));
+        }
+
+        [Fact]
+        public Task TestGeneratePostRequestWithPayloadConflictDiagnostic()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklPostRequest("notes")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [SimklRequestParameter]
+                        [SimklRequestPayload]
+                        public string? Payload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestPayloadConflictDiagnostic",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithPayloadConflictDiagnostic));
+        }
+
+        [Fact]
+        public Task TestGeneratePostRequestWithOptionalPayloadWithoutValidateMethod()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklPostRequest("notes/{id:uint!!}")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [SimklRequestPayload]
+                        public string? Payload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestOptionalPayloadWithoutValidateMethod",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithOptionalPayloadWithoutValidateMethod));
+        }
     }
 }

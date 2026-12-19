@@ -31,5 +31,18 @@ namespace SimklNET.Json.General
             TestUtility.SerializeObject(new SimklRating { Rating = 8.5f, Votes = 5 }).ShouldBe("{\"rating\":8.5,\"votes\":5}");
             TestUtility.SerializeObject(new SimklRating { Votes = 5 }).ShouldBe("{\"votes\":5}");
         }
+
+        [Fact]
+        public void TestSimklRatingValueJsonConverterWriteNull()
+        {
+            using var stream = new System.IO.MemoryStream();
+
+            using (var writer = new Utf8JsonWriter(stream))
+            {
+                new SimklRatingValueJsonConverter().Write(writer, null, Constants.Json.JsonOptions);
+            }
+
+            System.Text.Encoding.UTF8.GetString(stream.ToArray()).ShouldBe("null");
+        }
     }
 }

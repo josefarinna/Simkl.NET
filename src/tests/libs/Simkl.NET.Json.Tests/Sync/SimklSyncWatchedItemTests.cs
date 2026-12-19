@@ -101,10 +101,15 @@ namespace SimklNET.Json.Sync
             item.Result.ShouldBe(expectedResult);
         }
 
+        [Fact]
+        public void TestSimklSyncWatchedItemResultThrowsJsonException()
+            => Should.Throw<System.Text.Json.JsonException>(() => System.Text.Json.JsonSerializer.Deserialize<SimklSyncWatchedItem>("""{"result":1}""", Constants.Json.JsonOptions));
+
         [Theory]
         [InlineData(SimklWatchedResult.Watched, """{"result":true}""")]
         [InlineData(SimklWatchedResult.NotWatched, """{"result":false}""")]
         [InlineData(SimklWatchedResult.NotFound, """{"result":"not_found"}""")]
+        [InlineData(SimklWatchedResult.Unspecified, """{"result":null}""")]
         public void TestSimklSyncWatchedItemResultToJson(SimklWatchedResult result, string expectedJson)
             => TestUtility.SerializeObject(new SimklSyncWatchedItem { Result = result }).ShouldBe(expectedJson);
     }
