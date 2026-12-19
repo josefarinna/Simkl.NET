@@ -218,3 +218,16 @@ Access this module via [`SimklClient.Anime`](xref:SimklNET.SimklClient.Anime).
 | `GetPremieresAsync` | Gets the recent or upcoming premieres, with paging |
 | `GetBestAsync` | Gets up to 60 top-rated, most voted or most watched anime |
 | `GetByGenreAsync` | Gets the anime of a genre, type, network and year, sorted and with paging |
+
+## Movies
+
+This module contains all methods of the Simkl API [Movies](https://api.simkl.org/api-reference/movies) section. The details of a movie don't require OAuth authorization; the movies of a genre do.
+
+All IDs are Simkl IDs: if you only have an IMDB, TMDB or TVDB ID, resolve it with the [Redirect](#redirect) module first.
+
+Access this module via [`SimklClient.Movies`](xref:SimklNET.SimklClient.Movies).
+
+| Method | Description |
+|---|---|
+| `GetMovieAsync` | Gets the full details of a movie, with its release dates by country, budget, revenue, ratings, trailers and recommendations |
+| `GetByGenreAsync` | Gets the movies of a genre, country and year, sorted and with paging |

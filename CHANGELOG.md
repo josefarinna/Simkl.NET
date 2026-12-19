@@ -11,6 +11,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Changes module (`client.Changes`): the Simkl IDs of the movies, TV shows and anime whose metadata changed since a date (`GetChangesAsync`).
 - TV module (`client.TV`): the details (`GetShowAsync`) and episodes (`GetEpisodesAsync`) of a TV show, and the airing (`GetAiringAsync`), premiering (`GetPremieresAsync`) and top-rated (`GetBestAsync`) TV shows, or those of a genre, type, country, network and year (`GetByGenreAsync`).
 - Anime module (`client.Anime`): the details (`GetAnimeAsync`) and episodes (`GetEpisodesAsync`) of an anime, and the airing (`GetAiringAsync`), premiering (`GetPremieresAsync`) and top-rated (`GetBestAsync`) anime, or those of a genre, type, network and year (`GetByGenreAsync`).
+- Movies module (`client.Movies`): the details of a movie, with its release dates by country, budget and revenue (`GetMovieAsync`), and the movies of a genre, country and year (`GetByGenreAsync`).
 
 ### Added & Updated Data Models
 
@@ -19,6 +20,7 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklChanges` and the enum `SimklChangesType`.
 - `SimklShowDetails` (with `SimklAiringSchedule`, `SimklTrailer`, `SimklListStats`, `SimklRelatedItem` and `SimklFranchise`), `SimklEpisode`, `SimklAiringItem`, `SimklAiringEpisode`, `SimklBrowseItem`, `SimklTVGenresParameters` and the enums `SimklEpisodeType`, `SimklTrailerType`, `SimklAiringSortOrder`, `SimklPremieresFilter`, `SimklPremieresTVType`, `SimklBestFilter`, `SimklBestTVType`, `SimklGenresTVType` and `SimklGenresSortOrder`.
 - `SimklAnimeDetails` (with `SimklAnimeRelation`), `SimklAnimeGenresParameters` and the enums `SimklPremieresAnimeType`, `SimklBestAnimeType` and `SimklGenresAnimeType`.
+- `SimklMovieDetails` (with `SimklMovieReleases` and `SimklMovieRelease`), `SimklMovieGenresParameters` and the enum `SimklReleaseType`.
 - `SimklIDs.MDL`, the MyDramaList ID.
 - TMDB episodes: `SimklSyncHistoryItem.UseTMDBSeasons` and `SimklShow.UseTMDBSeasons` (scrobble) send TMDB season and episode numbers, and the TMDB episode ID (`SimklIDs.TMDB` of the episode) identifies an episode in the history and in scrobbles. `SimklAllItemsExtendedInfo.FullSeasonsTMDB` returns the TMDB numbers of each episode in `SimklSyncLibraryEpisode.TMDB` (`SimklSyncEpisodeNumber`, the new base of `SimklSyncTVDBEpisodeNumber`).
 

@@ -134,6 +134,9 @@ namespace SimklNET
         /// <summary>Provides access to the anime module. See <seealso cref="SimklAnimeModule" />.</summary>
         public SimklAnimeModule Anime => _context.Anime;
 
+        /// <summary>Provides access to the movies module. See <seealso cref="SimklMoviesModule" />.</summary>
+        public SimklMoviesModule Movies => _context.Movies;
+
         /// <summary>
         /// Create the a <see cref="SimklClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
         /// </summary>

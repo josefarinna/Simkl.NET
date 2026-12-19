@@ -38,6 +38,7 @@ namespace SimklNET
         private const string ChangesContextCacheKey = "changes";
         private const string CustomListContextCacheKey = "customlist";
         private const string GeneralContextCacheKey = "general";
+        private const string MoviesContextCacheKey = "movies";
         private const string RatingsContextCacheKey = "ratings";
         private const string UserContextCacheKey = "user";
         private const string PlaybackContextCacheKey = "playback";
@@ -61,6 +62,7 @@ namespace SimklNET
             new(RatingsContextCacheKey, new RatingsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(UserContextCacheKey, new UserJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(GeneralContextCacheKey, new GeneralJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
+            new(MoviesContextCacheKey, new MoviesJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(PlaybackContextCacheKey, new PlaybackJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(RedirectContextCacheKey, new RedirectJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new(ScrobbleContextCacheKey, new ScrobbleJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -145,6 +147,11 @@ namespace SimklNET
             typeof(SimklShow),
             typeof(SimklMemo),
             typeof(SimklStudio));
+
+        private static readonly TypeSet s_moviesJsonTypes = CreateTypeSet(
+            typeof(SimklMovieDetails),
+            typeof(SimklMovieRelease),
+            typeof(SimklMovieReleases));
 
         private static readonly TypeSet s_playbackJsonTypes = CreateTypeSet(
             typeof(SimklPlaybackEpisode),
@@ -243,7 +250,8 @@ namespace SimklNET
             (s_userJsonTypes, UserContextCacheKey),
             (s_changesJsonTypes, ChangesContextCacheKey),
             (s_tvJsonTypes, TVContextCacheKey),
-            (s_animeJsonTypes, AnimeContextCacheKey)
+            (s_animeJsonTypes, AnimeContextCacheKey),
+            (s_moviesJsonTypes, MoviesContextCacheKey)
         ];
 
 #if NET8_0_OR_GREATER
