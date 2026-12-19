@@ -11,8 +11,6 @@ namespace SimklNET.SourceGeneration.Requests
     internal sealed class SimklRequestParser
     {
         private readonly KnownRequestSymbols _knownRequestSymbols;
-        private readonly bool _compilationContainsRequestType;
-        private readonly bool _compilationContainsRequestPropertyAttributeType;
         private INamedTypeSymbol? _requestClassDeclarationSymbol;
         private Location? _requestClassDeclarationLocation;
 
@@ -31,22 +29,11 @@ namespace SimklNET.SourceGeneration.Requests
         {
             _knownRequestSymbols = knownRequestSymbols;
 
-            _compilationContainsRequestType = _knownRequestSymbols.SimklGetRequestAttributeType != null
-                || _knownRequestSymbols.SimklPostRequestAttributeType != null || _knownRequestSymbols.SimklPutRequestAttributeType != null
-                || _knownRequestSymbols.SimklDeleteRequestAttributeType != null;
-
-            _compilationContainsRequestPropertyAttributeType = _knownRequestSymbols.SimklRequestParameterAttributeType != null
-                || _knownRequestSymbols.SimklRequestQueryAttributeType != null
-                || _knownRequestSymbols.SimklRequestPayloadAttributeType != null;
         }
 
         internal RequestGenerationSpecification? Parse(ClassDeclarationSyntax classDeclaration, SemanticModel semanticModel, CancellationToken cancellationToken)
         {
-            if (!_compilationContainsRequestType)
-            {
-                return null;
-            }
-
+            // The generator only parses classes with a request attribute, so the compilation contains the request attribute types.
             cancellationToken.ThrowIfCancellationRequested();
             GetClassSymbolAndLocation(classDeclaration, semanticModel, cancellationToken);
 
@@ -97,11 +84,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         private bool ParseProperties(CancellationToken cancellationToken)
         {
-            if (!_compilationContainsRequestPropertyAttributeType)
-            {
-                return true;
-            }
-
             Debug.Assert(_requestClassDeclarationSymbol != null);
             var classProperties = _requestClassDeclarationSymbol!.GetMembers().Where(s => s.Kind == SymbolKind.Property).ToImmutableArray();
 

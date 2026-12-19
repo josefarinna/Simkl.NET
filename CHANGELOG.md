@@ -7,6 +7,7 @@ All notable changes to Simkl.NET are documented in this file.
 ### Improvements & Fixes
 
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
+- **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 
 ## [0.3.0] - 2026-12-19
 

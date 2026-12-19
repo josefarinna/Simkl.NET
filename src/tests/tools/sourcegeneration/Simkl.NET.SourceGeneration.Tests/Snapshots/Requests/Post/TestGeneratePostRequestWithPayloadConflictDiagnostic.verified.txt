@@ -1,0 +1,17 @@
+{
+  Diagnostics: [
+    {
+      Location: ,
+      Message: SimklRequestPayloadAttribute cannot be declared with SimklRequestParameterAttribute or SimklRequestQueryAttribute. Only one of them is allowed.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1012,
+        Title: Property has payload and parameter or query attribute,
+        MessageFormat: SimklRequestPayloadAttribute cannot be declared with SimklRequestParameterAttribute or SimklRequestQueryAttribute. Only one of them is allowed.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

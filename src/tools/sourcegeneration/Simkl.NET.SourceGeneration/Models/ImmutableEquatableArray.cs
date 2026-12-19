@@ -7,10 +7,6 @@ namespace SimklNET.SourceGeneration.Models
     {
         private readonly T[] _values = values.ToArray();
 
-#pragma warning disable CA1000 // Do not declare static members on generic types
-        public static ImmutableEquatableArray<T> Empty { get; } = new ImmutableEquatableArray<T>(Array.Empty<T>());
-#pragma warning restore CA1000 // Do not declare static members on generic types
-
         public T this[int index] => _values[index];
 
         public int Count => _values.Length;
@@ -25,7 +21,7 @@ namespace SimklNET.SourceGeneration.Models
 
             foreach (T value in _values)
             {
-                hash = HashHelpers.Combine(hash, value is not null ? 0 : value!.GetHashCode());
+                hash = HashHelpers.Combine(hash, value is null ? 0 : value.GetHashCode());
             }
 
             return hash;

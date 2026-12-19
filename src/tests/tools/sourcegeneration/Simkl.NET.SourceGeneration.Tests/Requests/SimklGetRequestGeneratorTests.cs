@@ -1049,5 +1049,169 @@ namespace SimklNET.SourceGeneration.Requests
                 "SourceGeneration.GetRequestParameterMixedVerification",
                 source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithParameterMixedVerification));
         }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomBooleanParameters()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestParameter]
+                        internal bool Extended { get; set; }
+
+                        [SimklRequestParameter]
+                        internal bool? Specials { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomBooleanParameters",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomBooleanParameters));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomBooleanQueries()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestQuery("extended")]
+                        internal bool Extended { get; set; }
+
+                        [SimklRequestQuery("specials")]
+                        internal bool? Specials { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomBooleanQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomBooleanQueries));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomObjectQueries()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestQuery("filter")]
+                        internal SimklNotePost Filter { get; set; } = new();
+
+                        [SimklRequestQuery("optional_filter")]
+                        internal SimklNotePost? OptionalFilter { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomObjectQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomObjectQueries));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithUnsupportedPropertyTypes()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestParameter]
+                        internal double Score { get; set; }
+
+                        [SimklRequestParameter]
+                        internal int[]? IDs { get; set; }
+
+                        [SimklRequestQuery("score")]
+                        internal double QueryScore { get; set; }
+
+                        [System.Obsolete]
+                        internal string? Other { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestUnsupportedPropertyTypes",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithUnsupportedPropertyTypes));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithEnumPlaceHolders()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("lists/{type:SimklListType?!!}/{sort:SimklListSortOrder?}/{date:DateTime}")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestEnumPlaceHolders",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithEnumPlaceHolders));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithEmptyUriPathDiagnostic()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestEmptyUriPathDiagnostic",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithEmptyUriPathDiagnostic));
+        }
+
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomIntegerParameters()
+        {
+            string source = """
+                using SimklNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestParameter]
+                        internal uint Season { get; set; }
+
+                        [SimklRequestParameter]
+                        internal uint? Episode { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomIntegerParameters",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomIntegerParameters));
+        }
     }
 }

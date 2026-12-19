@@ -358,5 +358,27 @@ namespace SimklNET.SourceGeneration.Enums
                 "SourceGeneration.EnumMemberPathQueryEnumMemberURIFlagsTests", source,
                 customFilename: nameof(TestGeneratesEnumExtensionsWithPathAndQueryAndCustomEnumMemberURIAndFlagsAttribute));
         }
+
+        [Fact]
+        public Task TestGeneratesEnumExtensionsWithNoneMember()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklEnum]
+                    public enum TestEnum
+                    {
+                        None,
+                        ValueOne,
+                        ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/Enum",
+                "SourceGeneration.EnumNoneMemberTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithNoneMember));
+        }
     }
 }

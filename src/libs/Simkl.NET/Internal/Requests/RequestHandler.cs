@@ -267,7 +267,7 @@ namespace SimklNET
 
             if (IsRedirectStatusCode(responseMessage.StatusCode))
             {
-                Uri? location = responseMessage.Headers.Location ?? GetUnparsedLocation(responseMessage);
+                Uri? location = responseMessage.Headers.Location;
 
                 return location is { IsAbsoluteUri: false } && requestUri is { IsAbsoluteUri: true }
                     ? new Uri(requestUri, location)
@@ -277,18 +277,6 @@ namespace SimklNET
             // A client, which follows redirects, ends with the request of the target, which is not on the API host.
             return requestUri is { IsAbsoluteUri: true } && !string.Equals(requestUri.Host, context.BaseUri.Host, StringComparison.OrdinalIgnoreCase)
                 ? requestUri
-                : null;
-        }
-
-        /// <summary>Reads a location, which the headers could not parse, like one with unescaped spaces in its query.</summary>
-        private static Uri? GetUnparsedLocation(HttpResponseMessage responseMessage)
-        {
-            const string LocationHeaderName = "Location";
-
-            return responseMessage.Headers.TryGetValues(LocationHeaderName, out IEnumerable<string>? values)
-                && values.FirstOrDefault() is string value
-                && Uri.TryCreate(value.Trim(), UriKind.RelativeOrAbsolute, out Uri? location)
-                ? location
                 : null;
         }
 

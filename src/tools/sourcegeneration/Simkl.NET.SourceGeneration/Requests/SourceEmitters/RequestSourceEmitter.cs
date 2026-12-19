@@ -32,11 +32,6 @@ namespace SimklNET.SourceGeneration.Requests
 
         public override void Emit(RequestGenerationSpecification generationSpecification)
         {
-            if (generationSpecification == null)
-            {
-                return;
-            }
-
             Setup(generationSpecification);
 
             _sourceWriter.WriteLine(Constants.Header);
@@ -180,8 +175,8 @@ namespace SimklNET.SourceGeneration.Requests
 
         private bool NeedsValidateMethod()
             => _uriPlaceHolders.Any(x => x.NeedsVerification)
-            || _requestParameters.Any(x => x.IsRequired)
-            || _requestQueries.Any(x => x.IsRequired)
+            || _requestParameters.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
+            || _requestQueries.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
             || (_requestPayload != null && (_requestPayload.IsRequired || _requestPayload.HasValidateMethod));
 
         private void WritePaginationProperties()
@@ -510,13 +505,13 @@ namespace SimklNET.SourceGeneration.Requests
                     validations.Add(placeholderValidation);
             }
 
-            foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired))
+            foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType)))
             {
                 validations.Add(() => WriteMemberValidation(requestParameter.Name, requestParameter.IsSimklEnum, requestParameter.SimklEnumTypeName,
                     requestParameter.SimklEnumDefaultValue, requestParameter.SpecialType));
             }
 
-            foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired))
+            foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType)))
             {
                 validations.Add(() => WriteMemberValidation(requestQuery.Name, requestQuery.IsSimklEnum, requestQuery.SimklEnumTypeName,
                     requestQuery.SimklEnumDefaultValue, requestQuery.SpecialType));
@@ -658,6 +653,14 @@ namespace SimklNET.SourceGeneration.Requests
                 WriteValidationThrow(name, $"{name} must not be null");
             }
         }
+
+        /// <summary>
+        /// Whether a required parameter or query needs a validation: Simkl enums must not be their default value, strings not empty,
+        /// integers not zero and other types not null. Other special types (<see langword="bool" />, <see cref="DateTime" />, ...)
+        /// are value types, which always have a valid value.
+        /// </summary>
+        private static bool NeedsMemberValidation(bool isSimklEnum, SpecialType specialType)
+            => isSimklEnum || specialType is SpecialType.System_String or SpecialType.None || IsIntegerSpecialType(specialType);
 
         private static bool IsIntegerSpecialType(SpecialType specialType)
             => specialType is SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64

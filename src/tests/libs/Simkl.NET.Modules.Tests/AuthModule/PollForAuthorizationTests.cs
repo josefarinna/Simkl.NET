@@ -14,6 +14,7 @@ namespace SimklNET.AuthModule
         private const string AuthorizationPendingJson = """{"error":"authorization_pending","error_description":"The user has not yet approved the request"}""";
         private const string SlowDownJson = """{"error":"slow_down","error_description":"Polling too fast"}""";
         private const string ExpiredTokenJson = """{"error":"expired_token","error_description":"The device code has expired"}""";
+        private const string InvalidClientJson = """{"error":"invalid_client","error_description":"Unknown client"}""";
 
         [Fact]
         public async Task TestPollForAuthorization()
@@ -126,6 +127,7 @@ namespace SimklNET.AuthModule
 
         [Theory]
         [InlineData(HttpStatusCode.BadRequest, ExpiredTokenJson)]
+        [InlineData(HttpStatusCode.BadRequest, InvalidClientJson)]
         [InlineData(HttpStatusCode.BadRequest, "")]
         [InlineData(HttpStatusCode.Unauthorized, "")]
         public async Task TestPollForAuthorizationThrowsApiException(HttpStatusCode statusCode, string responseContent)
@@ -137,6 +139,17 @@ namespace SimklNET.AuthModule
             Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
             SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
             exception.StatusCode.ShouldBe(statusCode);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsServerException()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, HttpStatusCode.InternalServerError);
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            SimklApiServerException exception = await act.ShouldThrowAsync<SimklApiServerException>();
+            exception.StatusCode.ShouldBe(HttpStatusCode.InternalServerError);
         }
 
         [Fact]

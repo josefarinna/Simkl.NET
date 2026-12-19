@@ -68,15 +68,6 @@ namespace SimklNET.SourceGeneration.Models
         {
             SymbolVisibility visibility = SymbolVisibility.Public;
 
-            switch (symbol.Kind)
-            {
-                case SymbolKind.Alias:
-                case SymbolKind.TypeParameter:
-                    return SymbolVisibility.Private;
-                case SymbolKind.Parameter:
-                    return GetVisibility(symbol.ContainingSymbol);
-            }
-
             while (symbol != null && symbol.Kind != SymbolKind.Namespace)
             {
                 switch (symbol.DeclaredAccessibility)

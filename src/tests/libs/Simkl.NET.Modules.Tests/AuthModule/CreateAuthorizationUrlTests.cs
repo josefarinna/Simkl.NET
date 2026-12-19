@@ -32,6 +32,17 @@ namespace SimklNET.AuthModule
         }
 
         [Fact]
+        public void TestCreateAuthorizationUrlWithRedirectUri()
+        {
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
+            client.Auth.RedirectUri = CustomRedirectUri;
+            string expectedUrl = TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, CustomRedirectUri, CodeChallenge, null, null);
+
+            client.Auth.RedirectUri.ShouldBe(CustomRedirectUri);
+            client.Auth.CreateAuthorizationUrl(s_pkce).ShouldBe(expectedUrl);
+        }
+
+        [Fact]
         public void TestCreateAuthorizationUrlEncodesParameters()
         {
             SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");

@@ -21,6 +21,7 @@ namespace SimklNET.ScrobbleModule
         [Theory]
         [InlineData(null, null, StopUri)]
         [InlineData(true, null, $"{StopUri}?allow_rewatch=yes")]
+        [InlineData(false, null, $"{StopUri}?allow_rewatch=no")]
         [InlineData(null, 70U, $"{StopUri}?min_progress=70")]
         [InlineData(true, 70U, $"{StopUri}?allow_rewatch=yes&min_progress=70")]
         public async Task TestStop(bool? allowRewatch, uint? minProgress, string requestUri)
