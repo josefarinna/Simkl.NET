@@ -2,6 +2,8 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
 using Simkl.NET.Examples.Authentication;
+using Simkl.NET.Examples.Modules.Catalog;
+using Simkl.NET.Examples.Modules.Search;
 using Simkl.NET.Examples.Modules.Sync;
 using Simkl.NET.Examples.Serialization;
 
@@ -49,11 +51,37 @@ public sealed class RunSyncModuleExampleCommand : AsyncCommand<ExampleSettings>
             case Constants.Commands.Modules.Sync.Library:
                 await SyncLibraryExample.RunAsync();
                 break;
+            case Constants.Commands.Modules.Sync.Incremental:
+                await SyncIncrementalExample.RunAsync();
+                break;
+            case Constants.Commands.Modules.Sync.History:
+                await SyncHistoryExample.RunAsync();
+                break;
             default:
                 AnsiConsole.MarkupLine($"[red]Unknown example:[/] {Markup.Escape(settings.ExampleName)}");
                 return 1;
         }
 
+        return 0;
+    }
+}
+
+[Description("Run the search and resolve IDs example.")]
+public sealed class RunSearchModuleExampleCommand : AsyncCommand
+{
+    public override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
+    {
+        await SearchExample.RunAsync();
+        return 0;
+    }
+}
+
+[Description("Run the example, which browses the TV, anime and movie catalog.")]
+public sealed class RunCatalogExampleCommand : AsyncCommand
+{
+    public override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken)
+    {
+        await CatalogExample.RunAsync();
         return 0;
     }
 }

@@ -21,9 +21,17 @@ internal static class Constants
         {
             internal const string SyncModuleCommand = "sync";
 
+            internal const string SearchModuleCommand = "search";
+
+            internal const string CatalogCommand = "catalog";
+
             internal static class Sync
             {
                 internal const string Library = "library";
+
+                internal const string Incremental = "incremental";
+
+                internal const string History = "history";
             }
         }
     }
