@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace SimklNET.Json.Calendar
 {
     public sealed class SimklCalendarTests
@@ -160,28 +158,6 @@ namespace SimklNET.Json.Calendar
             movie.Genres.ShouldNotBeNull();
             movie.Genres.ShouldBeEmpty();
             movie.Trailer.ShouldBeNull();
-        }
-
-        [Fact]
-        public async Task TestSimklCalendarToJson()
-        {
-            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar\\tv.json");
-            calendar.ShouldNotBeNull();
-
-            string json = TestUtility.SerializeObject(calendar);
-
-            json.ShouldContain("\"metadata\":{\"2074549\":{");
-            json.ShouldContain("\"simkl_id\":1984173");
-            json.ShouldContain("\"episode\":{\"season\":4,\"episode\":13,");
-            json.ShouldContain("\"release_date\":\"2026-12-05T00:00:00Z\"");
-
-            SimklCalendar? roundTrip = JsonSerializer.Deserialize<SimklCalendar>(json, Constants.Json.JsonOptions);
-
-            roundTrip.ShouldNotBeNull();
-            roundTrip.Calendar![1].FinaleType.ShouldBe(SimklFinaleType.SeasonFinale);
-            roundTrip.Calendar[1].Episode!.Number.ShouldBe(43U);
-            roundTrip.GetItem(roundTrip.Calendar[0])!.Title.ShouldBe("24-stjerners julekalender (NO)");
-            roundTrip.GetItem(roundTrip.Calendar[2])!.ReleaseDate.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-05T00:00:00Z"));
         }
 
         private static void AssertTVCalendar(SimklCalendar calendar)

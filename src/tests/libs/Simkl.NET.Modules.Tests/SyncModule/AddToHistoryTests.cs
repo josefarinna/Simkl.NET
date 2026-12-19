@@ -19,7 +19,8 @@ namespace SimklNET.SyncModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\historyaddresponse.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"movies":[{"ids":{"simkl":1015859}}]}""", responseContent);
             SimklResponse<SimklSyncAddedResponse> response = await client.Sync.AddToHistoryAsync(s_historyPost, allowRewatch, skipAutoWatching,
                 TestContext.Current.CancellationToken);
 

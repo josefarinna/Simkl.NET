@@ -45,13 +45,5 @@ namespace SimklNET.Json.TV
             items[1].Rank.ShouldBeNull();
             items[1].Episode!.Season.ShouldBe(2025U);
         }
-
-        [Fact]
-        public void TestSimklAiringItemToJson()
-        {
-            var item = new SimklAiringItem { Title = "Men on a Mission", Episode = new SimklAiringEpisode { Season = 12, Number = 18 } };
-
-            TestUtility.SerializeObject(item).ShouldContain("\"episode\":{\"season\":12,\"episode\":18}");
-        }
     }
 }

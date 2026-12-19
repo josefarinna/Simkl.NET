@@ -158,21 +158,30 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
-        public void TestSimklAuthorizationPollPostSerializationOmitsNullClientSecret()
+        public async Task TestSimklAuthorizationPollPostSerialization()
         {
             var post = new SimklAuthorizationPollPost
             {
                 DeviceCode = TestConstants.MockDeviceCode,
                 ClientID = TestConstants.ClientID,
-                ClientSecret = null
+                ClientSecret = TestConstants.ClientSecret
             };
 
-            string json = TestUtility.SerializeObject(post);
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpollpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
 
-            json.ShouldContain("\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"");
-            json.ShouldContain("\"device_code\"");
-            json.ShouldContain("\"client_id\"");
-            json.ShouldNotContain("client_secret");
+        [Fact]
+        public async Task TestSimklAuthorizationPollPostSerializationOmitsNullValues()
+        {
+            var post = new SimklAuthorizationPollPost
+            {
+                DeviceCode = TestConstants.MockDeviceCode,
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpollpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Theory]

@@ -17,7 +17,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobblePostFromJson()
         {
-            SimklScrobblePost? post = await TestUtility.DeserializeJsonAsync<SimklScrobblePost>("Scrobble\\scrobblepost.json");
+            SimklScrobblePost? post = await TestUtility.DeserializeJsonAsync<SimklScrobblePost>("Scrobble\\scrobblepost_request.json");
 
             post.ShouldNotBeNull();
             post.Progress.ShouldBe(25.5f);
@@ -42,17 +42,29 @@ namespace SimklNET.Json.Scrobble
         }
 
         [Fact]
-        public void TestSimklScrobblePostToJson()
+        public async Task TestSimklScrobblePostSerialization()
         {
             var post = new SimklScrobblePost
             {
                 Progress = 25.5f,
-                Show = new SimklShow { Title = "The Walking Dead", Year = 2010, IDs = new SimklIDs { Simkl = 2090 } },
+                Show = new SimklShow { Title = "The Walking Dead", Year = 2010, IDs = new SimklIDs { Simkl = 2090, IMDB = "tt1520211", TVDB = "153021" } },
                 Episode = new SimklScrobbleEpisode { Season = 1, Number = 3 }
             };
 
-            TestUtility.SerializeObject(post)
-                .ShouldBe("""{"progress":25.5,"show":{"title":"The Walking Dead","year":2010,"ids":{"simkl":2090}},"episode":{"season":1,"number":3}}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble\\scrobblepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklScrobblePostSerializationOmitsNullValues()
+        {
+            var post = new SimklScrobblePost
+            {
+                Movie = new SimklMovie { IDs = new SimklIDs { Simkl = 752138 } }
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble\\scrobblepost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

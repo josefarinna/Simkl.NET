@@ -1,0 +1,28 @@
+{
+  "name": "Best of 2026",
+  "media_type": "movies",
+  "privacy": "private",
+  "description": {
+    "short": "Short",
+    "full": ""
+  },
+  "note": "note",
+  "display_number": true,
+  "sort": [
+    "rank",
+    "desc"
+  ],
+  "tags": [
+    "drama"
+  ],
+  "private_tags": [],
+  "collaborators": [
+    {
+      "user": 42,
+      "permissions": [
+        "add",
+        "public_notes"
+      ]
+    }
+  ]
+}

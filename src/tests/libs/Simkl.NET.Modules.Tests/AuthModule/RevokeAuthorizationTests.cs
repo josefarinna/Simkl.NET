@@ -11,11 +11,13 @@ namespace SimklNET.AuthModule
     public sealed class RevokeAuthorizationTests
     {
         private const string RevokeAuthorizationUri = "oauth2/revoke";
+        private const string AccessTokenWithHintRequestContent = """{"token":"simkl_at_mockAccessToken","token_type_hint":"access_token","client_id":"simklClientID","client_secret":"simklClientSecret"}""";
 
         [Fact]
         public async Task TestRevokeAuthorization()
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.OK, true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, AccessTokenWithHintRequestContent, HttpStatusCode.OK, noOauthHeaders: true);
             client.Authorization = TestConstants.MockAuthorization;
 
             SimklResponse response = await client.Auth.RevokeAuthorizationAsync(TestContext.Current.CancellationToken);
@@ -26,11 +28,12 @@ namespace SimklNET.AuthModule
         }
 
         [Theory]
-        [InlineData(null)]
-        [InlineData(SimklTokenTypeHint.AccessToken)]
-        public async Task TestRevokeAuthorizationWithAccessToken(SimklTokenTypeHint? tokenTypeHint)
+        [InlineData(null, """{"token":"simkl_at_mockAccessToken","client_id":"simklClientID","client_secret":"simklClientSecret"}""")]
+        [InlineData(SimklTokenTypeHint.AccessToken, AccessTokenWithHintRequestContent)]
+        public async Task TestRevokeAuthorizationWithAccessToken(SimklTokenTypeHint? tokenTypeHint, string requestContent)
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.OK, true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, requestContent, HttpStatusCode.OK, noOauthHeaders: true);
             client.Authorization = TestConstants.MockAuthorization;
 
             SimklResponse response = await client.Auth.RevokeAuthorizationAsync(TestConstants.MockAuthorization.AccessToken!, tokenTypeHint,
@@ -45,7 +48,8 @@ namespace SimklNET.AuthModule
         public async Task TestRevokeAuthorizationWithRefreshToken()
         {
             // Revoking the refresh token also invalidates the access token of the same grant.
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.OK, true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, """{"token":"simkl_rt_mockRefreshToken","token_type_hint":"refresh_token","client_id":"simklClientID","client_secret":"simklClientSecret"}""", HttpStatusCode.OK, noOauthHeaders: true);
             client.Authorization = TestConstants.MockAuthorization;
 
             SimklResponse response = await client.Auth.RevokeAuthorizationAsync(TestConstants.MockAuthorization.RefreshToken!,
@@ -59,7 +63,8 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationWithOtherTokenKeepsAuthorization()
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.OK, true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, """{"token":"otherAccessToken","client_id":"simklClientID","client_secret":"simklClientSecret"}""", HttpStatusCode.OK, noOauthHeaders: true);
             SimklAuthorization authorization = TestConstants.MockAuthorization;
             client.Authorization = authorization;
 
@@ -73,7 +78,8 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationWithAllParameters()
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.OK, true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, AccessTokenWithHintRequestContent, HttpStatusCode.OK, noOauthHeaders: true);
             client.Authorization = TestConstants.MockAuthorization;
 
             SimklResponse response = await client.Auth.RevokeAuthorizationAsync(TestConstants.MockAuthorization.AccessToken!,

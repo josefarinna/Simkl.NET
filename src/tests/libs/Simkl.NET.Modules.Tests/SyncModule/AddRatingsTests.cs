@@ -15,7 +15,8 @@ namespace SimklNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\ratingsaddresponse.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(AddRatingsUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(AddRatingsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddRatingsUri, """{"movies":[{"ids":{"simkl":752138},"rating":7}],"shows":[{"ids":{"simkl":2090},"rating":9}]}""", responseContent);
             SimklResponse<SimklSyncAddedResponse> response = await client.Sync.AddRatingsAsync(post, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

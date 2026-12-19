@@ -20,7 +20,8 @@ namespace SimklNET.ScrobbleModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\checkin.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"movie":{"ids":{"simkl":752138}}}""", responseContent);
             SimklResponse<SimklScrobble> response = await client.Scrobble.CheckinAsync(s_scrobblePost, allowRewatch, minProgress, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

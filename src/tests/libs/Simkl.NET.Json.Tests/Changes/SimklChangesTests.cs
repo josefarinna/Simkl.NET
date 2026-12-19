@@ -44,13 +44,5 @@ namespace SimklNET.Json.Changes
             changes.Shows.ShouldBeNull();
             changes.Anime.ShouldBeNull();
         }
-
-        [Fact]
-        public void TestSimklChangesToJson()
-        {
-            var changes = new SimklChanges { Movies = [53078, 53080], Anime = [39687] };
-
-            TestUtility.SerializeObject(changes).ShouldBe("""{"movies":[53078,53080],"anime":[39687]}""");
-        }
     }
 }

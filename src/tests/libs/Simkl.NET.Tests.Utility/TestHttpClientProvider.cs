@@ -166,10 +166,25 @@ namespace SimklNET
                 .Respond(statusCode);
         }
 
-        public void AddExpectationMockResponse(string requestUri, string requestContent, string? responseContent, HttpStatusCode httpStatusCode)
+        /// <summary>
+        /// Expects a request with exactly the given content, or without content if it is <see langword="null" />.
+        /// A request that does not match fails with the sent content.
+        /// </summary>
+        public void AddExpectationMockResponse(string requestUri, string? requestContent, string? responseContent, HttpStatusCode httpStatusCode,
+            bool withOAuthHeader)
         {
-            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri)
-                .WithContent(requestContent);
+            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri).WithRequiredQueryParameters();
+
+            if (requestContent != null)
+                expectation = expectation.WithContent(requestContent);
+            else
+                expectation = expectation.With(request => request.Content == null);
+
+            if (withOAuthHeader)
+                expectation = expectation.WithHeaders(SimklApiAuthorizationHeaderKey, $"Bearer {TestConstants.MockAuthorization.AccessToken}");
+
+            // A request whose content does not match fails with the sent content, instead of a generic "not found" error.
+            _mockHttpMessageHandler.Fallback.Respond(request => ThrowUnmatchedRequest(request));
 
             if (responseContent == null)
             {
@@ -179,6 +194,12 @@ namespace SimklNET
             {
                 expectation.Respond(httpStatusCode, "application/json", responseContent);
             }
+        }
+
+        private static HttpResponseMessage ThrowUnmatchedRequest(HttpRequestMessage request)
+        {
+            string content = request.Content?.ReadAsStringAsync().GetAwaiter().GetResult() ?? string.Empty;
+            throw new InvalidOperationException($"No mock matches the request {request.Method} {request.RequestUri} with content: {content}");
         }
 
         internal override HttpClient GetHttpClient(SimklContext context)

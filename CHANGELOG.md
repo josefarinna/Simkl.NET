@@ -34,6 +34,9 @@ All notable changes to Simkl.NET are documented in this file.
 - `HasNextPage` of a paged response is `false` from page 20, the last page that Simkl returns, so a loop over the pages doesn't get page 20 again and again.
 - A rating, which Simkl returns as `"-"`, is read as `null` instead of failing.
 - The TMDB, TVDB, Trakt and Letterboxd IDs, which Simkl names differently for some anime and in the search by file (like `moviedb` or `tmdbtv`), are read into `SimklIDs.TMDB`, `TVDB`, `TVDBSlug`, `TraktSlug` and `Letterboxd`.
+- **Tests**
+  - Module tests verify the request content sent to every endpoint (also that `DELETE` requests have none), and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.
+  - Models, which only Simkl returns, are no longer tested with writer tests; a new test checks that every enum of a model has its JSON converter registered.
 
 ## [0.2.0] - 2026-12-16
 

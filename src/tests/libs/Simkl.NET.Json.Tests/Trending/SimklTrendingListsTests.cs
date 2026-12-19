@@ -32,11 +32,6 @@ namespace SimklNET.Json.Trending
         }
 
         [Fact]
-        public void TestSimklTrendingGenreToJson()
-            => TestUtility.SerializeObject(new SimklTrendingGenre { Name = "Science Fiction", Slug = "science-fiction", Count = 120 })
-                .ShouldBe("""{"name":"Science Fiction","slug":"science-fiction","count":120}""");
-
-        [Fact]
         public void TestSimklCatalogItemDefaultConstructor()
         {
             var item = new SimklCatalogItem();

@@ -12,15 +12,28 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
-        public void TestSimklDevicePostToJson()
+        public async Task TestSimklDevicePostSerialization()
         {
             var post = new SimklDevicePost
             {
-                ClientID = "clientID",
+                ClientID = TestConstants.ClientID,
                 Scope = SimklAccessScope.ReadWrite
             };
 
-            TestUtility.SerializeObject(post).ShouldBe("""{"client_id":"clientID","scope":"media:read media:write"}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\devicepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklDevicePostSerializationOmitsNullValues()
+        {
+            var post = new SimklDevicePost
+            {
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\devicepost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

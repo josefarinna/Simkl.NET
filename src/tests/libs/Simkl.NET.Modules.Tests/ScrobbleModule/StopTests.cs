@@ -27,7 +27,8 @@ namespace SimklNET.ScrobbleModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\stop.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"progress":95,"show":{"title":"NCIS","ids":{"simkl":2131}},"episode":{"season":1,"number":1}}""", responseContent);
             SimklResponse<SimklScrobble> response = await client.Scrobble.StopAsync(s_scrobblePost, allowRewatch, minProgress, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

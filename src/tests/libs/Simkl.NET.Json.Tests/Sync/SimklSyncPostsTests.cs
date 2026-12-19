@@ -7,7 +7,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncAddToListPostFromJson()
         {
-            SimklSyncAddToListPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncAddToListPost>("Sync\\addtolistpost.json");
+            SimklSyncAddToListPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncAddToListPost>("Sync\\addtolistpost_request.json");
 
             post.ShouldNotBeNull();
             post.To.ShouldBe(SimklWatchlistStatus.PlanToWatch);
@@ -32,7 +32,7 @@ namespace SimklNET.Json.Sync
         }
 
         [Fact]
-        public async Task TestSimklSyncAddToListPostToJson()
+        public async Task TestSimklSyncAddToListPostSerialization()
         {
             var post = new SimklSyncAddToListPost
             {
@@ -42,7 +42,20 @@ namespace SimklNET.Json.Sync
                 Anime = [new SimklSyncListItem { To = SimklWatchlistStatus.Completed, IDs = new SimklIDs { MAL = "1" } }]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(await TestUtility.GetCompactJsonFileContentAsync("Sync\\addtolistpost.json"));
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\addtolistpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSyncAddToListPostSerializationOmitsNullValues()
+        {
+            var post = new SimklSyncAddToListPost
+            {
+                Movies = [new SimklSyncListItem { IDs = new SimklIDs { Simkl = 752138 } }]
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\addtolistpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]
@@ -62,7 +75,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncHistoryPostFromJson()
         {
-            SimklSyncHistoryPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncHistoryPost>("Sync\\historypost.json");
+            SimklSyncHistoryPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncHistoryPost>("Sync\\historypost_request.json");
 
             post.ShouldNotBeNull();
             post.Episodes.ShouldBeNull();
@@ -99,7 +112,7 @@ namespace SimklNET.Json.Sync
         }
 
         [Fact]
-        public async Task TestSimklSyncHistoryPostToJson()
+        public async Task TestSimklSyncHistoryPostSerialization()
         {
             var post = new SimklSyncHistoryPost
             {
@@ -137,7 +150,20 @@ namespace SimklNET.Json.Sync
                 ]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(await TestUtility.GetCompactJsonFileContentAsync("Sync\\historypost.json"));
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\historypost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSyncHistoryPostSerializationOmitsNullValues()
+        {
+            var post = new SimklSyncHistoryPost
+            {
+                Movies = [new SimklSyncHistoryItem { IDs = new SimklIDs { Simkl = 1015859 } }]
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\historypost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]
@@ -154,7 +180,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncMemosPostFromJson()
         {
-            SimklSyncMemosPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncMemosPost>("Sync\\memospost.json");
+            SimklSyncMemosPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncMemosPost>("Sync\\memospost_request.json");
 
             post.ShouldNotBeNull();
             post.Movies.ShouldBeNull();
@@ -170,14 +196,27 @@ namespace SimklNET.Json.Sync
         }
 
         [Fact]
-        public async Task TestSimklSyncMemosPostToJson()
+        public async Task TestSimklSyncMemosPostSerialization()
         {
             var post = new SimklSyncMemosPost
             {
                 Shows = [new SimklSyncMemoItem { Title = "Fleabag", Year = 2016, IDs = new SimklIDs { IMDB = "tt5687612" }, Memo = new SimklMemo { Text = "Rewatch with subtitles" } }]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(await TestUtility.GetCompactJsonFileContentAsync("Sync\\memospost.json"));
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\memospost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSyncMemosPostSerializationOmitsNullValues()
+        {
+            var post = new SimklSyncMemosPost
+            {
+                Shows = [new SimklSyncMemoItem { IDs = new SimklIDs { IMDB = "tt5687612" }, Memo = new SimklMemo { Text = "Rewatch with subtitles" } }]
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\memospost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]
@@ -194,7 +233,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncRatingsPostFromJson()
         {
-            SimklSyncRatingsPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncRatingsPost>("Sync\\ratingspost.json");
+            SimklSyncRatingsPost? post = await TestUtility.DeserializeJsonAsync<SimklSyncRatingsPost>("Sync\\ratingspost_request.json");
 
             post.ShouldNotBeNull();
             post.Anime.ShouldBeNull();
@@ -213,7 +252,7 @@ namespace SimklNET.Json.Sync
         }
 
         [Fact]
-        public async Task TestSimklSyncRatingsPostToJson()
+        public async Task TestSimklSyncRatingsPostSerialization()
         {
             var post = new SimklSyncRatingsPost
             {
@@ -221,7 +260,20 @@ namespace SimklNET.Json.Sync
                 Shows = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 2090 }, Rating = 9 }]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(await TestUtility.GetCompactJsonFileContentAsync("Sync\\ratingspost.json"));
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\ratingspost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSyncRatingsPostSerializationOmitsNullValues()
+        {
+            var post = new SimklSyncRatingsPost
+            {
+                Movies = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 752138 }, Rating = 7 }]
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\ratingspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]
@@ -238,7 +290,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncWatchedLookupItemsFromJson()
         {
-            IReadOnlyList<SimklSyncWatchedLookupItem>? items = await TestUtility.DeserializeJsonListAsync<SimklSyncWatchedLookupItem>("Sync\\watchedlookupitems.json");
+            IReadOnlyList<SimklSyncWatchedLookupItem>? items = await TestUtility.DeserializeJsonListAsync<SimklSyncWatchedLookupItem>("Sync\\watchedlookupitems_request.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);
@@ -254,7 +306,7 @@ namespace SimklNET.Json.Sync
         }
 
         [Fact]
-        public async Task TestSimklSyncWatchedLookupItemsToJson()
+        public async Task TestSimklSyncWatchedLookupItemsSerialization()
         {
             var items = new List<SimklSyncWatchedLookupItem>
             {
@@ -262,7 +314,20 @@ namespace SimklNET.Json.Sync
                 new() { Title = "Inception", Year = 2010 }
             };
 
-            TestUtility.SerializeObject(items).ShouldBe(await TestUtility.GetCompactJsonFileContentAsync("Sync\\watchedlookupitems.json"));
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\watchedlookupitems_request.json");
+            TestUtility.SerializeObject(items).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSyncWatchedLookupItemsSerializationOmitsNullValues()
+        {
+            var items = new List<SimklSyncWatchedLookupItem>
+            {
+                new() { IDs = new SimklIDs { Simkl = 2090 } }
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\watchedlookupitems_request_minimal.json");
+            TestUtility.SerializeObject(items).ShouldBe(expectedJson);
         }
     }
 }

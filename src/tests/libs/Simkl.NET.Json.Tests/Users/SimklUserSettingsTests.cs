@@ -54,23 +54,5 @@ namespace SimklNET.Json.Users
             preferences.Dashboard.MyList.Sort.ShouldBe(SimklMyListSortOrder.LastWatched);
             preferences.Dashboard.MyList.UpNextWhenEmpty.ShouldBe(true);
         }
-
-        [Fact]
-        public void TestSimklUserSettingsToJson()
-        {
-            var settings = new SimklUserSettings
-            {
-                User = new SimklUserProfile { Name = "Simkl User", Location = "Paris" },
-                Account = new SimklUserAccount { ID = 123456, Type = SimklAccountType.Pro, AnimeTitleLanguage = SimklAnimeTitleLanguage.English },
-                Preferences = new SimklUserPreferences
-                {
-                    DefaultWatchedDate = new SimklUserDefaultWatchedDates { TV = SimklDefaultWatchedDate.Unknown },
-                    Dashboard = new SimklUserDashboardSettings { MyList = new SimklUserMyListSettings { Sort = SimklMyListSortOrder.LastAired } }
-                }
-            };
-
-            TestUtility.SerializeObject(settings).ShouldBe(
-                """{"user":{"name":"Simkl User","loc":"Paris"},"account":{"id":123456,"type":"pro","anime_title_language":"en"},"preferences":{"default_watched_date":{"tv":"unknown"},"dashboard":{"my_list":{"sort":"last_aired"}}}}""");
-        }
     }
 }

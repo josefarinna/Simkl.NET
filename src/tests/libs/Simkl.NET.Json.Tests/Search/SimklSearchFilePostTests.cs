@@ -13,13 +13,21 @@ namespace SimklNET.Json.Search
         }
 
         [Fact]
-        public void TestSimklSearchFilePostToJson()
+        public async Task TestSimklSearchFilePostSerialization()
         {
-            TestUtility.SerializeObject(new SimklSearchFilePost { File = "Dexter.S01E02.720p.HDTV.mkv" })
-                .ShouldBe("""{"file":"Dexter.S01E02.720p.HDTV.mkv"}""");
+            var post = new SimklSearchFilePost { File = "Movie.CD2.avi", Part = 2, Hash = "8e245d9679d31e12" };
 
-            TestUtility.SerializeObject(new SimklSearchFilePost { File = "Movie.CD2.avi", Part = 2, Hash = "8e245d9679d31e12" })
-                .ShouldBe("""{"file":"Movie.CD2.avi","part":2,"hash":"8e245d9679d31e12"}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Search\\searchfilepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklSearchFilePostSerializationOmitsNullValues()
+        {
+            var post = new SimklSearchFilePost { File = "Dexter.S01E02.720p.HDTV.mkv" };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Search\\searchfilepost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

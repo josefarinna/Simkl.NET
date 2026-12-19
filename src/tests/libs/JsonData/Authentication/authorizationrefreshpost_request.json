@@ -1,0 +1,6 @@
+{
+  "grant_type": "refresh_token",
+  "refresh_token": "simkl_rt_mockRefreshToken",
+  "client_id": "simklClientID",
+  "client_secret": "simklClientSecret"
+}

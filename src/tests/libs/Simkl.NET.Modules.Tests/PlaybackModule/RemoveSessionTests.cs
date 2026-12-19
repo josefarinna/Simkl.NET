@@ -10,7 +10,8 @@ namespace SimklNET.PlaybackModule
         [Fact]
         public async Task TestRemoveSessionWithID()
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RemoveSessionUri, HttpStatusCode.NoContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RemoveSessionUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RemoveSessionUri, null, HttpStatusCode.NoContent);
             SimklResponse response = await client.Playback.RemoveSessionAsync(PlaybackID, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

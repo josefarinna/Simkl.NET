@@ -1,0 +1,6 @@
+{
+  "token": "simkl_at_mockAccessToken",
+  "token_type_hint": "access_token",
+  "client_id": "simklClientID",
+  "client_secret": "simklClientSecret"
+}

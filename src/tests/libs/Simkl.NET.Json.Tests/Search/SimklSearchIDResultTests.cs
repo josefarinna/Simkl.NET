@@ -54,21 +54,5 @@ namespace SimklNET.Json.Search
             movie.IDs.Simkl.ShouldBe(472214U);
             movie.IDs.Slug.ShouldBe("inception");
         }
-
-        [Fact]
-        public void TestSimklSearchIDResultToJson()
-        {
-            var result = new SimklSearchIDResult
-            {
-                Type = SimklMediaType.Anime,
-                Title = "Naruto",
-                AnimeType = SimklAnimeType.TV,
-                MAL = new SimklSearchMALEntry { ID = 20, Type = "tv" },
-                IDs = new SimklIDs { Simkl = 39508 }
-            };
-
-            TestUtility.SerializeObject(result)
-                .ShouldBe("""{"type":"anime","title":"Naruto","anime_type":"tv","mal":{"id":20,"type":"tv"},"ids":{"simkl":39508}}""");
-        }
     }
 }

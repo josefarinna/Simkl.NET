@@ -26,10 +26,5 @@ namespace SimklNET.Json.Redirect
             redirect.Season.ShouldBe(1U);
             redirect.Episode.ShouldBe(3U);
         }
-
-        [Fact]
-        public void TestSimklRedirectToJson()
-            => TestUtility.SerializeObject(new SimklRedirect { Url = "https://simkl.com/movies/472214/inception", SimklID = 472214, Type = SimklMediaType.Movie })
-                .ShouldBe("""{"url":"https://simkl.com/movies/472214/inception","simkl_id":472214,"type":"movie"}""");
     }
 }
