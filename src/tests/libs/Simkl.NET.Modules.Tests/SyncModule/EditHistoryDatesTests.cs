@@ -21,7 +21,8 @@ namespace SimklNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\historyeditdatesresponse.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(EditHistoryDatesUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(EditHistoryDatesUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, EditHistoryDatesUri, """{"movies":[{"ids":{"imdb":"tt0390384"},"watched_at":"2024-04-04T10:00:00Z"}]}""", responseContent);
             SimklResponse<SimklSyncEditDatesResponse> response = await client.Sync.EditHistoryDatesAsync(post, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

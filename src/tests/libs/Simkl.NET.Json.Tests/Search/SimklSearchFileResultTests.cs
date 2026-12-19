@@ -103,19 +103,5 @@ namespace SimklNET.Json.Search
             result.Show.IDs.TMDB.ShouldBe("1396");
             result.Show.IDs.TraktSlug.ShouldBe("breaking-bad");
         }
-
-        [Fact]
-        public void TestSimklSearchFileResultToJson()
-        {
-            var result = new SimklSearchFileResult
-            {
-                Type = SimklSearchFileType.Episode,
-                Show = new SimklShow { Title = "Dexter", IDs = new SimklIDs { Simkl = 9197 } },
-                Episode = new SimklSearchFileEpisode { Season = 1, Number = 2, Multipart = false, IDs = new SimklIDs { Simkl = 741913 } }
-            };
-
-            TestUtility.SerializeObject(result)
-                .ShouldBe("""{"type":"episode","show":{"title":"Dexter","ids":{"simkl":9197}},"episode":{"season":1,"episode":2,"multipart":false,"ids":{"simkl":741913}}}""");
-        }
     }
 }

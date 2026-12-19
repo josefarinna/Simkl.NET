@@ -14,7 +14,21 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
-        public void TestSimklAuthorizationRefreshPostToJson()
+        public async Task TestSimklAuthorizationRefreshPostSerialization()
+        {
+            var post = new SimklAuthorizationRefreshPost
+            {
+                RefreshToken = TestConstants.MockRefreshToken,
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationrefreshpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklAuthorizationRefreshPostSerializationOmitsNullValues()
         {
             var post = new SimklAuthorizationRefreshPost
             {
@@ -22,8 +36,8 @@ namespace SimklNET.Json.Authentication
                 ClientID = TestConstants.ClientID
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(
-                """{"grant_type":"refresh_token","refresh_token":"simkl_rt_mockRefreshToken","client_id":"simklClientID"}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationrefreshpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

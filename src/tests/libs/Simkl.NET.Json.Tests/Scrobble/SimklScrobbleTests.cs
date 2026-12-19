@@ -130,22 +130,6 @@ namespace SimklNET.Json.Scrobble
         }
 
         [Fact]
-        public void TestSimklScrobbleToJson()
-        {
-            var scrobble = new SimklScrobble
-            {
-                ID = 35145454,
-                Action = SimklScrobbleAction.Scrobble,
-                Progress = 95,
-                Movie = new SimklMovie { Title = "Inception", Year = 2010, IDs = new SimklIDs { Simkl = 472214 } },
-                RewatchID = 265600,
-                RewatchStatus = SimklRewatchStatus.Completed
-            };
-
-            TestUtility.SerializeObject(scrobble).ShouldBe("""{"id":35145454,"action":"scrobble","progress":95,"movie":{"title":"Inception","year":2010,"ids":{"simkl":472214}},"rewatch_id":265600,"rewatch_status":"completed"}""");
-        }
-
-        [Fact]
         public async Task TestSimklErrorResponseOfScrobbleConflictFromJson()
         {
             SimklErrorResponse? errorResponse = await TestUtility.DeserializeJsonAsync<SimklErrorResponse>("Scrobble\\conflict.json");

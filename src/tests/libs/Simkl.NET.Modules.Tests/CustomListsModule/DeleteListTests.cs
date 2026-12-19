@@ -10,7 +10,8 @@ namespace SimklNET.CustomListsModule
         [Fact]
         public async Task TestDeleteListWithID()
         {
-            SimklClient client = ModuleTestUtility.GetOAuthClient(DeleteListUri, HttpStatusCode.NoContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(DeleteListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, DeleteListUri, null, HttpStatusCode.NoContent);
             SimklResponse response = await client.CustomLists.DeleteListAsync(ListID, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

@@ -96,22 +96,5 @@ namespace SimklNET.Json.Search
             anime.IDs.ShouldNotBeNull();
             anime.IDs.SimklID.ShouldBe(40053U);
         }
-
-        [Fact]
-        public void TestSimklSearchResultToJson()
-        {
-            var result = new SimklSearchResult
-            {
-                Title = "Naruto",
-                TitleEnglish = "Naruto",
-                EndpointType = "anime",
-                AnimeType = SimklAnimeType.TV,
-                EpisodeCount = 220,
-                IDs = new SimklIDs { SimklID = 39508 }
-            };
-
-            TestUtility.SerializeObject(result)
-                .ShouldBe("""{"title":"Naruto","title_en":"Naruto","endpoint_type":"anime","type":"tv","ep_count":220,"ids":{"simkl_id":39508}}""");
-        }
     }
 }

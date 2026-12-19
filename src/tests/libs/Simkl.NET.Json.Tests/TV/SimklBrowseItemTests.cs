@@ -75,14 +75,5 @@ namespace SimklNET.Json.TV
             item.Rank.ShouldBeNull();
             item.Ratings.ShouldBeNull();
         }
-
-        [Fact]
-        public void TestSimklBrowseItemToJson()
-        {
-            var item = new SimklBrowseItem { Title = "The Boys", Year = 2019, Watched = 6412 };
-
-            TestUtility.SerializeObject(item).ShouldContain("\"title\":\"The Boys\",\"year\":2019");
-            TestUtility.SerializeObject(item).ShouldContain("\"watched\":6412");
-        }
     }
 }

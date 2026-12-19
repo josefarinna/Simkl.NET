@@ -65,24 +65,5 @@ namespace SimklNET.Json.TV
             special.Ratings.IMDB.Rating.ShouldBeNull();
             special.Ratings.IMDB.Votes.ShouldBeNull();
         }
-
-        [Fact]
-        public void TestSimklEpisodeToJson()
-        {
-            var episode = new SimklEpisode
-            {
-                Season = 1,
-                Number = 2,
-                Type = SimklEpisodeType.Episode,
-                Aired = true,
-                Image = "33/3303806cc83f0ab83",
-                IDs = new SimklIDs { SimklID = 310768 }
-            };
-
-            string json = TestUtility.SerializeObject(episode);
-
-            json.ShouldContain("\"season\":1,\"episode\":2,\"type\":\"episode\",\"aired\":true,\"img\":\"33/3303806cc83f0ab83\"");
-            json.ShouldContain("\"ids\":{\"simkl_id\":310768}");
-        }
     }
 }

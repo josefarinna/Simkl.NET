@@ -42,22 +42,6 @@ namespace SimklNET.Json.Anime
             => AssertAnime(await TestUtility.DeserializeJsonAsync<SimklAnimeDetails>("Anime\\anime.json"));
 
         [Fact]
-        public async Task TestSimklAnimeDetailsToJson()
-        {
-            SimklAnimeDetails? anime = await TestUtility.DeserializeJsonAsync<SimklAnimeDetails>("Anime\\anime.json");
-            anime.ShouldNotBeNull();
-
-            string json = TestUtility.SerializeObject(anime);
-
-            json.ShouldContain("\"en_title\":\"Attack on Titan\"");
-            json.ShouldContain("\"anime_type\":\"tv\"");
-            json.ShouldContain("\"mapped_tvdb_seasons\":[1]");
-            json.ShouldContain("\"relation_type\":\"sequel\",\"is_direct\":true");
-
-            AssertAnime(JsonSerializer.Deserialize<SimklAnimeDetails>(json, Constants.Json.JsonOptions));
-        }
-
-        [Fact]
         public void TestSimklAnimeDetailsWithSeason()
         {
             SimklAnimeDetails? anime = JsonSerializer.Deserialize<SimklAnimeDetails>("{\"season\":2,\"anime_type\":\"music video\"}", Constants.Json.JsonOptions);

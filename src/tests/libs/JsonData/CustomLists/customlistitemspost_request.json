@@ -1,0 +1,31 @@
+{
+  "movies": [
+    {
+      "ids": {
+        "simkl": 472214
+      },
+      "user_position": 1,
+      "note": {
+        "public": "Great",
+        "private": ""
+      }
+    },
+    {
+      "title": "The Matrix",
+      "year": 1999
+    }
+  ],
+  "anime": [
+    {
+      "ids": {
+        "mal": "20"
+      },
+      "season": 1,
+      "seasons": [
+        {
+          "number": 2
+        }
+      ]
+    }
+  ]
+}

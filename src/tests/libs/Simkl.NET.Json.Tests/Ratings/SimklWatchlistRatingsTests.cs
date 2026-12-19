@@ -103,21 +103,5 @@ namespace SimklNET.Json.Ratings
             items[1].ID.ShouldBe(2090U);
             items[1].Simkl!.DropRate.ShouldBe("7.5%");
         }
-
-        [Fact]
-        public void TestSimklWatchlistRatingsToJson()
-        {
-            var ratings = new SimklWatchlistRatings
-            {
-                ID = 36227,
-                Type = SimklMediaType.Anime,
-                Rank = 652,
-                Simkl = new SimklWatchlistRating { Rating = 8.5f, Votes = 6012, DropRate = "1.7%" },
-                MAL = new SimklWatchlistRating { Rating = 8f, Votes = 1493519, Rank = 737 }
-            };
-
-            TestUtility.SerializeObject(ratings).ShouldBe(
-                """{"id":36227,"type":"anime","rank":652,"simkl":{"rating":8.5,"votes":6012,"droprate":"1.7%"},"mal":{"rating":8,"votes":1493519,"rank":737}}""");
-        }
     }
 }

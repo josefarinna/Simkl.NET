@@ -14,7 +14,8 @@ namespace SimklNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\addtolistresponse.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(AddToListUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(AddToListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddToListUri, """{"movies":[{"to":"plantowatch","ids":{"simkl":752138}}]}""", responseContent);
             SimklResponse<SimklSyncAddToListResponse> response = await client.Sync.AddToListAsync(post, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

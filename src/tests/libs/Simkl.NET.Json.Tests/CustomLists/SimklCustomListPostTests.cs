@@ -20,7 +20,7 @@ namespace SimklNET.Json.CustomLists
         }
 
         [Fact]
-        public void TestSimklCustomListPostToJson()
+        public async Task TestSimklCustomListPostSerialization()
         {
             var post = new SimklCustomListPost
             {
@@ -36,9 +36,17 @@ namespace SimklNET.Json.CustomLists
                 Collaborators = [new SimklCustomListCollaboratorPost { User = 42, Permissions = [SimklCustomListAccessRight.Add, SimklCustomListAccessRight.PublicNotes] }]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe("""{"name":"Best of 2026","media_type":"movies","privacy":"private","description":{"short":"Short","full":""},"note":"note","display_number":true,"sort":["rank","desc"],"tags":["drama"],"private_tags":[],"collaborators":[{"user":42,"permissions":["add","public_notes"]}]}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
 
-            TestUtility.SerializeObject(new SimklCustomListPost { Name = "Renamed" }).ShouldBe("""{"name":"Renamed"}""");
+        [Fact]
+        public async Task TestSimklCustomListPostSerializationOmitsNullValues()
+        {
+            var post = new SimklCustomListPost { Name = "Best of 2026" };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

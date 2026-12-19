@@ -15,7 +15,8 @@ namespace SimklNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\ratingsremoveresponse.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(RemoveRatingsUri, responseContent);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RemoveRatingsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RemoveRatingsUri, """{"shows":[{"ids":{"simkl":2090}}]}""", responseContent);
             SimklResponse<SimklSyncDeletedResponse> response = await client.Sync.RemoveRatingsAsync(post, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

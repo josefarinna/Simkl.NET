@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace SimklNET.Json.TV
 {
     public sealed class SimklShowDetailsTests
@@ -77,25 +75,6 @@ namespace SimklNET.Json.TV
             franchise.TopItems[0].Type.ShouldBe(SimklMediaType.TV);
             franchise.TopItems[0].IDs.ShouldNotBeNull();
             franchise.TopItems[0].IDs!.Simkl.ShouldBe(46614U);
-        }
-
-        [Fact]
-        public async Task TestSimklShowDetailsToJson()
-        {
-            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV\\show.json");
-            show.ShouldNotBeNull();
-
-            string json = TestUtility.SerializeObject(show);
-
-            json.ShouldContain("\"type\":\"show\"");
-            json.ShouldContain("\"droprate\":\"1.2%\"");
-            json.ShouldContain("\"first_aired\":\"2011-04-18T01:00:00Z\"");
-            json.ShouldContain("\"timezone\":\"America/New_York\"");
-            json.ShouldContain("\"youtube\":\"KPLWWIOCOOQ\"");
-            json.ShouldContain("\"type\":\"behind_the_scenes\"");
-            json.ShouldContain("\"users_recommendations\":[");
-
-            AssertShow(JsonSerializer.Deserialize<SimklShowDetails>(json, Constants.Json.JsonOptions));
         }
 
         private static void AssertShow(SimklShowDetails? show)

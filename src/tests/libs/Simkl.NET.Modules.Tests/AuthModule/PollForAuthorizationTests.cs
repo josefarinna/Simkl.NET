@@ -10,6 +10,7 @@ namespace SimklNET.AuthModule
     public sealed class PollForAuthorizationTests
     {
         private const string PollForAuthorizationUri = "oauth2/token";
+        private const string RequestContent = """{"grant_type":"urn:ietf:params:oauth:grant-type:device_code","device_code":"mockDeviceCode","client_id":"simklClientID","client_secret":"simklClientSecret"}""";
         private const string AuthorizationPendingJson = """{"error":"authorization_pending","error_description":"The user has not yet approved the request"}""";
         private const string SlowDownJson = """{"error":"slow_down","error_description":"Polling too fast"}""";
         private const string ExpiredTokenJson = """{"error":"expired_token","error_description":"The device code has expired"}""";
@@ -19,7 +20,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
             client.Authorization = null;
             client.Device = TestConstants.MockDevice;
 
@@ -72,10 +74,8 @@ namespace SimklNET.AuthModule
             ValidateSuccessResponse(response, client);
 
             requestContents.Count.ShouldBe(2);
-            requestContents[0].ShouldBe(requestContents[1]);
-            requestContents[0].ShouldContain("\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"");
-            requestContents[0].ShouldContain($"\"device_code\":\"{TestConstants.MockDeviceCode}\"");
-            requestContents[0].ShouldContain($"\"client_id\":\"{TestConstants.ClientID}\"");
+            requestContents[0].ShouldBe(RequestContent);
+            requestContents[1].ShouldBe(RequestContent);
         }
 
         [Fact]
@@ -83,7 +83,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
             client.Authorization = null;
 
             SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice,
@@ -97,7 +98,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
             client.Authorization = null;
 
             SimklResponse<SimklAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestConstants.MockDevice,
@@ -111,7 +113,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, """{"grant_type":"urn:ietf:params:oauth:grant-type:device_code","device_code":"mockDeviceCode","client_id":"simklClientID"}""", responseContent, noOauthHeaders: true);
             client.Authorization = null;
             client.ClientSecret = null;
             client.Device = TestConstants.MockDevice;

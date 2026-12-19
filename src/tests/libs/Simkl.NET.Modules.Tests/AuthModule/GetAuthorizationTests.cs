@@ -9,6 +9,7 @@ namespace SimklNET.AuthModule
     public sealed class GetAuthorizationTests
     {
         private const string GetAuthorizationUri = "oauth2/token";
+        private const string RequestContent = """{"grant_type":"authorization_code","code":"mockAuthCode","code_verifier":"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk","client_id":"simklClientID","client_secret":"simklClientSecret","redirect_uri":"urn:ietf:wg:oauth:2.0:oob"}""";
         private const string MockAuthCode = "mockAuthCode";
 
         // RFC 7636, Appendix B
@@ -19,7 +20,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
             client.OAuthAuthorizationCode = MockAuthCode;
             client.CodeVerifier = CodeVerifier;
 
@@ -52,7 +54,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
             client.Authorization = null;
 
             SimklResponse<SimklAuthorization> response = await client.Auth.GetAuthorizationAsync(MockAuthCode, CodeVerifier,
@@ -66,7 +69,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
 
             // The explicitly given client secret is used, not the (missing) one of the client.
             client.ClientSecret = null;
@@ -82,7 +86,8 @@ namespace SimklNET.AuthModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
 
-            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri, responseContent, noOauthHeaders: true);
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, """{"grant_type":"authorization_code","code":"mockAuthCode","code_verifier":"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk","client_id":"simklClientID","redirect_uri":"urn:ietf:wg:oauth:2.0:oob"}""", responseContent, noOauthHeaders: true);
 
             SimklResponse<SimklAuthorization> response = await client.Auth.GetAuthorizationAsync(MockAuthCode, CodeVerifier,
                 TestConstants.ClientID, null, TestConstants.RedirectURI, TestContext.Current.CancellationToken);

@@ -139,19 +139,27 @@ namespace SimklNET
             client.HttpClientProvider = httpClientProvider;
         }
 
-        public static void AddMockExpectationResponse(SimklClient client, string requestUri, string requestContent, string responseContent)
+        /// <summary>
+        /// Expects a request with exactly the given content, or without content if it is <see langword="null" />. The <c>Authorization</c> header is required, if the client has an authorization,
+        /// unless <paramref name="noOauthHeaders" /> is set, as for the requests of the authentication endpoints.
+        /// </summary>
+        public static void AddMockExpectationResponse(SimklClient client, string requestUri, string? requestContent, string responseContent,
+            bool noOauthHeaders = false)
         {
             if (client.HttpClientProvider is TestHttpClientProvider httpClientProvider)
             {
-                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, responseContent, HttpStatusCode.OK);
+                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, responseContent, HttpStatusCode.OK,
+                    !noOauthHeaders && client.Authorization != null);
             }
         }
 
-        public static void AddMockExpectationResponse(SimklClient client, string requestUri, string requestContent, HttpStatusCode statusCode)
+        /// <inheritdoc cref="AddMockExpectationResponse(SimklClient, string, string, string, bool)" />
+        public static void AddMockExpectationResponse(SimklClient client, string requestUri, string? requestContent, HttpStatusCode statusCode,
+            bool noOauthHeaders = false)
         {
             if (client.HttpClientProvider is TestHttpClientProvider httpClientProvider)
             {
-                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, null, statusCode);
+                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, null, statusCode, !noOauthHeaders && client.Authorization != null);
             }
         }
     }

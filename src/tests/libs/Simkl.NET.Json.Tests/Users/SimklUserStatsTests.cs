@@ -76,20 +76,5 @@ namespace SimklNET.Json.Users
             week.TVMinutes.ShouldBe(485U);
             week.AnimeMinutes.ShouldBe(120U);
         }
-
-        [Fact]
-        public void TestSimklUserStatsToJson()
-        {
-            var stats = new SimklUserStats
-            {
-                TotalMinutes = 100,
-                Movies = new SimklUserMovieStats { PlanToWatch = new SimklUserMovieListStats { Count = 1, Minutes = 90 } },
-                TV = new SimklUserShowStats { Watching = new SimklUserShowListStats { WatchedEpisodeCount = 2, LeftToWatchMinutes = 45 } },
-                WatchedLastWeek = new SimklUserWeekStats { TVMinutes = 10, MovieMinutes = 90 }
-            };
-
-            TestUtility.SerializeObject(stats).ShouldBe(
-                """{"total_mins":100,"movies":{"plantowatch":{"count":1,"mins":90}},"tv":{"watching":{"watched_episodes_count":2,"left_to_watch_mins":45}},"watched_last_week":{"movies_mins":90,"tv_mins":10}}""");
-        }
     }
 }

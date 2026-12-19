@@ -18,7 +18,23 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
-        public void TestSimklAuthorizationPostToJson()
+        public async Task TestSimklAuthorizationPostSerialization()
+        {
+            var post = new SimklAuthorizationPost
+            {
+                Code = "code",
+                CodeVerifier = CodeVerifier,
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret,
+                RedirectUri = TestConstants.RedirectURI
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklAuthorizationPostSerializationOmitsNullValues()
         {
             var post = new SimklAuthorizationPost
             {
@@ -28,8 +44,8 @@ namespace SimklNET.Json.Authentication
                 RedirectUri = TestConstants.RedirectURI
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(
-                $$"""{"grant_type":"authorization_code","code":"code","code_verifier":"{{CodeVerifier}}","client_id":"simklClientID","redirect_uri":"urn:ietf:wg:oauth:2.0:oob"}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

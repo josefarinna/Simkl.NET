@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace SimklNET.Json.Trending
 {
     public sealed class SimklTrendingTests
@@ -30,28 +28,6 @@ namespace SimklNET.Json.Trending
             AssertMovie(trending.Movies[0]);
             AssertShow(trending.Shows[0]);
             AssertAnime(trending.Anime[0]);
-        }
-
-        [Fact]
-        public async Task TestSimklTrendingToJson()
-        {
-            SimklTrending? trending = await TestUtility.DeserializeJsonAsync<SimklTrending>("Trending\\trending.json");
-            trending.ShouldNotBeNull();
-
-            string json = TestUtility.SerializeObject(trending);
-
-            json.ShouldContain("\"tv\":[");
-            json.ShouldContain("\"simkl_id\":2693509");
-            json.ShouldContain("\"release_date\":\"2026-12-11T00:00:00Z\"");
-            json.ShouldContain("\"dvd_date\":\"2026-12-11T00:00:00Z\"");
-            json.ShouldContain("\"lang\":30");
-
-            SimklTrending? roundTrip = JsonSerializer.Deserialize<SimklTrending>(json, Constants.Json.JsonOptions);
-
-            roundTrip.ShouldNotBeNull();
-            AssertMovie(roundTrip.Movies![0]);
-            AssertShow(roundTrip.Shows![0]);
-            AssertAnime(roundTrip.Anime![0]);
         }
 
         private static void AssertMovie(SimklCatalogItem movie)

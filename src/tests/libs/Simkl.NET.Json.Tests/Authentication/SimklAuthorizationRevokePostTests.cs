@@ -81,18 +81,31 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
-        public void TestSimklAuthorizationRevokePostToJson()
+        public async Task TestSimklAuthorizationRevokePostSerialization()
         {
             var post = new SimklAuthorizationRevokePost
             {
-                Token = "accessToken",
+                Token = TestConstants.MockAccessToken,
                 TokenTypeHint = SimklTokenTypeHint.AccessToken,
-                ClientID = "clientID",
-                ClientSecret = "clientSecret"
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
             };
 
-            TestUtility.SerializeObject(post).ShouldBe(
-                """{"token":"accessToken","token_type_hint":"access_token","client_id":"clientID","client_secret":"clientSecret"}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationrevokepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklAuthorizationRevokePostSerializationOmitsNullValues()
+        {
+            var post = new SimklAuthorizationRevokePost
+            {
+                Token = TestConstants.MockAccessToken,
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationrevokepost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

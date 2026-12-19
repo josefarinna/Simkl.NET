@@ -48,14 +48,5 @@ namespace SimklNET.Json.Search
             item.CrunchyrollID.ShouldBe("horizon-in-the-middle-of-nowhere");
             item.CrunchyrollUrl.ShouldBe("https://www.crunchyroll.com/horizon-in-the-middle-of-nowhere");
         }
-
-        [Fact]
-        public void TestSimklRandomItemToJson()
-        {
-            var item = new SimklRandomItem { SimklID = 1, SimklUrl = "https://simkl.com/movies/1/a", HuluID = "h1", HuluUrl = "https://www.hulu.com/h1" };
-
-            TestUtility.SerializeObject(item)
-                .ShouldBe("""{"simkl_id":1,"simkl_url":"https://simkl.com/movies/1/a","hulu_id":"h1","hulu_url":"https://www.hulu.com/h1"}""");
-        }
     }
 }

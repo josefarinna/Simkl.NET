@@ -23,7 +23,7 @@ namespace SimklNET.Json.CustomLists
         }
 
         [Fact]
-        public void TestSimklCustomListItemsPostToJson()
+        public async Task TestSimklCustomListItemsPostSerialization()
         {
             var post = new SimklCustomListItemsPost
             {
@@ -35,7 +35,20 @@ namespace SimklNET.Json.CustomLists
                 Anime = [new SimklCustomListItemPost { IDs = new SimklIDs { MAL = "20" }, Season = 1, Seasons = [new SimklCustomListSeasonPost { Number = 2 }] }]
             };
 
-            TestUtility.SerializeObject(post).ShouldBe("""{"movies":[{"ids":{"simkl":472214},"user_position":1,"note":{"public":"Great","private":""}},{"title":"The Matrix","year":1999}],"anime":[{"ids":{"mal":"20"},"season":1,"seasons":[{"number":2}]}]}""");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistitemspost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestSimklCustomListItemsPostSerializationOmitsNullValues()
+        {
+            var post = new SimklCustomListItemsPost
+            {
+                Movies = [new SimklCustomListItemPost { IDs = new SimklIDs { Simkl = 472214 } }]
+            };
+
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistitemspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]
