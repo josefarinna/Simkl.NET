@@ -66,6 +66,6 @@ jobs:
           SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
         shell: pwsh
         run: |
-          .\.sonar\scanner\dotnet-sonarscanner begin /k:"josefarinna_Simkl.NET" /o:"josefarinna" /n:"Simkl.NET" /d:sonar.exclusions="**/docs/**" /d:sonar.coverage.exclusions="**/tests/**,**/tools/sourcegeneration/**" /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml" /d:sonar.sourceEncoding="UTF-8" /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io"
+          .\.sonar\scanner\dotnet-sonarscanner begin /k:"josefarinna_Simkl.NET" /o:"josefarinna" /n:"Simkl.NET" /d:sonar.exclusions="**/docs/**" /d:sonar.coverage.exclusions="**/tests/**" /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml" /d:sonar.sourceEncoding="UTF-8" /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io"
           dotnet-coverage collect "dotnet test src/Simkl.NET.slnx --configuration Release" -f xml -o "coverage.xml"
           .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.token="$env:SONAR_TOKEN"

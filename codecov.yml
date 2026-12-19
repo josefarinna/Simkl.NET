@@ -7,3 +7,7 @@ coverage:
         if_ci_failed: success
         only_pulls: false
         removed_code_behavior: adjust_base
+
+# Do not measure the test code, as the SonarCloud analysis does (sonar.coverage.exclusions).
+ignore:
+  - "src/tests/**"
