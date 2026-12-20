@@ -60,9 +60,10 @@ namespace SimklNET.ScrobbleModule
 
             exception.ReasonPhrase.ShouldBe("Conflict - the item was already scrobbled in the last hour");
             exception.WatchedAt.ShouldNotBeNull();
-            exception.WatchedAt.Value.ToUniversalTime().ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
+            exception.WatchedAt.Value.ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
+            exception.WatchedAt.Value.Kind.ShouldBe(DateTimeKind.Utc);
             exception.ExpiresAt.ShouldNotBeNull();
-            exception.ExpiresAt.Value.ToUniversalTime().ShouldBe(new DateTime(2024, 5, 2, 0, 0, 0, DateTimeKind.Utc));
+            exception.ExpiresAt.Value.ShouldBe(new DateTime(2024, 5, 2, 0, 0, 0, DateTimeKind.Utc));
 
             client = ModuleTestUtility.GetOAuthClient(StopUri, HttpStatusCode.NotFound);
             await Should.ThrowAsync<SimklApiNotFoundException>(() => client.Scrobble.StopAsync(s_scrobblePost, cancellationToken: TestContext.Current.CancellationToken));

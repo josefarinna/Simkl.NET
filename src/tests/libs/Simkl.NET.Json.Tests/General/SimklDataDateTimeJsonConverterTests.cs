@@ -37,5 +37,28 @@ namespace SimklNET.Json.General
             JsonSerializer.Serialize<DateTime?>(TestUtility.ParseUTCDateTime("2026-12-11T00:00:00Z"), s_options).ShouldBe("\"2026-12-11T00:00:00Z\"");
             JsonSerializer.Serialize<DateTime?>(null, s_options).ShouldBe("null");
         }
+
+        [Fact]
+        public void TestWritesDatesWithoutKindAsUTC()
+            => JsonSerializer.Serialize<DateTime?>(new DateTime(2026, 12, 11, 5, 30, 0, DateTimeKind.Unspecified), s_options)
+                .ShouldBe("\"2026-12-11T05:30:00Z\"");
+
+        [Fact]
+        public void TestWritesLocalDatesInUTC()
+        {
+            var localDateTime = new DateTime(2026, 12, 11, 5, 30, 0, DateTimeKind.Local);
+
+            JsonSerializer.Serialize<DateTime?>(localDateTime, s_options)
+                .ShouldBe($"\"{localDateTime.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture)}\"");
+        }
+
+        [Fact]
+        public void TestReadsDatesWithOffsetInUTC()
+        {
+            DateTime? dateTime = JsonSerializer.Deserialize<DateTime?>("\"2024-05-01T18:00:00-05:00\"", s_options);
+
+            dateTime.ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
+            dateTime!.Value.Kind.ShouldBe(DateTimeKind.Utc);
+        }
     }
 }

@@ -273,6 +273,25 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
+        public void TestSimklAuthorizationCreateWithCreatedAtWithoutKindIsUTC()
+        {
+            var authorization = SimklAuthorization.CreateWith(new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Unspecified), ACCESS_TOKEN);
+
+            // 2026-12-20T10:00:00Z
+            authorization.CreatedAt.ShouldBe(1797760800UL);
+            authorization.CreatedAtDateTime.ShouldBe(new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc));
+        }
+
+        [Fact]
+        public void TestSimklAuthorizationCreateWithCreatedAtBefore1970ThrowsArgumentOutOfRangeException()
+        {
+            Should.Throw<ArgumentOutOfRangeException>(() => SimklAuthorization.CreateWith(new DateTime(1969, 12, 31, 23, 59, 59, DateTimeKind.Utc), ACCESS_TOKEN))
+                .ParamName.ShouldBe("createdAt");
+
+            Should.Throw<ArgumentOutOfRangeException>(() => SimklAuthorization.CreateWith(DateTime.MinValue, 3600, ACCESS_TOKEN));
+        }
+
+        [Fact]
         public void TestSimklAuthorizationCreateWithCreatedAtAccessToken()
         {
             DateTime createdAtUtcNow = DateTime.UtcNow;
