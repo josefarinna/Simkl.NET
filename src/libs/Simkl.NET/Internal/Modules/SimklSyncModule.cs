@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklSyncModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklSyncModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklSyncModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string Yes = "yes";
         private const string No = "no";
         private const string English = "en";

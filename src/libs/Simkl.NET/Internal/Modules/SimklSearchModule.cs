@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklSearchModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklSearchModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklSearchModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string ExtendedInfoFull = "full";
         private const string GenreSeparator = ",";
         private const uint MaxRandomLimit = 50;

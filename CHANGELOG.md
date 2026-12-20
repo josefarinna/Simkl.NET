@@ -24,6 +24,7 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklApiException.ReasonPhrase` is the reason phrase of the server (e.g. `Not Found`), as documented, instead of the description of the error, which remains in `Message` (e.g. `Simkl API request failed. List Not Found - no custom list with ID 1`).
 - `SimklApiAuthenticationException` is abstract and the base class of `SimklApiAuthenticationOAuthException` and `SimklApiAuthenticationDeviceException`, as documented: it was sealed, never thrown, and both derived from `SimklApiException` directly, so `catch (SimklApiAuthenticationException)` caught nothing.
 - A `null` text value (e.g. the `ClientID` of `SimklClient` or of an OAuth post) throws an `ArgumentNullException` on all target frameworks, and an empty one an `ArgumentException` with the message of the library: on .NET 8 and later, they threw them without that message.
+- `SimklContext`, `SimklDefaultContext` and `BaseModule` are not public anymore, and the modules have no public constructors: a context created with `SimklContext.Create` had the modules of a client, but no way to set its authorization. Use `SimklClient`.
 
 ### Improvements & Fixes
 

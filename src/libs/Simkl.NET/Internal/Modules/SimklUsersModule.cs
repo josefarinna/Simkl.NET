@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklUsersModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklUsersModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklUsersModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<SimklResponse<SimklUserSettings>> GetSettingsImplAsync(CancellationToken cancellationToken)
             => RequestHandler.ExecuteSingleItemRequestAsync<SimklUserSettings>(_context, new UserSettingsGetRequest(), cancellationToken);
 

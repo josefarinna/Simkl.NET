@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklRedirectModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklRedirectModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklRedirectModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<SimklResponse<SimklRedirect>> ResolveImplAsync(SimklRedirectParameters parameters, SimklRedirectTarget target,
             CancellationToken cancellationToken)
             => RequestHandler.ExecuteRedirectRequestAsync(_context, CreateRequest(parameters, target), cancellationToken);

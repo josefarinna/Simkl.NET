@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklCalendarModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklCalendarModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklCalendarModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<SimklResponse<SimklCalendar>> GetMonthCalendarImplAsync(SimklCalendarType type, uint year, uint month, CancellationToken cancellationToken)
         {
             if (month is < 1 or > 12)

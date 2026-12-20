@@ -1,6 +1,6 @@
 namespace SimklNET
 {
-    public abstract class SimklContext
+    internal abstract class SimklContext
     {
         private string _clientID = string.Empty;
         private string? _clientSecret;

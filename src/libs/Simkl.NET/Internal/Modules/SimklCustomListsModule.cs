@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklCustomListsModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklCustomListsModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklCustomListsModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string ExtendedInfoFull = "full";
         private const string TrueValue = "true";
         private const string YesValue = "yes";

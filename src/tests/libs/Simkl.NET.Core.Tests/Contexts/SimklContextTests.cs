@@ -5,6 +5,25 @@ namespace SimklNET.Contexts
         private const string ClientID = "clientID";
         private const string ClientSecret = "clientSecret";
 
+        // The context is only used through SimklClient: a context alone can't get an authorization.
+        [Fact]
+        public void TestContextsAndModulesCannotBeCreatedOutsideTheLibrary()
+        {
+            typeof(SimklContext).IsPublic.ShouldBeFalse();
+            typeof(SimklDefaultContext).IsPublic.ShouldBeFalse();
+            typeof(SimklClient).Assembly.GetType("SimklNET.BaseModule").ShouldBeNull();
+
+            Type[] moduleTypes = [.. typeof(SimklClient).GetProperties().Select(property => property.PropertyType).Where(type => type.Name.EndsWith("Module", StringComparison.Ordinal))];
+
+            moduleTypes.Length.ShouldBe(15);
+
+            foreach (Type moduleType in moduleTypes)
+            {
+                moduleType.IsPublic.ShouldBeTrue();
+                moduleType.BaseType.ShouldBe(typeof(object));
+                moduleType.GetConstructors().ShouldBeEmpty();
+            }
+        }
         [Fact]
         public void TestSimklContextWithClientIDAndSecret()
         {
