@@ -95,7 +95,7 @@ namespace SimklNET.Json.Sync
         [InlineData("null", null)]
         public void TestSimklSyncWatchedItemResultFromJson(string jsonValue, SimklWatchedResult? expectedResult)
         {
-            SimklSyncWatchedItem? item = System.Text.Json.JsonSerializer.Deserialize<SimklSyncWatchedItem>($$"""{"result":{{jsonValue}}}""", Constants.Json.JsonOptions);
+            SimklSyncWatchedItem? item = TestUtility.DeserializeObject<SimklSyncWatchedItem>($$"""{"result":{{jsonValue}}}""");
 
             item.ShouldNotBeNull();
             item.Result.ShouldBe(expectedResult);
@@ -103,7 +103,7 @@ namespace SimklNET.Json.Sync
 
         [Fact]
         public void TestSimklSyncWatchedItemResultThrowsJsonException()
-            => Should.Throw<System.Text.Json.JsonException>(() => System.Text.Json.JsonSerializer.Deserialize<SimklSyncWatchedItem>("""{"result":1}""", Constants.Json.JsonOptions));
+            => Should.Throw<System.Text.Json.JsonException>(() => TestUtility.DeserializeObject<SimklSyncWatchedItem>("""{"result":1}"""));
 
         [Theory]
         [InlineData(SimklWatchedResult.Watched, """{"result":true}""")]

@@ -11,7 +11,7 @@ namespace SimklNET.Json.General
         [InlineData("[ 2, 10 ]", 2U, 10U)]
         public void TestSimklNumberRangeJsonConverterRead(string json, uint first, uint last)
         {
-            SimklNumberRange? range = JsonSerializer.Deserialize<SimklNumberRange>(json, Constants.Json.JsonOptions);
+            SimklNumberRange? range = TestUtility.DeserializeObject<SimklNumberRange>(json);
 
             range.ShouldNotBeNull();
             range.First.ShouldBe(first);
@@ -21,8 +21,8 @@ namespace SimklNET.Json.General
         [Fact]
         public void TestSimklNumberRangeJsonConverterReadList()
         {
-            SimklExternalTitlePart? part = JsonSerializer.Deserialize<SimklExternalTitlePart>(
-                """{"ext_id":"74321","seasons":[0,[9,11]],"episodes":null}""", Constants.Json.JsonOptions);
+            SimklExternalTitlePart? part = TestUtility.DeserializeObject<SimklExternalTitlePart>(
+                """{"ext_id":"74321","seasons":[0,[9,11]],"episodes":null}""");
 
             part.ShouldNotBeNull();
             part.Seasons.ShouldBe([new SimklNumberRange(0), new SimklNumberRange(9, 11)]);
@@ -38,7 +38,7 @@ namespace SimklNET.Json.General
         [InlineData("[9,11,12]")]
         [InlineData("[9,\"11\"]")]
         public void TestSimklNumberRangeJsonConverterThrowsJsonException(string json)
-            => Should.Throw<JsonException>(() => JsonSerializer.Deserialize<SimklNumberRange>(json, Constants.Json.JsonOptions));
+            => Should.Throw<JsonException>(() => TestUtility.DeserializeObject<SimklNumberRange>(json));
 
         [Fact]
         public void TestSimklNumberRangeJsonConverterWrite()

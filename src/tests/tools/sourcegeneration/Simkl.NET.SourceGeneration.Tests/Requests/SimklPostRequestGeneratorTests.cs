@@ -1100,6 +1100,29 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         [Fact]
+        public Task TestGeneratePostRequestWithListPayload()
+        {
+            // The content is serialized with the declared interface type, which the serializer context registers, not with the runtime type.
+            string source = """
+                using System.Collections.Generic;
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklPostRequest("notes")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [SimklRequestPayload]
+                        public required IList<SimklNotePost> Payload { get; init; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestWithListPayload",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithListPayload));
+        }
+
+        [Fact]
         public Task TestGeneratePostRequestWithOptionalPayloadValidate()
         {
             string source = """

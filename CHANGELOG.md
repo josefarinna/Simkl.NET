@@ -12,6 +12,7 @@ All notable changes to Simkl.NET are documented in this file.
 
 ### Improvements & Fixes
 
+- **Native AOT and trimming**: every request with a JSON body (authentication, history, ratings, scrobble, custom lists, favorites, file search and watched lookup) failed in a Native AOT or trimmed application with `InvalidOperationException` ("Reflection-based serialization has been disabled"), because its body was serialized with reflection. It is now serialized with the source generated serializer context of its declared type (.NET 6 and later). The package also never declared `IsTrimmable` and `IsAotCompatible` (from .NET 6 and .NET 8), so the trimming and AOT analyzers never ran: it declares them now, without warnings.
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
 - **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 

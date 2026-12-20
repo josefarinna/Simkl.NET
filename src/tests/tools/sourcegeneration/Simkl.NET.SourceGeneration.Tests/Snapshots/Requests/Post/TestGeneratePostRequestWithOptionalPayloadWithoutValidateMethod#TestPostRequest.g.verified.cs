@@ -24,7 +24,7 @@ namespace SourceGeneraterTestNamespace
 
             if (Payload != null)
             {
-                Content = System.Net.Http.Json.JsonContent.Create(Payload, Payload.GetType(), options: Constants.Json.JsonOptions);
+                Content = JsonPayloadContent.Create<string>(Payload);
             }
         }
 

@@ -15,11 +15,12 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$(DefineConstants.Contains(NET6_0_OR_GREATER))">
+  <!-- DefineConstants has no NET6_0_OR_GREATER yet when this file is evaluated (the SDK adds it in a target), so the target framework is checked. -->
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$(DefineConstants.Contains(NET8_0_OR_GREATER))">
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 

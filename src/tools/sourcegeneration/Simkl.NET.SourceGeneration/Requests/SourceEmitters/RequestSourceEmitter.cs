@@ -471,7 +471,8 @@ namespace SimklNET.SourceGeneration.Requests
             if (_requestPayload == null)
                 return;
 
-            string contentAssignment = $"Content = System.Net.Http.Json.JsonContent.Create({_requestPayload.Name}, {_requestPayload.Name}.GetType(), options: Constants.Json.JsonOptions);";
+            // The declared type selects the serializer context, which needs no reflection (Native AOT and trimming).
+            string contentAssignment = $"Content = JsonPayloadContent.Create<{_requestPayload.TypeName}>({_requestPayload.Name});";
 
             _sourceWriter.WriteEmptyLine();
 
