@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-        [SimklRequestQuery]
-        internal string? Country { get; set; }
-                         ^^^^^^^
-    }
-*/
- : (8,25)-(8,32),
+      Location: : (8,25)-(8,32),
       Message: SimklRequestQueryAttribute specified without a query name on a property type which is not a Simkl enum.,
       Severity: Error,
       Descriptor: {

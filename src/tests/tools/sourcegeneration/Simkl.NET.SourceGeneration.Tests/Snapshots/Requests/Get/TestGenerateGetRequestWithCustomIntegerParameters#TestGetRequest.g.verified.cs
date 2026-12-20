@@ -33,11 +33,11 @@ namespace SourceGeneraterTestNamespace
         {
             List<string> parameters = [];
 
-            parameters.Add($"{Season}");
+            parameters.Add($"{Season.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
 
             if (Episode.HasValue && Episode.Value > 0)
             {
-                parameters.Add($"{Episode.Value}");
+                parameters.Add($"{Episode.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             }
 
             return parameters;

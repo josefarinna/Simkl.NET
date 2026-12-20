@@ -11,6 +11,29 @@ namespace SimklNET.Enums
             SimklChangesType.Anime.AsQuery().ShouldBe("type=anime");
             (SimklChangesType.Movies | SimklChangesType.Shows).AsQuery().ShouldBe("type=movies,shows");
             (SimklChangesType.Movies | SimklChangesType.Shows | SimklChangesType.Anime).AsQuery().ShouldBe("type=movies,shows,anime");
+
+            // Without a known flag, there is no query.
+            ((SimklChangesType)8).AsQuery().ShouldBe(string.Empty);
+        }
+
+        [Fact]
+        public void TestSimklChangesTypeToURI()
+        {
+            SimklChangesType.None.ToURI().ShouldBe(string.Empty);
+            SimklChangesType.Movies.ToURI().ShouldBe("movies");
+            (SimklChangesType.Movies | SimklChangesType.Anime).ToURI().ShouldBe("movies,anime");
+            (SimklChangesType.Movies | (SimklChangesType)8).ToURI().ShouldBe(string.Empty);
+        }
+
+        [Fact]
+        public void TestSimklChangesTypeFromJson()
+        {
+            "movies".ToSimklChangesType().ShouldBe(SimklChangesType.Movies);
+            "movies,anime".ToSimklChangesType().ShouldBe(SimklChangesType.Movies | SimklChangesType.Anime);
+            "movies,shows,anime".ToSimklChangesType().ShouldBe(SimklChangesType.Movies | SimklChangesType.Shows | SimklChangesType.Anime);
+            "movies,unknown".ToSimklChangesType().ShouldBe(SimklChangesType.None);
+            "unknown".ToSimklChangesType().ShouldBe(SimklChangesType.None);
+            ((string?)null).ToSimklChangesType().ShouldBe(SimklChangesType.None);
         }
 
         [Fact]
@@ -19,6 +42,8 @@ namespace SimklNET.Enums
             SimklChangesType.Movies.ToJson().ShouldBe("movies");
             SimklChangesType.Shows.ToJson().ShouldBe("shows");
             SimklChangesType.Anime.ToJson().ShouldBe("anime");
+            (SimklChangesType.Movies | SimklChangesType.Anime).ToJson().ShouldBe("movies,anime");
+            ((SimklChangesType)8).ToJson().ShouldBeNull();
         }
 
         [Fact]

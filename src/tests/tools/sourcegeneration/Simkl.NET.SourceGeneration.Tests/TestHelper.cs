@@ -1,4 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using System.Reflection;
 
@@ -23,9 +23,57 @@ namespace SimklNET.SourceGeneration
         private const string SimklPostRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklPostRequestAttribute.cs";
         private const string SimklPutRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklPutRequestAttribute.cs";
 
+        private const string GlobalUsings = """
+            global using System;
+            global using System.Collections.Generic;
+            global using System.IO;
+            global using System.Linq;
+            global using System.Net.Http;
+            global using System.Threading;
+            global using System.Threading.Tasks;
+            global using SimklNET;
+            """;
+
+        // The generated requests derive from the internal RequestBase of the library and override its internal members, which only
+        // the library itself can do: in the tests, the request is compiled in another assembly, so these errors are expected.
+        private static readonly HashSet<string> s_crossAssemblyAccessibilityDiagnostics = ["CS0053", "CS0060", "CS0115", "CS9032"];
+
         internal static Task Verify<T>(string subDirectory, string compilationName, string source,
                                        RequestTestType requestTestType = RequestTestType.None,
                                        string customFilename = "") where T : IIncrementalGenerator, new()
+        {
+            Compilation compilation = CreateCompilation(compilationName, source, requestTestType);
+
+            var generator = new T();
+            GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
+
+            driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation outputCompilation, out _);
+
+            // The generated code must compile without errors and warnings (e.g. a non-nullable property without a value).
+            string[] generatedCodeDiagnostics =
+            [
+                .. outputCompilation.GetDiagnostics()
+                    .Where(diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning
+                        && diagnostic.Location.SourceTree != null
+                        && !compilation.ContainsSyntaxTree(diagnostic.Location.SourceTree)
+                        && !s_crossAssemblyAccessibilityDiagnostics.Contains(diagnostic.Id))
+                    .Select(diagnostic => diagnostic.ToString())
+            ];
+
+            generatedCodeDiagnostics.ShouldBeEmpty();
+
+            SettingsTask result = Verifier.Verify(driver);
+            result.UseDirectory($"Snapshots/{GetSnapshotSubDirectory(subDirectory, requestTestType)}");
+
+            if (!string.IsNullOrWhiteSpace(customFilename))
+            {
+                result.UseFileName(customFilename);
+            }
+
+            return result.ScrubLines(static x => x.StartsWith("//HintName", StringComparison.InvariantCulture));
+        }
+
+        internal static Compilation CreateCompilation(string compilationName, string source, RequestTestType requestTestType = RequestTestType.None)
         {
             IEnumerable<PortableExecutableReference> references = new[]
             {
@@ -36,10 +84,8 @@ namespace SimklNET.SourceGeneration
                 MetadataReference.CreateFromFile(typeof(SimklClient).Assembly.Location)
             };
 
-            var syntaxTrees = new List<SyntaxTree>();
-
-            SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
-            syntaxTrees.Add(syntaxTree);
+            // The implicit usings of the library, where the generated code is compiled, and its namespace.
+            var syntaxTrees = new List<SyntaxTree> { CSharpSyntaxTree.ParseText(source), CSharpSyntaxTree.ParseText(GlobalUsings) };
 
             if (requestTestType != RequestTestType.None)
             {
@@ -50,36 +96,14 @@ namespace SimklNET.SourceGeneration
 
                 // NOTE: It's odd that adding all syntax trees at once still results in empty "DeclaringSyntaxReferences".
                 //       Therefore only add the actual needed syntax tree for the specific request test case.
-
-                switch (requestTestType)
-                {
-                    case RequestTestType.DeleteRequest:
-                        SyntaxTree deleteRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklDeleteRequestSourceFile));
-                        syntaxTrees.Add(deleteRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Delete";
-                        break;
-                    case RequestTestType.GetRequest:
-                        SyntaxTree getRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklGetRequestSourceFile));
-                        syntaxTrees.Add(getRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Get";
-                        break;
-                    case RequestTestType.PostRequest:
-                        SyntaxTree postRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklPostRequestSourceFile));
-                        syntaxTrees.Add(postRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Post";
-                        break;
-                    case RequestTestType.PutRequest:
-                        SyntaxTree putRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklPutRequestSourceFile));
-                        syntaxTrees.Add(putRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Put";
-                        break;
-                }
+                syntaxTrees.Add(CSharpSyntaxTree.ParseText(File.ReadAllText(GetRequestAttributeSourceFile(requestTestType))));
             }
 
             // Simkl attributes are only accessible internally.
             // Set compilation options to import all symbols.
             CSharpCompilationOptions options = new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
-                .WithMetadataImportOptions(MetadataImportOptions.All);
+                .WithMetadataImportOptions(MetadataImportOptions.All)
+                .WithNullableContextOptions(NullableContextOptions.Enable);
 
             // Fine tune binder flags accessibility.
             // Because "TopLevelBinderFlags" is not public, use some reflection trickery.
@@ -93,28 +117,35 @@ namespace SimklNET.SourceGeneration
                 syntaxTrees: syntaxTrees,
                 references: references, options: options);
 
-            var runtimeReferences = AppDomain.CurrentDomain.GetAssemblies()
-                .Where(a => !a.IsDynamic && !string.IsNullOrWhiteSpace(a.Location))
-                .Select(a => MetadataReference.CreateFromFile(a.Location))
+            // All assemblies of the runtime, like a project has them (e.g. System.Text.Json for the JSON converters of the enums).
+            var runtimeReferences = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+                .Split(Path.PathSeparator)
+                .Where(path => !path.EndsWith(Path.GetFileName(typeof(SimklClient).Assembly.Location), StringComparison.OrdinalIgnoreCase)
+                    && !path.EndsWith(Path.GetFileName(typeof(TestHelper).Assembly.Location), StringComparison.OrdinalIgnoreCase))
+                .Select(path => MetadataReference.CreateFromFile(path))
                 .Cast<MetadataReference>()
                 .ToList();
 
-            compilation = compilation.AddReferences(runtimeReferences);
-
-            var generator = new T();
-            GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-
-            driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out _);
-
-            SettingsTask result = Verifier.Verify(driver);
-            result.UseDirectory($"Snapshots/{subDirectory}");
-
-            if (!string.IsNullOrWhiteSpace(customFilename))
-            {
-                result.UseFileName(customFilename);
-            }
-
-            return result.ScrubLines(static x => x.StartsWith("//HintName", StringComparison.InvariantCulture));
+            return compilation.AddReferences(runtimeReferences);
         }
-    }
+
+        private static string GetRequestAttributeSourceFile(RequestTestType requestTestType)
+            => requestTestType switch
+            {
+                RequestTestType.DeleteRequest => SimklDeleteRequestSourceFile,
+                RequestTestType.GetRequest => SimklGetRequestSourceFile,
+                RequestTestType.PostRequest => SimklPostRequestSourceFile,
+                RequestTestType.PutRequest => SimklPutRequestSourceFile,
+                _ => throw new ArgumentOutOfRangeException(nameof(requestTestType))
+            };
+
+        private static string GetSnapshotSubDirectory(string subDirectory, RequestTestType requestTestType)
+            => requestTestType switch
+            {
+                RequestTestType.DeleteRequest => $"{subDirectory}/Delete",
+                RequestTestType.GetRequest => $"{subDirectory}/Get",
+                RequestTestType.PostRequest => $"{subDirectory}/Post",
+                RequestTestType.PutRequest => $"{subDirectory}/Put",
+                _ => subDirectory
+            };    }
 }

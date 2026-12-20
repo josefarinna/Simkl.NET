@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-    [SimklEnum]
-    public enum TestEnum
-                ^^^^^^^^
-    {
-*/
- : (5,16)-(5,24),
+      Location: : (5,16)-(5,24),
       Message: Simkl enum member attribute declared without any custom values.,
       Severity: Warning,
       WarningLevel: 1,

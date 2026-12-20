@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-    [SimklEnum(QueryName = null, HasQuerySupport = true)]
-    public enum TestEnum
-                ^^^^^^^^
-    {
-*/
- : (5,16)-(5,24),
+      Location: : (5,16)-(5,24),
       Message: Query support is enabled but query name is null or empty.,
       Severity: Error,
       Descriptor: {

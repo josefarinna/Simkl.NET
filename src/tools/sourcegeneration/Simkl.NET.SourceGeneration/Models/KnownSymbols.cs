@@ -1,8 +1,12 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using SimklNET.SourceGeneration.Common;
 
 namespace SimklNET.SourceGeneration.Models
 {
+    /// <summary>
+    /// Resolves the types, which the parsers need, from a compilation, when they are first used. It isn't thread-safe:
+    /// each transform of the generators creates its own instance, which is never shared or cached in the pipeline.
+    /// </summary>
     public class KnownSymbols(Compilation compilation)
     {
         private OptionalValue<INamedTypeSymbol?> _systemFlagsAttributeType;

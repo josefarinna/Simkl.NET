@@ -11,7 +11,7 @@ namespace SourceGeneraterTestNamespace
 {
     internal sealed partial class TestPutRequest : RequestBase
     {
-        internal string Id { get; set; }
+        internal string? Id { get; set; }
 
         internal override SimklOAuthRequirement OAuthRequirement => SimklOAuthRequirement.NotRequired;
 

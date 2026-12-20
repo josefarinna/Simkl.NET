@@ -1,7 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: ,
+      Location: : (8,9)-(8,28),
       Message: SimklRequestPayloadAttribute cannot be declared with SimklRequestParameterAttribute or SimklRequestQueryAttribute. Only one of them is allowed.,
       Severity: Error,
       Descriptor: {

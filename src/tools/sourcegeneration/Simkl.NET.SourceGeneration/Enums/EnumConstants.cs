@@ -30,13 +30,7 @@ namespace SimklNET.SourceGeneration.Enums
 
         internal static class TrackingNames
         {
-            internal const string InitialEnumExtraction = "InitialEnumExtraction";
-
-            internal const string FilteredEnums = "FilteredEnums";
-
-            internal const string InitialParameterEnumExtraction = "InitialParameterEnumExtraction";
-
-            internal const string FilteredParameterEnums = "FilteredParameterEnums";
+            internal const string ParsedEnums = "ParsedEnums";
         }
     }
 }

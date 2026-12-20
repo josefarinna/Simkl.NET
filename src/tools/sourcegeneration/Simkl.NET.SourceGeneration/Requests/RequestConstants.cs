@@ -51,21 +51,13 @@ namespace SimklNET.SourceGeneration.Requests
 
         internal static class TrackingNames
         {
-            internal const string InitialGetRequestsExtraction = "InitialGetRequestsExtraction";
+            internal const string ParsedGetRequests = "ParsedGetRequests";
 
-            internal const string FilteredGetRequests = "FilteredGetRequests";
+            internal const string ParsedPostRequests = "ParsedPostRequests";
 
-            internal const string InitialPostRequestsExtraction = "InitialPostRequestsExtraction";
+            internal const string ParsedPutRequests = "ParsedPutRequests";
 
-            internal const string FilteredPostRequests = "FilteredPostRequests";
-
-            internal const string InitialPutRequestsExtraction = "InitialPutRequestsExtraction";
-
-            internal const string FilteredPutRequests = "FilteredPutRequests";
-
-            internal const string InitialDeleteRequestsExtraction = "InitialDeleteRequestsExtraction";
-
-            internal const string FilteredDeleteRequests = "FilteredDeleteRequests";
+            internal const string ParsedDeleteRequests = "ParsedDeleteRequests";
         }
     }
 }

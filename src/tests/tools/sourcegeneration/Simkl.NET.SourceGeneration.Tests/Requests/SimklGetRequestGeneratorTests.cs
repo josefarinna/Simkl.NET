@@ -322,7 +322,7 @@ namespace SimklNET.SourceGeneration.Requests
                     public sealed partial class TestGetRequest
                     {
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
                     }
                 }
                 """;
@@ -458,7 +458,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }
@@ -588,7 +588,7 @@ namespace SimklNET.SourceGeneration.Requests
                     public sealed partial class TestGetRequest
                     {
                         [SimklRequestQuery("country")]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
                     }
                 }
                 """;
@@ -723,7 +723,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestQuery("country")]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestQuery("start_date")]
                         internal DateTime? StartDate { get; set; }
@@ -772,7 +772,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }
@@ -806,7 +806,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }
@@ -1212,6 +1212,111 @@ namespace SimklNET.SourceGeneration.Requests
 
             return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomIntegerParameters",
                 source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomIntegerParameters));
+        }
+
+        // Placeholder names are converted to PascalCase (also uppercase letters and digits), optional placeholders are nullable,
+        // and integers, dates and booleans are formatted independently of the culture.
+        [Fact]
+        public Task TestGenerateGetRequestWithPlaceHolderNamesAndTypes()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("users/{ID}/lists/{list_2}/items/{item?:uint}/{name?}/{date:DateTime}/{flag:bool}/{count:int}")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestPlaceHolderNamesAndTypes",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithPlaceHolderNamesAndTypes));
+        }
+
+        // The markers '?' and "!!" can follow the name of a placeholder with a type, and don't apply to the next placeholder.
+        [Fact]
+        public Task TestGenerateGetRequestWithMarkersAfterPlaceHolderName()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("lists/{list_id?:uint}/{name}/{season!!:uint}/{episode}")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestMarkersAfterPlaceHolderName",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithMarkersAfterPlaceHolderName));
+        }
+
+        // Without the syntax of the attribute (it is only in a referenced assembly), the HTTP method is known from its type.
+        // Other attributes of the class are ignored, as is a property of a Simkl enum without members.
+        [Fact]
+        public Task TestGenerateGetRequestWithAttributeOfReferencedAssembly()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [System.Obsolete]
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestQuery("empty")]
+                        internal SimklEmptyType? Empty { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests/Get", "SourceGeneration.GetRequestAttributeOfReferencedAssembly",
+                source, customFilename: nameof(TestGenerateGetRequestWithAttributeOfReferencedAssembly));
+        }
+
+        // An argument, which is set twice, is an error of the compiler, but the generator doesn't throw.
+        [Fact]
+        public Task TestGenerateGetRequestWithDuplicateNamedArgument()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows", SupportsPagination = true, SupportsPagination = false)]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestDuplicateNamedArgument",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithDuplicateNamedArgument));
+        }
+
+        // An attribute without the path is an error of the compiler, which the generator reports as an invalid path.
+        [Fact]
+        public Task TestGenerateGetRequestWithoutUriPathDiagnostic()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestWithoutUriPathDiagnostic",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithoutUriPathDiagnostic));
         }
     }
 }

@@ -17,7 +17,7 @@ namespace SourceGeneraterTestNamespace
 
         internal required string Id3 { get; init; }
 
-        internal string Id4 { get; set; }
+        internal string? Id4 { get; set; }
 
         internal required int Nr1 { get; init; }
 
@@ -33,7 +33,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1}/{Nr2}/{Nr3}/{Nr4}".Replace("//", "/");
+            string requestUri = $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr2.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr3?.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr4?.ToString(System.Globalization.CultureInfo.InvariantCulture)}".Replace("//", "/");
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

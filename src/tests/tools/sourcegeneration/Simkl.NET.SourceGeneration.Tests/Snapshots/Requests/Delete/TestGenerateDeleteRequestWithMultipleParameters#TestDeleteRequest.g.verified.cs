@@ -23,7 +23,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"shows/{Id.ToPathSegment()}/seasons/{SeasonNumber}/episodes/{EpisodeNumber}";
+            string requestUri = $"shows/{Id.ToPathSegment()}/seasons/{SeasonNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)}/episodes/{EpisodeNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

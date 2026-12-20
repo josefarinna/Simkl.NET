@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-    internal sealed class SimklGetRequestAttribute(string path) : SimklRequestAttribute(HttpMethod.Get, path)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^
-    {
-*/
- : (7,26)-(7,50),
+      Location: : (4,5)-(4,24),
       Message: URI path for Simkl request is null, empty or not of type 'string'.,
       Severity: Error,
       Descriptor: {

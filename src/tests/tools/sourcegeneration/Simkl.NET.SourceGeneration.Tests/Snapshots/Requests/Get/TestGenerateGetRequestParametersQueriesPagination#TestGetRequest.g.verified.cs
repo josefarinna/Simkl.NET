@@ -75,12 +75,12 @@ namespace SourceGeneraterTestNamespace
 
             if (Page.HasValue && Page.Value > 0)
             {
-                queries.Add($"page={Page.Value}");
+                queries.Add($"page={Page.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             }
 
             if (Limit.HasValue && Limit.Value > 0)
             {
-                queries.Add($"limit={Limit.Value}");
+                queries.Add($"limit={Limit.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             }
 
             return queries;

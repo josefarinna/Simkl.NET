@@ -2,6 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.Globalization;
 using SimklNET.SourceGeneration.Common;
 using SimklNET.SourceGeneration.Models;
 
@@ -96,7 +97,7 @@ namespace SimklNET.SourceGeneration.Enums
 
         private bool ParseSimklEnumAttribute(AttributeData attributeData)
         {
-            var namedArguments = attributeData.NamedArguments.ToImmutableDictionary();
+            ImmutableDictionary<string, TypedConstant> namedArguments = ToNamedArgumentsDictionary(attributeData);
 
             if (namedArguments.TryGetValue(EnumConstants.SimklEnumPropertyJsonSeparator, out TypedConstant jsonSeparatorConstant)
                 && jsonSeparatorConstant.Value is string jsonSeparator)
@@ -191,6 +192,7 @@ namespace SimklNET.SourceGeneration.Enums
             memberSpecification = new EnumMemberGenerationSpecification
             {
                 Name = enumMemberName,
+                NumericValue = GetNumericValue(enumField.ConstantValue),
                 HasSimklEnumMemberAttribute = hasSimklEnumMemberAttribute,
                 JsonValue = jsonValue,
                 // Without a custom URI value, the URI value is the same as the (possibly custom) JSON value.
@@ -201,9 +203,18 @@ namespace SimklNET.SourceGeneration.Enums
             return true;
         }
 
+        /// <summary>
+        /// Gets the value of an enum member as a literal of <see langword="long" />, or <see langword="null" />, if it doesn't fit
+        /// (a <see langword="ulong" /> value above <see cref="long.MaxValue" />).
+        /// </summary>
+        private static string? GetNumericValue(object? constantValue)
+            => constantValue is ulong value && value > long.MaxValue
+                ? null
+                : Convert.ToInt64(constantValue, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
+
         private bool TryParseEnumMemberAttribute(AttributeData attributeData, out string? jsonValue, out string? uriValue, out string? displayName)
         {
-            var namedArguments = attributeData.NamedArguments.ToImmutableDictionary();
+            ImmutableDictionary<string, TypedConstant> namedArguments = ToNamedArgumentsDictionary(attributeData);
 
             uriValue = null;
             displayName = null;
@@ -242,6 +253,15 @@ namespace SimklNET.SourceGeneration.Enums
             value = stringValue;
             return true;
         }
+
+        /// <summary>
+        /// Gets the named arguments of an attribute. An argument, which is set twice in invalid code (the compiler reports it, while
+        /// the generator still runs), has its first value, instead of throwing.
+        /// </summary>
+        private static ImmutableDictionary<string, TypedConstant> ToNamedArgumentsDictionary(AttributeData attributeData)
+            => attributeData.NamedArguments
+                .GroupBy(namedArgument => namedArgument.Key, StringComparer.Ordinal)
+                .ToImmutableDictionary(group => group.Key, group => group.First().Value, StringComparer.Ordinal);
 
         private void ReportDiagnostic(DiagnosticDescriptor descriptor)
         {
