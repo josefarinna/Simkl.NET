@@ -34,7 +34,7 @@ namespace SimklNET
             : base(CreateExceptionMessage(exceptionMessage, parameters.ErrorResponse), innerException)
         {
             StatusCode = parameters.StatusCode;
-            ReasonPhrase = exceptionMessage;
+            ReasonPhrase = parameters.ReasonPhrase;
             HttpMethod = parameters.Method;
             RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;
@@ -44,7 +44,7 @@ namespace SimklNET
             ErrorMessage = parameters.ErrorResponse?.Message ?? parameters.ErrorResponse?.ErrorDescription;
         }
 
-        protected static string CreateExceptionMessage(string message) => $"Simkl API request failed. {message}";
+        private protected static string CreateExceptionMessage(string message) => $"Simkl API request failed. {message}";
 
         private static string CreateExceptionMessage(string message, SimklErrorResponse? errorResponse)
         {
@@ -61,7 +61,7 @@ namespace SimklNET
             return exceptionMessage;
         }
 
-        protected static string CreateReasonPhrase(HttpStatusCode httpStatusCode)
+        private protected static string CreateReasonPhrase(HttpStatusCode httpStatusCode)
             => httpStatusCode switch
             {
                 Constants.StatusCodes.BadRequest => "Bad Request - the request was malformed",

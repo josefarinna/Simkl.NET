@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklScrobbleModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklScrobbleModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklScrobbleModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const uint MinProgressLowerBound = 50;
         private const uint MinProgressUpperBound = 100;
 

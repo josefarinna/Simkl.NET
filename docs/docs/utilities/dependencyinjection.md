@@ -36,7 +36,19 @@ builder.Services.AddSimklClient(builder.Configuration);
 }
 ```
 
-`AddSimklClient` returns the `IHttpClientBuilder` of the HTTP client, which you can use to configure it further, e.g. with resilience handlers.
+`AddSimklClient` returns the `IHttpClientBuilder` of the HTTP client, named `SimklNET` (`HttpClientFactoryExtensions.HttpClientName`), which you can use to configure it further, e.g. with a timeout or resilience handlers:
+
+```csharp
+using SimklNET;
+
+builder.Services.AddSimklClient(builder.Configuration)
+    .ConfigureHttpClient(httpClient => httpClient.Timeout = TimeSpan.FromSeconds(30))
+    .AddStandardResilienceHandler();
+```
+
+The redirect requests of `SimklClient.Redirect` use a second client, `SimklNET.NonRedirecting` (`HttpClientFactoryExtensions.NonRedirectingHttpClientName`), which takes this configuration too, but keeps its own primary handler, as it must not follow redirects.
+
+`AddSimklClient` validates the settings when it is called: without a client ID (or with an invalid user agent) it throws an `ArgumentException`.
 
 ## Usage
 

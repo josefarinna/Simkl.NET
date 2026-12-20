@@ -7,7 +7,7 @@ namespace SimklNET.Json.Users
         {
             var recentlyWatched = new SimklUserRecentlyWatched();
 
-            recentlyWatched.ID.ShouldBe(0U);
+            recentlyWatched.ID.ShouldBeNull();
             recentlyWatched.Url.ShouldBeNull();
             recentlyWatched.Title.ShouldBeNull();
             recentlyWatched.Poster.ShouldBeNull();

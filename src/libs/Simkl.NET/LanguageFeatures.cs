@@ -11,6 +11,14 @@ namespace System.Runtime.CompilerServices
     [EditorBrowsable(EditorBrowsableState.Never)]
     [ExcludeFromCodeCoverage]
     internal sealed class IsExternalInit { }
+
+    // Fix for the name of the argument in ArgumentValidator, which .NET Core 3.0 and later have.
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [ExcludeFromCodeCoverage]
+#pragma warning disable CS9113 // Parameter is unread.
+    internal sealed class CallerArgumentExpressionAttribute(string parameterName) : Attribute { }
+#pragma warning restore CS9113 // Parameter is unread.
 }
 #endif
 

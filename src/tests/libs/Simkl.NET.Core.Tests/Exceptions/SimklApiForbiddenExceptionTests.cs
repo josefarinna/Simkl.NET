@@ -18,7 +18,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.Forbidden);
-            exception.ReasonPhrase.ShouldBe("Forbidden - the request was understood, but the caller is not permitted to perform it");
+            exception.ReasonPhrase.ShouldBe("Forbidden");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

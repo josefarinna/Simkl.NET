@@ -97,10 +97,10 @@ namespace SimklNET.Json.Sync
             post.Shows[0].Memo!.IsPrivate.ShouldBe(true);
             post.Shows[0].Seasons.ShouldNotBeNull();
             post.Shows[0].Seasons!.Count.ShouldBe(1);
-            post.Shows[0].Seasons![0].Number.ShouldBe(1);
+            post.Shows[0].Seasons![0].Number.ShouldBe(1U);
             post.Shows[0].Seasons![0].Episodes.ShouldNotBeNull();
             post.Shows[0].Seasons![0].Episodes!.Count.ShouldBe(1);
-            post.Shows[0].Seasons![0].Episodes![0].Number.ShouldBe(1);
+            post.Shows[0].Seasons![0].Episodes![0].Number.ShouldBe(1U);
             post.Shows[0].UseTMDBSeasons.ShouldBe(true);
 
             post.Anime.ShouldNotBeNull();
@@ -297,8 +297,8 @@ namespace SimklNET.Json.Sync
             items[0].Title.ShouldBeNull();
             items[0].IDs!.Simkl.ShouldBe(2090U);
             items[0].Type.ShouldBe(SimklItemType.Show);
-            items[0].Season.ShouldBe(1);
-            items[0].Episode.ShouldBe(3);
+            items[0].Season.ShouldBe(1U);
+            items[0].Episode.ShouldBe(3U);
             items[1].Title.ShouldBe("Inception");
             items[1].Year.ShouldBe(2010);
             items[1].IDs.ShouldBeNull();

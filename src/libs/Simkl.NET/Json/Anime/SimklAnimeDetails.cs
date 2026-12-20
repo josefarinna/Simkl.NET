@@ -24,7 +24,7 @@ namespace SimklNET
 
         /// <summary>The TVDB season numbers, which correspond to the anime.</summary>
         [JsonPropertyName("mapped_tvdb_seasons")]
-        public IReadOnlyList<int>? MappedTVDBSeasons { get; set; }
+        public IReadOnlyList<uint>? MappedTVDBSeasons { get; set; }
 
         /// <summary>The animation studios.</summary>
         public IReadOnlyList<SimklStudio>? Studios { get; set; }

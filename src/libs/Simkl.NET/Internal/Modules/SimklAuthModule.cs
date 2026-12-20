@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklAuthModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklAuthModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklAuthModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private string CreateAuthorizationUrlImpl(SimklPkceChallenge pkce, string clientID, string redirectUri, SimklAccessScope? scope, string? state)
         {
             ArgumentValidator.ThrowIfNull(pkce);

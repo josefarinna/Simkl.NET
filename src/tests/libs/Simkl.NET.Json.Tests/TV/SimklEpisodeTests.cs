@@ -52,8 +52,8 @@ namespace SimklNET.Json.TV
             episode.IDs.SimklID.ShouldBe(310766U);
             episode.TVDB.ShouldBeNull();
             episode.TMDB.ShouldNotBeNull();
-            episode.TMDB.Season.ShouldBe(1);
-            episode.TMDB.Episode.ShouldBe(1);
+            episode.TMDB.Season.ShouldBe(1U);
+            episode.TMDB.Episode.ShouldBe(1U);
 
             SimklEpisode finale = episodes[1];
             finale.Season.ShouldBe(8U);
@@ -63,8 +63,8 @@ namespace SimklNET.Json.TV
             finale.Date!.Value.Kind.ShouldBe(DateTimeKind.Utc);
             finale.Ratings!.IMDB!.Rating.ShouldBe(4f);
             finale.TMDB.ShouldNotBeNull();
-            finale.TMDB.Season.ShouldBe(8);
-            finale.TMDB.Episode.ShouldBe(6);
+            finale.TMDB.Season.ShouldBe(8U);
+            finale.TMDB.Episode.ShouldBe(6U);
 
             SimklEpisode special = episodes[2];
             special.Season.ShouldBe(0U);

@@ -161,7 +161,7 @@ namespace SimklNET.AuthModule
             Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 1),
                 TestContext.Current.CancellationToken);
             SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
-            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.Message.ShouldContain("Device authorization polling timed out.");
             exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         }
 
@@ -208,7 +208,7 @@ namespace SimklNET.AuthModule
             Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 3),
                 TestContext.Current.CancellationToken);
             SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
-            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.Message.ShouldContain("Device authorization polling timed out.");
         }
 
         [Fact]

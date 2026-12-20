@@ -16,7 +16,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.ClientIDFailed);
-            exception.ReasonPhrase.ShouldBe("Client ID Failed - the client ID is missing, wrong or suspended, or a throttling block is still active");
+            exception.ReasonPhrase.ShouldBe("Precondition Failed");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

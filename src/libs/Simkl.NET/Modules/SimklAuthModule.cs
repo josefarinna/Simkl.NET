@@ -100,6 +100,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the code, the code verifier or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
@@ -121,6 +122,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the code, the code verifier or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
@@ -144,6 +146,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the code, the code verifier or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
@@ -166,6 +169,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationDeviceException">Thrown, if the client ID is unknown or not registered for AUTH V2.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</see></para>
         /// </remarks>
@@ -187,6 +191,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationDeviceException">Thrown, if the client ID is unknown or not registered for AUTH V2.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</see></para>
         /// </remarks>
@@ -207,6 +212,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationDeviceException">Thrown, if the device code expired or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</see></para>
         /// </remarks>
@@ -228,6 +234,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationDeviceException">Thrown, if the device code expired or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</see></para>
         /// </remarks>
@@ -250,6 +257,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationDeviceException">Thrown, if the device code expired or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-device">Simkl API Documentation: Device code</see></para>
         /// </remarks>
@@ -270,6 +278,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</see></para>
         /// </remarks>
@@ -290,6 +299,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</see></para>
         /// </remarks>
@@ -311,6 +321,7 @@ namespace SimklNET
         /// <exception cref="SimklApiAuthenticationOAuthException">Thrown, if the refresh token is invalid, expired or revoked, or the client is not valid.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-tokens">Simkl API Documentation: Tokens and refresh</see></para>
         /// </remarks>
@@ -329,6 +340,7 @@ namespace SimklNET
         /// <returns>A <see cref="SimklResponse" />. Simkl always answers with success, also for unknown tokens.</returns>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</see></para>
         /// </remarks>
@@ -348,6 +360,7 @@ namespace SimklNET
         /// <returns>A <see cref="SimklResponse" />. Simkl always answers with success, also for unknown tokens.</returns>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</see></para>
         /// </remarks>
@@ -366,6 +379,7 @@ namespace SimklNET
         /// <returns>A <see cref="SimklResponse" />. Simkl always answers with success, also for unknown tokens.</returns>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if validation of request data fails.</exception>
+        /// <exception cref="ArgumentException">Thrown, if a text value of the request (e.g. the client ID, the code or the token) is empty or not valid.</exception>
         /// <remarks>
         /// <para><see href="https://api.simkl.org/api-reference/simkl/oauth2-revoke">Simkl API Documentation: Revoke token</see></para>
         /// </remarks>

@@ -7,7 +7,7 @@ namespace SimklNET
     {
         /// <summary>The user ID, for <see cref="SimklUsersModule.GetStatsAsync" /> and <see cref="SimklUsersModule.GetRecentlyWatchedAsync" />.</summary>
         [JsonPropertyName("id")]
-        public uint ID { get; set; }
+        public uint? ID { get; set; }
 
         /// <summary>The IANA time zone, like <c>Europe/Paris</c>.</summary>
         public string? Timezone { get; set; }

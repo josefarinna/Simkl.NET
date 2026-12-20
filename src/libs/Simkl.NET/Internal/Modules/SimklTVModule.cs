@@ -2,8 +2,16 @@ using System.Globalization;
 
 namespace SimklNET
 {
-    public sealed partial class SimklTVModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklTVModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklTVModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string AiringDateFormat = "dd-MM-yyyy";
         private const string AllFilter = "all";
 

@@ -91,8 +91,6 @@ namespace SimklNET
 
 #if NET7_0_OR_GREATER
         public static DateOnly ParseDate(string date) => DateOnly.Parse(date, CultureInfo.InvariantCulture);
-
-        public static TimeOnly ParseTime(string time) => TimeOnly.ParseExact(time, "HH:mm", CultureInfo.InvariantCulture);
 #endif
 
         private static string GetJsonFilepath(string jsonFilename)

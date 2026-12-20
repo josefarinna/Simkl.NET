@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 #if NET6_0_OR_GREATER
 using System.Text.Json.Serialization;
@@ -43,26 +43,49 @@ namespace SimklNET
         internal static async Task<IReadOnlyList<TJsonObjectType>> ReadAsJsonItemsAsync<TJsonObjectType>(this Stream stream,
             CancellationToken cancellationToken = default) where TJsonObjectType : class
         {
-            const string ErrorPropertyName = "error";
+            // The kind of the response is only known from its first token, so the content is read into memory and then only parsed
+            // once: an array is deserialized directly, without a JsonDocument.
+            using var buffer = new MemoryStream();
+#if NET5_0_OR_GREATER
+            await stream.CopyToAsync(buffer, cancellationToken).ConfigureAwait(false);
+#else
+            await stream.CopyToAsync(buffer, 81920, cancellationToken).ConfigureAwait(false);
+#endif
+            var json = new ReadOnlySpan<byte>(buffer.GetBuffer(), 0, (int)buffer.Length);
 
-            using JsonDocument document = await JsonDocument.ParseAsync(stream, default, cancellationToken).ConfigureAwait(false);
-            JsonElement root = document.RootElement;
+            var reader = new Utf8JsonReader(json);
+            reader.Read();
 
-            return root.ValueKind switch
+            return reader.TokenType switch
             {
-                JsonValueKind.Array => Deserialize<TJsonObjectType, IReadOnlyList<TJsonObjectType>>(root) ?? [],
-                JsonValueKind.Object when !root.TryGetProperty(ErrorPropertyName, out _)
-                    => Deserialize<TJsonObjectType, TJsonObjectType>(root) is TJsonObjectType item ? [item] : [],
+                // An array or an object is never deserialized to null.
+                JsonTokenType.StartArray => Deserialize<TJsonObjectType, IReadOnlyList<TJsonObjectType>>(json)!,
+                JsonTokenType.StartObject when !HasErrorProperty(ref reader) => [Deserialize<TJsonObjectType, TJsonObjectType>(json)!],
                 _ => []
             };
         }
 
-        /// <summary>Deserializes an element to <typeparamref name="TResult" /> with the serializer context of <typeparamref name="TJsonObjectType" />.</summary>
-        private static TResult? Deserialize<TJsonObjectType, TResult>(JsonElement element) where TResult : class
+        /// <summary>Whether the object, at whose start the reader is, has an <c>error</c> property.</summary>
+        private static bool HasErrorProperty(ref Utf8JsonReader reader)
+        {
+            while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
+            {
+                if (reader.ValueTextEquals("error"u8))
+                    return true;
+
+                reader.Read();
+                reader.Skip();
+            }
+
+            return false;
+        }
+
+        /// <summary>Deserializes JSON to <typeparamref name="TResult" /> with the serializer context of <typeparamref name="TJsonObjectType" />.</summary>
+        private static TResult? Deserialize<TJsonObjectType, TResult>(ReadOnlySpan<byte> json) where TResult : class
 #if NET6_0_OR_GREATER
-            => element.Deserialize(typeof(TResult), JsonSerializerContextFactory.GetContext<TJsonObjectType>()) as TResult;
+            => JsonSerializer.Deserialize(json, typeof(TResult), JsonSerializerContextFactory.GetContext<TJsonObjectType>()) as TResult;
 #else
-            => JsonSerializer.Deserialize<TResult>(element.GetRawText(), Constants.Json.JsonOptions);
+            => JsonSerializer.Deserialize<TResult>(json, Constants.Json.JsonOptions);
 #endif
     }
 }

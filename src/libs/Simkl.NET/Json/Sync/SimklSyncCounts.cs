@@ -4,19 +4,19 @@ namespace SimklNET
     public record class SimklSyncCounts
     {
         /// <summary>The number of movies.</summary>
-        public int? Movies { get; set; }
+        public uint? Movies { get; set; }
 
         /// <summary>The number of TV shows and anime.</summary>
-        public int? Shows { get; set; }
+        public uint? Shows { get; set; }
 
         /// <summary>The number of episodes.</summary>
-        public int? Episodes { get; set; }
+        public uint? Episodes { get; set; }
 
         /// <summary>The number of deleted rewatch sessions.</summary>
-        public int? Rewatches { get; set; }
+        public uint? Rewatches { get; set; }
 
         /// <summary>The number of episodes removed from rewatch sessions.</summary>
-        public int? RewatchEpisodes { get; set; }
+        public uint? RewatchEpisodes { get; set; }
 
         /// <summary>The result of each written item.</summary>
         public IReadOnlyList<SimklSyncStatusItem>? Statuses { get; set; }

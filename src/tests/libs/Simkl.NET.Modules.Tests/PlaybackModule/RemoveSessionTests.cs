@@ -26,7 +26,7 @@ namespace SimklNET.PlaybackModule
             Func<Task<SimklResponse>> act = () => client.Playback.RemoveSessionAsync(PlaybackID, TestContext.Current.CancellationToken);
             SimklApiNotFoundException exception = await act.ShouldThrowAsync<SimklApiNotFoundException>();
 
-            exception.ReasonPhrase.ShouldBe($"Playback Not Found - no playback session with ID {PlaybackID}");
+            exception.Message.ShouldContain($"Playback Not Found - no playback session with ID {PlaybackID}");
         }
 
         [Fact]

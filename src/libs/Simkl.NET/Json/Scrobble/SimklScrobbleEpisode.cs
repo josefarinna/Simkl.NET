@@ -12,21 +12,21 @@ namespace SimklNET
     public record class SimklScrobbleEpisode
     {
         /// <summary>The season number. Season 0 has the specials.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number, starting with 1.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>The episode title, or <c>Episode N</c> if there is none. Only set in responses.</summary>
         public string? Title { get; set; }
 
         /// <summary>The TVDB season number. Only set in responses for anime, if it differs from the AniDB numbering.</summary>
         [JsonPropertyName("tvdb_season")]
-        public int? TVDBSeason { get; set; }
+        public uint? TVDBSeason { get; set; }
 
         /// <summary>The TVDB episode number. Only set in responses for anime, if it differs from the AniDB numbering.</summary>
         [JsonPropertyName("tvdb_number")]
-        public int? TVDBNumber { get; set; }
+        public uint? TVDBNumber { get; set; }
 
         /// <summary>
         /// The episode IDs. Only <see cref="SimklIDs.TMDB" />, <see cref="SimklIDs.TVDB" /> and <see cref="SimklIDs.AniDB" /> are used,

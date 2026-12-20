@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklRatingsModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklRatingsModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklRatingsModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string AllStatuses = "all";
         private const string StatusSeparator = ",";
 

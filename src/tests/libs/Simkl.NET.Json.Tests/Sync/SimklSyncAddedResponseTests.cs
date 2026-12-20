@@ -18,9 +18,9 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Added.ShouldNotBeNull();
-            response.Added.Movies.ShouldBe(1);
-            response.Added.Shows.ShouldBe(1);
-            response.Added.Episodes.ShouldBe(3);
+            response.Added.Movies.ShouldBe(1U);
+            response.Added.Shows.ShouldBe(1U);
+            response.Added.Episodes.ShouldBe(3U);
             response.Added.Rewatches.ShouldBeNull();
             response.Added.RewatchEpisodes.ShouldBeNull();
 
@@ -69,8 +69,8 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Added.ShouldNotBeNull();
-            response.Added.Movies.ShouldBe(1);
-            response.Added.Shows.ShouldBe(2);
+            response.Added.Movies.ShouldBe(1U);
+            response.Added.Shows.ShouldBe(2U);
             response.Added.Episodes.ShouldBeNull();
 
             response.Added.Statuses.ShouldNotBeNull();

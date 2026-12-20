@@ -6,10 +6,10 @@ namespace SimklNET
     public record class SimklSyncEpisode
     {
         /// <summary>The season number. Only needed for top level episodes.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number. Not needed, if the episode has <see cref="IDs" />.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>When the episode was watched.</summary>
         public DateTime? WatchedAt { get; set; }

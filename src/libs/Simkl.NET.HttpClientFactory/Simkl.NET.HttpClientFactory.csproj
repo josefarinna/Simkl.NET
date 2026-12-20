@@ -3,12 +3,14 @@
   <PropertyGroup>
     <Product>Simkl.NET.HttpClientFactory ($(TargetFramework))</Product>
     <Title>Simkl.NET.HttpClientFactory</Title>
+    <Description>Registers the Simkl.NET client for dependency injection, with IHttpClientFactory and its settings from IConfiguration.</Description>
+    <PackageTags>$(PackageTags) dependency-injection httpclientfactory</PackageTags>
     <TargetFrameworks>$(HttpClientFactoryLibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Http" />
   </ItemGroup>
 

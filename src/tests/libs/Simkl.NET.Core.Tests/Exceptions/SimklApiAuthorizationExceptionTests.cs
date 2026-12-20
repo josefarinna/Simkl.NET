@@ -16,7 +16,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.Unauthorized);
-            exception.ReasonPhrase.ShouldBe("Unauthorized - missing or invalid user access token");
+            exception.ReasonPhrase.ShouldBe("Unauthorized");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

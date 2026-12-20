@@ -19,8 +19,8 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Updated.ShouldNotBeNull();
-            response.Updated.Movies.ShouldBe(1);
-            response.Updated.Episodes.ShouldBe(0);
+            response.Updated.Movies.ShouldBe(1U);
+            response.Updated.Episodes.ShouldBe(0U);
             response.Updated.Statuses.ShouldNotBeNull();
             response.Updated.Statuses.Count.ShouldBe(1);
             response.Updated.Statuses[0].Request.ShouldNotBeNull();
@@ -58,8 +58,8 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Updated.ShouldNotBeNull();
-            response.Updated.Movies.ShouldBe(0);
-            response.Updated.Shows.ShouldBe(1);
+            response.Updated.Movies.ShouldBe(0U);
+            response.Updated.Shows.ShouldBe(1U);
             response.Updated.Statuses.ShouldNotBeNull();
             response.Updated.Statuses.Count.ShouldBe(1);
             response.Updated.Statuses[0].Request!.Value.GetProperty("memo").GetString().ShouldBe("Rewatch with subtitles");

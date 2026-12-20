@@ -1,12 +1,13 @@
 namespace SimklNET
 {
-    public abstract class SimklContext
+    internal abstract class SimklContext
     {
         private string _clientID = string.Empty;
         private string? _clientSecret;
         private string _userAgent = string.Empty;
         private string _appName = string.Empty;
         private string _appVersion = string.Empty;
+        private HttpClientProvider? _httpClientProvider;
 
         internal string ID { get; }
 
@@ -133,7 +134,15 @@ namespace SimklNET
 
         internal Uri BaseDataUri { get; set; }
 
-        internal HttpClientProvider HttpClientProvider { get; set; }
+        /// <summary>
+        /// Gets or sets the provider of the HTTP clients. The default provider is created on first use, so that it isn't created
+        /// for a context that gets another provider (e.g. with <c>AddSimklClient</c>).
+        /// </summary>
+        internal HttpClientProvider HttpClientProvider
+        {
+            get => LazyInitializer.EnsureInitialized(ref _httpClientProvider, static () => new DefaultHttpClientProvider())!;
+            set => _httpClientProvider = value;
+        }
 
         internal string UserAgent
         {
@@ -168,7 +177,7 @@ namespace SimklNET
             BaseUri = new Uri(Constants.Api.BaseURL);
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             BaseDataUri = new Uri(Constants.Api.BaseDataURL);
-            HttpClientProvider = new DefaultHttpClientProvider();
+
             UserAgent = !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
 
             Auth = new SimklAuthModule(this);

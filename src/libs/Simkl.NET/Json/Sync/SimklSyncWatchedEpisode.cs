@@ -4,7 +4,7 @@ namespace SimklNET
     public record class SimklSyncWatchedEpisode
     {
         /// <summary>The episode number.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>Gets, whether the user watched the episode.</summary>
         public bool? Watched { get; set; }

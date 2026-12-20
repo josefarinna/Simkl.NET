@@ -126,12 +126,12 @@ namespace SimklNET.Json.CustomLists
             movie.Ratings.Simkl.DropRate.ShouldBe("0.1%");
             movie.Ratings.IMDB.ShouldNotBeNull();
             movie.Ratings.IMDB.Rating.ShouldBe(8.8f);
-            movie.Watched.ShouldBe(77917);
-            movie.PlanToWatch.ShouldBe(6335);
-            movie.Watching.ShouldBe(451);
-            movie.Completed.ShouldBe(77491);
-            movie.Hold.ShouldBe(0);
-            movie.Dropped.ShouldBe(71);
+            movie.Watched.ShouldBe(77917U);
+            movie.PlanToWatch.ShouldBe(6335U);
+            movie.Watching.ShouldBe(451U);
+            movie.Completed.ShouldBe(77491U);
+            movie.Hold.ShouldBe(0U);
+            movie.Dropped.ShouldBe(71U);
             movie.Status.ShouldBe("ended");
             movie.ReleaseDate.ShouldBe(new DateTime(2010, 7, 15, 17, 0, 0, DateTimeKind.Utc));
             movie.Genres.ShouldBe(["Action", "Adventure", "Crime", "Science Fiction", "Thriller"]);
@@ -168,7 +168,7 @@ namespace SimklNET.Json.CustomLists
             show.Title.ShouldBe("Dexter");
             show.Type.ShouldBe(SimklMediaType.TV);
             show.Runtime.ShouldBe(5062U);
-            show.Hold.ShouldBe(614);
+            show.Hold.ShouldBe(614U);
             show.YearStartEnd.ShouldBe("2006 - 2013");
             show.TotalEpisodes.ShouldBe(96U);
             show.RuntimeEpisode.ShouldBe(53U);

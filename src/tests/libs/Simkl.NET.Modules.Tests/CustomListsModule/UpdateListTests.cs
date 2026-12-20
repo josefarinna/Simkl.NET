@@ -41,7 +41,7 @@ namespace SimklNET.CustomListsModule
                 TestContext.Current.CancellationToken);
             SimklApiNotFoundException exception = await act.ShouldThrowAsync<SimklApiNotFoundException>();
 
-            exception.ReasonPhrase.ShouldBe($"List Not Found - no custom list with ID {ListID}");
+            exception.Message.ShouldContain($"List Not Found - no custom list with ID {ListID}");
         }
 
         [Fact]

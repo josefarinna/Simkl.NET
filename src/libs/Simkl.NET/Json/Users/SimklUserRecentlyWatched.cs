@@ -7,7 +7,7 @@ namespace SimklNET
     {
         /// <summary>The Simkl ID.</summary>
         [JsonPropertyName("id")]
-        public uint ID { get; set; }
+        public uint? ID { get; set; }
 
         /// <summary>The URL of the title on simkl.com.</summary>
         public string? Url { get; set; }

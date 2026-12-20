@@ -25,7 +25,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(httpStatusCode);
-            exception.ReasonPhrase.ShouldBe("Response status code does not indicate success: 451");
+            exception.ReasonPhrase.ShouldBe(new HttpResponseMessage((HttpStatusCode)451).ReasonPhrase ?? string.Empty);
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

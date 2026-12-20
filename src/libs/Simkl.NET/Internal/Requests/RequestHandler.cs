@@ -142,6 +142,8 @@ namespace SimklNET
         /// </summary>
         internal static string BuildRequestUrl(SimklContext context, RequestBase request)
         {
+            using RequestBase disposedRequest = request;
+
             request.Validate();
             request.BuildUri();
             AddRequiredQueryParameters(context, request);
@@ -154,6 +156,9 @@ namespace SimklNET
         private static async Task<RequestResponse> ExecuteRequestAsync(bool withContent, SimklContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
+            // The request is only used once: it is disposed (with its content) when the response is received, also after an error.
+            using RequestBase disposedRequest = request;
+
             PrepareRequest(context, request);
 
             HttpClient httpClient = context.GetHttpClient(request.FollowsRedirects);

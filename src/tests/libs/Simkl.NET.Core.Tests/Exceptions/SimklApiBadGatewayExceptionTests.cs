@@ -16,7 +16,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.ServiceUnavailableBadGateway);
-            exception.ReasonPhrase.ShouldBe("Bad Gateway - Simkl is being upgraded or briefly unreachable");
+            exception.ReasonPhrase.ShouldBe("Bad Gateway");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

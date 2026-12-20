@@ -4,6 +4,10 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.4.0] - Unreleased
 
+### New Features & API Endpoints
+
+- `HttpClientFactoryExtensions.HttpClientName` and `NonRedirectingHttpClientName`: the HTTP clients that `AddSimklClient` registers have constant names (`SimklNET` and `SimklNET.NonRedirecting`) instead of a random one, so they can also be configured with `services.AddHttpClient(name)`.
+
 ### Added & Updated Data Models
 
 - Parts of a title listed on their own (Simkl API 2026-12-19): `SimklShowDetails.ExternalIDs` (TV shows and anime) and `SimklShow.ExternalIDs` (`GetAllItemsAsync` with `SimklAllItemsExtendedInfo.FullSeasonsTMDB`) list the TMDB shows and MyAnimeList entries that each hold part of the title (`SimklExternalIDs`, `SimklExternalTitlePart`), with the Simkl and external seasons and episodes each one covers as `SimklNumberRange`s.
@@ -17,6 +21,11 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklApiException.RequestMessage` is removed: the request message held the `Authorization: Bearer` header and, for the OAuth endpoints, the client secret, the refresh token or the authorization code in its content, which the exception exposed (e.g. to loggers that serialize its properties). `RequestUri` and `HttpMethod` remain.
 - `SimklAuthorization.ToString()` doesn't contain the access token anymore (`valid access token (valid until ...)`): use `AccessToken` to get it.
 - `SimklClient.AntiForgeryToken` is 32 cryptographically random bytes (Base64url) instead of a GUID, and `CreateAuthorizationUrlWithDefaultState` generates a new one for each URL, so no state is used for two authorizations: read it after creating the URL.
+- `SimklApiException.ReasonPhrase` is the reason phrase of the server (e.g. `Not Found`), as documented, instead of the description of the error, which remains in `Message` (e.g. `Simkl API request failed. List Not Found - no custom list with ID 1`).
+- `SimklApiAuthenticationException` is abstract and the base class of `SimklApiAuthenticationOAuthException` and `SimklApiAuthenticationDeviceException`, as documented: it was sealed, never thrown, and both derived from `SimklApiException` directly, so `catch (SimklApiAuthenticationException)` caught nothing.
+- A `null` text value (e.g. the `ClientID` of `SimklClient` or of an OAuth post) throws an `ArgumentNullException` on all target frameworks, and an empty one an `ArgumentException` with the message of the library: on .NET 8 and later, they threw them without that message.
+- `SimklContext`, `SimklDefaultContext` and `BaseModule` are not public anymore, and the modules have no public constructors: a context created with `SimklContext.Create` had the modules of a client, but no way to set its authorization. Use `SimklClient`.
+- The numbers of the models are unsigned, as in the rest of the library: the season and episode numbers, the runtimes and the episode and item counts of the sync, playback, scrobble and search by file models (`SimklSyncEpisode`, `SimklSyncWatchedItem`, `SimklSyncCounts`, `SimklPlaybackEpisode`, `SimklScrobbleEpisode`, `SimklSearchFileEpisode`, `SimklMovie.Runtime`, `SimklShow.Runtime`, `SimklCustomListItem`'s counts, `MappedTVDBSeasons`, ...) change from `int?` to `uint?`, and `SimklUserAccount.ID`, `SimklUserRecentlyWatched.ID` and `SimklWatchlistRatings.ID` from `uint` to `uint?`, like the other IDs. Simkl sends no negative values there; years, ratings and error codes stay `int?`. A scrobble with a negative season can't be built anymore, so its validation is removed.
 
 ### Improvements & Fixes
 
@@ -39,6 +48,19 @@ All notable changes to Simkl.NET are documented in this file.
 - **Combined flags**: the extensions of the `[Flags]` enums (`SimklChangesType`, `SimklRatingsFields`, `SimklAllItemsExtendedInfo` and `SimklWatchedExtendedInfo`) only converted single values: `ToJson()` returned `null` and `ToURI()` an empty string for a combination, and `ToSimklChangesType("movies,anime")` (and the methods of the other enums) returned the default value. They now join and split the comma-separated values; a value with an unknown flag still converts to `null`, an empty string or the default value, and `AsQuery()` returns an empty string instead of `type=` without a query value.
 - **Numeric enum values**: the JSON converters of the enums that Simkl also sends as numbers (`SimklFinaleType`, `SimklReleaseType` and `SimklWatchlistStatus`) now skip an object or an array instead of leaving the reader inside it, which made the deserialization of the whole response fail.
 - **Culture-independent URIs**: the numbers of request paths and queries are formatted with the invariant culture.
+- **Dependency injection** (`Simkl.NET.HttpClientFactory`):
+  - The HTTP client of the redirect requests takes the configuration of the builder that `AddSimklClient` returns (e.g. a timeout or resilience handlers), except for its primary handler, which doesn't follow redirects. Before, it kept the defaults.
+  - `AddSimklClient(configuration)` throws an `ArgumentException` that names the key `SimklNET:ClientID` when the configuration has no client ID, and both overloads throw an `ArgumentNullException` for `services` before registering anything.
+  - The package depends on `Microsoft.Extensions.Configuration.Abstractions` and `Microsoft.Extensions.DependencyInjection.Abstractions` instead of the implementations, and its .NET Standard builds no longer depend directly on `System.Text.Json` and `System.Net.Http.Json`, which come through `Simkl.NET`.
+  - The default HTTP client provider of a context is created on first use, so the clients of `AddSimklClient` no longer create one that they never use.
+- **Compressed responses**: the HTTP clients accept compressed responses (Brotli, gzip and deflate; gzip and deflate on .NET Standard), which the API and the data CDN send: the large ones, like all items of the sync, the episodes of a show or the trending lists, are about four times smaller.
+- **Requests disposed**: the request messages (and their content) are disposed when their response is received, also after an error, and after building the URL of a redirect link.
+- **Fewer allocations**: the responses that can be an array, an object or `null` (ratings, the best titles, the random pick, the details of a title, the search by file) are parsed once, without a `JsonDocument`, and on .NET Standard without copying them into a string.
+- **Argument names**: the argument exceptions named the parameter `argument` or `value` instead of the real one (e.g. the `items` of `AddRatingsAsync`, the `ClientID` of an OAuth post). The authentication methods also document the `ArgumentException` of their text values.
+- **Retry-After**: `RetryAfter` of the responses and of `SimklApiRateLimitException` also reads the HTTP date format of the `Retry-After` header (the seconds until then), and its numbers with the invariant culture.
+- **API reference**: the documentation job builds `Simkl.NET.HttpClientFactory` too, so its API (`AddSimklClient`, `HttpClientFactoryExtensions`) is in the published reference again. Every public member has XML documentation, also the generated JSON converters of the enums, and the missing documentation is no longer hidden (CS1591).
+- **Packages**: each package has its own description, they don't ask to accept the MIT license anymore, and their copyright year is 2026, when the project started.
+- **Documentation**: the equality of the models (collections are compared by reference) is documented in the serialization page.
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
 - **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 

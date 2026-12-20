@@ -6,23 +6,20 @@ namespace SimklNET.Exceptions
 {
     public class SimklApiAuthenticationExceptionTests
     {
+        // The exceptions of the authentication can be caught together, as their documentation says.
         [Fact]
-        public async Task TestSimklApiAuthenticationExceptionCreate()
+        public async Task TestAuthenticationExceptionsDeriveFromSimklApiAuthenticationException()
         {
             ExceptionParameters parameters = await ExceptionsTestUtility.CreateMockExceptionParametersAsync(
-                Constants.StatusCodes.NotFound, HttpMethod.Get);
+                Constants.StatusCodes.BadRequest, HttpMethod.Post);
 
-            var exception = new SimklApiAuthenticationException("Resource not found", parameters);
+            typeof(SimklApiAuthenticationException).IsAbstract.ShouldBeTrue();
 
-            exception.ShouldNotBeNull();
-            exception.StatusCode.ShouldBe(Constants.StatusCodes.NotFound);
-            exception.ReasonPhrase.ShouldBe("Resource not found");
-            exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
-            exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
-            exception.Headers.ShouldNotBeNull();
-            exception.ContentHeaders.ShouldNotBeNull();
-            exception.Message.ShouldBe("Simkl API request failed. Resource not found");
+            SimklApiException oauthException = new SimklApiAuthenticationOAuthException("Invalid grant", parameters);
+            SimklApiException deviceException = new SimklApiAuthenticationDeviceException("Expired", parameters);
+
+            oauthException.ShouldBeAssignableTo<SimklApiAuthenticationException>();
+            deviceException.ShouldBeAssignableTo<SimklApiAuthenticationException>();
         }
     }
 }

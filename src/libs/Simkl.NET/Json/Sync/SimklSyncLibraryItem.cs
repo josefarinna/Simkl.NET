@@ -27,13 +27,13 @@ namespace SimklNET
         public string? NextToWatch { get; set; }
 
         /// <summary>The number of watched regular episodes.</summary>
-        public int? WatchedEpisodesCount { get; set; }
+        public uint? WatchedEpisodesCount { get; set; }
 
         /// <summary>The number of regular episodes, including the not aired ones.</summary>
-        public int? TotalEpisodesCount { get; set; }
+        public uint? TotalEpisodesCount { get; set; }
 
         /// <summary>The number of not aired episodes.</summary>
-        public int? NotAiredEpisodesCount { get; set; }
+        public uint? NotAiredEpisodesCount { get; set; }
 
         /// <summary>The TV show or anime. Not set for movies.</summary>
         public SimklShow? Show { get; set; }
@@ -46,7 +46,7 @@ namespace SimklNET
 
         /// <summary>The TVDB seasons this anime maps to. Only set with <see cref="SimklAllItemsExtendedInfo.FullAnimeSeasons" />.</summary>
         [JsonPropertyName("mapped_tvdb_seasons")]
-        public IReadOnlyList<int>? MappedTVDBSeasons { get; set; }
+        public IReadOnlyList<uint>? MappedTVDBSeasons { get; set; }
 
         /// <summary>The user's memo. Only set when memos are requested.</summary>
         public SimklMemo? Memo { get; set; }

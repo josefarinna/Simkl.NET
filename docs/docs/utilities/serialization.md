@@ -44,4 +44,7 @@ List<SimklPlaybackSession>? sessions = JsonSerializer.Deserialize<List<SimklPlay
 > [!NOTE]
 > In apps compiled with Native AOT or trimming, reflection-based serialization is not available. There, serialize the models with your own [`JsonSerializerContext`](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/source-generation).
 
+## Equality
+
+The models are record classes, so `==` and `Equals` compare the values of their properties. A property with a collection (e.g. `SimklShow.Seasons`) is compared by reference, as in every record: two models with the same values are only equal if they have no collections, or share the same collection instances. To compare models that you deserialized separately, compare the properties you need (e.g. the IDs).
 [Here](../../examples/serialization/serialize-authorization.md) is an example of how to serialize and deserialize an authorization.

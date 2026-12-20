@@ -9,11 +9,11 @@ namespace SimklNET
         public string? Title { get; set; }
 
         /// <summary>The season number. Anime use season 1.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number.</summary>
         [JsonPropertyName("episode")]
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>Whether the file is one part of a multi-part episode.</summary>
         public bool? Multipart { get; set; }

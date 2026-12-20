@@ -31,11 +31,11 @@ namespace SimklNET.Json.Playback
             sessions[0].PausedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-10-28T05:22:13Z"));
             sessions[0].Type.ShouldBe(SimklPlaybackItemType.Episode);
             sessions[0].Episode.ShouldNotBeNull();
-            sessions[0].Episode!.Season.ShouldBe(1);
-            sessions[0].Episode!.Number.ShouldBe(3);
+            sessions[0].Episode!.Season.ShouldBe(1U);
+            sessions[0].Episode!.Number.ShouldBe(3U);
             sessions[0].Episode!.Title.ShouldBe("Killing Magic");
-            sessions[0].Episode!.TVDBSeason.ShouldBe(1);
-            sessions[0].Episode!.TVDBNumber.ShouldBe(3);
+            sessions[0].Episode!.TVDBSeason.ShouldBe(1U);
+            sessions[0].Episode!.TVDBNumber.ShouldBe(3U);
             sessions[0].Movie.ShouldBeNull();
             sessions[0].Show.ShouldBeNull();
             sessions[0].Anime.ShouldNotBeNull();
@@ -63,8 +63,8 @@ namespace SimklNET.Json.Playback
             sessions[1].Progress.ShouldBe(22.25f);
             sessions[1].PausedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-10-28T05:22:12Z"));
             sessions[1].Type.ShouldBe(SimklPlaybackItemType.Episode);
-            sessions[1].Episode!.Season.ShouldBe(1);
-            sessions[1].Episode!.Number.ShouldBe(2);
+            sessions[1].Episode!.Season.ShouldBe(1U);
+            sessions[1].Episode!.Number.ShouldBe(2U);
             sessions[1].Episode!.Title.ShouldBe("Blood, Sweat, and Fears");
             sessions[1].Episode!.TVDBSeason.ShouldBeNull();
             sessions[1].Episode!.TVDBNumber.ShouldBeNull();

@@ -1,4 +1,4 @@
-﻿namespace SimklNET
+namespace SimklNET
 {
     public sealed partial class SimklApiAuthenticationDeviceException
     {

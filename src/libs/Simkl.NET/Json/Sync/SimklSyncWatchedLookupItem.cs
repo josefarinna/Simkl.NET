@@ -25,9 +25,9 @@ namespace SimklNET
         public SimklItemType? Type { get; set; }
 
         /// <summary>The season number, for an episode lookup.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number, for an episode lookup.</summary>
-        public int? Episode { get; set; }
+        public uint? Episode { get; set; }
     }
 }

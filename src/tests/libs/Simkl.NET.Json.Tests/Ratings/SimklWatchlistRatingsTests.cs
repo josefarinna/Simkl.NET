@@ -7,7 +7,7 @@ namespace SimklNET.Json.Ratings
         {
             var ratings = new SimklWatchlistRatings();
 
-            ratings.ID.ShouldBe(0U);
+            ratings.ID.ShouldBeNull();
             ratings.Type.ShouldBeNull();
             ratings.Link.ShouldBeNull();
             ratings.ReleaseStatus.ShouldBeNull();

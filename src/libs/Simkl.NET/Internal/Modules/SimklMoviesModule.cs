@@ -1,7 +1,15 @@
 namespace SimklNET
 {
-    public sealed partial class SimklMoviesModule(SimklContext context) : BaseModule(context)
+    public sealed partial class SimklMoviesModule
     {
+        private readonly SimklContext _context;
+
+        internal SimklMoviesModule(SimklContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private const string AllFilter = "all";
 
         // Simkl answers with an empty array, if no title has the ID.

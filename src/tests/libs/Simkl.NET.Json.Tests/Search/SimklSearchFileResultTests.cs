@@ -35,8 +35,8 @@ namespace SimklNET.Json.Search
 
             result.Episode.ShouldNotBeNull();
             result.Episode.Title.ShouldBe("Crocodile");
-            result.Episode.Season.ShouldBe(1);
-            result.Episode.Number.ShouldBe(2);
+            result.Episode.Season.ShouldBe(1U);
+            result.Episode.Number.ShouldBe(2U);
             result.Episode.Multipart.ShouldBe(false);
             result.Episode.IDs.ShouldNotBeNull();
             result.Episode.IDs.Simkl.ShouldBe(741913U);
