@@ -73,7 +73,7 @@ namespace SimklNET.UsersModule
             Func<Task<SimklResponse<SimklUserRecentlyWatched>>> act = () => client.Users.GetRecentlyWatchedAsync(UserID, TestContext.Current.CancellationToken);
             SimklApiNotFoundException exception = await act.ShouldThrowAsync<SimklApiNotFoundException>();
 
-            exception.ReasonPhrase.ShouldBe($"User Not Found - no user with ID {UserID}");
+            exception.Message.ShouldContain($"User Not Found - no user with ID {UserID}");
         }
 
         [Fact]

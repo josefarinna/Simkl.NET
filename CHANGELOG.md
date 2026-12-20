@@ -21,6 +21,9 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklApiException.RequestMessage` is removed: the request message held the `Authorization: Bearer` header and, for the OAuth endpoints, the client secret, the refresh token or the authorization code in its content, which the exception exposed (e.g. to loggers that serialize its properties). `RequestUri` and `HttpMethod` remain.
 - `SimklAuthorization.ToString()` doesn't contain the access token anymore (`valid access token (valid until ...)`): use `AccessToken` to get it.
 - `SimklClient.AntiForgeryToken` is 32 cryptographically random bytes (Base64url) instead of a GUID, and `CreateAuthorizationUrlWithDefaultState` generates a new one for each URL, so no state is used for two authorizations: read it after creating the URL.
+- `SimklApiException.ReasonPhrase` is the reason phrase of the server (e.g. `Not Found`), as documented, instead of the description of the error, which remains in `Message` (e.g. `Simkl API request failed. List Not Found - no custom list with ID 1`).
+- `SimklApiAuthenticationException` is abstract and the base class of `SimklApiAuthenticationOAuthException` and `SimklApiAuthenticationDeviceException`, as documented: it was sealed, never thrown, and both derived from `SimklApiException` directly, so `catch (SimklApiAuthenticationException)` caught nothing.
+- A `null` text value (e.g. the `ClientID` of `SimklClient` or of an OAuth post) throws an `ArgumentNullException` on all target frameworks, and an empty one an `ArgumentException` with the message of the library: on .NET 8 and later, they threw them without that message.
 
 ### Improvements & Fixes
 
@@ -51,7 +54,8 @@ All notable changes to Simkl.NET are documented in this file.
 - **Compressed responses**: the HTTP clients accept compressed responses (Brotli, gzip and deflate; gzip and deflate on .NET Standard), which the API and the data CDN send: the large ones, like all items of the sync, the episodes of a show or the trending lists, are about four times smaller.
 - **Requests disposed**: the request messages (and their content) are disposed when their response is received, also after an error, and after building the URL of a redirect link.
 - **Fewer allocations**: the responses that can be an array, an object or `null` (ratings, the best titles, the random pick, the details of a title, the search by file) are parsed once, without a `JsonDocument`, and on .NET Standard without copying them into a string.
-- **Argument names**: the `ArgumentNullException` of a null argument (e.g. the `context` of `SimklClient`, the `items` of `AddRatingsAsync`) named the parameter `argument` instead of the real one.
+- **Argument names**: the argument exceptions named the parameter `argument` or `value` instead of the real one (e.g. the `items` of `AddRatingsAsync`, the `ClientID` of an OAuth post). The authentication methods also document the `ArgumentException` of their text values.
+- **Retry-After**: `RetryAfter` of the responses and of `SimklApiRateLimitException` also reads the HTTP date format of the `Retry-After` header (the seconds until then), and its numbers with the invariant culture.
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
 - **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 

@@ -35,7 +35,7 @@ namespace SimklNET.UsersModule
             Func<Task<SimklResponse<SimklUserStats>>> act = () => client.Users.GetStatsAsync(UserID, TestContext.Current.CancellationToken);
             SimklApiNotFoundException exception = await act.ShouldThrowAsync<SimklApiNotFoundException>();
 
-            exception.ReasonPhrase.ShouldBe($"User Not Found - no user with ID {UserID}");
+            exception.Message.ShouldContain($"User Not Found - no user with ID {UserID}");
         }
 
         [Fact]

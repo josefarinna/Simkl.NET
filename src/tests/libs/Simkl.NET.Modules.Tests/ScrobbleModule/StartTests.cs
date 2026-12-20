@@ -46,7 +46,7 @@ namespace SimklNET.ScrobbleModule
             SimklApiNotFoundException exception = await Should.ThrowAsync<SimklApiNotFoundException>(()
                 => client.Scrobble.StartAsync(s_scrobblePost, cancellationToken: TestContext.Current.CancellationToken));
 
-            exception.ReasonPhrase.ShouldStartWith("Item Not Found");
+            exception.Message.ShouldContain("Item Not Found");
         }
 
         [Fact]

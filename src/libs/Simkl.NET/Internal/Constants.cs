@@ -115,9 +115,6 @@ namespace SimklNET
                 DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
                 Converters =
                 {
-#if NET6_0_OR_GREATER
-                    new TimeOnlyJsonConverter(),
-#endif
                     new SimklAccessScopeJsonConverter(),
                     new SimklAccessTokenGrantTypeJsonConverter(),
                     new SimklAccessTokenTypeJsonConverter(),

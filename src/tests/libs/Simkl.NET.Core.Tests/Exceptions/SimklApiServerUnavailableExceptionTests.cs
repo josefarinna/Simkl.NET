@@ -16,7 +16,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.ServiceUnavailable);
-            exception.ReasonPhrase.ShouldBe("Service Unavailable - servers are up, but overloaded");
+            exception.ReasonPhrase.ShouldBe("Service Unavailable");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

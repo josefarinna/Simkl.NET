@@ -16,7 +16,7 @@ namespace SimklNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.Conflict);
-            exception.ReasonPhrase.ShouldBe("Conflict - the resource state conflicts with the request");
+            exception.ReasonPhrase.ShouldBe("Conflict");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

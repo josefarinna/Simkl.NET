@@ -34,7 +34,7 @@ namespace SimklNET
             : base(CreateExceptionMessage(exceptionMessage, parameters.ErrorResponse), innerException)
         {
             StatusCode = parameters.StatusCode;
-            ReasonPhrase = exceptionMessage;
+            ReasonPhrase = parameters.ReasonPhrase;
             HttpMethod = parameters.Method;
             RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;

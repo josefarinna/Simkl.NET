@@ -1,7 +1,10 @@
-﻿namespace SimklNET
+namespace SimklNET
 {
-    /// <summary>Exception, that will be thrown, if there is an error during authentication.</summary>
-    public sealed partial class SimklApiAuthenticationException : SimklApiException
+    /// <summary>
+    /// Base class of the exceptions, which are thrown, if there is an error during authentication:
+    /// <see cref="SimklApiAuthenticationOAuthException" /> and <see cref="SimklApiAuthenticationDeviceException" />.
+    /// </summary>
+    public abstract partial class SimklApiAuthenticationException : SimklApiException
     {
     }
 }

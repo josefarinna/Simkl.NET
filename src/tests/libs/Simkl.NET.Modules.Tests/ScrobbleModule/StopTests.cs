@@ -58,7 +58,7 @@ namespace SimklNET.ScrobbleModule
             SimklApiConflictException exception = await Should.ThrowAsync<SimklApiConflictException>(()
                 => client.Scrobble.StopAsync(s_scrobblePost, cancellationToken: TestContext.Current.CancellationToken));
 
-            exception.ReasonPhrase.ShouldBe("Conflict - the item was already scrobbled in the last hour");
+            exception.Message.ShouldContain("Conflict - the item was already scrobbled in the last hour");
             exception.WatchedAt.ShouldNotBeNull();
             exception.WatchedAt.Value.ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
             exception.WatchedAt.Value.Kind.ShouldBe(DateTimeKind.Utc);

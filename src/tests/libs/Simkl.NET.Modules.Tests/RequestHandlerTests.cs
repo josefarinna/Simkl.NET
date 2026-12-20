@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Text;
 
@@ -126,7 +127,8 @@ namespace SimklNET
             Func<Task<SimklResponse<SimklSyncActivities>>> act = () => client.Sync.GetActivitiesAsync(TestContext.Current.CancellationToken);
             SimklApiNotFoundException exception = await act.ShouldThrowAsync<SimklApiNotFoundException>();
 
-            exception.ReasonPhrase.ShouldBe(expectedMessage);
+            exception.Message.ShouldContain(expectedMessage);
+            exception.ReasonPhrase.ShouldBe(reasonPhrase);
         }
 
         [Fact]
@@ -158,6 +160,7 @@ namespace SimklNET
                 HttpResponseMessage response = CreateResponse(HttpStatusCode.OK, "{}");
                 response.Headers.TryAddWithoutValidation(RateLimitLimitHeader, InvalidJson);
                 response.Headers.TryAddWithoutValidation(PaginationPageHeader, InvalidJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, InvalidJson);
                 return response;
             });
 
@@ -165,6 +168,28 @@ namespace SimklNET
 
             response.RateLimitLimit.ShouldBeNull();
             response.Page.ShouldBeNull();
+            response.RetryAfter.ShouldBeNull();
+        }
+
+        // Retry-After can also be an HTTP date: the seconds until then, rounded up, or zero for a date in the past.
+        [Theory]
+        [InlineData(3600, 3590U, 3600U)]
+        [InlineData(-60, 0U, 0U)]
+        public async Task TestRetryAfterWithDate(int secondsFromNow, uint minimumSeconds, uint maximumSeconds)
+        {
+            string retryAfterDate = DateTimeOffset.UtcNow.AddSeconds(secondsFromNow).ToString("r", CultureInfo.InvariantCulture);
+
+            SimklClient client = ModuleTestUtility.GetClient(ActivitiesUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse((HttpStatusCode)429, RateLimitJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, retryAfterDate);
+                return response;
+            });
+
+            Func<Task<SimklResponse<SimklSyncActivities>>> act = () => client.Sync.GetActivitiesAsync(TestContext.Current.CancellationToken);
+            SimklApiRateLimitException exception = await act.ShouldThrowAsync<SimklApiRateLimitException>();
+
+            exception.RetryAfter.ShouldBeInRange(minimumSeconds, maximumSeconds);
         }
 
         [Fact]
