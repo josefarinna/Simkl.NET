@@ -37,12 +37,21 @@ namespace SimklNET
             return httpClient;
         }
 
-        /// <summary>Creates a message handler, which doesn't follow redirects.</summary>
-        internal static HttpMessageHandler CreateNonRedirectingHandler()
+        /// <summary>Creates the message handler of the HTTP clients, which doesn't store cookies.</summary>
+        internal static HttpMessageHandler CreateHandler() => CreateHandler(followRedirects: true);
+
+        /// <summary>Creates a message handler, which doesn't follow redirects and doesn't store cookies.</summary>
+        internal static HttpMessageHandler CreateNonRedirectingHandler() => CreateHandler(followRedirects: false);
+
+        // The handlers are shared by every client and user of the process: a cookie stored from the response of one user
+        // (e.g. the __cflb load balancer cookie of Cloudflare) would be sent with the requests of all others. The Simkl API
+        // doesn't use cookies, so they are disabled.
+        private static HttpMessageHandler CreateHandler(bool followRedirects)
 #if NET5_0_OR_GREATER
-            => new SocketsHttpHandler { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(2) };
+            // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handlers.
+            => new SocketsHttpHandler { AllowAutoRedirect = followRedirects, UseCookies = false, PooledConnectionLifetime = TimeSpan.FromMinutes(2) };
 #else
-            => new HttpClientHandler { AllowAutoRedirect = false };
+            => new HttpClientHandler { AllowAutoRedirect = followRedirects, UseCookies = false };
 #endif
     }
 
@@ -56,12 +65,7 @@ namespace SimklNET
     /// </summary>
     internal sealed class DefaultHttpClientProvider : HttpClientProvider
     {
-#if NET5_0_OR_GREATER
-        // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handler.
-        private static readonly SocketsHttpHandler s_sharedHandler = new() { PooledConnectionLifetime = TimeSpan.FromMinutes(2) };
-#else
-        private static readonly HttpClientHandler s_sharedHandler = new();
-#endif
+        private static readonly HttpMessageHandler s_sharedHandler = CreateHandler();
 
         private static readonly HttpMessageHandler s_sharedNonRedirectingHandler = CreateNonRedirectingHandler();
 
