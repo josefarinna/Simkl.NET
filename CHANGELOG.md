@@ -10,6 +10,10 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklEpisode.TMDB`: the TMDB season and episode numbers of each episode of `GetEpisodesAsync` (TV and anime).
 - `SimklShowDetails.TotalSpecials`, the number of specials, and `SimklRelatedItem.ReleaseDate`, the release date of the top items of a franchise.
 
+### Breaking Changes
+
+- The compiler polyfills `System.Runtime.CompilerServices.RequiredMemberAttribute` and `CompilerFeatureRequiredAttribute` are internal, and only in the .NET Standard, .NET 5 and .NET 6 builds. They were public in every build, so a project on .NET 7 or later that names them (e.g. `typeof(RequiredMemberAttribute)`) failed with CS0433, because .NET has them too. A .NET Framework or .NET Standard project that uses `required` members and relied on them by accident now gets CS0656: add your own polyfill (e.g. the PolySharp package).
+
 ### Improvements & Fixes
 
 - **Native AOT and trimming**: every request with a JSON body (authentication, history, ratings, scrobble, custom lists, favorites, file search and watched lookup) failed in a Native AOT or trimmed application with `InvalidOperationException` ("Reflection-based serialization has been disabled"), because its body was serialized with reflection. It is now serialized with the source generated serializer context of its declared type (.NET 6 and later). The package also never declared `IsTrimmable` and `IsAotCompatible` (from .NET 6 and .NET 8), so the trimming and AOT analyzers never ran: it declares them now, without warnings.
