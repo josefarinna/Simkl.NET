@@ -44,7 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCustomListPrivacy)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCustomListPrivacy.Private, options).ShouldBe("\"private\"");
             JsonSerializer.Deserialize<SimklCustomListPrivacy>("\"private\"", options).ShouldBe(SimklCustomListPrivacy.Private);

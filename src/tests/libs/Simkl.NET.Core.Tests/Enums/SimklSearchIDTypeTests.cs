@@ -56,7 +56,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklSearchIDType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklSearchIDType.Movie, options).ShouldBe("\"movie\"");
             JsonSerializer.Deserialize<SimklSearchIDType>("\"movie\"", options).ShouldBe(SimklSearchIDType.Movie);

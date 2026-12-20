@@ -41,10 +41,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklAccessScope)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklAccessScope.ReadWrite, options).ShouldBe("\"media:read media:write\"");
             JsonSerializer.Deserialize<SimklAccessScope>("\"media:read\"", options).ShouldBe(SimklAccessScope.Read);

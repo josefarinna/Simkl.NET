@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace SimklNET
 {
@@ -36,7 +36,7 @@ namespace SimklNET
             StatusCode = parameters.StatusCode;
             ReasonPhrase = exceptionMessage;
             HttpMethod = parameters.Method;
-            RequestMessage = parameters.Request;
+            RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;
             Headers = parameters.Headers;
             ContentHeaders = parameters.ContentHeaders;

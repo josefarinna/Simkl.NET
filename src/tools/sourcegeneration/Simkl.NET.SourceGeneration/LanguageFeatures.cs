@@ -1,5 +1,8 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+
+// Polyfills of types, which the compiler needs and older target frameworks don't have. They are internal: public types in
+// System.* would conflict (CS0433) with those of .NET in the projects that reference this assembly.
 
 namespace System.Runtime.CompilerServices
 {
@@ -12,14 +15,14 @@ namespace System.Runtime.CompilerServices
     [AttributeUsage(AttributeTargets.All)]
     [EditorBrowsable(EditorBrowsableState.Never)]
     [ExcludeFromCodeCoverage]
-    public class RequiredMemberAttribute : Attribute { }
+    internal sealed class RequiredMemberAttribute : Attribute { }
 
     // Fix for error "CS0656 Missing compiler required member 'System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute..ctor'"
     [AttributeUsage(AttributeTargets.All)]
     [EditorBrowsable(EditorBrowsableState.Never)]
     [ExcludeFromCodeCoverage]
 #pragma warning disable CS9113 // Parameter is unread.
-    public class CompilerFeatureRequiredAttribute(string name) : Attribute { }
+    internal sealed class CompilerFeatureRequiredAttribute(string name) : Attribute { }
 #pragma warning restore CS9113 // Parameter is unread.
 }
 

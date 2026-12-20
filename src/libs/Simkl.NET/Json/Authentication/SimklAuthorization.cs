@@ -63,24 +63,27 @@ namespace SimklNET
         /// <para>Returns false, if <see cref="AccessToken" /> is null, empty or contains spaces.</para>
         /// </summary>
         [JsonIgnore]
-        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsSpace();
+        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsWhiteSpace();
 
         /// <summary>
         /// Returns, whether this authorization information can be refreshed with a refresh token.
         /// <para>Returns false, if <see cref="RefreshToken" /> is null, empty or contains spaces.</para>
         /// </summary>
         [JsonIgnore]
-        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsSpace();
+        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsWhiteSpace();
 
         /// <summary>Gets or sets, whether token expiration should be ignored.</summary>
         [JsonIgnore]
         public bool IgnoreExpiration { get; set; }
 
-        /// <summary>Gets a string representation of the authorization token.</summary>
-        /// <returns>A string representation of the authorization token.</returns>
+        /// <summary>Gets a string representation of the authorization, without the access and refresh tokens.</summary>
+        /// <returns>
+        /// A string representation of the authorization, with whether its access token is valid and until when. The tokens are
+        /// left out, so that the authorization can be logged.
+        /// </returns>
         public override string ToString()
         {
-            string value = IsValid ? AccessToken! : "no valid access token";
+            string value = IsValid ? "valid access token" : "no valid access token";
             value += IsExpired ? " (expired)" : $" (valid until {CreatedAtDateTime.AddSeconds(ExpiresInSeconds)})";
             return value;
         }

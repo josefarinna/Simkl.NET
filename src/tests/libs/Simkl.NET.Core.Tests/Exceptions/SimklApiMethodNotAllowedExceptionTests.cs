@@ -18,7 +18,6 @@ namespace SimklNET.Exceptions
             exception.StatusCode.ShouldBe(Constants.StatusCodes.MethodNotAllowed);
             exception.ReasonPhrase.ShouldBe("Method Not Allowed - the path exists, but not with that HTTP method");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();

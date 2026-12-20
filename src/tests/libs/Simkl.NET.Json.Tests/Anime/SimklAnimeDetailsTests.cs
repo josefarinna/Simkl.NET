@@ -44,7 +44,7 @@ namespace SimklNET.Json.Anime
         [Fact]
         public void TestSimklAnimeDetailsWithSeason()
         {
-            SimklAnimeDetails? anime = JsonSerializer.Deserialize<SimklAnimeDetails>("{\"season\":2,\"anime_type\":\"music video\"}", Constants.Json.JsonOptions);
+            SimklAnimeDetails? anime = TestUtility.DeserializeObject<SimklAnimeDetails>("{\"season\":2,\"anime_type\":\"music video\"}");
 
             anime.ShouldNotBeNull();
             anime.Season.ShouldBe(2U);

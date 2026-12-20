@@ -315,7 +315,7 @@ namespace SimklNET.Json.Sync
             };
 
             string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\watchedlookupitems_request.json");
-            TestUtility.SerializeObject(items).ShouldBe(expectedJson);
+            TestUtility.SerializeObject<IList<SimklSyncWatchedLookupItem>>(items).ShouldBe(expectedJson);
         }
 
         [Fact]
@@ -327,7 +327,7 @@ namespace SimklNET.Json.Sync
             };
 
             string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Sync\\watchedlookupitems_request_minimal.json");
-            TestUtility.SerializeObject(items).ShouldBe(expectedJson);
+            TestUtility.SerializeObject<IList<SimklSyncWatchedLookupItem>>(items).ShouldBe(expectedJson);
         }
     }
 }

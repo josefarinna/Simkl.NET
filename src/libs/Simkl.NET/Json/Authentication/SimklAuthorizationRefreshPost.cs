@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace SimklNET
@@ -27,6 +28,18 @@ namespace SimklNET
             ArgumentValidator.ThrowIfNullOrWhiteSpace(RefreshToken, "refresh token not valid", true);
             ArgumentValidator.ThrowIfNullOrWhiteSpace(ClientID, "client id not valid", true);
             ArgumentValidator.ThrowIfProvidedAndInvalid(ClientSecret, "client secret not valid");
+        }
+
+        /// <summary>Prints the members for <see cref="object.ToString" />, with the secrets replaced by <c>***</c>, so that the post can be logged.</summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, since members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("GrantType = ").Append(GrantType)
+                .Append(", RefreshToken = ").Append(SecretFormatter.Redact(RefreshToken))
+                .Append(", ClientID = ").Append(ClientID)
+                .Append(", ClientSecret = ").Append(SecretFormatter.Redact(ClientSecret));
+            return true;
         }
     }
 }

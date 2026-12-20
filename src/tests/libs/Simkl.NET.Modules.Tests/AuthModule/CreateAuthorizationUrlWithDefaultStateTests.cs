@@ -18,13 +18,15 @@ namespace SimklNET.AuthModule
         public void TestCreateAuthorizationUrlWithDefaultState(SimklAccessScope? scope, string? expectedScope)
         {
             SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string expectedUrl = TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, CodeChallenge,
-                expectedScope, client.AntiForgeryToken);
+            string previousState = client.AntiForgeryToken;
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(s_pkce, scope);
 
+            // Each URL gets a new state, which the client keeps to check the redirect.
             client.AntiForgeryToken.ShouldNotBeNullOrEmpty();
-            createdUrl.ShouldBe(expectedUrl);
+            client.AntiForgeryToken.ShouldNotBe(previousState);
+            createdUrl.ShouldBe(TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, CodeChallenge,
+                expectedScope, client.AntiForgeryToken));
             client.CodeVerifier.ShouldBe(CodeVerifier);
         }
 
@@ -32,12 +34,30 @@ namespace SimklNET.AuthModule
         public void TestCreateAuthorizationUrlWithDefaultStateWithClientIDAndRedirectUri()
         {
             SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string expectedUrl = TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri, CodeChallenge, "media:read", client.AntiForgeryToken);
+            string previousState = client.AntiForgeryToken;
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(CustomClientID, CustomRedirectUri, s_pkce, SimklAccessScope.Read);
 
-            createdUrl.ShouldBe(expectedUrl);
+            client.AntiForgeryToken.ShouldNotBe(previousState);
+            createdUrl.ShouldBe(TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri, CodeChallenge, "media:read", client.AntiForgeryToken));
             client.CodeVerifier.ShouldBe(CodeVerifier);
+        }
+
+        [Fact]
+        public void TestCreateAuthorizationUrlWithDefaultStateGeneratesRandomState()
+        {
+            SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
+
+            client.Auth.CreateAuthorizationUrlWithDefaultState(s_pkce);
+            string firstState = client.AntiForgeryToken;
+
+            client.Auth.CreateAuthorizationUrlWithDefaultState(s_pkce);
+            string secondState = client.AntiForgeryToken;
+
+            // 32 random bytes, Base64url encoded without padding.
+            firstState.Length.ShouldBe(43);
+            firstState.ShouldMatch("^[A-Za-z0-9_-]+$");
+            secondState.ShouldNotBe(firstState);
         }
 
         [Fact]

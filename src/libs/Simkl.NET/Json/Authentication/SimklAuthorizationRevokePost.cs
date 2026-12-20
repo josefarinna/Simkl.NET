@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace SimklNET
@@ -30,6 +31,18 @@ namespace SimklNET
 
             if (TokenTypeHint == SimklTokenTypeHint.Unspecified)
                 throw new SimklRequestValidationException(nameof(TokenTypeHint), "token type hint must not be unspecified");
+        }
+
+        /// <summary>Prints the members for <see cref="object.ToString" />, with the secrets replaced by <c>***</c>, so that the post can be logged.</summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, since members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("Token = ").Append(SecretFormatter.Redact(Token))
+                .Append(", TokenTypeHint = ").Append(TokenTypeHint)
+                .Append(", ClientID = ").Append(ClientID)
+                .Append(", ClientSecret = ").Append(SecretFormatter.Redact(ClientSecret));
+            return true;
         }
     }
 }

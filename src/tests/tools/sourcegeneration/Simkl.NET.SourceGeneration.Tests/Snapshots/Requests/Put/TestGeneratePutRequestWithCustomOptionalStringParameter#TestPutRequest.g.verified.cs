@@ -21,10 +21,18 @@ namespace SourceGeneraterTestNamespace
 
             if (!string.IsNullOrWhiteSpace(Country))
             {
-                requestUri = requestUri + "/" + Country!;
+                requestUri = requestUri + "/" + Country!.ToPathSegment();
             }
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
+        }
+
+        internal override void Validate()
+        {
+            if (Country.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Country), "Country must not be a dot segment");
+            }
         }
     }
 }

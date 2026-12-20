@@ -33,7 +33,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id1}/{Id2}/{Id3}/{Id4}/{Nr1}/{Nr2}/{Nr3}/{Nr4}".Replace("//", "/");
+            string requestUri = $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1}/{Nr2}/{Nr3}/{Nr4}".Replace("//", "/");
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 
@@ -44,9 +44,14 @@ namespace SourceGeneraterTestNamespace
                 throw new SimklRequestValidationException(nameof(Id1), "Id1 must not be null or empty");
             }
 
-            if (Id1.ContainsSpace())
+            if (Id1.ContainsWhiteSpace())
             {
-                throw new SimklRequestValidationException(nameof(Id1), "Id1 must not contain any spaces");
+                throw new SimklRequestValidationException(nameof(Id1), "Id1 must not contain any whitespace");
+            }
+
+            if (Id1.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id1), "Id1 must not be a dot segment");
             }
 
             if (string.IsNullOrWhiteSpace(Id2))
@@ -54,9 +59,14 @@ namespace SourceGeneraterTestNamespace
                 throw new SimklRequestValidationException(nameof(Id2), "Id2 must not be null or empty");
             }
 
-            if (Id2.ContainsSpace())
+            if (Id2.ContainsWhiteSpace())
             {
-                throw new SimklRequestValidationException(nameof(Id2), "Id2 must not contain any spaces");
+                throw new SimklRequestValidationException(nameof(Id2), "Id2 must not contain any whitespace");
+            }
+
+            if (Id2.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id2), "Id2 must not be a dot segment");
             }
 
             if (string.IsNullOrWhiteSpace(Id3))
@@ -64,9 +74,14 @@ namespace SourceGeneraterTestNamespace
                 throw new SimklRequestValidationException(nameof(Id3), "Id3 must not be null or empty");
             }
 
-            if (Id3.ContainsSpace())
+            if (Id3.ContainsWhiteSpace())
             {
-                throw new SimklRequestValidationException(nameof(Id3), "Id3 must not contain any spaces");
+                throw new SimklRequestValidationException(nameof(Id3), "Id3 must not contain any whitespace");
+            }
+
+            if (Id3.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id3), "Id3 must not be a dot segment");
             }
 
             if (string.IsNullOrWhiteSpace(Id4))
@@ -74,9 +89,14 @@ namespace SourceGeneraterTestNamespace
                 throw new SimklRequestValidationException(nameof(Id4), "Id4 must not be null or empty");
             }
 
-            if (Id4.ContainsSpace())
+            if (Id4.ContainsWhiteSpace())
             {
-                throw new SimklRequestValidationException(nameof(Id4), "Id4 must not contain any spaces");
+                throw new SimklRequestValidationException(nameof(Id4), "Id4 must not contain any whitespace");
+            }
+
+            if (Id4.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id4), "Id4 must not be a dot segment");
             }
 
             if (Nr1 == 0)

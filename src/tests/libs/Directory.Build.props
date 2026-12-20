@@ -2,6 +2,15 @@
 
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
+  <!--
+    Run the tests like a Native AOT or trimmed application, whose System.Text.Json has no reflection:
+    every model must be (de)serialized with its source generated serializer context.
+    Tests of a converter alone enable the reflection explicitly with TestUtility.CreateConverterOptions.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\..\libs\Simkl.NET\Simkl.NET.csproj" />
   </ItemGroup>

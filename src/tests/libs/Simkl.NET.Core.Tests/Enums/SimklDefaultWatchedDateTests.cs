@@ -47,7 +47,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklDefaultWatchedDate)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklDefaultWatchedDate.Unknown, options).ShouldBe("\"unknown\"");
             JsonSerializer.Deserialize<SimklDefaultWatchedDate>("\"unknown\"", options).ShouldBe(SimklDefaultWatchedDate.Unknown);

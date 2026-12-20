@@ -68,7 +68,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklSearchSortOrder)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklSearchSortOrder.Rank, options).ShouldBe("\"rank\"");
             JsonSerializer.Deserialize<SimklSearchSortOrder>("\"rank\"", options).ShouldBe(SimklSearchSortOrder.Rank);

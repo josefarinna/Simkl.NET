@@ -165,12 +165,13 @@ namespace SimklNET.Json.Authentication
             authorization.ToString().ShouldBe("no valid access token (expired)");
 
             authorization.AccessToken = "accessToken";
-            authorization.ToString().ShouldBe($"{authorization.AccessToken} (expired)");
+            authorization.RefreshToken = "refreshToken";
+            authorization.ToString().ShouldBe("valid access token (expired)");
 
             authorization.CreatedAt = (ulong)differenceSeconds;
             authorization.CreatedAtDateTime.ShouldBe(origin.AddSeconds(differenceSeconds));
             authorization.ExpiresIn = 600;
-            authorization.ToString().ShouldBe($"{authorization.AccessToken} (valid until {authorization.CreatedAtDateTime.AddSeconds(authorization.ExpiresInSeconds)})");
+            authorization.ToString().ShouldBe($"valid access token (valid until {authorization.CreatedAtDateTime.AddSeconds(authorization.ExpiresInSeconds)})");
         }
 
         [Fact]

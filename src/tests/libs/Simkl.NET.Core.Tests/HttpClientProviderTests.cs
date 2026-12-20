@@ -53,14 +53,34 @@ namespace SimklNET
         }
 
         [Fact]
+        public void TestHandlerFollowsRedirectsWithoutCookies()
+        {
+            using HttpMessageHandler handler = HttpClientProvider.CreateHandler();
+
+#if NET5_0_OR_GREATER
+            var socketsHandler = handler.ShouldBeOfType<SocketsHttpHandler>();
+            socketsHandler.AllowAutoRedirect.ShouldBeTrue();
+            socketsHandler.UseCookies.ShouldBeFalse();
+#else
+            var clientHandler = handler.ShouldBeOfType<HttpClientHandler>();
+            clientHandler.AllowAutoRedirect.ShouldBeTrue();
+            clientHandler.UseCookies.ShouldBeFalse();
+#endif
+        }
+
+        [Fact]
         public void TestNonRedirectingHandlerDoesNotFollowRedirects()
         {
             using HttpMessageHandler handler = HttpClientProvider.CreateNonRedirectingHandler();
 
 #if NET5_0_OR_GREATER
-            handler.ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeFalse();
+            var socketsHandler = handler.ShouldBeOfType<SocketsHttpHandler>();
+            socketsHandler.AllowAutoRedirect.ShouldBeFalse();
+            socketsHandler.UseCookies.ShouldBeFalse();
 #else
-            handler.ShouldBeOfType<HttpClientHandler>().AllowAutoRedirect.ShouldBeFalse();
+            var clientHandler = handler.ShouldBeOfType<HttpClientHandler>();
+            clientHandler.AllowAutoRedirect.ShouldBeFalse();
+            clientHandler.UseCookies.ShouldBeFalse();
 #endif
         }
 
@@ -141,8 +161,23 @@ namespace SimklNET
             nonRedirectingHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
 
             IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
-            GetPrimaryHandler(handlerFactory.CreateHandler(httpClientBuilder.Name + ".NonRedirecting"))
-                .ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeFalse();
+            var handler = GetPrimaryHandler(handlerFactory.CreateHandler(httpClientBuilder.Name + ".NonRedirecting")).ShouldBeOfType<SocketsHttpHandler>();
+            handler.AllowAutoRedirect.ShouldBeFalse();
+            handler.UseCookies.ShouldBeFalse();
+        }
+
+        [Fact]
+        public void TestAddSimklClientConfiguresHandlerWithoutCookies()
+        {
+            var services = new ServiceCollection();
+            IHttpClientBuilder httpClientBuilder = services.AddSimklClient(TestConstants.ClientID, TestConstants.ClientSecret);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            var handler = GetPrimaryHandler(handlerFactory.CreateHandler(httpClientBuilder.Name)).ShouldBeOfType<SocketsHttpHandler>();
+            handler.AllowAutoRedirect.ShouldBeTrue();
+            handler.UseCookies.ShouldBeFalse();
         }
 
         private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)

@@ -44,7 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCustomListRole)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCustomListRole.Follower, options).ShouldBe("\"follower\"");
             JsonSerializer.Deserialize<SimklCustomListRole>("\"follower\"", options).ShouldBe(SimklCustomListRole.Follower);

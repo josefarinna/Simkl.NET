@@ -52,10 +52,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklIncludeAllEpisodes)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklIncludeAllEpisodes.Yes, options).ShouldBe("\"yes\"");
             JsonSerializer.Deserialize<SimklIncludeAllEpisodes>("\"yes\"", options).ShouldBe(SimklIncludeAllEpisodes.Yes);

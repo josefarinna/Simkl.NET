@@ -26,7 +26,7 @@ namespace SimklNET.Json.General
         [InlineData("mdlslug", "mdlslug")]
         public void TestSimklIDsReadsAllNames(string responseName, string expectedName)
         {
-            SimklIDs? ids = JsonSerializer.Deserialize<SimklIDs>($"{{\"simkl\":1,\"{responseName}\":\"27205\"}}", Constants.Json.JsonOptions);
+            SimklIDs? ids = TestUtility.DeserializeObject<SimklIDs>($"{{\"simkl\":1,\"{responseName}\":\"27205\"}}");
 
             ids.ShouldNotBeNull();
             TestUtility.SerializeObject(ids).ShouldBe($"{{\"simkl\":1,\"{expectedName}\":\"27205\"}}");
@@ -49,7 +49,7 @@ namespace SimklNET.Json.General
             json.ShouldBe("{\"simkl\":1,\"simkl_id\":2,\"slug\":\"3\",\"imdb\":\"4\",\"tmdb\":\"5\",\"tvdb\":\"6\",\"mal\":\"7\",\"anidb\":\"8\",\"anilist\":\"9\",\"kitsu\":\"10\",\"anisearch\":\"11\""
                 + ",\"animeplanet\":\"12\",\"livechart\":\"13\",\"letterboxd\":\"14\",\"netflix\":\"15\",\"hulu\":\"16\",\"crunchyroll\":\"17\""
                 + ",\"tvdbslug\":\"18\",\"mdlslug\":\"19\",\"traktslug\":\"20\",\"mdl\":\"21\"}");
-            JsonSerializer.Deserialize<SimklIDs>(json, Constants.Json.JsonOptions).ShouldBe(ids);
+            TestUtility.DeserializeObject<SimklIDs>(json).ShouldBe(ids);
         }
 
         [Fact]
@@ -57,7 +57,7 @@ namespace SimklNET.Json.General
         {
             const string Json = "{\"simkl\":null,\"simkl_id\":null,\"tmdb\":null,\"unknown\":{\"a\":[1]},\"boxd\":\"1skk\",\"imdb\":\"tt1375666\"}";
 
-            JsonSerializer.Deserialize<SimklIDs>(Json, Constants.Json.JsonOptions).ShouldBe(new SimklIDs { IMDB = "tt1375666" });
+            TestUtility.DeserializeObject<SimklIDs>(Json).ShouldBe(new SimklIDs { IMDB = "tt1375666" });
         }
 
         [Theory]
@@ -66,14 +66,14 @@ namespace SimklNET.Json.General
         [InlineData("{\"simkl\":\"a\"}")]
         [InlineData("{\"tmdb\":[]}")]
         public void TestSimklIDsThrowsJsonException(string json)
-            => Should.Throw<JsonException>(() => JsonSerializer.Deserialize<SimklIDs>(json, Constants.Json.JsonOptions));
+            => Should.Throw<JsonException>(() => TestUtility.DeserializeObject<SimklIDs>(json));
 
         [Theory]
         [InlineData("{\"tmdb\":\"1\",\"tmdbtv\":\"2\"}")]
         [InlineData("{\"tmdbtv\":\"2\",\"tmdb\":\"1\"}")]
         public void TestSimklIDsPrefersUsualName(string json)
         {
-            SimklIDs? ids = JsonSerializer.Deserialize<SimklIDs>(json, Constants.Json.JsonOptions);
+            SimklIDs? ids = TestUtility.DeserializeObject<SimklIDs>(json);
 
             ids.ShouldNotBeNull();
             ids.TMDB.ShouldBe("1");

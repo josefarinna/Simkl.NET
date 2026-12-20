@@ -14,7 +14,7 @@ namespace SimklNET.Json.General
         [InlineData("null", null)]
         public void TestSimklRatingValueJsonConverterRead(string json, float? expected)
         {
-            SimklRating? rating = JsonSerializer.Deserialize<SimklRating>($"{{\"rating\":{json},\"votes\":5}}", Constants.Json.JsonOptions);
+            SimklRating? rating = TestUtility.DeserializeObject<SimklRating>($"{{\"rating\":{json},\"votes\":5}}");
 
             rating.ShouldNotBeNull();
             rating.Rating.ShouldBe(expected);
@@ -23,7 +23,7 @@ namespace SimklNET.Json.General
 
         [Fact]
         public void TestSimklRatingValueJsonConverterThrowsJsonException()
-            => Should.Throw<JsonException>(() => JsonSerializer.Deserialize<SimklRating>("{\"rating\":true}", Constants.Json.JsonOptions));
+            => Should.Throw<JsonException>(() => TestUtility.DeserializeObject<SimklRating>("{\"rating\":true}"));
 
         [Fact]
         public void TestSimklRatingValueJsonConverterWrite()

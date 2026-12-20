@@ -47,7 +47,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklScrobbleAction)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklScrobbleAction.Scrobble, options).ShouldBe("\"scrobble\"");
             JsonSerializer.Deserialize<SimklScrobbleAction>("\"scrobble\"", options).ShouldBe(SimklScrobbleAction.Scrobble);

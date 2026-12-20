@@ -53,7 +53,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklReleaseType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             // Simkl sends the numeric values of TMDB.
             JsonSerializer.Deserialize<SimklReleaseType>("1", options).ShouldBe(SimklReleaseType.Premiere);

@@ -103,6 +103,10 @@ namespace SimklNET
         /// its name is the name of the returned builder with the suffix <c>.NonRedirecting</c>. The returned builder configures only
         /// the first client.
         /// </para>
+        /// <para>
+        /// The primary message handlers of both clients don't store cookies, because the factory shares them between all resolved
+        /// <see cref="SimklClient" /> instances, and so between users.
+        /// </para>
         /// </remarks>
         public static IHttpClientBuilder AddSimklClient(this IServiceCollection services, string clientID, string? clientSecret = null,
             string? appName = null, string? appVersion = null, string? userAgent = null)
@@ -135,8 +139,10 @@ namespace SimklNET
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
                 .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateNonRedirectingHandler);
 
+            // The primary handlers don't store cookies: the factory shares them between all clients of the same name.
             return services.AddHttpClient(context.ID)
-                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri));
+                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
+                .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateHandler);
         }
 
         private static IHttpClientBuilder AddTypedClient(this IHttpClientBuilder httpClientBuilder, Func<SimklContext> contextFactory)

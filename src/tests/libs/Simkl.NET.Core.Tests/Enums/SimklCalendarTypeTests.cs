@@ -53,7 +53,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCalendarType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCalendarType.MovieReleases, options).ShouldBe("\"movie_release\"");
             JsonSerializer.Deserialize<SimklCalendarType>("\"anime\"", options).ShouldBe(SimklCalendarType.Anime);

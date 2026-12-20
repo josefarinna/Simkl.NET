@@ -191,7 +191,8 @@ namespace SimklNET.SourceGeneration.Requests
                 SimklEnumDefaultValue = typeInfo.SimklEnumDefaultValue,
                 SpecialType = typeInfo.SpecialType,
                 UseCacheEfficientDateTime = attributeInfo.UseCacheEfficientDateTime,
-                HasValidateMethod = HasParameterlessValidateMethod(propertySymbol.Type)
+                HasValidateMethod = HasParameterlessValidateMethod(propertySymbol.Type),
+                TypeName = propertySymbol.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)
             };
 
             return true;

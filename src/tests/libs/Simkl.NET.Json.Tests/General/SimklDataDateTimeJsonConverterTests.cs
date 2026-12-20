@@ -4,7 +4,7 @@ namespace SimklNET.Json.General
 {
     public sealed class SimklDataDateTimeJsonConverterTests
     {
-        private static readonly JsonSerializerOptions s_options = new() { Converters = { new SimklDataDateTimeJsonConverter() } };
+        private static readonly JsonSerializerOptions s_options = TestUtility.CreateConverterOptions(new SimklDataDateTimeJsonConverter());
 
         [Theory]
         [InlineData("\"2026-12-13T05:00:00Z\"", "2026-12-13T05:00:00Z")]

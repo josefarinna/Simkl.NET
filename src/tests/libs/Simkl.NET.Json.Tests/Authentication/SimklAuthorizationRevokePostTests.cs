@@ -81,6 +81,20 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
+        public void TestSimklAuthorizationRevokePostToStringRedactsSecrets()
+        {
+            var post = new SimklAuthorizationRevokePost
+            {
+                Token = TestConstants.MockAccessToken,
+                TokenTypeHint = SimklTokenTypeHint.AccessToken,
+                ClientID = TestConstants.ClientID
+            };
+
+            post.ToString().ShouldBe($"SimklAuthorizationRevokePost {{ Token = ***, TokenTypeHint = {SimklTokenTypeHint.AccessToken}, "
+                + $"ClientID = {TestConstants.ClientID}, ClientSecret =  }}");
+        }
+
+        [Fact]
         public async Task TestSimklAuthorizationRevokePostSerialization()
         {
             var post = new SimklAuthorizationRevokePost

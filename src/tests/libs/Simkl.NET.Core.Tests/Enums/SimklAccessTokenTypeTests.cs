@@ -39,10 +39,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklAccessTokenType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklAccessTokenType.Bearer, options).ShouldBe("\"Bearer\"");
             JsonSerializer.Deserialize<SimklAccessTokenType>("\"Bearer\"", options).ShouldBe(SimklAccessTokenType.Bearer);

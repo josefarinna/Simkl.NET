@@ -14,6 +14,20 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
+        public void TestSimklAuthorizationRefreshPostToStringRedactsSecrets()
+        {
+            var post = new SimklAuthorizationRefreshPost
+            {
+                RefreshToken = TestConstants.MockRefreshToken,
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
+            };
+
+            post.ToString().ShouldBe($"SimklAuthorizationRefreshPost {{ GrantType = {SimklAccessTokenGrantType.RefreshToken}, RefreshToken = ***, "
+                + $"ClientID = {TestConstants.ClientID}, ClientSecret = *** }}");
+        }
+
+        [Fact]
         public async Task TestSimklAuthorizationRefreshPostSerialization()
         {
             var post = new SimklAuthorizationRefreshPost

@@ -2,10 +2,8 @@ using System.Globalization;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
-
-#if NET6_0_OR_GREATER
 using System.Text.Json.Serialization;
-#endif
+using System.Text.Json.Serialization.Metadata;
 
 namespace SimklNET
 {
@@ -46,14 +44,46 @@ namespace SimklNET
 #endif
         }
 
-        public static string SerializeObject<T>(T obj) where T : class => JsonSerializer.Serialize<T>(obj, Constants.Json.JsonOptions);
+        /// <summary>Serializes an object as the library does: with the serializer context of <typeparamref name="T" />, where there is source generation.</summary>
+        public static string SerializeObject<T>(T obj) where T : class
+#if NET6_0_OR_GREATER
+            => JsonSerializer.Serialize(obj, typeof(T), JsonSerializerContextFactory.GetContext<T>());
+#else
+            => JsonSerializer.Serialize<T>(obj, Constants.Json.JsonOptions);
+#endif
+
+        /// <summary>Deserializes an object as the library does: with the serializer context of <typeparamref name="T" />, where there is source generation.</summary>
+        public static T? DeserializeObject<T>(string json) where T : class
+#if NET6_0_OR_GREATER
+            => JsonSerializer.Deserialize(json, typeof(T), JsonSerializerContextFactory.GetContext<T>()) as T;
+#else
+            => JsonSerializer.Deserialize<T>(json, Constants.Json.JsonOptions);
+#endif
+
+        /// <summary>
+        /// Creates options to test a converter alone, e.g. with an enum or a DateTime as the root value. They enable the reflection
+        /// explicitly, because the tests run without the reflection of System.Text.Json, like a Native AOT application.
+        /// </summary>
+        public static JsonSerializerOptions CreateConverterOptions(JsonConverter converter)
+            => new()
+            {
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+                Converters = { converter }
+            };
 
         /// <summary>Gets the content of a JSON file without indentation, to compare it with serialized objects.</summary>
         public static async Task<string> GetCompactJsonFileContentAsync(string jsonFilename)
         {
             string json = await GetJsonFileContentAsync(jsonFilename);
             using JsonDocument document = JsonDocument.Parse(json);
-            return JsonSerializer.Serialize(document.RootElement, Constants.Json.JsonOptions);
+            using var stream = new MemoryStream();
+
+            using (var writer = new Utf8JsonWriter(stream))
+            {
+                document.RootElement.WriteTo(writer);
+            }
+
+            return System.Text.Encoding.UTF8.GetString(stream.ToArray());
         }
 
         public static DateTime ParseUTCDateTime(string dateTime)

@@ -174,8 +174,9 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         private bool NeedsValidateMethod()
-            => _uriPlaceHolders.Any(x => x.NeedsVerification)
+            => _uriPlaceHolders.Any(x => GetPlaceHolderValidation(x) != null)
             || _requestParameters.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
+            || _requestParameters.Any(x => !x.IsRequired && x.SpecialType == SpecialType.System_String)
             || _requestQueries.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
             || (_requestPayload != null && (_requestPayload.IsRequired || _requestPayload.HasValidateMethod));
 
@@ -234,9 +235,10 @@ namespace SimklNET.SourceGeneration.Requests
 
             return requestParameter.SpecialType switch
             {
+                // Escaped, so the value can't add path segments, a query or a fragment.
                 SpecialType.System_String => isRequired
-                    ? new UriValueEntry(null, name)
-                    : new UriValueEntry($"!string.IsNullOrWhiteSpace({name})", $"{name}!"),
+                    ? new UriValueEntry(null, $"{name}.ToPathSegment()")
+                    : new UriValueEntry($"!string.IsNullOrWhiteSpace({name})", $"{name}!.ToPathSegment()"),
                 SpecialType.System_DateTime => new UriValueEntry(isRequired ? null : $"{name}.HasValue",
                     WriteDateTimeValue(name, requestParameter.UseCacheEfficientDateTime, isRequired)),
                 _ when IsIntegerSpecialType(requestParameter.SpecialType) => isRequired
@@ -471,7 +473,8 @@ namespace SimklNET.SourceGeneration.Requests
             if (_requestPayload == null)
                 return;
 
-            string contentAssignment = $"Content = System.Net.Http.Json.JsonContent.Create({_requestPayload.Name}, {_requestPayload.Name}.GetType(), options: Constants.Json.JsonOptions);";
+            // The declared type selects the serializer context, which needs no reflection (Native AOT and trimming).
+            string contentAssignment = $"Content = JsonPayloadContent.Create<{_requestPayload.TypeName}>({_requestPayload.Name});";
 
             _sourceWriter.WriteEmptyLine();
 
@@ -508,8 +511,11 @@ namespace SimklNET.SourceGeneration.Requests
             foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType)))
             {
                 validations.Add(() => WriteMemberValidation(requestParameter.Name, requestParameter.IsSimklEnum, requestParameter.SimklEnumTypeName,
-                    requestParameter.SimklEnumDefaultValue, requestParameter.SpecialType));
+                    requestParameter.SimklEnumDefaultValue, requestParameter.SpecialType, isPathSegment: true));
             }
+
+            foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => !x.IsRequired && x.SpecialType == SpecialType.System_String))
+                validations.Add(() => WriteDotSegmentValidation(requestParameter.Name));
 
             foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType)))
             {
@@ -544,7 +550,7 @@ namespace SimklNET.SourceGeneration.Requests
             string valueType = placeholder.ValueType;
 
             if (valueType.Contains("string"))
-                return placeholder.NeedsVerification ? () => WriteStringPlaceHolderValidation(name) : null;
+                return placeholder.NeedsVerification ? () => WriteStringPlaceHolderValidation(name) : () => WriteDotSegmentValidation(name);
 
             if (valueType.Contains("int") || valueType.Contains("long"))
                 return placeholder.NeedsVerification ? () => WriteIntegerPlaceHolderValidation(name, placeholder.IsRequired) : null;
@@ -582,8 +588,21 @@ namespace SimklNET.SourceGeneration.Requests
 
             _sourceWriter.WriteEmptyLine();
 
-            _sourceWriter.WriteLine($"if ({name}.ContainsSpace())");
-            WriteValidationThrow(name, $"{name} must not contain any spaces");
+            _sourceWriter.WriteLine($"if ({name}.ContainsWhiteSpace())");
+            WriteValidationThrow(name, $"{name} must not contain any whitespace");
+
+            _sourceWriter.WriteEmptyLine();
+            WriteDotSegmentValidation(name);
+        }
+
+        /// <summary>
+        /// Writes the validation of a value of the URI path, which must not be a dot segment ("." or ".."): escaped or not,
+        /// it would remove segments of the path.
+        /// </summary>
+        private void WriteDotSegmentValidation(string name)
+        {
+            _sourceWriter.WriteLine($"if ({name}.IsDotSegment())");
+            WriteValidationThrow(name, $"{name} must not be a dot segment");
         }
 
         private void WriteIntegerPlaceHolderValidation(string name, bool isRequired)
@@ -630,7 +649,7 @@ namespace SimklNET.SourceGeneration.Requests
 
         /// <summary>Writes the validation of a generated member (parameter, query or payload), depending on its type.</summary>
         private void WriteMemberValidation(string name, bool isSimklEnum, string simklEnumTypeName, string simklEnumDefaultValue,
-            SpecialType specialType)
+            SpecialType specialType, bool isPathSegment = false)
         {
             if (isSimklEnum)
             {
@@ -641,6 +660,12 @@ namespace SimklNET.SourceGeneration.Requests
             {
                 _sourceWriter.WriteLine($"if (string.IsNullOrWhiteSpace({name}))");
                 WriteValidationThrow(name, $"{name} must not be null or empty");
+
+                if (isPathSegment)
+                {
+                    _sourceWriter.WriteEmptyLine();
+                    WriteDotSegmentValidation(name);
+                }
             }
             else if (IsIntegerSpecialType(specialType))
             {
@@ -781,6 +806,7 @@ namespace SimklNET.SourceGeneration.Requests
 
                         _hasQuestionMark = false;
                         _exclamationMarkCount = 0;
+                        AppendPathSegmentEscaping(isOptional: !PlaceHolders[PlaceHolders.Count - 1].IsRequired);
                         _output.Append(currentCharacter);
                         break;
                     case '?':
@@ -815,6 +841,8 @@ namespace SimklNET.SourceGeneration.Requests
 
                 if (IsSimklEnum(placeHolderType))
                     _output.Append(isOptional ? "?.AsPathParameter()" : ".AsPathParameter()");
+                else if (placeHolderType.TrimEnd('?') == "string")
+                    AppendPathSegmentEscaping(isOptional);
 
                 _output.Append(currentCharacter);
                 _state = UriParserState.Default;
@@ -829,6 +857,10 @@ namespace SimklNET.SourceGeneration.Requests
 
                 _placeHolderName = string.Empty;
             }
+
+            /// <summary>Escapes a string value, so it can't add path segments, a query or a fragment.</summary>
+            private void AppendPathSegmentEscaping(bool isOptional)
+                => _output.Append(isOptional ? "?.ToPathSegment()" : ".ToPathSegment()");
 
             private string TakePlaceHolderName()
             {

@@ -87,10 +87,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklAllItemsExtendedInfo)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklAllItemsExtendedInfo.Full, options).ShouldBe("\"full\"");
             JsonSerializer.Deserialize<SimklAllItemsExtendedInfo>("\"full\"", options).ShouldBe(SimklAllItemsExtendedInfo.Full);

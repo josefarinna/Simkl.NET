@@ -64,7 +64,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklRandomService)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklRandomService.Hulu, options).ShouldBe("\"hulu\"");
             JsonSerializer.Deserialize<SimklRandomService>("\"hulu\"", options).ShouldBe(SimklRandomService.Hulu);

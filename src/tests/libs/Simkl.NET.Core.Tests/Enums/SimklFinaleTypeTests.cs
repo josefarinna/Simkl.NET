@@ -44,7 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklFinaleType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             // Simkl sends the numeric values.
             JsonSerializer.Deserialize<SimklFinaleType>("1", options).ShouldBe(SimklFinaleType.MidSeasonFinale);

@@ -69,7 +69,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklGenresSortOrder)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklGenresSortOrder.PopularThisWeek, options).ShouldBe("\"popular-this-week\"");
             JsonSerializer.Deserialize<SimklGenresSortOrder>("\"popular-this-week\"", options).ShouldBe(SimklGenresSortOrder.PopularThisWeek);

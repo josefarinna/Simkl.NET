@@ -140,8 +140,11 @@ namespace SimklNET
             typeof(SimklAlternativeTitle),
             typeof(SimklCatalogItem),
             typeof(SimklErrorResponse),
+            typeof(SimklExternalIDs),
+            typeof(SimklExternalTitlePart),
             typeof(SimklIDs),
             typeof(SimklMovie),
+            typeof(SimklNumberRange),
             typeof(SimklRating),
             typeof(SimklRatings),
             typeof(SimklShow),
@@ -231,7 +234,9 @@ namespace SimklNET
             typeof(SimklSyncWatchedEpisode),
             typeof(SimklSyncWatchedItem),
             typeof(SimklSyncWatchedLookupItem),
-            typeof(SimklSyncWatchedSeason));
+            typeof(SimklSyncWatchedSeason),
+            // The payload of the watched lookup is declared as a list.
+            typeof(IList<SimklSyncWatchedLookupItem>));
 
         // Order matters: a type registered in multiple sets resolves to the first matching context.
         private static readonly (TypeSet JsonTypes, string ContextCacheKey)[] s_contextLookup =

@@ -64,7 +64,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklRedirectItemType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklRedirectItemType.Show, options).ShouldBe("\"show\"");
             JsonSerializer.Deserialize<SimklRedirectItemType>("\"show\"", options).ShouldBe(SimklRedirectItemType.Show);

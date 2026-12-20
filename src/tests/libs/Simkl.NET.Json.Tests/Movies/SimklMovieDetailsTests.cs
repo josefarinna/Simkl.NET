@@ -62,7 +62,7 @@ namespace SimklNET.Json.Movies
         {
             const string Json = "{\"type\":\"movie\",\"revenue\":null,\"users_stats\":{\"plan_to_watch\":102,\"completed\":null,\"dropped\":1,\"total\":103}}";
 
-            SimklMovieDetails? movie = JsonSerializer.Deserialize<SimklMovieDetails>(Json, Constants.Json.JsonOptions);
+            SimklMovieDetails? movie = TestUtility.DeserializeObject<SimklMovieDetails>(Json);
 
             movie.ShouldNotBeNull();
             movie.Revenue.ShouldBeNull();

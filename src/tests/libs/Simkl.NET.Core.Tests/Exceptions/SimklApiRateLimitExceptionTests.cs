@@ -26,7 +26,6 @@ namespace SimklNET.Exceptions
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.RateLimitExceeded);
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(DailyLimitResponse);
             exception.Headers.ShouldNotBeNull();

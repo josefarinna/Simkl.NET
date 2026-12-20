@@ -41,7 +41,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklEpisodeType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklEpisodeType.Episode, options).ShouldBe("\"episode\"");
             JsonSerializer.Deserialize<SimklEpisodeType>("\"episode\"", options).ShouldBe(SimklEpisodeType.Episode);
