@@ -9,7 +9,17 @@ namespace SimklNET
     /// <param name="CodeVerifier">The cryptographically random code verifier.</param>
     /// <param name="CodeChallenge">The SHA-256 derived code challenge encoded as URL-safe base64 without padding.</param>
     /// <param name="CodeChallengeMethod">The code challenge method (defaults to "S256").</param>
-    public sealed record class SimklPkceChallenge(string CodeVerifier, string CodeChallenge, string CodeChallengeMethod = SimklPkce.S256);
+    public sealed record class SimklPkceChallenge(string CodeVerifier, string CodeChallenge, string CodeChallengeMethod = SimklPkce.S256)
+    {
+        // Prints the members for ToString(), with the code verifier replaced by ***, so that the challenge can be logged.
+        private bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("CodeVerifier = ").Append(SecretFormatter.Redact(CodeVerifier))
+                .Append(", CodeChallenge = ").Append(CodeChallenge)
+                .Append(", CodeChallengeMethod = ").Append(CodeChallengeMethod);
+            return true;
+        }
+    }
 
     /// <summary>
     /// Helper for Proof Key for Code Exchange (PKCE) according to RFC 7636.

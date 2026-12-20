@@ -158,6 +158,20 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
+        public void TestSimklAuthorizationPollPostToStringRedactsSecrets()
+        {
+            var post = new SimklAuthorizationPollPost
+            {
+                DeviceCode = "deviceCode",
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
+            };
+
+            post.ToString().ShouldBe($"SimklAuthorizationPollPost {{ GrantType = {SimklAccessTokenGrantType.DeviceCode}, Device = , DeviceCode = ***, "
+                + $"ClientID = {TestConstants.ClientID}, ClientSecret = *** }}");
+        }
+
+        [Fact]
         public async Task TestSimklAuthorizationPollPostSerialization()
         {
             var post = new SimklAuthorizationPollPost

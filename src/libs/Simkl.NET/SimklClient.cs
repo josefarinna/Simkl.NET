@@ -72,7 +72,11 @@ namespace SimklNET
             set => _context.Device = value;
         }
 
-        /// <summary>Gets a GUID, which can be used as state for OAuth authentication requests.</summary>
+        /// <summary>
+        /// Gets the state of the last authorization URL created with the default state (<see cref="SimklAuthModule.CreateAuthorizationUrlWithDefaultState(SimklPkceChallenge, SimklAccessScope?)" />),
+        /// which the state of the redirect must equal. A new cryptographically random state is generated for each URL, so read it after
+        /// creating the URL.
+        /// </summary>
         public string AntiForgeryToken => _context.AntiForgeryToken;
 
         /// <summary>Gets or sets, whether authorization should be ignored, if it is optional. This is disabled by default.</summary>

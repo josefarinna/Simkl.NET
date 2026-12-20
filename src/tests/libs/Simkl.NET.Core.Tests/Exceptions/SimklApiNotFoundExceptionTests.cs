@@ -18,7 +18,6 @@ namespace SimklNET.Exceptions
             exception.StatusCode.ShouldBe(Constants.StatusCodes.NotFound);
             exception.ReasonPhrase.ShouldBe("Not Found - the URL or resource doesn't exist");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();

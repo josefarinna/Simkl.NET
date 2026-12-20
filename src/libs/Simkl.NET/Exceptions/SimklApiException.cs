@@ -20,10 +20,11 @@ namespace SimklNET
         public HttpMethod HttpMethod { get; }
 
         /// <summary><see cref="Uri"/> used to send the request.</summary>
-        public Uri RequestUri => RequestMessage.RequestUri!;
-
-        /// <summary>Request message used to send the request.</summary>
-        public HttpRequestMessage RequestMessage { get; }
+        /// <remarks>
+        /// The request message itself is not kept: its headers and content hold the access token, the client secret and the
+        /// refresh token, which would be exposed by the exception (e.g. in logs that serialize its properties).
+        /// </remarks>
+        public Uri RequestUri { get; }
 
         /// <summary>HTTP response content as string.</summary>
         public string ResponseContent { get; }

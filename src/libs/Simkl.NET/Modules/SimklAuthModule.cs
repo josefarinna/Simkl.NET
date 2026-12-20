@@ -52,7 +52,8 @@ namespace SimklNET
             => CreateAuthorizationUrlImpl(pkce, clientID, redirectUri, scope, state);
 
         /// <summary>
-        /// Creates a new authorization URL with <see cref="SimklClient.AntiForgeryToken" /> as state.
+        /// Creates a new authorization URL with a new <see cref="SimklClient.AntiForgeryToken" /> as state: read it after creating the URL
+        /// and check that the state of the redirect equals it.
         /// Uses the current <see cref="SimklClient.ClientID" /> and <see cref="RedirectUri" />.
         /// <para>The code verifier of <paramref name="pkce" /> is stored in <see cref="SimklClient.CodeVerifier" />.</para>
         /// </summary>
@@ -65,10 +66,11 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
         public string CreateAuthorizationUrlWithDefaultState(SimklPkceChallenge pkce, SimklAccessScope? scope = null)
-            => CreateAuthorizationUrl(_context.ClientID, RedirectUri, pkce, scope, _context.AntiForgeryToken);
+            => CreateAuthorizationUrl(_context.ClientID, RedirectUri, pkce, scope, _context.RenewAntiForgeryToken());
 
         /// <summary>
-        /// Creates a new authorization URL with <see cref="SimklClient.AntiForgeryToken" /> as state.
+        /// Creates a new authorization URL with a new <see cref="SimklClient.AntiForgeryToken" /> as state: read it after creating the URL
+        /// and check that the state of the redirect equals it.
         /// <para>The code verifier of <paramref name="pkce" /> is stored in <see cref="SimklClient.CodeVerifier" />.</para>
         /// </summary>
         /// <param name="clientID">The Simkl client ID.</param>
@@ -82,7 +84,7 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
         public string CreateAuthorizationUrlWithDefaultState(string clientID, string redirectUri, SimklPkceChallenge pkce, SimklAccessScope? scope = null)
-            => CreateAuthorizationUrl(clientID, redirectUri, pkce, scope, _context.AntiForgeryToken);
+            => CreateAuthorizationUrl(clientID, redirectUri, pkce, scope, _context.RenewAntiForgeryToken());
 
         /// <summary>
         /// Exchanges the authorization code for an access token.

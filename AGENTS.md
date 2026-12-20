@@ -97,6 +97,7 @@ Simkl.NET/
    - Every request carries the `client_id`, `app-name` and `app-version` query parameters and a `User-Agent` header (added by `RequestHandler`); Sync endpoints also need the `Authorization: Bearer` header.
    - Errors use the envelope `{ "error", "code", "message" }` (OAuth endpoints use `{ "error", "error_description" }`); it is exposed as `SimklApiException.Error` and `ErrorMessage`.
    - Flags documented as `yes`/`no` query values are exposed as `bool?` parameters in the public module methods.
+   - **Secrets**: no public member may expose a token, code, code verifier or client secret in a form that is logged: records that hold one override `PrintMembers` and print it with `SecretFormatter.Redact` (`***`), `SimklAuthorization.ToString()` leaves the tokens out, and exceptions keep the request URI and method, never the `HttpRequestMessage`. The OAuth state (`AntiForgeryToken`) is generated with `RandomNumberGenerator` for each authorization URL.
 
 ---
 

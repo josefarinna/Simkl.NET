@@ -18,6 +18,22 @@ namespace SimklNET.Json.Authentication
         }
 
         [Fact]
+        public void TestSimklAuthorizationPostToStringRedactsSecrets()
+        {
+            var post = new SimklAuthorizationPost
+            {
+                Code = "authorizationCode",
+                CodeVerifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret,
+                RedirectUri = TestConstants.RedirectURI
+            };
+
+            post.ToString().ShouldBe($"SimklAuthorizationPost {{ GrantType = {SimklAccessTokenGrantType.AuthorizationCode}, Code = ***, CodeVerifier = ***, "
+                + $"ClientID = {TestConstants.ClientID}, ClientSecret = ***, RedirectUri = {TestConstants.RedirectURI} }}");
+        }
+
+        [Fact]
         public async Task TestSimklAuthorizationPostSerialization()
         {
             var post = new SimklAuthorizationPost

@@ -67,8 +67,15 @@ namespace SimklNET
 
         public SimklDevice? Device { get; set; }
 
-        /// <summary>Gets a GUID, which can be used for OAuth authentication requests.</summary>
-        public string AntiForgeryToken { get; } = Guid.NewGuid().ToString();
+        /// <summary>
+        /// Gets the state of the last authorization URL with the default state: 32 cryptographically random bytes, Base64url
+        /// encoded. A new one is generated for each URL (<see cref="RenewAntiForgeryToken" />).
+        /// </summary>
+        public string AntiForgeryToken { get; private set; } = SimklPkce.GenerateCodeVerifier();
+
+        /// <summary>Generates a new <see cref="AntiForgeryToken" />, so that no state is used for two authorizations.</summary>
+        /// <returns>The new <see cref="AntiForgeryToken" />.</returns>
+        internal string RenewAntiForgeryToken() => AntiForgeryToken = SimklPkce.GenerateCodeVerifier();
 
         public bool IgnoreOAuthIfOptional { get; set; }
 

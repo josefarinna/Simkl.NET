@@ -14,6 +14,14 @@ namespace SimklNET.Parameters
         }
 
         [Fact]
+        public void TestSimklPkceChallengeToStringRedactsCodeVerifier()
+        {
+            var challenge = new SimklPkceChallenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk", "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
+
+            challenge.ToString().ShouldBe("SimklPkceChallenge { CodeVerifier = ***, CodeChallenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM, CodeChallengeMethod = S256 }");
+        }
+
+        [Fact]
         public void TestSimklPkceCreate()
         {
             SimklPkceChallenge challenge = SimklPkce.Create();

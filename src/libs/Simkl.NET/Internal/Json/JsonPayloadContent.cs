@@ -28,7 +28,7 @@ namespace SimklNET
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
             return content;
 #else
-            return JsonContent.Create(payload, typeof(TPayload), options: Constants.Json.JsonOptions);
+            return JsonContent.Create(payload, options: Constants.Json.JsonOptions);
 #endif
         }
 

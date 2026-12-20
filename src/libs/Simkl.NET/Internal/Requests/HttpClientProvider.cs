@@ -46,11 +46,12 @@ namespace SimklNET
         // The handlers are shared by every client and user of the process: a cookie stored from the response of one user
         // (e.g. the __cflb load balancer cookie of Cloudflare) would be sent with the requests of all others. The Simkl API
         // doesn't use cookies, so they are disabled.
-        private static HttpMessageHandler CreateHandler(bool followRedirects)
 #if NET5_0_OR_GREATER
+        private static SocketsHttpHandler CreateHandler(bool followRedirects)
             // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handlers.
             => new SocketsHttpHandler { AllowAutoRedirect = followRedirects, UseCookies = false, PooledConnectionLifetime = TimeSpan.FromMinutes(2) };
 #else
+        private static HttpClientHandler CreateHandler(bool followRedirects)
             => new HttpClientHandler { AllowAutoRedirect = followRedirects, UseCookies = false };
 #endif
     }

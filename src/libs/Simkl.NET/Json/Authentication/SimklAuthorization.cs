@@ -76,11 +76,14 @@ namespace SimklNET
         [JsonIgnore]
         public bool IgnoreExpiration { get; set; }
 
-        /// <summary>Gets a string representation of the authorization token.</summary>
-        /// <returns>A string representation of the authorization token.</returns>
+        /// <summary>Gets a string representation of the authorization, without the access and refresh tokens.</summary>
+        /// <returns>
+        /// A string representation of the authorization, with whether its access token is valid and until when. The tokens are
+        /// left out, so that the authorization can be logged.
+        /// </returns>
         public override string ToString()
         {
-            string value = IsValid ? AccessToken! : "no valid access token";
+            string value = IsValid ? "valid access token" : "no valid access token";
             value += IsExpired ? " (expired)" : $" (valid until {CreatedAtDateTime.AddSeconds(ExpiresInSeconds)})";
             return value;
         }
