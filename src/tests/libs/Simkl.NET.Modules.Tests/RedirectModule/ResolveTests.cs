@@ -192,6 +192,8 @@ namespace SimklNET.RedirectModule
 
             await Should.ThrowAsync<ArgumentNullException>(() => client.Redirect.ResolveAsync(null!, cancellationToken: cancellationToken));
             await Should.ThrowAsync<ArgumentException>(() => client.Redirect.ResolveAsync(new SimklRedirectParameters(), cancellationToken: cancellationToken));
+            await Should.ThrowAsync<ArgumentOutOfRangeException>(()
+                => client.Redirect.ResolveAsync(new SimklRedirectParameters { SimklID = 17465, Season = 0, Episode = 5 }, cancellationToken: cancellationToken));
 
             await Should.ThrowAsync<ArgumentException>(()
                 => client.Redirect.ResolveAsync(new SimklRedirectParameters { Title = " ", Year = 2010, Type = SimklRedirectItemType.Movie }, cancellationToken: cancellationToken));

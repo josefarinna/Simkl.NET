@@ -45,6 +45,7 @@ namespace SimklNET.RedirectModule
 
             Should.Throw<ArgumentNullException>(() => client.Redirect.CreateRedirectUrl(null!));
             Should.Throw<ArgumentException>(() => client.Redirect.CreateRedirectUrl(new SimklRedirectParameters { Year = 2010 }));
+            Should.Throw<ArgumentOutOfRangeException>(() => client.Redirect.CreateRedirectUrl(new SimklRedirectParameters { SimklID = 17465, Season = 0, Episode = 5 }));
             Should.Throw<SimklRequestValidationException>(() => client.Redirect.CreateRedirectUrl(new SimklRedirectParameters { SimklID = 17465 }, SimklRedirectTarget.Unspecified));
         }
     }

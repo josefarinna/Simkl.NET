@@ -16,6 +16,10 @@ namespace SimklNET
             if (!parameters.HasItemIdentifier)
                 throw new ArgumentException("at least one ID or the title must be set", nameof(parameters));
 
+            // Simkl has no redirect to the specials: it reads season 0 as its default, season 1, so the redirect would go to another episode.
+            if (parameters.Season == 0)
+                throw new ArgumentOutOfRangeException(nameof(parameters), "season 0 (specials) is not supported by the redirect");
+
             return new RedirectGetRequest
             {
                 To = target,

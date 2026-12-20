@@ -319,6 +319,8 @@ namespace SimklNET.SourceGeneration.Requests
                     : new UriValueEntry($"!string.IsNullOrWhiteSpace({name})", $"Uri.EscapeDataString({name}!)", queryPrefix),
                 SpecialType.System_DateTime => new UriValueEntry(isRequired ? null : $"{name}.HasValue",
                     WriteDateTimeValue(name, requestQuery.UseCacheEfficientDateTime, isRequired), queryPrefix),
+                // Optional integers are left out when they are 0: Simkl reads 0 as not set (its default) in every query of this kind
+                // (IDs, page, limit, year, season, ratings, ...), so the request is the same.
                 _ when IsIntegerSpecialType(requestQuery.SpecialType) => isRequired
                     ? new UriValueEntry(null, name, queryPrefix)
                     : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value", queryPrefix),

@@ -35,7 +35,7 @@ namespace SimklNET
         /// </para>
         /// </returns>
         /// <exception cref="ArgumentNullException">Thrown, if <paramref name="parameters" /> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if <paramref name="parameters" /> has neither an ID nor a title.</exception>
+        /// <exception cref="ArgumentException">Thrown, if <paramref name="parameters" /> has neither an ID nor a title, or its season is 0.</exception>
         /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if <paramref name="target" /> is unspecified.</exception>
         /// <remarks>
@@ -59,7 +59,7 @@ namespace SimklNET
         /// <param name="target">The target of the redirect.</param>
         /// <returns>The URL of the redirect on <c>https://api.simkl.com/redirect</c>.</returns>
         /// <exception cref="ArgumentNullException">Thrown, if <paramref name="parameters" /> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if <paramref name="parameters" /> has neither an ID nor a title.</exception>
+        /// <exception cref="ArgumentException">Thrown, if <paramref name="parameters" /> has neither an ID nor a title, or its season is 0.</exception>
         /// <exception cref="SimklRequestValidationException">Thrown, if <paramref name="target" /> is unspecified.</exception>
         /// <remarks>
         /// <see href="https://api.simkl.org/api-reference/simkl/redirect">Simkl API Documentation: Resolve any ID and redirect to Simkl</see>

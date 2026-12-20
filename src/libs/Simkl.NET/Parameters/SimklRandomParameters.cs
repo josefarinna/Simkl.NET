@@ -24,10 +24,16 @@ namespace SimklNET
         /// <summary>The latest release year. Set <see cref="YearFrom" /> too for years before 1990, which find nothing without it.</summary>
         public uint? YearTo { get; set; }
 
-        /// <summary>The lowest rating (0-10): the IMDB rating for movies and TV shows, the MyAnimeList rating for anime.</summary>
+        /// <summary>
+        /// The lowest rating (1-10): the IMDB rating for movies and TV shows, the MyAnimeList rating for anime. Simkl's default is 1;
+        /// 0 is the same as not setting it.
+        /// </summary>
         public uint? RatingFrom { get; set; }
 
-        /// <summary>The highest rating (0-10): the IMDB rating for movies and TV shows, the MyAnimeList rating for anime.</summary>
+        /// <summary>
+        /// The highest rating (1-10): the IMDB rating for movies and TV shows, the MyAnimeList rating for anime. 0 is the same as not
+        /// setting it: Simkl reads it as no limit.
+        /// </summary>
         public uint? RatingTo { get; set; }
 
         /// <summary>The highest (least popular) Simkl rank.</summary>
