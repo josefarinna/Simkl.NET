@@ -44,7 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklAnimeTitleLanguage)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklAnimeTitleLanguage.Native, options).ShouldBe("\"native\"");
             JsonSerializer.Deserialize<SimklAnimeTitleLanguage>("\"native\"", options).ShouldBe(SimklAnimeTitleLanguage.Native);

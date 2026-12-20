@@ -56,7 +56,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklTrailerType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklTrailerType.BehindTheScenes, options).ShouldBe("\"behind_the_scenes\"");
             JsonSerializer.Deserialize<SimklTrailerType>("\"behind_the_scenes\"", options).ShouldBe(SimklTrailerType.BehindTheScenes);

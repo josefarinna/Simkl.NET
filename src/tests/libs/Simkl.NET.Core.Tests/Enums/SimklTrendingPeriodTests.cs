@@ -53,7 +53,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklTrendingPeriod)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklTrendingPeriod.Week, options).ShouldBe("\"week\"");
             JsonSerializer.Deserialize<SimklTrendingPeriod>("\"week\"", options).ShouldBe(SimklTrendingPeriod.Week);

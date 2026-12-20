@@ -44,10 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklEditDatesErrorCode)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklEditDatesErrorCode.NotCompleted, options).ShouldBe("\"not_completed\"");
             JsonSerializer.Deserialize<SimklEditDatesErrorCode>("\"not_completed\"", options).ShouldBe(SimklEditDatesErrorCode.NotCompleted);

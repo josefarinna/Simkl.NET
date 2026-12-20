@@ -68,7 +68,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklGenresAnimeType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklGenresAnimeType.TV, options).ShouldBe("\"series\"");
             JsonSerializer.Deserialize<SimklGenresAnimeType>("\"series\"", options).ShouldBe(SimklGenresAnimeType.TV);

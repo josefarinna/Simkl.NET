@@ -41,7 +41,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklMyListSortOrder)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklMyListSortOrder.LastWatched, options).ShouldBe("\"last_watched\"");
             JsonSerializer.Deserialize<SimklMyListSortOrder>("\"last_watched\"", options).ShouldBe(SimklMyListSortOrder.LastWatched);

@@ -56,7 +56,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklRatingsType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklRatingsType.Movies, options).ShouldBe("\"movies\"");
             JsonSerializer.Deserialize<SimklRatingsType>("\"movies\"", options).ShouldBe(SimklRatingsType.Movies);

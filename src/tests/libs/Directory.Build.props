@@ -5,9 +5,9 @@
   <!--
     Run the tests like a Native AOT or trimmed application, whose System.Text.Json has no reflection:
     every model must be (de)serialized with its source generated serializer context.
-    The core tests test the enum converters alone, with their own options, so they keep the reflection.
+    Tests of a converter alone enable the reflection explicitly with TestUtility.CreateConverterOptions.
   -->
-  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0')) AND '$(MSBuildProjectName)' != 'Simkl.NET.Core.Tests'">
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
 

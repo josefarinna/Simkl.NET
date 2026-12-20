@@ -53,7 +53,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCustomListMediaType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCustomListMediaType.Companies, options).ShouldBe("\"companies\"");
             JsonSerializer.Deserialize<SimklCustomListMediaType>("\"companies\"", options).ShouldBe(SimklCustomListMediaType.Companies);

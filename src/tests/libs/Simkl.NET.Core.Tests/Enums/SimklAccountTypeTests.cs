@@ -44,7 +44,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklAccountType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklAccountType.VIP, options).ShouldBe("\"vip\"");
             JsonSerializer.Deserialize<SimklAccountType>("\"vip\"", options).ShouldBe(SimklAccountType.VIP);

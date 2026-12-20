@@ -53,10 +53,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklMediaType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklMediaType.Movie, options).ShouldBe("\"movie\"");
             JsonSerializer.Deserialize<SimklMediaType>("\"movie\"", options).ShouldBe(SimklMediaType.Movie);

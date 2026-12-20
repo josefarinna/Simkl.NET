@@ -56,7 +56,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklSortDirection)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklSortDirection.Descending, options).ShouldBe("\"desc\"");
             JsonSerializer.Deserialize<SimklSortDirection>("\"desc\"", options).ShouldBe(SimklSortDirection.Descending);

@@ -66,7 +66,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklBestTVType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklBestTVType.Series, options).ShouldBe("\"series\"");
             JsonSerializer.Deserialize<SimklBestTVType>("\"series\"", options).ShouldBe(SimklBestTVType.Series);

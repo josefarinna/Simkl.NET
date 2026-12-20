@@ -2,10 +2,8 @@ using System.Globalization;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
-
-#if NET6_0_OR_GREATER
 using System.Text.Json.Serialization;
-#endif
+using System.Text.Json.Serialization.Metadata;
 
 namespace SimklNET
 {
@@ -61,6 +59,17 @@ namespace SimklNET
 #else
             => JsonSerializer.Deserialize<T>(json, Constants.Json.JsonOptions);
 #endif
+
+        /// <summary>
+        /// Creates options to test a converter alone, e.g. with an enum or a DateTime as the root value. They enable the reflection
+        /// explicitly, because the tests run without the reflection of System.Text.Json, like a Native AOT application.
+        /// </summary>
+        public static JsonSerializerOptions CreateConverterOptions(JsonConverter converter)
+            => new()
+            {
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+                Converters = { converter }
+            };
 
         /// <summary>Gets the content of a JSON file without indentation, to compare it with serialized objects.</summary>
         public static async Task<string> GetCompactJsonFileContentAsync(string jsonFilename)

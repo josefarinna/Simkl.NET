@@ -56,7 +56,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCustomListType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCustomListType.Recommendations, options).ShouldBe("\"recommendations\"");
             JsonSerializer.Deserialize<SimklCustomListType>("\"recommendations\"", options).ShouldBe(SimklCustomListType.Recommendations);

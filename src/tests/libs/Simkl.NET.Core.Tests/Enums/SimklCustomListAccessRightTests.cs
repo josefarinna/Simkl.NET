@@ -89,7 +89,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklCustomListAccessRight)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions { Converters = { converter } };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklCustomListAccessRight.Comments, options).ShouldBe("\"comments\"");
             JsonSerializer.Deserialize<SimklCustomListAccessRight>("\"comments\"", options).ShouldBe(SimklCustomListAccessRight.Comments);

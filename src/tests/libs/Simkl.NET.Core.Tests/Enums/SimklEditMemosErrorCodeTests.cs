@@ -41,10 +41,7 @@ namespace SimklNET.Enums
             converter.CanConvert(typeof(SimklEditMemosErrorCode)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(SimklEditMemosErrorCode.MemoNewlines, options).ShouldBe("\"memo_newlines\"");
             JsonSerializer.Deserialize<SimklEditMemosErrorCode>("\"memo_newlines\"", options).ShouldBe(SimklEditMemosErrorCode.MemoNewlines);

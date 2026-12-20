@@ -1,16 +1,10 @@
 using System.Text.Json;
-using System.Text.Json.Serialization.Metadata;
 
 namespace SimklNET.Json.General
 {
     public sealed class SimklDataDateTimeJsonConverterTests
     {
-        // The converter alone, with reflection for DateTime?, which is enabled explicitly, because the tests run without the reflection of System.Text.Json.
-        private static readonly JsonSerializerOptions s_options = new()
-        {
-            TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
-            Converters = { new SimklDataDateTimeJsonConverter() }
-        };
+        private static readonly JsonSerializerOptions s_options = TestUtility.CreateConverterOptions(new SimklDataDateTimeJsonConverter());
 
         [Theory]
         [InlineData("\"2026-12-13T05:00:00Z\"", "2026-12-13T05:00:00Z")]
