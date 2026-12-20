@@ -1,4 +1,4 @@
-﻿namespace SimklNET
+namespace SimklNET
 {
     internal static class ArgumentValidator
     {
@@ -7,20 +7,20 @@
 #if NET8_0_OR_GREATER
             ArgumentException.ThrowIfNullOrWhiteSpace(value);
 
-            if (checkSpaces && value.ContainsSpace())
+            if (checkSpaces && value.ContainsWhiteSpace())
                 throw new ArgumentException(message, nameof(value));
 #else
-            if (string.IsNullOrWhiteSpace(value) || (checkSpaces && value!.ContainsSpace()))
+            if (string.IsNullOrWhiteSpace(value) || (checkSpaces && value!.ContainsWhiteSpace()))
                 throw new ArgumentException(message, nameof(value));
 #endif
         }
 
         /// <summary>
-        /// Validates an optional value: null is allowed, but if provided it must not be empty, whitespace or contain spaces.
+        /// Validates an optional value: null is allowed, but if provided it must not be empty, whitespace or contain whitespace.
         /// </summary>
         internal static void ThrowIfProvidedAndInvalid(string? value, string message)
         {
-            if (value != null && (string.IsNullOrWhiteSpace(value) || value.ContainsSpace()))
+            if (value != null && (string.IsNullOrWhiteSpace(value) || value.ContainsWhiteSpace()))
                 throw new ArgumentException(message, nameof(value));
         }
 

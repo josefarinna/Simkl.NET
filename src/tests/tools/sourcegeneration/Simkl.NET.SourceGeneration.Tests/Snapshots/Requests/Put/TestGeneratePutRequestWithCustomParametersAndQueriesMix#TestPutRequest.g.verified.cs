@@ -45,7 +45,7 @@ namespace SourceGeneraterTestNamespace
                 parameters.Add(ListType.Value.AsPathParameter());
             }
 
-            parameters.Add(Country);
+            parameters.Add(Country.ToPathSegment());
 
             if (StartDate.HasValue)
             {
@@ -77,6 +77,11 @@ namespace SourceGeneraterTestNamespace
             if (string.IsNullOrWhiteSpace(Country))
             {
                 throw new SimklRequestValidationException(nameof(Country), "Country must not be null or empty");
+            }
+
+            if (Country.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Country), "Country must not be a dot segment");
             }
         }
     }

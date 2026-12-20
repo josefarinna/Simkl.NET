@@ -63,14 +63,14 @@ namespace SimklNET
         /// <para>Returns false, if <see cref="AccessToken" /> is null, empty or contains spaces.</para>
         /// </summary>
         [JsonIgnore]
-        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsSpace();
+        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsWhiteSpace();
 
         /// <summary>
         /// Returns, whether this authorization information can be refreshed with a refresh token.
         /// <para>Returns false, if <see cref="RefreshToken" /> is null, empty or contains spaces.</para>
         /// </summary>
         [JsonIgnore]
-        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsSpace();
+        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsWhiteSpace();
 
         /// <summary>Gets or sets, whether token expiration should be ignored.</summary>
         [JsonIgnore]

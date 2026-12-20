@@ -24,7 +24,9 @@ namespace SimklNET.GetRequests.Sync
             };
 
             request.BuildUri();
-            request.RequestUri.ShouldBe(new Uri(expectedURIPath, UriKind.Relative));
+
+            // Compared as text: Simkl reads the ratings filter only with literal commas, not escaped ones (%2C).
+            request.RequestUri.ShouldNotBeNull().OriginalString.ShouldBe(expectedURIPath);
         }
 
         [Fact]

@@ -196,16 +196,16 @@ namespace SimklNET
 
         private static void ValidateAuthorizationUrlArguments(string clientID, string redirectUri, string codeChallenge, string? state)
         {
-            if (string.IsNullOrEmpty(clientID) || clientID.ContainsSpace())
+            if (string.IsNullOrEmpty(clientID) || clientID.ContainsWhiteSpace())
                 throw new ArgumentException("client id not valid", nameof(clientID));
 
-            if (string.IsNullOrEmpty(redirectUri) || redirectUri.ContainsSpace())
+            if (string.IsNullOrEmpty(redirectUri) || redirectUri.ContainsWhiteSpace())
                 throw new ArgumentException("redirect uri not valid", nameof(redirectUri));
 
-            if (string.IsNullOrEmpty(codeChallenge) || codeChallenge.ContainsSpace())
+            if (string.IsNullOrEmpty(codeChallenge) || codeChallenge.ContainsWhiteSpace())
                 throw new ArgumentException("code challenge not valid", nameof(codeChallenge));
 
-            if (state != null && (state.Length == 0 || state.ContainsSpace()))
+            if (state != null && (state.Length == 0 || state.ContainsWhiteSpace()))
                 throw new ArgumentException("state not valid", nameof(state));
         }
     }

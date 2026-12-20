@@ -19,7 +19,7 @@ namespace SourceGeneraterTestNamespace
         {
             string requestUri = $"shows";
 
-            requestUri = requestUri + "/" + Country;
+            requestUri = requestUri + "/" + Country.ToPathSegment();
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
@@ -29,6 +29,11 @@ namespace SourceGeneraterTestNamespace
             if (string.IsNullOrWhiteSpace(Country))
             {
                 throw new SimklRequestValidationException(nameof(Country), "Country must not be null or empty");
+            }
+
+            if (Country.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Country), "Country must not be a dot segment");
             }
         }
     }

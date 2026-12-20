@@ -54,6 +54,17 @@ namespace SimklNET.GetRequests.TV
         }
 
         [Fact]
+        public void TestTVGenresGetRequestEscapesPathValues()
+        {
+            TVGenresGetRequest request = CreateGenresRequest(genre: "drama/../../sync/history?x=1#", country: "u%s", network: "a&b\\c", year: "2010,2020");
+
+            request.BuildUri();
+
+            // Commas stay, so that Simkl reads comma-separated lists.
+            request.RequestUri.ShouldNotBeNull().OriginalString
+                .ShouldBe("tv/genres/drama%2F..%2F..%2Fsync%2Fhistory%3Fx%3D1%23/mini-series/u%25s/a%26b%5Cc/2010,2020/release-date");
+        }
+        [Fact]
         public void TestTVGetRequestsAreGetRequestsWithOAuthRequirement()
         {
             (RequestBase Request, SimklOAuthRequirement OAuthRequirement)[] requests =
@@ -84,6 +95,10 @@ namespace SimklNET.GetRequests.TV
 
             Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(genre: "").Validate());
             Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(genre: "science fiction").Validate());
+            Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(genre: "science\tfiction").Validate());
+            Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(genre: "drama\r\n").Validate());
+            Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(genre: "..").Validate());
+            Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(network: ".").Validate());
             Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(type: SimklGenresTVType.Unspecified).Validate());
             Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(country: " ").Validate());
             Should.Throw<SimklRequestValidationException>(() => CreateGenresRequest(network: "").Validate());
