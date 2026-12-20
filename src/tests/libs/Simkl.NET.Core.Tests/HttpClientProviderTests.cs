@@ -10,6 +10,7 @@ using Microsoft.Extensions.Http;
 using Microsoft.Extensions.Options;
 #endif
 
+using System.Net;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -67,10 +68,12 @@ namespace SimklNET
             var socketsHandler = handler.ShouldBeOfType<SocketsHttpHandler>();
             socketsHandler.AllowAutoRedirect.ShouldBeTrue();
             socketsHandler.UseCookies.ShouldBeFalse();
+            socketsHandler.AutomaticDecompression.ShouldBe(DecompressionMethods.All);
 #else
             var clientHandler = handler.ShouldBeOfType<HttpClientHandler>();
             clientHandler.AllowAutoRedirect.ShouldBeTrue();
             clientHandler.UseCookies.ShouldBeFalse();
+            clientHandler.AutomaticDecompression.ShouldBe(DecompressionMethods.GZip | DecompressionMethods.Deflate);
 #endif
         }
 
@@ -83,10 +86,12 @@ namespace SimklNET
             var socketsHandler = handler.ShouldBeOfType<SocketsHttpHandler>();
             socketsHandler.AllowAutoRedirect.ShouldBeFalse();
             socketsHandler.UseCookies.ShouldBeFalse();
+            socketsHandler.AutomaticDecompression.ShouldBe(DecompressionMethods.All);
 #else
             var clientHandler = handler.ShouldBeOfType<HttpClientHandler>();
             clientHandler.AllowAutoRedirect.ShouldBeFalse();
             clientHandler.UseCookies.ShouldBeFalse();
+            clientHandler.AutomaticDecompression.ShouldBe(DecompressionMethods.GZip | DecompressionMethods.Deflate);
 #endif
         }
 
