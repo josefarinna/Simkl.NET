@@ -1,0 +1,17 @@
+{
+  Diagnostics: [
+    {
+      Location: : (4,5)-(4,20),
+      Message: URI path for Simkl request is null, empty or not of type 'string'.,
+      Severity: Error,
+      Descriptor: {
+        Id: SIMKLNET1007,
+        Title: Invalid URI path for Simkl request,
+        MessageFormat: URI path for Simkl request is null, empty or not of type 'string'.,
+        Category: Simkl.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

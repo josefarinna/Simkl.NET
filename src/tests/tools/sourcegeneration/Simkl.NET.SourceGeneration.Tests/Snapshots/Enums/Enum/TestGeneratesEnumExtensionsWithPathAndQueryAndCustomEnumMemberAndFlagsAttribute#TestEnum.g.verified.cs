@@ -22,7 +22,7 @@ namespace SourceGeneraterTestNamespace
                 TestEnum.Unspecified => null,
                 TestEnum.ValueOne => "value_one",
                 TestEnum.ValueTwo => "second_value",
-                _ => null,
+                _ => JoinFlagValues(value, json: true),
             };
 
         /// <summary>Returns a <see cref="TestEnum" /> for the given value, if possible.</summary>
@@ -32,7 +32,7 @@ namespace SourceGeneraterTestNamespace
                 "unspecified" => TestEnum.Unspecified,
                 "value_one" => TestEnum.ValueOne,
                 "second_value" => TestEnum.ValueTwo,
-                _ => TestEnum.Unspecified,
+                _ => ParseFlagValues(value),
             };
 
         /// <summary>Returns the display name for <see cref="TestEnum" />.</summary>
@@ -62,6 +62,55 @@ namespace SourceGeneraterTestNamespace
         public static bool HasFlagSet(this TestEnum value, TestEnum flag)
             => flag == 0 ? true : (value & flag) == flag;
 
+        private static string? JoinFlagValues(TestEnum value, bool json)
+        {
+            var values = new List<string>();
+            TestEnum knownFlags = default;
+
+            if (value.HasFlagSet(TestEnum.ValueOne))
+            {
+                values.Add(json ? "value_one" : "value_one");
+                knownFlags |= TestEnum.ValueOne;
+            }
+
+            if (value.HasFlagSet(TestEnum.ValueTwo))
+            {
+                values.Add(json ? "second_value" : "second_value");
+                knownFlags |= TestEnum.ValueTwo;
+            }
+
+            return values.Count > 0 && knownFlags == value ? string.Join(",", values) : null;
+        }
+
+        private static TestEnum ParseFlagValues(string? value)
+        {
+            if (value == null || value.IndexOf(',') < 0)
+            {
+                return TestEnum.Unspecified;
+            }
+
+            TestEnum result = default;
+
+            foreach (string part in value.Split(','))
+            {
+                TestEnum? flag = part switch
+                {
+                    "value_one" => TestEnum.ValueOne,
+                    "second_value" => TestEnum.ValueTwo,
+                    _ => null,
+                };
+
+                if (!flag.HasValue)
+                {
+                    return TestEnum.Unspecified;
+                }
+
+                result |= flag.Value;
+            }
+
+            return result;
+        }
+
         /// <summary>Returns the URI value for <see cref="TestEnum" />.</summary>
         public static string ToURI(this TestEnum value)
             => value switch
@@ -69,7 +118,7 @@ namespace SourceGeneraterTestNamespace
                 TestEnum.Unspecified => string.Empty,
                 TestEnum.ValueOne => "value_one",
                 TestEnum.ValueTwo => "second_value",
-                _ => string.Empty,
+                _ => JoinFlagValues(value, json: false) ?? string.Empty,
             };
 
         /// <summary>Converts a <see cref="TestEnum" /> to a valid URI path parameter.</summary>
@@ -113,6 +162,11 @@ namespace SourceGeneraterTestNamespace
             if (value.HasFlagSet(TestEnum.ValueTwo))
             {
                 values.Add("second_value");
+            }
+
+            if (values.Count == 0)
+            {
+                return string.Empty;
             }
 
             return "testenum=" + string.Join(",", values);

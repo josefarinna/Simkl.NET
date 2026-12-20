@@ -67,6 +67,17 @@ namespace SimklNET.Enums
             JsonSerializer.Serialize(SimklReleaseType.Theatrical, options).ShouldBe("\"theatrical\"");
             JsonSerializer.Deserialize<SimklReleaseType>("\"theatrical\"", options).ShouldBe(SimklReleaseType.Theatrical);
             JsonSerializer.Deserialize<SimklReleaseType>("\"\"", options).ShouldBe(SimklReleaseType.Unspecified);
+            JsonSerializer.Deserialize<SimklReleaseType>("3000000000", options).ShouldBe(SimklReleaseType.Unspecified);
+        }
+
+        // An object or an array is skipped, so that the reader continues with the next value.
+        [Fact]
+        public void TestSimklReleaseTypeJsonConverterSkipsOtherValues()
+        {
+            var options = TestUtility.CreateConverterOptions(new SimklReleaseTypeJsonConverter());
+
+            JsonSerializer.Deserialize<SimklReleaseType[]>("[{\"type\":3},[1,2],true,3]", options)
+                .ShouldBe([SimklReleaseType.Unspecified, SimklReleaseType.Unspecified, SimklReleaseType.Unspecified, SimklReleaseType.Theatrical]);
         }
     }
 }

@@ -305,7 +305,7 @@ namespace SimklNET.SourceGeneration.Requests
                     public sealed partial class TestDeleteRequest
                     {
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
                     }
                 }
                 """;
@@ -443,7 +443,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }
@@ -574,7 +574,7 @@ namespace SimklNET.SourceGeneration.Requests
                     public sealed partial class TestDeleteRequest
                     {
                         [SimklRequestQuery("country")]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
                     }
                 }
                 """;
@@ -712,7 +712,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestQuery("country")]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestQuery("start_date")]
                         internal DateTime? StartDate { get; set; }
@@ -762,7 +762,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }
@@ -797,7 +797,7 @@ namespace SimklNET.SourceGeneration.Requests
                         internal SimklListType? ListType { get; set; }
                 
                         [SimklRequestParameter]
-                        internal string Country { get; set; }
+                        internal required string Country { get; set; }
 
                         [SimklRequestParameter]
                         internal DateTime? StartDate { get; set; }

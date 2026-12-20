@@ -33,11 +33,14 @@ namespace SourceGeneraterTestNamespace
         {
             List<string> queries = [];
 
-            queries.Add(Filter.ToString());
-
-            if (OptionalFilter != null)
+            if (!string.IsNullOrEmpty(Filter.ToString()))
             {
-                queries.Add(OptionalFilter.ToString());
+                queries.Add(Filter.ToString()!);
+            }
+
+            if (OptionalFilter != null && !string.IsNullOrEmpty(OptionalFilter.ToString()))
+            {
+                queries.Add(OptionalFilter.ToString()!);
             }
 
             return queries;

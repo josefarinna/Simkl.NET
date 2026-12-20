@@ -58,24 +58,15 @@ namespace SimklNET.SourceGeneration.Requests
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                INamedTypeSymbol? attributeClass = attributeData.AttributeClass;
+                string? httpMethod = GetHttpMethod(attributeData.AttributeClass);
 
-                Location? attributeLocation = null;
-
-                if (attributeClass!.Locations.Length > 0)
+                if (httpMethod != null)
                 {
-                    attributeLocation = attributeClass.Locations[0];
-                }
-
-                bool isSimklRequestAttribute =
-                    SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklGetRequestAttributeType)
-                    || SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklPostRequestAttributeType)
-                    || SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklPutRequestAttributeType)
-                    || SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklDeleteRequestAttributeType);
-
-                if (isSimklRequestAttribute)
-                {
-                    return ParseRequestAttribute(attributeData, attributeLocation, cancellationToken);
+                    // The attribute, where it is applied to the request class, not its declaration. The class is declared in the
+                    // source, so its attributes have their syntax.
+                    Location attributeLocation = attributeData.ApplicationSyntaxReference!.GetSyntax(cancellationToken).GetLocation();
+                    _httpMethodValue = httpMethod;
+                    return ParseRequestAttribute(attributeData, attributeLocation);
                 }
             }
 
@@ -284,9 +275,7 @@ namespace SimklNET.SourceGeneration.Requests
 
         private static bool? GetUseCacheEfficientDateTime(AttributeData attributeData)
         {
-            var namedArguments = attributeData.NamedArguments.ToImmutableDictionary();
-
-            if (namedArguments.TryGetValue(RequestConstants.SimklRequestParameterOrQueryUseCacheEfficientDateTimeName, out TypedConstant constant)
+            if (TryGetNamedArgument(attributeData, RequestConstants.SimklRequestParameterOrQueryUseCacheEfficientDateTimeName, out TypedConstant constant)
                 && constant.Value is bool useCacheEfficientDateTime)
             {
                 return useCacheEfficientDateTime;
@@ -321,8 +310,12 @@ namespace SimklNET.SourceGeneration.Requests
         {
             if (type.TypeKind == TypeKind.Enum)
             {
-                return type.Name.StartsWith("Simkl", StringComparison.InvariantCulture)
-                    ? new PropertyTypeInfo { IsSimklEnum = true, SimklEnumTypeName = type.Name, SimklEnumDefaultValue = type.GetMembers()[0].Name }
+                // The default value is the first member (e.g. "Unspecified"). An enum of metadata also has the special field
+                // "value__", which has no constant value.
+                string? defaultValue = type.GetMembers().OfType<IFieldSymbol>().FirstOrDefault(field => field.HasConstantValue)?.Name;
+
+                return type.Name.StartsWith("Simkl", StringComparison.InvariantCulture) && defaultValue != null
+                    ? new PropertyTypeInfo { IsSimklEnum = true, SimklEnumTypeName = type.Name, SimklEnumDefaultValue = defaultValue }
                     : PropertyTypeInfo.Unclassified;
             }
 
@@ -412,12 +405,31 @@ namespace SimklNET.SourceGeneration.Requests
             Debug.Assert(_requestClassDeclarationLocation != null);
         }
 
-        private bool ParseRequestAttribute(AttributeData attributeData, Location? attributeLocation, CancellationToken cancellationToken)
+        /// <summary>
+        /// Gets the name of the <see cref="System.Net.Http.HttpMethod" /> of a request attribute, or <see langword="null" />, if the type is
+        /// none of them. It is known from the type, so the attributes can also be declared in a referenced assembly, without their syntax.
+        /// </summary>
+        private string? GetHttpMethod(INamedTypeSymbol? attributeClass)
         {
-            GetHttpMethodValue(attributeData, cancellationToken);
+            if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklGetRequestAttributeType))
+                return "Get";
 
+            if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklPostRequestAttributeType))
+                return "Post";
+
+            if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklPutRequestAttributeType))
+                return "Put";
+
+            if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.SimklDeleteRequestAttributeType))
+                return "Delete";
+
+            return null;
+        }
+
+        private bool ParseRequestAttribute(AttributeData attributeData, Location attributeLocation)
+        {
             ImmutableArray<TypedConstant> constructorArguments = attributeData.ConstructorArguments;
-            string? uriPathValue = constructorArguments[0].Value as string;
+            string? uriPathValue = constructorArguments.Length > 0 ? constructorArguments[0].Value as string : null;
 
             if (string.IsNullOrEmpty(uriPathValue))
             {
@@ -429,28 +441,26 @@ namespace SimklNET.SourceGeneration.Requests
                 _uriPath = uriPathValue!;
             }
 
-            var namedArguments = attributeData.NamedArguments.ToImmutableDictionary();
-
-            if (namedArguments.TryGetValue(RequestConstants.SimklRequestPropertySupportsPaginationName, out TypedConstant supportsPaginationConstant)
+            if (TryGetNamedArgument(attributeData, RequestConstants.SimklRequestPropertySupportsPaginationName, out TypedConstant supportsPaginationConstant)
                 && supportsPaginationConstant.Value is bool supportsPagination)
             {
                 _requestSupportsPagination = supportsPagination;
             }
 
-            if (_knownRequestSymbols.SimklOAuthRequirementEnumType != null)
-                ParseOAuthRequirement(namedArguments);
+            // Without the values of the OAuth requirement, the request keeps the default of its base class.
+            if (_knownRequestSymbols.SimklOAuthRequirementValues.Count > 0)
+                ParseOAuthRequirement(attributeData);
 
             return true;
         }
 
-        private void ParseOAuthRequirement(ImmutableDictionary<string, TypedConstant> namedArguments)
+        private void ParseOAuthRequirement(AttributeData attributeData)
         {
-            if (!namedArguments.TryGetValue(RequestConstants.SimklRequestPropertyOAuthRequirementName, out TypedConstant oauthRequirementConstant))
+            if (!TryGetNamedArgument(attributeData, RequestConstants.SimklRequestPropertyOAuthRequirementName, out TypedConstant oauthRequirementConstant))
             {
                 // If not defined, use first value ("NotRequired") as default.
-                _requestHasOAuthRequirementDefined = _knownRequestSymbols.SimklOAuthRequirementValues.Count > 0;
-                IFieldSymbol? defaultEnumField = _knownRequestSymbols.SimklOAuthRequirementValues[0];
-                _requestOAuthRequirementValue = defaultEnumField.Name;
+                _requestHasOAuthRequirementDefined = true;
+                _requestOAuthRequirementValue = _knownRequestSymbols.SimklOAuthRequirementValues[0].Name;
                 return;
             }
 
@@ -460,7 +470,7 @@ namespace SimklNET.SourceGeneration.Requests
                 return;
             }
 
-            _requestHasOAuthRequirementDefined = _knownRequestSymbols.SimklOAuthRequirementValues.Count > 0;
+            _requestHasOAuthRequirementDefined = true;
 
             IFieldSymbol? enumField = _knownRequestSymbols.SimklOAuthRequirementValues
                 .FirstOrDefault(x => x.ConstantValue is int enumValue && enumValue == requirementValue);
@@ -469,28 +479,23 @@ namespace SimklNET.SourceGeneration.Requests
                 _requestOAuthRequirementValue = enumField.Name;
         }
 
-        private void GetHttpMethodValue(AttributeData attributeData, CancellationToken cancellationToken)
+        /// <summary>
+        /// Gets a named argument of an attribute. Unlike a dictionary of the named arguments, it doesn't throw for an argument,
+        /// which is set twice in invalid code: the compiler reports it, while the generator still runs.
+        /// </summary>
+        private static bool TryGetNamedArgument(AttributeData attributeData, string name, out TypedConstant value)
         {
-            SyntaxReference declaredSyntaxReference = attributeData.AttributeClass!.DeclaringSyntaxReferences[0];
-            SyntaxNode rootNode = declaredSyntaxReference.SyntaxTree.GetRoot(cancellationToken);
-
-            var attributeVisitor = new AttributeHttpMethodCollector();
-            attributeVisitor.Visit(rootNode);
-            _httpMethodValue = attributeVisitor.HttpMethod;
-        }
-
-        private sealed class AttributeHttpMethodCollector : CSharpSyntaxWalker
-        {
-            public string HttpMethod { get; private set; } = string.Empty;
-
-            public override void VisitPrimaryConstructorBaseType(PrimaryConstructorBaseTypeSyntax node)
+            foreach (KeyValuePair<string, TypedConstant> namedArgument in attributeData.NamedArguments)
             {
-                if (node.Type.ToString() == RequestConstants.SimklRequestAttributeName
-                    && node.ArgumentList.Arguments[0].Expression is MemberAccessExpressionSyntax httpMethodArgument)
+                if (namedArgument.Key == name)
                 {
-                    HttpMethod = httpMethodArgument.Name.ToString();
+                    value = namedArgument.Value;
+                    return true;
                 }
             }
+
+            value = default;
+            return false;
         }
     }
 }

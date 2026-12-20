@@ -10,6 +10,11 @@ namespace SimklNET.SourceGeneration.Requests
         private const string ToSimklDateTimeMethodName = "ToSimklLongDateTimeString";
         private const string ToSimklCacheEfficientDateTimeMethodName = "ToSimklCacheEfficientLongDateTimeString";
 
+        // Integers are formatted without the culture of the thread, which can use another minus sign (e.g. U+2212 in sv-SE).
+        private const string ToInvariantString = ".ToString(System.Globalization.CultureInfo.InvariantCulture)";
+
+        private static readonly HashSet<string> s_integerTypeNames = ["byte", "sbyte", "short", "ushort", "int", "uint", "long", "ulong"];
+
         private readonly SourceWriter _sourceWriter = new();
 
         private string _requestName = string.Empty;
@@ -242,8 +247,8 @@ namespace SimklNET.SourceGeneration.Requests
                 SpecialType.System_DateTime => new UriValueEntry(isRequired ? null : $"{name}.HasValue",
                     WriteDateTimeValue(name, requestParameter.UseCacheEfficientDateTime, isRequired)),
                 _ when IsIntegerSpecialType(requestParameter.SpecialType) => isRequired
-                    ? new UriValueEntry(null, name, string.Empty)
-                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value", string.Empty),
+                    ? new UriValueEntry(null, $"{name}{ToInvariantString}", string.Empty)
+                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value{ToInvariantString}", string.Empty),
                 SpecialType.System_Boolean => isRequired
                     ? new UriValueEntry(null, $"{name}.ToLowerCase()", string.Empty)
                     : new UriValueEntry($"{name}.HasValue", $"{name}.Value.ToLowerCase()", string.Empty),
@@ -283,11 +288,12 @@ namespace SimklNET.SourceGeneration.Requests
             if (requestQuery.IsSimklEnum)
                 return GetSimklEnumQueryEntry(requestQuery);
 
-            // Types without special type provide the complete query by their ToString() method.
+            // Types without special type provide the complete query by their ToString() method, which can be null or empty.
             if (requestQuery.SpecialType == SpecialType.None)
             {
                 string name = requestQuery.Name;
-                return new UriValueEntry(requestQuery.IsRequired ? null : $"{name} != null", $"{name}.ToString()");
+                string hasQuery = $"!string.IsNullOrEmpty({name}.ToString())";
+                return new UriValueEntry(requestQuery.IsRequired ? hasQuery : $"{name} != null && {hasQuery}", $"{name}.ToString()!");
             }
 
             return GetSpecialTypeQueryEntry(requestQuery);
@@ -322,8 +328,8 @@ namespace SimklNET.SourceGeneration.Requests
                 // Optional integers are left out when they are 0: Simkl reads 0 as not set (its default) in every query of this kind
                 // (IDs, page, limit, year, season, ratings, ...), so the request is the same.
                 _ when IsIntegerSpecialType(requestQuery.SpecialType) => isRequired
-                    ? new UriValueEntry(null, name, queryPrefix)
-                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value", queryPrefix),
+                    ? new UriValueEntry(null, $"{name}{ToInvariantString}", queryPrefix)
+                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value{ToInvariantString}", queryPrefix),
                 SpecialType.System_Boolean => isRequired
                     ? new UriValueEntry(null, $"{name}.ToLowerCase()", queryPrefix)
                     : new UriValueEntry($"{name}.HasValue", $"{name}.Value.ToLowerCase()", queryPrefix),
@@ -554,7 +560,7 @@ namespace SimklNET.SourceGeneration.Requests
             if (valueType.Contains("string"))
                 return placeholder.NeedsVerification ? () => WriteStringPlaceHolderValidation(name) : () => WriteDotSegmentValidation(name);
 
-            if (valueType.Contains("int") || valueType.Contains("long"))
+            if (IsIntegerTypeName(valueType))
                 return placeholder.NeedsVerification ? () => WriteIntegerPlaceHolderValidation(name, placeholder.IsRequired) : null;
 
             if (!IsSimklEnum(valueType))
@@ -702,6 +708,8 @@ namespace SimklNET.SourceGeneration.Requests
             _sourceWriter.WriteLine('}');
         }
 
+        private static bool IsIntegerTypeName(string valueType) => s_integerTypeNames.Contains(valueType.TrimEnd('?'));
+
         private static bool IsSimklEnum(string valueType)
         {
             string cleanType = valueType.TrimEnd('?');
@@ -796,19 +804,7 @@ namespace SimklNET.SourceGeneration.Requests
                     case '}':
                         // No parameter type defined, use "string" as default.
                         _state = UriParserState.Default;
-                        HasOptionalPlaceHolders = HasOptionalPlaceHolders || _hasQuestionMark;
-
-                        PlaceHolders.Add(new PlaceHolder
-                        {
-                            Name = TakePlaceHolderName(),
-                            ValueType = "string",
-                            IsRequired = !_hasQuestionMark,
-                            NeedsVerification = _exclamationMarkCount == 2
-                        });
-
-                        _hasQuestionMark = false;
-                        _exclamationMarkCount = 0;
-                        AppendPathSegmentEscaping(isOptional: !PlaceHolders[PlaceHolders.Count - 1].IsRequired);
+                        AddPlaceHolder(TakePlaceHolderName(), "string", isOptional: false, needsVerification: false);
                         _output.Append(currentCharacter);
                         break;
                     case '?':
@@ -818,8 +814,7 @@ namespace SimklNET.SourceGeneration.Requests
                         _exclamationMarkCount++;
                         break;
                     default:
-                        // Flipping the sixth bit switches the casing of an ASCII letter ('a' ^ 32 == 'A').
-                        _output.Append(_nextPlaceHolderNameLetterNeedsToBeUppercase ? (char)(currentCharacter ^ 32) : currentCharacter);
+                        _output.Append(_nextPlaceHolderNameLetterNeedsToBeUppercase ? char.ToUpperInvariant(currentCharacter) : currentCharacter);
                         _nextPlaceHolderNameLetterNeedsToBeUppercase = false;
                         break;
                 }
@@ -834,35 +829,62 @@ namespace SimklNET.SourceGeneration.Requests
                 string placeHolderType = uriPath.Substring(_placeHolderTypeStartPosition, index - _placeHolderTypeStartPosition);
                 _placeHolderTypeStartPosition = -1;
 
-                bool isOptional = placeHolderType.IndexOf('?') >= 0;
-                bool needsVerification = placeHolderType.IndexOf("!!", StringComparison.InvariantCulture) >= 0;
-                HasOptionalPlaceHolders = HasOptionalPlaceHolders || isOptional;
+                bool needsVerification = placeHolderType.EndsWith("!!", StringComparison.Ordinal);
 
                 if (needsVerification)
                     placeHolderType = placeHolderType.Substring(0, placeHolderType.Length - 2);
 
-                if (IsSimklEnum(placeHolderType))
-                    _output.Append(isOptional ? "?.AsPathParameter()" : ".AsPathParameter()");
-                else if (placeHolderType.TrimEnd('?') == "string")
-                    AppendPathSegmentEscaping(isOptional);
+                AddPlaceHolder(_placeHolderName, placeHolderType.TrimEnd('?'), isOptional: placeHolderType.EndsWith("?", StringComparison.Ordinal),
+                    needsVerification);
 
                 _output.Append(currentCharacter);
                 _state = UriParserState.Default;
-
-                PlaceHolders.Add(new PlaceHolder
-                {
-                    Name = _placeHolderName,
-                    ValueType = placeHolderType,
-                    IsRequired = !isOptional,
-                    NeedsVerification = needsVerification
-                });
-
                 _placeHolderName = string.Empty;
             }
 
-            /// <summary>Escapes a string value, so it can't add path segments, a query or a fragment.</summary>
-            private void AppendPathSegmentEscaping(bool isOptional)
-                => _output.Append(isOptional ? "?.ToPathSegment()" : ".ToPathSegment()");
+            /// <summary>
+            /// Adds a placeholder and writes the conversion of its value. The markers '?' and "!!" can follow its name or its type;
+            /// they are reset for the next placeholder.
+            /// </summary>
+            private void AddPlaceHolder(string name, string valueType, bool isOptional, bool needsVerification)
+            {
+                isOptional = isOptional || _hasQuestionMark;
+                needsVerification = needsVerification || _exclamationMarkCount == 2;
+                _hasQuestionMark = false;
+                _exclamationMarkCount = 0;
+                HasOptionalPlaceHolders = HasOptionalPlaceHolders || isOptional;
+
+                AppendValueConversion(valueType, isOptional);
+
+                PlaceHolders.Add(new PlaceHolder
+                {
+                    Name = name,
+                    // An optional value is nullable, so that the property can be left unset.
+                    ValueType = isOptional ? valueType + "?" : valueType,
+                    IsRequired = !isOptional,
+                    NeedsVerification = needsVerification
+                });
+            }
+
+            /// <summary>
+            /// Writes the conversion of a value into the path: strings are escaped, so they can't add path segments, a query or
+            /// a fragment, and other values are formatted independently of the culture of the thread.
+            /// </summary>
+            private void AppendValueConversion(string valueType, bool isOptional)
+            {
+                string access = isOptional ? "?." : ".";
+
+                if (IsSimklEnum(valueType))
+                    _output.Append(access).Append("AsPathParameter()");
+                else if (valueType == "string")
+                    _output.Append(access).Append("ToPathSegment()");
+                else if (IsIntegerTypeName(valueType))
+                    _output.Append(isOptional ? "?" : string.Empty).Append(ToInvariantString);
+                else if (valueType == "DateTime")
+                    _output.Append(access).Append(ToSimklDateTimeMethodName).Append("()");
+                else if (valueType == "bool")
+                    _output.Append(access).Append("ToLowerCase()");
+            }
 
             private string TakePlaceHolderName()
             {

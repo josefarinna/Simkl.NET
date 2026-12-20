@@ -59,11 +59,19 @@ namespace SourceGeneraterTestNamespace
                 return string.IsNullOrEmpty(enumValue) ? default : enumValue.ToTestEnum();
             }
 
-            if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out int intValue))
+            if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt64(out long number))
             {
-                return System.Enum.IsDefined(typeof(TestEnum), intValue) ? (TestEnum)intValue : default;
+                return number switch
+                {
+                    0 => TestEnum.Unspecified,
+                    1 => TestEnum.ValueOne,
+                    2 => TestEnum.ValueTwo,
+                    _ => default,
+                };
             }
 
+            // Another value (e.g. an object or an array) is skipped, so that the reader continues after it.
+            reader.Skip();
             return default;
         }
 

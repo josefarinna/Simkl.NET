@@ -31,6 +31,12 @@ namespace SimklNET.SourceGeneration.Enums
 
         private List<EnumMemberGenerationSpecification> _enumMembers = [];
 
+        // The members of a flags enum, which are flags: not the member with the value 0 (e.g. "Unspecified").
+        private List<EnumMemberGenerationSpecification> _flagMembers = [];
+
+        /// <summary>The value for an unknown value: the member "Unspecified" or "None", if the enum has one, otherwise 0.</summary>
+        private string InvalidValueExpression => _invalidValueMember.Length > 0 ? $"{_enumName}.{_invalidValueMember}" : "default";
+
         public override void Emit(EnumGenerationSpecification generationSpecification)
         {
             Setup(generationSpecification);
@@ -59,6 +65,7 @@ namespace SimklNET.SourceGeneration.Enums
             _supportNumberDeserialization = enumGenerationSpecification.SupportNumberDeserialization;
             _enumMembers = [.. enumGenerationSpecification.Members];
 
+            _flagMembers = _hasFlagsAttribute ? [.. _enumMembers.Where(m => m.NumericValue != "0")] : [];
             _hasUnspecifiedMember = _enumMembers.Any(m => m.Name == UnspecifiedValue);
             _hasNoneMember = _enumMembers.Any(m => m.Name == NoneValue);
             _invalidValueMember = string.Empty;
@@ -125,6 +132,12 @@ namespace SimklNET.SourceGeneration.Enums
             {
                 _sourceWriter.WriteEmptyLine();
                 WriteHasFlagSetMethod();
+
+                _sourceWriter.WriteEmptyLine();
+                WriteJoinFlagValuesMethod();
+
+                _sourceWriter.WriteEmptyLine();
+                WriteParseFlagValuesMethod();
             }
 
             if (_hasPathSupport || _hasQuerySupport)
@@ -169,7 +182,8 @@ namespace SimklNET.SourceGeneration.Enums
                 }
             }
 
-            _sourceWriter.WriteLine("_ => string.Empty,");
+            // A combination of flags has the values of its flags.
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => JoinFlagValues(value, json: false) ?? string.Empty," : "_ => string.Empty,");
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
             _sourceWriter.DecrementIndent();
@@ -204,7 +218,7 @@ namespace SimklNET.SourceGeneration.Enums
                 }
             }
 
-            _sourceWriter.WriteLine("_ => null,");
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => JoinFlagValues(value, json: true)," : "_ => null,");
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
             _sourceWriter.DecrementIndent();
@@ -230,7 +244,7 @@ namespace SimklNET.SourceGeneration.Enums
                 WriteFromJsonSwitchCase(enumMember.Name, enumMember.JsonValue);
             }
 
-            _sourceWriter.WriteLine($"_ => {_enumName}.{_invalidValueMember},");
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => ParseFlagValues(value)," : $"_ => {InvalidValueExpression},");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
@@ -328,6 +342,83 @@ namespace SimklNET.SourceGeneration.Enums
             _sourceWriter.DecrementIndent();
         }
 
+        /// <summary>
+        /// Writes the method, which joins the JSON or URI values of the flags of a value, or returns <see langword="null" />, if the value
+        /// has other bits than the flags of the enum.
+        /// </summary>
+        private void WriteJoinFlagValuesMethod()
+        {
+            _sourceWriter.WriteLine($"private static string? JoinFlagValues({_enumName} value, bool json)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine("var values = new List<string>();");
+            _sourceWriter.WriteLine($"{_enumName} knownFlags = default;");
+
+            foreach (EnumMemberGenerationSpecification enumMember in _flagMembers)
+            {
+                _sourceWriter.WriteEmptyLine();
+                _sourceWriter.WriteLine($"if (value.HasFlagSet({_enumName}.{enumMember.Name}))");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+                _sourceWriter.WriteLine($"values.Add(json ? \"{enumMember.JsonValue}\" : \"{enumMember.UriValue}\");");
+                _sourceWriter.WriteLine($"knownFlags |= {_enumName}.{enumMember.Name};");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine('}');
+            }
+
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("return values.Count > 0 && knownFlags == value ? string.Join(\",\", values) : null;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+        }
+
+        /// <summary>Writes the method, which reads a combination of flags from their comma-separated JSON values.</summary>
+        private void WriteParseFlagValuesMethod()
+        {
+            _sourceWriter.WriteLine($"private static {_enumName} ParseFlagValues(string? value)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine("if (value == null || value.IndexOf(',') < 0)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"return {InvalidValueExpression};");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine($"{_enumName} result = default;");
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("foreach (string part in value.Split(','))");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"{_enumName}? flag = part switch");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+
+            foreach (EnumMemberGenerationSpecification enumMember in _flagMembers)
+            {
+                _sourceWriter.WriteLine($"\"{enumMember.JsonValue}\" => {_enumName}.{enumMember.Name},");
+            }
+
+            _sourceWriter.WriteLine("_ => null,");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine("};");
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("if (!flag.HasValue)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"return {InvalidValueExpression};");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("result |= flag.Value;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("return result;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+        }
+
         private void WriteAsPathParameterMethod()
         {
             _sourceWriter.WriteLine($"/// <summary>Converts a <see cref=\"{_enumName}\" /> to a valid URI path parameter.</summary>");
@@ -406,6 +497,14 @@ namespace SimklNET.SourceGeneration.Enums
                     WriteAsPathParameterOrQueryValueAdd(enumMember);
                 }
 
+                // Without a known flag, there is no value, so the query is left out.
+                _sourceWriter.WriteEmptyLine();
+                _sourceWriter.WriteLine("if (values.Count == 0)");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+                _sourceWriter.WriteLine("return string.Empty;");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine('}');
                 _sourceWriter.WriteEmptyLine();
                 WriteAsQueryReturn(@"string.Join("","", values);");
             }
@@ -452,13 +551,28 @@ namespace SimklNET.SourceGeneration.Enums
                 _sourceWriter.DecrementIndent();
                 _sourceWriter.WriteLine('}');
                 _sourceWriter.WriteEmptyLine();
-                _sourceWriter.WriteLine("if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out int intValue))");
+                // The numbers of the members, without reflection (Enum.IsDefined), and for any underlying type.
+                _sourceWriter.WriteLine("if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt64(out long number))");
                 _sourceWriter.WriteLine('{');
                 _sourceWriter.Indent();
-                _sourceWriter.WriteLine($"return System.Enum.IsDefined(typeof({_enumName}), intValue) ? ({_enumName})intValue : default;");
+                _sourceWriter.WriteLine("return number switch");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+
+                // A value of several members (an alias) is read as the first of them.
+                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers.Where(m => m.NumericValue != null).GroupBy(m => m.NumericValue).Select(group => group.First()))
+                {
+                    _sourceWriter.WriteLine($"{enumMember.NumericValue} => {_enumName}.{enumMember.Name},");
+                }
+
+                _sourceWriter.WriteLine("_ => default,");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine("};");
                 _sourceWriter.DecrementIndent();
                 _sourceWriter.WriteLine('}');
                 _sourceWriter.WriteEmptyLine();
+                _sourceWriter.WriteLine("// Another value (e.g. an object or an array) is skipped, so that the reader continues after it.");
+                _sourceWriter.WriteLine("reader.Skip();");
                 _sourceWriter.WriteLine("return default;");
             }
             else

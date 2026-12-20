@@ -380,5 +380,57 @@ namespace SimklNET.SourceGeneration.Enums
             return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/Enum",
                 "SourceGeneration.EnumNoneMemberTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithNoneMember));
         }
+
+        // A flags enum converts combinations of its flags from and to their values; the numbers are read for any underlying type.
+        [Fact]
+        public Task TestGeneratesEnumExtensionsWithFlagsAndSupportNumberDeserialization()
+        {
+            string source = """
+                using System;
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [Flags]
+                    [SimklEnum(QueryName = "type", HasQuerySupport = true, SupportNumberDeserialization = true)]
+                    public enum TestEnum : ulong
+                    {
+                        None = 0,
+                        ValueOne = 1,
+                        ValueTwo = 2,
+                        Large = 4294967296,
+                        Huge = 9223372036854775808,
+                        Both = ValueOne | ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/Enum",
+                "SourceGeneration.EnumTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithFlagsAndSupportNumberDeserialization));
+        }
+
+        // An argument, which is set twice, is an error of the compiler, but the generator doesn't throw.
+        // Without a member "Unspecified" or "None", an unknown value is 0.
+        [Fact]
+        public Task TestGeneratesEnumExtensionsWithDuplicateNamedArgument()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklEnum]
+                    public enum TestEnum
+                    {
+                        [SimklEnumMember(JsonValue = "first", JsonValue = "second")]
+                        ValueOne,
+                        ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/Enum",
+                "SourceGeneration.EnumTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithDuplicateNamedArgument));
+        }
     }
 }
