@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-    [SimklEnum(QueryName = "testenum", HasQuerySupport = true)]
-    public enum TestEnum
-                ^^^^^^^^
-    {
-*/
- : (5,16)-(5,24),
+      Location: : (5,16)-(5,24),
       Message: Json value for Simkl enum member is null or not of type 'string'.,
       Severity: Error,
       Descriptor: {

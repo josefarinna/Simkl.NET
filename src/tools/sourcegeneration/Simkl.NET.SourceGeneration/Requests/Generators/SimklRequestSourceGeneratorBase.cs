@@ -1,7 +1,3 @@
-﻿global using RequestClassDeclarationSyntaxTuple =
-    ((Microsoft.CodeAnalysis.CSharp.Syntax.ClassDeclarationSyntax ContextClass, Microsoft.CodeAnalysis.SemanticModel SemanticModel) ClassDeclarationContext,
-    SimklNET.SourceGeneration.Requests.KnownRequestSymbols KnownRequestSymbols);
-
 global using RequestGenerationSpecificationTuple =
     (SimklNET.SourceGeneration.Requests.RequestGenerationSpecification? RequestGenerationSpecification,
         SimklNET.SourceGeneration.Models.ImmutableEquatableArray<SimklNET.SourceGeneration.Models.DiagnosticInfo> Diagnostics);
@@ -14,41 +10,29 @@ namespace SimklNET.SourceGeneration.Requests
 {
     public abstract class SimklRequestSourceGeneratorBase
     {
-        protected IncrementalValueProvider<KnownRequestSymbols> _knownRequestTypeSymbols;
-        protected IncrementalValuesProvider<RequestGenerationSpecificationTuple> _requestGenerationSpecifications;
-
-        protected void InitializeGenerator(IncrementalGeneratorInitializationContext context)
+        protected static void InitializeGenerator(IncrementalGeneratorInitializationContext context, string requestAttributeName, string trackingName)
         {
-            _knownRequestTypeSymbols = context.CompilationProvider.Select(static (compilation, _) => new KnownRequestSymbols(compilation));
-            _requestGenerationSpecifications = CombineAndSelectRequestsWithAttribute(context);
-            context.RegisterSourceOutput(_requestGenerationSpecifications, ReportDiagnosticsAndEmitSource);
-        }
-
-        protected IncrementalValuesProvider<RequestGenerationSpecificationTuple> CombineAndSelectRequestsWithAttribute(
-            IncrementalGeneratorInitializationContext context, string requestAttributeName, string initialTrackingName,
-            string filteredTrackingName)
-            => context.SyntaxProvider
+            // The request is parsed in the transform, so that the pipeline only holds the specification and the diagnostics,
+            // which are equal by value: no syntax node, semantic model or compilation, which would change on every edit.
+            IncrementalValuesProvider<RequestGenerationSpecificationTuple> requestGenerationSpecifications = context.SyntaxProvider
                 .ForAttributeWithMetadataName(requestAttributeName,
                     static (syntaxNode, _) => syntaxNode is ClassDeclarationSyntax,
-                    (context, _) => (ContextClass: (ClassDeclarationSyntax)context.TargetNode, context.SemanticModel))
-                .WithTrackingName(initialTrackingName)
-                .Combine(_knownRequestTypeSymbols)
-                .Select(ParseClassDeclaration)
-                .WithTrackingName(filteredTrackingName);
+                    static (attributeContext, cancellationToken) => ParseClassDeclaration(attributeContext, cancellationToken))
+                .WithTrackingName(trackingName);
 
-        protected abstract IncrementalValuesProvider<RequestGenerationSpecificationTuple> CombineAndSelectRequestsWithAttribute(
-            IncrementalGeneratorInitializationContext context);
+            context.RegisterSourceOutput(requestGenerationSpecifications, ReportDiagnosticsAndEmitSource);
+        }
 
-        private static RequestGenerationSpecificationTuple ParseClassDeclaration(RequestClassDeclarationSyntaxTuple classDeclarationInput, CancellationToken cancellationToken)
+        private static RequestGenerationSpecificationTuple ParseClassDeclaration(GeneratorAttributeSyntaxContext attributeContext,
+            CancellationToken cancellationToken)
         {
-            var parser = new SimklRequestParser(classDeclarationInput.KnownRequestSymbols);
+            // The known symbols resolve their types lazily, so each transform has its own instance.
+            var parser = new SimklRequestParser(new KnownRequestSymbols(attributeContext.SemanticModel.Compilation));
 
-            RequestGenerationSpecification? requestGenerationSpecification =
-                parser.Parse(classDeclarationInput.ClassDeclarationContext.ContextClass,
-                    classDeclarationInput.ClassDeclarationContext.SemanticModel, cancellationToken);
+            RequestGenerationSpecification? requestGenerationSpecification = parser.Parse(
+                (ClassDeclarationSyntax)attributeContext.TargetNode, attributeContext.SemanticModel, cancellationToken);
 
-            var diagnostics = parser.Diagnostics.ToImmutableEquatableArray();
-            return (requestGenerationSpecification, diagnostics);
+            return (requestGenerationSpecification, parser.Diagnostics.ToImmutableEquatableArray());
         }
 
         private static void ReportDiagnosticsAndEmitSource(SourceProductionContext sourceProductionContext, RequestGenerationSpecificationTuple input)

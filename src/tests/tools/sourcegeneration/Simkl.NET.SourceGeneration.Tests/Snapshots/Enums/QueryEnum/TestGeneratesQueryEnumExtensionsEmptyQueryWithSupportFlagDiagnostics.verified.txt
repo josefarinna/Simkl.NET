@@ -1,13 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: /*
-    [SimklEnum(QueryName = "")]
-    public enum TestEnum
-                ^^^^^^^^
-    {
-*/
- : (5,16)-(5,24),
+      Location: : (5,16)-(5,24),
       Message: Query name value for Simkl enum is null or empty.,
       Severity: Error,
       Descriptor: {

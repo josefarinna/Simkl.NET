@@ -1,4 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using System.Reflection;
 
@@ -27,6 +27,26 @@ namespace SimklNET.SourceGeneration
                                        RequestTestType requestTestType = RequestTestType.None,
                                        string customFilename = "") where T : IIncrementalGenerator, new()
         {
+            Compilation compilation = CreateCompilation(compilationName, source, requestTestType);
+
+            var generator = new T();
+            GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
+
+            driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out _);
+
+            SettingsTask result = Verifier.Verify(driver);
+            result.UseDirectory($"Snapshots/{GetSnapshotSubDirectory(subDirectory, requestTestType)}");
+
+            if (!string.IsNullOrWhiteSpace(customFilename))
+            {
+                result.UseFileName(customFilename);
+            }
+
+            return result.ScrubLines(static x => x.StartsWith("//HintName", StringComparison.InvariantCulture));
+        }
+
+        internal static Compilation CreateCompilation(string compilationName, string source, RequestTestType requestTestType = RequestTestType.None)
+        {
             IEnumerable<PortableExecutableReference> references = new[]
             {
                 // Reference for this test project
@@ -36,10 +56,7 @@ namespace SimklNET.SourceGeneration
                 MetadataReference.CreateFromFile(typeof(SimklClient).Assembly.Location)
             };
 
-            var syntaxTrees = new List<SyntaxTree>();
-
-            SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
-            syntaxTrees.Add(syntaxTree);
+            var syntaxTrees = new List<SyntaxTree> { CSharpSyntaxTree.ParseText(source) };
 
             if (requestTestType != RequestTestType.None)
             {
@@ -50,30 +67,7 @@ namespace SimklNET.SourceGeneration
 
                 // NOTE: It's odd that adding all syntax trees at once still results in empty "DeclaringSyntaxReferences".
                 //       Therefore only add the actual needed syntax tree for the specific request test case.
-
-                switch (requestTestType)
-                {
-                    case RequestTestType.DeleteRequest:
-                        SyntaxTree deleteRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklDeleteRequestSourceFile));
-                        syntaxTrees.Add(deleteRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Delete";
-                        break;
-                    case RequestTestType.GetRequest:
-                        SyntaxTree getRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklGetRequestSourceFile));
-                        syntaxTrees.Add(getRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Get";
-                        break;
-                    case RequestTestType.PostRequest:
-                        SyntaxTree postRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklPostRequestSourceFile));
-                        syntaxTrees.Add(postRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Post";
-                        break;
-                    case RequestTestType.PutRequest:
-                        SyntaxTree putRequestSyntaxTree = CSharpSyntaxTree.ParseText(File.ReadAllText(SimklPutRequestSourceFile));
-                        syntaxTrees.Add(putRequestSyntaxTree);
-                        subDirectory = $"{subDirectory}/Put";
-                        break;
-                }
+                syntaxTrees.Add(CSharpSyntaxTree.ParseText(File.ReadAllText(GetRequestAttributeSourceFile(requestTestType))));
             }
 
             // Simkl attributes are only accessible internally.
@@ -99,22 +93,26 @@ namespace SimklNET.SourceGeneration
                 .Cast<MetadataReference>()
                 .ToList();
 
-            compilation = compilation.AddReferences(runtimeReferences);
-
-            var generator = new T();
-            GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
-
-            driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out _);
-
-            SettingsTask result = Verifier.Verify(driver);
-            result.UseDirectory($"Snapshots/{subDirectory}");
-
-            if (!string.IsNullOrWhiteSpace(customFilename))
-            {
-                result.UseFileName(customFilename);
-            }
-
-            return result.ScrubLines(static x => x.StartsWith("//HintName", StringComparison.InvariantCulture));
+            return compilation.AddReferences(runtimeReferences);
         }
-    }
+
+        private static string GetRequestAttributeSourceFile(RequestTestType requestTestType)
+            => requestTestType switch
+            {
+                RequestTestType.DeleteRequest => SimklDeleteRequestSourceFile,
+                RequestTestType.GetRequest => SimklGetRequestSourceFile,
+                RequestTestType.PostRequest => SimklPostRequestSourceFile,
+                RequestTestType.PutRequest => SimklPutRequestSourceFile,
+                _ => throw new ArgumentOutOfRangeException(nameof(requestTestType))
+            };
+
+        private static string GetSnapshotSubDirectory(string subDirectory, RequestTestType requestTestType)
+            => requestTestType switch
+            {
+                RequestTestType.DeleteRequest => $"{subDirectory}/Delete",
+                RequestTestType.GetRequest => $"{subDirectory}/Get",
+                RequestTestType.PostRequest => $"{subDirectory}/Post",
+                RequestTestType.PutRequest => $"{subDirectory}/Put",
+                _ => subDirectory
+            };    }
 }

@@ -231,7 +231,9 @@ namespace SimklNET.SourceGeneration.Requests
 
                 if (conflict != null)
                 {
-                    ReportDiagnostic(conflict, GetFirstLocation(attributeData.AttributeClass!));
+                    // The conflicting attribute, where it is applied to the property, not its declaration. The property is declared in
+                    // the source of the request class, so its attributes have their syntax.
+                    ReportDiagnostic(conflict, attributeData.ApplicationSyntaxReference!.GetSyntax(cancellationToken).GetLocation());
                     return false;
                 }
 

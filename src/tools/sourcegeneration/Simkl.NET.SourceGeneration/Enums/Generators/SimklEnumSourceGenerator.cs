@@ -1,10 +1,6 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using SimklNET.SourceGeneration.Models;
-
-using EnumDeclarationSyntaxTuple =
-    ((Microsoft.CodeAnalysis.CSharp.Syntax.EnumDeclarationSyntax ContextClass, Microsoft.CodeAnalysis.SemanticModel SemanticModel) EnumDeclarationContext,
-    SimklNET.SourceGeneration.Enums.KnownEnumSymbols KnownEnumSymbols);
 
 using EnumGenerationSpecificationTuple =
     (SimklNET.SourceGeneration.Enums.EnumGenerationSpecification? EnumGenerationSpecification,
@@ -15,38 +11,29 @@ namespace SimklNET.SourceGeneration.Enums
     [Generator]
     public sealed class SimklEnumSourceGenerator : IIncrementalGenerator
     {
-        private IncrementalValueProvider<KnownEnumSymbols> _knownEnumTypeSymbols;
-
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
-            _knownEnumTypeSymbols = context.CompilationProvider.Select(static (compilation, _) => new KnownEnumSymbols(compilation));
-
-            IncrementalValuesProvider<EnumGenerationSpecificationTuple> enumGenerationSpecifications =
-                CombineAndSelectEnumsWithAttribute(context);
+            // The enum is parsed in the transform, so that the pipeline only holds the specification and the diagnostics,
+            // which are equal by value: no syntax node, semantic model or compilation, which would change on every edit.
+            IncrementalValuesProvider<EnumGenerationSpecificationTuple> enumGenerationSpecifications = context.SyntaxProvider
+                .ForAttributeWithMetadataName(EnumConstants.FullSimklEnumAttributeName,
+                    static (syntaxNode, _) => syntaxNode is EnumDeclarationSyntax,
+                    static (attributeContext, cancellationToken) => ParseEnumDeclaration(attributeContext, cancellationToken))
+                .WithTrackingName(EnumConstants.TrackingNames.ParsedEnums);
 
             context.RegisterSourceOutput(enumGenerationSpecifications, ReportDiagnosticsAndEmitSource);
         }
 
-        private IncrementalValuesProvider<EnumGenerationSpecificationTuple> CombineAndSelectEnumsWithAttribute(
-            IncrementalGeneratorInitializationContext context)
-            => context.SyntaxProvider
-                .ForAttributeWithMetadataName(EnumConstants.FullSimklEnumAttributeName,
-                    static (syntaxNode, _) => syntaxNode is EnumDeclarationSyntax,
-                    (context, _) => (ContextClass: (EnumDeclarationSyntax)context.TargetNode, context.SemanticModel))
-                .WithTrackingName(EnumConstants.TrackingNames.InitialEnumExtraction)
-                .Combine(_knownEnumTypeSymbols)
-                .Select(ParseEnumDeclaration)
-                .WithTrackingName(EnumConstants.TrackingNames.FilteredEnums);
-
-        private static EnumGenerationSpecificationTuple ParseEnumDeclaration(EnumDeclarationSyntaxTuple enumDeclarationInput, CancellationToken cancellationToken)
+        private static EnumGenerationSpecificationTuple ParseEnumDeclaration(GeneratorAttributeSyntaxContext attributeContext,
+            CancellationToken cancellationToken)
         {
-            SimklEnumDeclarationParser parser = new(enumDeclarationInput.KnownEnumSymbols);
+            // The known symbols resolve their types lazily, so each transform has its own instance.
+            SimklEnumDeclarationParser parser = new(new KnownEnumSymbols(attributeContext.SemanticModel.Compilation));
 
-            EnumGenerationSpecification? enumGenerationSpecification =
-                parser.ParseSimklEnumDeclaration(enumDeclarationInput.EnumDeclarationContext.ContextClass, enumDeclarationInput.EnumDeclarationContext.SemanticModel, cancellationToken);
+            EnumGenerationSpecification? enumGenerationSpecification = parser.ParseSimklEnumDeclaration(
+                (EnumDeclarationSyntax)attributeContext.TargetNode, attributeContext.SemanticModel, cancellationToken);
 
-            var diagnostics = parser.Diagnostics.ToImmutableEquatableArray();
-            return (enumGenerationSpecification, diagnostics);
+            return (enumGenerationSpecification, parser.Diagnostics.ToImmutableEquatableArray());
         }
 
         private static void ReportDiagnosticsAndEmitSource(SourceProductionContext sourceProductionContext, EnumGenerationSpecificationTuple input)
