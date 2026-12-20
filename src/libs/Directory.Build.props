@@ -55,7 +55,8 @@
     </PropertyGroup>
   </Target>
 
-  <ItemGroup Condition="$(DefineConstants.Contains(SIMKL_NETSTANDARD_TARGET))">
+  <!-- Only the main library depends on them directly: the other packages get them through it. -->
+  <ItemGroup Condition="$(DefineConstants.Contains(SIMKL_NETSTANDARD_TARGET)) AND '$(MSBuildProjectName)' == 'Simkl.NET'">
     <PackageReference Include="System.Text.Json" />
     <PackageReference Include="System.Net.Http.Json" />
   </ItemGroup>

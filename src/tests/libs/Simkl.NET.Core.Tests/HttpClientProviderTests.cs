@@ -5,6 +5,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 #endif
 
+#if !SIMKL_NET_4XX_FRAMEWORK_TARGET
+using Microsoft.Extensions.Http;
+using Microsoft.Extensions.Options;
+#endif
+
+using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace SimklNET
@@ -180,6 +186,132 @@ namespace SimklNET
             handler.UseCookies.ShouldBeFalse();
         }
 
+        [Fact]
+        public void TestAddSimklClientUsesConstantHttpClientNames()
+        {
+            var services = new ServiceCollection();
+            IHttpClientBuilder httpClientBuilder = services.AddSimklClient(TestConstants.ClientID);
+
+            httpClientBuilder.Name.ShouldBe("SimklNET");
+            HttpClientFactoryExtensions.HttpClientName.ShouldBe("SimklNET");
+            HttpClientFactoryExtensions.NonRedirectingHttpClientName.ShouldBe("SimklNET.NonRedirecting");
+        }
+
+        // The configuration of the returned builder (e.g. a timeout or resilience handlers) also applies to the redirect requests.
+        [Fact]
+        public void TestAddSimklClientConfiguresNonRedirectingHttpClientLikeHttpClient()
+        {
+            var services = new ServiceCollection();
+
+            services.AddSimklClient(TestConstants.ClientID)
+                .ConfigureHttpClient(httpClient => httpClient.Timeout = TimeSpan.FromSeconds(7))
+                .AddHttpMessageHandler(() => new TestDelegatingHandler());
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            SimklClient client = serviceProvider.GetRequiredService<SimklClient>();
+
+            HttpClient httpClient = client.Context.GetHttpClient();
+            HttpClient nonRedirectingHttpClient = client.Context.GetHttpClient(followRedirects: false);
+
+            httpClient.Timeout.ShouldBe(TimeSpan.FromSeconds(7));
+            nonRedirectingHttpClient.Timeout.ShouldBe(TimeSpan.FromSeconds(7));
+            nonRedirectingHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
+            nonRedirectingHttpClient.DefaultRequestHeaders.Accept.Count(h => h.MediaType == "application/json").ShouldBe(1);
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+
+            HttpMessageHandler handler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName);
+            HasHandler<TestDelegatingHandler>(handler).ShouldBeTrue();
+            GetPrimaryHandler(handler).ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeTrue();
+
+            HttpMessageHandler nonRedirectingHandler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.NonRedirectingHttpClientName);
+            HasHandler<TestDelegatingHandler>(nonRedirectingHandler).ShouldBeTrue();
+
+            var primaryHandler = GetPrimaryHandler(nonRedirectingHandler).ShouldBeOfType<SocketsHttpHandler>();
+            primaryHandler.AllowAutoRedirect.ShouldBeFalse();
+            primaryHandler.UseCookies.ShouldBeFalse();
+        }
+
+        [Fact]
+        public void TestAddSimklClientWithHandlerLifetimeAndHeaderRedaction()
+        {
+            var services = new ServiceCollection();
+
+            services.AddSimklClient(TestConstants.ClientID)
+                .SetHandlerLifetime(TimeSpan.FromMinutes(3))
+                .RedactLoggedHeaders(["X-Test"]);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IOptionsMonitor<HttpClientFactoryOptions> optionsMonitor = serviceProvider.GetRequiredService<IOptionsMonitor<HttpClientFactoryOptions>>();
+            HttpClientFactoryOptions options = optionsMonitor.Get(HttpClientFactoryExtensions.NonRedirectingHttpClientName);
+
+            options.HandlerLifetime.ShouldBe(TimeSpan.FromMinutes(3));
+            options.ShouldRedactHeaderValue("X-Test").ShouldBeTrue();
+            options.ShouldRedactHeaderValue("X-Other").ShouldBeFalse();
+        }
+
+        // The provider of the factory replaces the default provider, which is therefore never created.
+        [Fact]
+        public void TestAddSimklClientDoesNotCreateDefaultHttpClientProvider()
+        {
+            var services = new ServiceCollection();
+            services.AddSimklClient(TestConstants.ClientID);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            SimklClient client = serviceProvider.GetRequiredService<SimklClient>();
+
+            object? provider = GetHttpClientProviderField(client.Context);
+            provider.ShouldNotBeNull();
+            provider.GetType().Name.ShouldBe("HttpClientFactoryProvider");
+        }
+
+        [Fact]
+        public void TestAddSimklClientThrowsArgumentException()
+        {
+            IConfiguration emptyConfiguration = new ConfigurationBuilder().Build();
+            IConfiguration whitespaceConfiguration = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?> { ["SimklNET:ClientID"] = " " })
+                .Build();
+
+            Should.Throw<ArgumentNullException>(() => ((IServiceCollection)null!).AddSimklClient(TestConstants.ClientID))
+                .ParamName.ShouldBe("services");
+
+            Should.Throw<ArgumentNullException>(() => ((IServiceCollection)null!).AddSimklClient(emptyConfiguration))
+                .ParamName.ShouldBe("services");
+
+            Should.Throw<ArgumentNullException>(() => new ServiceCollection().AddSimklClient((IConfiguration)null!))
+                .ParamName.ShouldBe("configuration");
+
+            ArgumentException exception = Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(emptyConfiguration));
+            exception.ParamName.ShouldBe("configuration");
+            exception.Message.ShouldContain("SimklNET:ClientID");
+
+            Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(whitespaceConfiguration))
+                .ParamName.ShouldBe("configuration");
+
+            // The values are validated when registering, not when the first client is resolved.
+            Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(string.Empty));
+            Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(TestConstants.ClientID, userAgent: "invalid agent ("));
+        }
+
+        private static bool HasHandler<THandler>(HttpMessageHandler handler) where THandler : DelegatingHandler
+        {
+            while (handler is DelegatingHandler delegatingHandler)
+            {
+                if (delegatingHandler is THandler)
+                    return true;
+
+                handler = delegatingHandler.InnerHandler!;
+            }
+
+            return false;
+        }
+
+        private sealed class TestDelegatingHandler : DelegatingHandler;
+
         private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
         {
             while (handler is DelegatingHandler { InnerHandler: HttpMessageHandler innerHandler })
@@ -222,6 +354,24 @@ namespace SimklNET
             apiHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
         }
 #endif
+
+        // The default provider is only created when it is used.
+        [Fact]
+        public void TestContextCreatesDefaultHttpClientProviderOnFirstUse()
+        {
+            var context = SimklContext.Create(TestConstants.ClientID);
+
+            GetHttpClientProviderField(context).ShouldBeNull();
+
+            HttpClientProvider provider = context.HttpClientProvider;
+
+            provider.ShouldBeOfType<DefaultHttpClientProvider>();
+            context.HttpClientProvider.ShouldBeSameAs(provider);
+            GetHttpClientProviderField(context).ShouldBeSameAs(provider);
+        }
+
+        private static object? GetHttpClientProviderField(SimklContext context)
+            => typeof(SimklContext).GetField("_httpClientProvider", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(context);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static WeakReference CreateContextAndUseHttpClient()

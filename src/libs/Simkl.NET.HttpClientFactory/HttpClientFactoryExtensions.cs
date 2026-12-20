@@ -1,10 +1,21 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Http;
+using Microsoft.Extensions.Options;
 
 namespace SimklNET
 {
+    /// <summary>Provides extension methods to register a <see cref="SimklClient" /> with <see cref="IHttpClientFactory" />.</summary>
     public static class HttpClientFactoryExtensions
     {
+        /// <summary>The name of the HTTP client, which the registered <see cref="SimklClient" /> instances use.</summary>
+        public const string HttpClientName = "SimklNET";
+
+        /// <summary>
+        /// The name of the HTTP client, which doesn't follow redirects, for the requests of <see cref="SimklClient.Redirect" />.
+        /// </summary>
+        public const string NonRedirectingHttpClientName = HttpClientName + HttpClientFactoryProvider.NonRedirectingNameSuffix;
+
         private const string ConfigurationKeyClientID = "SimklNET:ClientID";
         private const string ConfigurationKeyClientSecret = "SimklNET:ClientSecret";
         private const string ConfigurationKeyAppName = "SimklNET:AppName";
@@ -41,10 +52,17 @@ namespace SimklNET
         /// <see cref="SimklClient.ClientSecret" />, <see cref="SimklClient.AppName" />, <see cref="SimklClient.AppVersion" />
         /// and <see cref="SimklClient.UserAgent" /> values.
         /// </param>
-        /// <returns>A <see cref="IHttpClientBuilder" /> instance.</returns>
+        /// <returns>The <see cref="IHttpClientBuilder" /> of the HTTP client named <see cref="HttpClientName" />.</returns>
+        /// <exception cref="ArgumentNullException">Thrown, if <paramref name="services" /> or <paramref name="configuration" /> is null.</exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown, if the configuration has no client ID, or if one of its values is invalid (e.g. the user agent).
+        /// </exception>
         /// <remarks>
         /// The values are read from the keys "SimklNET:ClientID", "SimklNET:ClientSecret", "SimklNET:AppName",
         /// "SimklNET:AppVersion" and "SimklNET:UserAgent" in the configuration root. Only the client ID is required.
+        /// <para />
+        /// The HTTP clients are configured as described in
+        /// <see cref="AddSimklClient(IServiceCollection, string, string?, string?, string?, string?)" />.
         /// <para />
         /// Each resolved <see cref="SimklClient" /> instance is independent and starts without an authorization, so setting
         /// <see cref="SimklClient.Authorization" /> on one instance doesn't affect the others. To share the authorization,
@@ -52,9 +70,12 @@ namespace SimklNET
         /// </remarks>
         public static IHttpClientBuilder AddSimklClient(this IServiceCollection services, IConfiguration configuration)
         {
+            ArgumentValidator.ThrowIfNull(services);
             ArgumentValidator.ThrowIfNull(configuration);
 
-            string clientID = configuration[ConfigurationKeyClientID] ?? string.Empty;
+            string clientID = GetOptionalValue(configuration, ConfigurationKeyClientID)
+                ?? throw new ArgumentException($"the configuration has no value for the key \"{ConfigurationKeyClientID}\"", nameof(configuration));
+
             string? clientSecret = GetOptionalValue(configuration, ConfigurationKeyClientSecret);
             string? appName = GetOptionalValue(configuration, ConfigurationKeyAppName);
             string? appVersion = GetOptionalValue(configuration, ConfigurationKeyAppVersion);
@@ -93,15 +114,17 @@ namespace SimklNET
         /// <param name="appName">The optional value for the <see cref="SimklClient.AppName" />.</param>
         /// <param name="appVersion">The optional value for the <see cref="SimklClient.AppVersion" />.</param>
         /// <param name="userAgent">The optional value for the <see cref="SimklClient.UserAgent" />.</param>
-        /// <returns>A <see cref="IHttpClientBuilder" /> instance.</returns>
+        /// <returns>The <see cref="IHttpClientBuilder" /> of the HTTP client named <see cref="HttpClientName" />.</returns>
+        /// <exception cref="ArgumentNullException">Thrown, if <paramref name="services" /> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if one of the values is invalid (e.g. an empty client ID).</exception>
         /// <remarks>
         /// Each resolved <see cref="SimklClient" /> instance is independent and starts without an authorization, so setting
         /// <see cref="SimklClient.Authorization" /> on one instance doesn't affect the others. To share the authorization,
         /// keep and reuse a single instance.
         /// <para>
-        /// The redirect requests of <see cref="SimklClient.Redirect" /> use a second named client, which doesn't follow redirects:
-        /// its name is the name of the returned builder with the suffix <c>.NonRedirecting</c>. The returned builder configures only
-        /// the first client.
+        /// The redirect requests of <see cref="SimklClient.Redirect" /> use a second named client, which doesn't follow redirects,
+        /// named <see cref="NonRedirectingHttpClientName" />. It takes the configuration of the returned builder (e.g. a timeout or
+        /// resilience handlers), except for its primary message handler, which is always one that doesn't follow redirects.
         /// </para>
         /// <para>
         /// The primary message handlers of both clients don't store cookies, because the factory shares them between all resolved
@@ -111,6 +134,8 @@ namespace SimklNET
         public static IHttpClientBuilder AddSimklClient(this IServiceCollection services, string clientID, string? clientSecret = null,
             string? appName = null, string? appVersion = null, string? userAgent = null)
         {
+            ArgumentValidator.ThrowIfNull(services);
+
             SimklContext CreateContext()
             {
                 var context = SimklContext.Create(clientID, clientSecret, userAgent);
@@ -124,6 +149,8 @@ namespace SimklNET
                 return context;
             }
 
+            // A context is created here only to validate the values when registering, instead of when the first client is resolved.
+            // Each resolved client gets its own context (see AddTypedClient), so that its authorization isn't shared with the others.
             return services.AddSimklHttpClient(CreateContext()).AddTypedClient(CreateContext);
         }
 
@@ -134,15 +161,38 @@ namespace SimklNET
         {
             Uri baseUri = context.BaseUri;
 
-            // The redirect module reads the redirect itself, so it uses a second client, which doesn't follow redirects.
-            services.AddHttpClient(context.ID + HttpClientFactoryProvider.NonRedirectingNameSuffix)
-                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
-                .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateNonRedirectingHandler);
+            // The redirect module reads the redirect itself, so it uses a second client, which doesn't follow redirects. It takes
+            // the configuration of the first client when its options are created, i.e. also what is added to the returned builder,
+            // and then replaces the primary handler.
+            services.AddHttpClient(NonRedirectingHttpClientName);
+
+            services.AddOptions<HttpClientFactoryOptions>(NonRedirectingHttpClientName)
+                .Configure<IServiceProvider>(CopyHttpClientOptions);
+
+            services.Configure<HttpClientFactoryOptions>(NonRedirectingHttpClientName,
+                options => options.HttpMessageHandlerBuilderActions.Add(
+                    builder => builder.PrimaryHandler = HttpClientProvider.CreateNonRedirectingHandler()));
 
             // The primary handlers don't store cookies: the factory shares them between all clients of the same name.
-            return services.AddHttpClient(context.ID)
+            return services.AddHttpClient(HttpClientName)
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
                 .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateHandler);
+        }
+
+        // The options monitor is resolved here, not injected: it depends on this configuration, so injecting it would be circular.
+        private static void CopyHttpClientOptions(HttpClientFactoryOptions options, IServiceProvider serviceProvider)
+        {
+            HttpClientFactoryOptions httpClientOptions = serviceProvider.GetRequiredService<IOptionsMonitor<HttpClientFactoryOptions>>().Get(HttpClientName);
+
+            options.HandlerLifetime = httpClientOptions.HandlerLifetime;
+            options.ShouldRedactHeaderValue = httpClientOptions.ShouldRedactHeaderValue;
+            options.SuppressHandlerScope = httpClientOptions.SuppressHandlerScope;
+
+            foreach (Action<HttpClient> action in httpClientOptions.HttpClientActions)
+                options.HttpClientActions.Add(action);
+
+            foreach (Action<HttpMessageHandlerBuilder> action in httpClientOptions.HttpMessageHandlerBuilderActions)
+                options.HttpMessageHandlerBuilderActions.Add(action);
         }
 
         private static IHttpClientBuilder AddTypedClient(this IHttpClientBuilder httpClientBuilder, Func<SimklContext> contextFactory)

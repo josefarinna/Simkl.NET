@@ -4,6 +4,10 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.4.0] - Unreleased
 
+### New Features & API Endpoints
+
+- `HttpClientFactoryExtensions.HttpClientName` and `NonRedirectingHttpClientName`: the HTTP clients that `AddSimklClient` registers have constant names (`SimklNET` and `SimklNET.NonRedirecting`) instead of a random one, so they can also be configured with `services.AddHttpClient(name)`.
+
 ### Added & Updated Data Models
 
 - Parts of a title listed on their own (Simkl API 2026-12-19): `SimklShowDetails.ExternalIDs` (TV shows and anime) and `SimklShow.ExternalIDs` (`GetAllItemsAsync` with `SimklAllItemsExtendedInfo.FullSeasonsTMDB`) list the TMDB shows and MyAnimeList entries that each hold part of the title (`SimklExternalIDs`, `SimklExternalTitlePart`), with the Simkl and external seasons and episodes each one covers as `SimklNumberRange`s.
@@ -39,6 +43,12 @@ All notable changes to Simkl.NET are documented in this file.
 - **Combined flags**: the extensions of the `[Flags]` enums (`SimklChangesType`, `SimklRatingsFields`, `SimklAllItemsExtendedInfo` and `SimklWatchedExtendedInfo`) only converted single values: `ToJson()` returned `null` and `ToURI()` an empty string for a combination, and `ToSimklChangesType("movies,anime")` (and the methods of the other enums) returned the default value. They now join and split the comma-separated values; a value with an unknown flag still converts to `null`, an empty string or the default value, and `AsQuery()` returns an empty string instead of `type=` without a query value.
 - **Numeric enum values**: the JSON converters of the enums that Simkl also sends as numbers (`SimklFinaleType`, `SimklReleaseType` and `SimklWatchlistStatus`) now skip an object or an array instead of leaving the reader inside it, which made the deserialization of the whole response fail.
 - **Culture-independent URIs**: the numbers of request paths and queries are formatted with the invariant culture.
+- **Dependency injection** (`Simkl.NET.HttpClientFactory`):
+  - The HTTP client of the redirect requests takes the configuration of the builder that `AddSimklClient` returns (e.g. a timeout or resilience handlers), except for its primary handler, which doesn't follow redirects. Before, it kept the defaults.
+  - `AddSimklClient(configuration)` throws an `ArgumentException` that names the key `SimklNET:ClientID` when the configuration has no client ID, and both overloads throw an `ArgumentNullException` for `services` before registering anything.
+  - The package depends on `Microsoft.Extensions.Configuration.Abstractions` and `Microsoft.Extensions.DependencyInjection.Abstractions` instead of the implementations, and its .NET Standard builds no longer depend directly on `System.Text.Json` and `System.Net.Http.Json`, which come through `Simkl.NET`.
+  - The default HTTP client provider of a context is created on first use, so the clients of `AddSimklClient` no longer create one that they never use.
+- **Argument names**: the `ArgumentNullException` of a null argument (e.g. the `context` of `SimklClient`, the `items` of `AddRatingsAsync`) named the parameter `argument` instead of the real one.
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
 - **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 
