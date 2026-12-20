@@ -131,6 +131,31 @@ namespace SimklNET.Responses
         }
 
         [Fact]
+        public void TestSimklPagedResponseWithoutResultsHasNoPreviousPage()
+        {
+            SimklPagedResponse<string> response = CreatePagedResponse(page: 3, pageCount: 0);
+
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeFalse();
+        }
+
+        [Fact]
+        public void TestNullResponsesImplicitBoolConversion()
+        {
+            bool result = (SimklResponse?)null;
+            result.ShouldBeFalse();
+
+            result = (SimklResponse<string>?)null;
+            result.ShouldBeFalse();
+
+            result = (SimklListResponse<string>?)null;
+            result.ShouldBeFalse();
+
+            result = (SimklPagedResponse<string>?)null;
+            result.ShouldBeFalse();
+        }
+
+        [Fact]
         public void TestSimklPagedResponseWithoutContentImplicitBoolConversion()
         {
             var response = SimklPagedResponse<string>.Create(HttpStatusCode.OK, null, null, null, null);

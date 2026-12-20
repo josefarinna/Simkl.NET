@@ -1,6 +1,10 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Headers;
-using System.Text;
+using System.Text.Json;
+
+#if NET6_0_OR_GREATER
+using System.Text.Json.Serialization.Metadata;
+#endif
 
 namespace SimklNET
 {
@@ -39,14 +43,22 @@ namespace SimklNET
         {
 #if NET5_0_OR_GREATER
             string responseContent = await responseMessage.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            HttpContentHeaders contentHeaders = responseMessage.Content.Headers;
 #else
-            HttpContent content = new StringContent(string.Empty);
             string responseContent = string.Empty;
+            HttpContentHeaders contentHeaders;
 
             if (responseMessage.Content != null)
             {
-                content = responseMessage.Content;
-                responseContent = await content.ReadAsStringAsync().ConfigureAwait(false);
+                responseContent = await responseMessage.Content.ReadAsStringAsync().ConfigureAwait(false);
+                contentHeaders = responseMessage.Content.Headers;
+            }
+            else
+            {
+                // A response without content has none on .NET Framework: the headers of an empty content are used,
+                // which can still be read after it is disposed.
+                using var emptyContent = new StringContent(string.Empty);
+                contentHeaders = emptyContent.Headers;
             }
 #endif
 
@@ -59,33 +71,35 @@ namespace SimklNET
                 ReasonPhrase = responseMessage.ReasonPhrase ?? string.Empty,
                 Headers = responseMessage.Headers,
                 SimklHeaders = simklHeaders,
-#if NET5_0_OR_GREATER
-                ContentHeaders = responseMessage.Content.Headers,
-#else
-                ContentHeaders = responseMessage.Content != null ? responseMessage.Content.Headers : content.Headers,
-#endif
+                ContentHeaders = contentHeaders,
                 Flags = request.Flags,
                 RequestObjectType = request.RequestObjectType,
                 ObjectID = request.ObjectID,
                 IsInAuthorizationPolling = isInAuthorizationPolling,
-                ErrorResponse = await TryReadErrorResponseAsync(responseContent, cancellationToken).ConfigureAwait(false)
+                ErrorResponse = TryReadErrorResponse(responseContent)
             };
         }
 
         /// <summary>Reads the Simkl error body, returning null if the content is empty or not a valid error body.</summary>
-        private static async Task<SimklErrorResponse?> TryReadErrorResponseAsync(string? json, CancellationToken cancellationToken)
+        private static SimklErrorResponse? TryReadErrorResponse(string? json)
         {
             if (string.IsNullOrWhiteSpace(json))
                 return null;
 
             try
             {
-                using var contentStream = new MemoryStream(Encoding.UTF8.GetBytes(json));
-                return await contentStream.ReadAsJsonAsync<SimklErrorResponse>(cancellationToken).ConfigureAwait(false);
+#if NET6_0_OR_GREATER
+                JsonTypeInfo<SimklErrorResponse> typeInfo = JsonPayloadContent.GetTypeInfo<SimklErrorResponse>(
+                    JsonSerializerContextFactory.GetContext<SimklErrorResponse>());
+
+                return JsonSerializer.Deserialize(json!, typeInfo);
+#else
+                return JsonSerializer.Deserialize<SimklErrorResponse>(json!, Constants.Json.JsonOptions);
+#endif
             }
-            catch
+            catch (Exception exception) when (exception is JsonException or NotSupportedException or InvalidOperationException or FormatException)
             {
-                // Invalid content (e.g. an HTML error page or a JSON array) is ignored.
+                // Invalid content (e.g. an HTML error page or a JSON array) is ignored: the exception of the status code is thrown anyway.
                 return null;
             }
         }

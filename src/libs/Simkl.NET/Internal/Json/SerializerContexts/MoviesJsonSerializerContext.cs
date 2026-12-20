@@ -11,7 +11,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklMovieReleases))]
     [JsonSerializable(typeof(IReadOnlyList<SimklMovieDetails>))]
     [JsonSerializable(typeof(IList<SimklMovieDetails>))]
-    public sealed partial class MoviesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class MoviesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

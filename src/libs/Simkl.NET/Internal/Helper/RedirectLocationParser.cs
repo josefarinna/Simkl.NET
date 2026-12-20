@@ -8,10 +8,13 @@ namespace SimklNET
         private const string SimklHost = "simkl.com";
         private const string SeasonSegmentPrefix = "season-";
         private const string EpisodeSegmentPrefix = "episode-";
+        private const int SlugSegmentIndex = 2;
 
         /// <summary>
         /// Creates the redirect of <paramref name="location" />. A page of an item on simkl.com has the path
-        /// <c>/{movies|tv|anime}/{simkl id}/{slug}</c>, followed by <c>/season-{n}/episode-{n}/</c> for an episode.
+        /// <c>/{movies|tv|anime}/{simkl id}/{slug}</c>, followed by <c>/season-{n}/episode-{n}/</c> for an episode of a show
+        /// (<c>/episode-{n}/</c> for an anime). The slug is the title, which can look like an episode (the movie <c>/movies/1441972/episode-1</c>),
+        /// so only the segments after it are read, and only for shows and anime.
         /// </summary>
         internal static SimklRedirect Parse(Uri location)
         {
@@ -28,7 +31,10 @@ namespace SimklNET
             redirect.SimklID = simklID;
             redirect.Type = type;
 
-            for (int i = 2; i < segments.Length; i++)
+            if (type == SimklMediaType.Movie)
+                return redirect;
+
+            for (int i = SlugSegmentIndex + 1; i < segments.Length; i++)
             {
                 if (TryParsePrefixedNumber(segments[i], SeasonSegmentPrefix, out uint season))
                     redirect.Season = season;

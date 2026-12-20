@@ -7,7 +7,7 @@ namespace SimklNET
     /// <summary>
     /// Converts the dates of the data files (trending and calendar) and of the TV and anime endpoints to UTC. They are ISO 8601 timestamps
     /// (<c>2026-12-13T05:00:00Z</c>), dates only (<c>2026-12-13</c>) or US dates (<c>12/13/2026</c>); without an offset, they are in UTC.
-    /// <para>Empty or unknown values are read as <see langword="null" />. Values are written as ISO 8601 timestamps.</para>
+    /// <para>Empty or unknown values are read as <see langword="null" />. Values are written as ISO 8601 timestamps in UTC; values without a kind are UTC.</para>
     /// </summary>
     internal sealed class SimklDataDateTimeJsonConverter : JsonConverter<DateTime?>
     {
@@ -28,7 +28,7 @@ namespace SimklNET
         public override void Write(Utf8JsonWriter writer, DateTime? value, JsonSerializerOptions options)
         {
             if (value.HasValue)
-                writer.WriteStringValue(value.Value.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture));
+                writer.WriteStringValue(value.Value.ToSimklUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture));
             else
                 writer.WriteNullValue();
         }

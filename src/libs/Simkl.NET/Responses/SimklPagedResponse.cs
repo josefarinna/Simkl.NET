@@ -15,15 +15,15 @@ namespace SimklNET
         /// <summary>The Simkl "X-Pagination-Item-Count" header.</summary>
         public uint? ItemCount => SimklHeaders?.ItemCount;
 
-        /// <summary>Returns whether the response can retrieve the previous page.</summary>
-        public bool HasPreviousPage => Page.HasValue && PageCount.HasValue && Page.Value > 1;
+        /// <summary>Returns whether the response can retrieve the previous page. Without results (<see cref="PageCount" /> 0), there is no previous page.</summary>
+        public bool HasPreviousPage => Page.HasValue && PageCount.HasValue && Page.Value > 1 && PageCount.Value > 0;
 
         /// <summary>Returns whether the response can retrieve the next page. Simkl only returns the first 20 pages.</summary>
         public bool HasNextPage => Page.HasValue && PageCount.HasValue && Page.Value < Math.Min(PageCount.Value, MAX_PAGE);
 
-        /// <summary>Implicit conversion to bool for this response.</summary>
+        /// <summary>Implicit conversion to bool for this response. A <see langword="null" /> response is <see langword="false" />.</summary>
         /// <param name="response">The <see cref="SimklPagedResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(SimklPagedResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        public static implicit operator bool(SimklPagedResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
 
         /// <summary>
         /// Gets the previous retrievable page for this response, if <see cref="HasPreviousPage" /> is true.

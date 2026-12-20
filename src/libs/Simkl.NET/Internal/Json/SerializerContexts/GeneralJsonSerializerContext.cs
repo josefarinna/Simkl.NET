@@ -20,7 +20,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklStudio))]
     [JsonSerializable(typeof(IReadOnlyList<SimklCatalogItem>))]
     [JsonSerializable(typeof(IList<SimklCatalogItem>))]
-    public sealed partial class GeneralJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class GeneralJsonSerializerContext : JsonSerializerContext
     {
     }
 }

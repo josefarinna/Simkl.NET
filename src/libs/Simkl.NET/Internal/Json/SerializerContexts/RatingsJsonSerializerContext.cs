@@ -9,7 +9,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklWatchlistRating))]
     [JsonSerializable(typeof(IReadOnlyList<SimklWatchlistRatings>))]
     [JsonSerializable(typeof(IList<SimklWatchlistRatings>))]
-    public sealed partial class RatingsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class RatingsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

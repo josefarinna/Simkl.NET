@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace SimklNET
 {
     /// <summary>
@@ -22,9 +24,11 @@ namespace SimklNET
         public string? ErrorDescription { get; set; }
 
         /// <summary>When the item was marked as watched. Only set in the conflict (409) of a scrobble, which was already stopped.</summary>
+        [JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
         public DateTime? WatchedAt { get; set; }
 
         /// <summary>When the protection against a duplicate scrobble ends. Only set in the conflict (409) of a scrobble, which was already stopped.</summary>
+        [JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
         public DateTime? ExpiresAt { get; set; }
     }
 }

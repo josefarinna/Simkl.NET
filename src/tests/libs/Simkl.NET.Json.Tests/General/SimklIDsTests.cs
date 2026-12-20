@@ -78,5 +78,34 @@ namespace SimklNET.Json.General
             ids.ShouldNotBeNull();
             ids.TMDB.ShouldBe("1");
         }
+
+        [Theory]
+        [InlineData("{\"tmdbtv\":\"2\",\"tmdb\":null}")]
+        [InlineData("{\"tmdb\":null,\"tmdbtv\":\"2\"}")]
+        public void TestSimklIDsKeepsOtherNameIfUsualNameIsNull(string json)
+        {
+            SimklIDs? ids = TestUtility.DeserializeObject<SimklIDs>(json);
+
+            ids.ShouldNotBeNull();
+            ids.TMDB.ShouldBe("2");
+        }
+
+        [Fact]
+        public void TestSimklIDsHasAnyID()
+        {
+            new SimklIDs().HasAnyID.ShouldBeFalse();
+            new SimklIDs { Simkl = 0, SimklID = 0, IMDB = "", TMDB = " " }.HasAnyID.ShouldBeFalse();
+            new SimklIDs { Simkl = 1 }.HasAnyID.ShouldBeTrue();
+            new SimklIDs { SimklID = 1 }.HasAnyID.ShouldBeTrue();
+
+            // Every ID counts, also those added later.
+            foreach (System.Reflection.PropertyInfo property in typeof(SimklIDs).GetProperties().Where(property => property.PropertyType == typeof(string)))
+            {
+                var ids = new SimklIDs();
+                property.SetValue(ids, "1");
+
+                ids.HasAnyID.ShouldBeTrue(property.Name);
+            }
+        }
     }
 }

@@ -29,9 +29,6 @@ namespace SimklNET
 
         /// <summary>Gets, whether an ID or the title is set, which Simkl needs to find the title.</summary>
         internal bool HasItemIdentifier
-            => !string.IsNullOrWhiteSpace(Title) || IDs is { } ids && (ids.Simkl > 0 || ids.SimklID > 0
-            || !string.IsNullOrWhiteSpace(ids.IMDB) || !string.IsNullOrWhiteSpace(ids.TMDB) || !string.IsNullOrWhiteSpace(ids.TVDB)
-            || !string.IsNullOrWhiteSpace(ids.MAL) || !string.IsNullOrWhiteSpace(ids.AniDB) || !string.IsNullOrWhiteSpace(ids.AniList)
-            || !string.IsNullOrWhiteSpace(ids.Kitsu) || !string.IsNullOrWhiteSpace(ids.Slug));
+            => !string.IsNullOrWhiteSpace(Title) || IDs?.HasAnyID == true;
     }
 }

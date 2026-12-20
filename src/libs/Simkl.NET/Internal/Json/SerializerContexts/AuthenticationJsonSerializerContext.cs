@@ -12,7 +12,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklAuthorizationRevokePost))]
     [JsonSerializable(typeof(SimklDevice))]
     [JsonSerializable(typeof(SimklDevicePost))]
-    public sealed partial class AuthenticationJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class AuthenticationJsonSerializerContext : JsonSerializerContext
     {
     }
 }

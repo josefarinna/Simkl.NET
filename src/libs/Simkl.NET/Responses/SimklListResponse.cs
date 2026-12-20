@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace SimklNET
 {
@@ -40,8 +40,8 @@ namespace SimklNET
         /// <inheritdoc />
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-        /// <summary>Implicit conversion to bool for this response.</summary>
+        /// <summary>Implicit conversion to bool for this response. A <see langword="null" /> response is <see langword="false" />.</summary>
         /// <param name="response">The <see cref="SimklListResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(SimklListResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        public static implicit operator bool(SimklListResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
     }
 }

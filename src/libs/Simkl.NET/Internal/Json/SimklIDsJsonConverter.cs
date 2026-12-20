@@ -56,8 +56,8 @@ namespace SimklNET
                     ids.Simkl = ReadID(ref reader);
                 else if (name == SimklIDName)
                     ids.SimklID = ReadID(ref reader);
-                else if (s_setters.TryGetValue(name, out Action<SimklIDs, string?>? set))
-                    set(ids, reader.GetString());
+                else if (s_setters.TryGetValue(name, out Action<SimklIDs, string?>? set) && reader.GetString() is string id)
+                    set(ids, id); // A null ID is missing, and doesn't replace an ID read from another name.
                 else
                     reader.Skip();
             }

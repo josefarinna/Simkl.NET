@@ -53,9 +53,9 @@ namespace SimklNET
         /// <summary>The "Retry-After" header: the seconds until the daily quota resets. Only sent on a daily-quota 429 response.</summary>
         public uint? RetryAfter => SimklHeaders?.RetryAfter;
 
-        /// <summary>Implicit conversion to bool for this response.</summary>
+        /// <summary>Implicit conversion to bool for this response. A <see langword="null" /> response is <see langword="false" />.</summary>
         /// <param name="response">The <see cref="SimklResponse" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(SimklResponse response) => response.IsSuccess;
+        public static implicit operator bool(SimklResponse? response) => response?.IsSuccess == true;
     }
 
     /// <summary>A Simkl response with content of type <typeparamref name="TResponseContentType" />.</summary>
@@ -75,8 +75,8 @@ namespace SimklNET
         /// <summary>The headers of the response messsage content.</summary>
         public HttpContentHeaders? ContentHeaders { get; internal set; }
 
-        /// <summary>Implicit conversion to bool for this response.</summary>
+        /// <summary>Implicit conversion to bool for this response. A <see langword="null" /> response is <see langword="false" />.</summary>
         /// <param name="response">The <see cref="SimklResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(SimklResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        public static implicit operator bool(SimklResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
     }
 }

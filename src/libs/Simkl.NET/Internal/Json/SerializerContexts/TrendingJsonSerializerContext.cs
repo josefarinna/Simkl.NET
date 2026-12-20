@@ -9,7 +9,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklTrendingGenre))]
     [JsonSerializable(typeof(IReadOnlyList<SimklTrendingGenre>))]
     [JsonSerializable(typeof(IList<SimklTrendingGenre>))]
-    public sealed partial class TrendingJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class TrendingJsonSerializerContext : JsonSerializerContext
     {
     }
 }

@@ -19,7 +19,7 @@ namespace SimklNET
     [JsonSerializable(typeof(IList<SimklSearchIDResult>))]
     [JsonSerializable(typeof(IReadOnlyList<SimklSearchResult>))]
     [JsonSerializable(typeof(IList<SimklSearchResult>))]
-    public sealed partial class SearchJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class SearchJsonSerializerContext : JsonSerializerContext
     {
     }
 }

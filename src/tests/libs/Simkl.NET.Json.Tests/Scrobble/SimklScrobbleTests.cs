@@ -137,9 +137,10 @@ namespace SimklNET.Json.Scrobble
             errorResponse.ShouldNotBeNull();
             errorResponse.Error.ShouldBeNull();
             errorResponse.WatchedAt.ShouldNotBeNull();
-            errorResponse.WatchedAt.Value.ToUniversalTime().ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
+            errorResponse.WatchedAt.Value.ShouldBe(new DateTime(2024, 5, 1, 23, 0, 0, DateTimeKind.Utc));
+            errorResponse.WatchedAt.Value.Kind.ShouldBe(DateTimeKind.Utc);
             errorResponse.ExpiresAt.ShouldNotBeNull();
-            errorResponse.ExpiresAt.Value.ToUniversalTime().ShouldBe(new DateTime(2024, 5, 2, 0, 0, 0, DateTimeKind.Utc));
+            errorResponse.ExpiresAt.Value.ShouldBe(new DateTime(2024, 5, 2, 0, 0, 0, DateTimeKind.Utc));
         }
     }
 }

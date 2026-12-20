@@ -64,7 +64,10 @@ namespace SimklNET
         /// <summary>The type of the item.</summary>
         public SimklRedirectItemType? Type { get; set; }
 
-        /// <summary>The season number, for the page of an episode. Movies are ignored, if it is set; anime have no seasons.</summary>
+        /// <summary>
+        /// The season number, for the page of an episode. Simkl's default is 1. Movies are ignored, if it is set; anime have no seasons.
+        /// <para>Season 0 (the specials) is not supported: Simkl reads it as season 1, so the redirect methods reject it.</para>
+        /// </summary>
         public uint? Season { get; set; }
 
         /// <summary>The episode number, for the page of an episode. Movies are ignored, if it is set.</summary>

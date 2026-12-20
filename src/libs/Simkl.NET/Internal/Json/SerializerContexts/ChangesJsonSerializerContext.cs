@@ -6,7 +6,7 @@ namespace SimklNET
 {
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(SimklChanges))]
-    public sealed partial class ChangesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class ChangesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

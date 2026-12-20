@@ -23,7 +23,7 @@ namespace SimklNET
     [JsonSerializable(typeof(IList<SimklEpisode>))]
     [JsonSerializable(typeof(IReadOnlyList<SimklShowDetails>))]
     [JsonSerializable(typeof(IList<SimklShowDetails>))]
-    public sealed partial class TVJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class TVJsonSerializerContext : JsonSerializerContext
     {
     }
 }

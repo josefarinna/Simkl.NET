@@ -115,10 +115,11 @@ namespace SimklNET
         /// Creates a new <see cref="SimklAuthorization" /> instance with the given values, which ignores expiration.
         /// <see cref="ExpiresInSeconds" /> of the created instance will have the default value of <see cref="DefaultExpiresInSeconds" />.
         /// </summary>
-        /// <param name="createdAt">The datetime, when the given access token was created. Will be converted to UTC datetime.</param>
+        /// <param name="createdAt">The datetime, when the given access token was created. A local time is converted to UTC; a time without a kind is UTC.</param>
         /// <param name="accessToken">The access token for the new <see cref="SimklAuthorization" /> instance.</param>
         /// <param name="refreshToken">The optional refresh token for the new <see cref="SimklAuthorization" /> instance.</param>
         /// <returns>A new <see cref="SimklAuthorization" /> instance with the given values.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown, if <paramref name="createdAt" /> is before 1970.</exception>
         public static SimklAuthorization CreateWith(DateTime createdAt, string? accessToken, string? refreshToken = null)
         {
             SimklAuthorization authorization = CreateWith(createdAt, DefaultExpiresInSeconds, accessToken, refreshToken);
@@ -127,11 +128,12 @@ namespace SimklNET
         }
 
         /// <summary>Creates a new <see cref="SimklAuthorization" /> instance with the given values.</summary>
-        /// <param name="createdAt">The datetime, when the given access token was created. Will be converted to UTC datetime.</param>
+        /// <param name="createdAt">The datetime, when the given access token was created. A local time is converted to UTC; a time without a kind is UTC.</param>
         /// <param name="expiresInSeconds">The seconds, after which the given access token will expire.</param>
         /// <param name="accessToken">The access token for the new <see cref="SimklAuthorization" /> instance.</param>
         /// <param name="refreshToken">The optional refresh token for the new <see cref="SimklAuthorization" /> instance.</param>
         /// <returns>A new <see cref="SimklAuthorization" /> instance with the given values.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown, if <paramref name="createdAt" /> is before 1970.</exception>
         public static SimklAuthorization CreateWith(DateTime createdAt, uint expiresInSeconds, string? accessToken, string? refreshToken = null)
             => new()
             {
@@ -143,6 +145,12 @@ namespace SimklNET
                 TokenType = SimklAccessTokenType.Bearer
             };
 
-        private static ulong CalculateTimestamp(DateTime createdAt) => (ulong)new DateTimeOffset(createdAt).ToUnixTimeSeconds();
+        private static ulong CalculateTimestamp(DateTime createdAt)
+        {
+            long timestamp = new DateTimeOffset(createdAt.ToSimklUniversalTime()).ToUnixTimeSeconds();
+
+            // The timestamp is unsigned: a time before 1970 would wrap around to a time in the far future.
+            return timestamp >= 0 ? (ulong)timestamp : throw new ArgumentOutOfRangeException(nameof(createdAt), "the creation time must not be before 1970");
+        }
     }
 }
