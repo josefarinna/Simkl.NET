@@ -8,7 +8,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklCalendar))]
     [JsonSerializable(typeof(SimklCalendarEntry))]
     [JsonSerializable(typeof(SimklCalendarEpisode))]
-    public sealed partial class CalendarJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CalendarJsonSerializerContext : JsonSerializerContext
     {
     }
 }

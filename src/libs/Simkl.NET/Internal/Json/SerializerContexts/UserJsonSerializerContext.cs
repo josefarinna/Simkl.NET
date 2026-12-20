@@ -14,13 +14,15 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklUserPreferences))]
     [JsonSerializable(typeof(SimklUserProfile))]
     [JsonSerializable(typeof(SimklUserRecentlyWatched))]
+    // The reader of optional items also reads arrays (ExecuteOptionalItemRequestAsync), although Simkl answers with an object or null.
+    [JsonSerializable(typeof(IReadOnlyList<SimklUserRecentlyWatched>))]
     [JsonSerializable(typeof(SimklUserSettings))]
     [JsonSerializable(typeof(SimklUserShowListStats))]
     [JsonSerializable(typeof(SimklUserShowStats))]
     [JsonSerializable(typeof(SimklUserSpoilerSettings))]
     [JsonSerializable(typeof(SimklUserStats))]
     [JsonSerializable(typeof(SimklUserWeekStats))]
-    public sealed partial class UserJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class UserJsonSerializerContext : JsonSerializerContext
     {
     }
 }

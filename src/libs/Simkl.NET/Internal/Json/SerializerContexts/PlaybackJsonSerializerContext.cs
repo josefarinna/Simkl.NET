@@ -9,7 +9,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklPlaybackSession))]
     [JsonSerializable(typeof(IReadOnlyList<SimklPlaybackSession>))]
     [JsonSerializable(typeof(IList<SimklPlaybackSession>))]
-    public sealed partial class PlaybackJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class PlaybackJsonSerializerContext : JsonSerializerContext
     {
     }
 }

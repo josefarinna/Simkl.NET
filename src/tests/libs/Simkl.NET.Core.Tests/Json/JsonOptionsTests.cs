@@ -6,14 +6,12 @@ namespace SimklNET.Json
 {
     public sealed class JsonOptionsTests
     {
-        private static readonly MethodInfo s_getContextMethod = typeof(JsonSerializerContextFactory).GetMethod(
-            nameof(JsonSerializerContextFactory.GetContext), BindingFlags.Static | BindingFlags.NonPublic)!;
-
         // Without a registered converter, an enum is read from and written as its number, not as the JSON value of Simkl.
+        // The models are all types of the serializer contexts, so that nested models are checked too.
         [Fact]
         public void TestEnumsOfModelsHaveRegisteredConverters()
         {
-            List<Type> models = [.. typeof(SimklClient).Assembly.GetExportedTypes().Where(IsModel)];
+            List<Type> models = [.. JsonSerializerContextTestUtility.GetSerializableModelTypes()];
             models.ShouldNotBeEmpty();
 
             string[] missingConverters =
@@ -29,23 +27,6 @@ namespace SimklNET.Json
             ];
 
             missingConverters.ShouldBeEmpty();
-        }
-
-        // A model is a type, which has a registered JSON serializer context.
-        private static bool IsModel(Type type)
-        {
-            if (!type.IsClass || type.IsAbstract || type.IsGenericTypeDefinition)
-                return false;
-
-            try
-            {
-                s_getContextMethod.MakeGenericMethod(type).Invoke(null, null);
-                return true;
-            }
-            catch (TargetInvocationException exception) when (exception.InnerException is NotSupportedException)
-            {
-                return false;
-            }
         }
 
         private static IEnumerable<Type> GetEnumTypes(Type type)

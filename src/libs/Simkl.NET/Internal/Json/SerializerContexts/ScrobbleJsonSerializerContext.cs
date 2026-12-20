@@ -8,7 +8,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklScrobble))]
     [JsonSerializable(typeof(SimklScrobbleEpisode))]
     [JsonSerializable(typeof(SimklScrobblePost))]
-    public sealed partial class ScrobbleJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class ScrobbleJsonSerializerContext : JsonSerializerContext
     {
     }
 }

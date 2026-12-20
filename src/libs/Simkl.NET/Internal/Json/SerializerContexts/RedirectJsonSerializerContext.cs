@@ -6,7 +6,7 @@ namespace SimklNET
 {
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(SimklRedirect))]
-    public sealed partial class RedirectJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class RedirectJsonSerializerContext : JsonSerializerContext
     {
     }
 }

@@ -212,6 +212,7 @@ namespace SimklNET
             typeof(SimklSyncEditMemosResponse),
             typeof(SimklSyncEpisode),
             typeof(SimklSyncEpisodeIDs),
+            typeof(SimklSyncEpisodeNumber),
             typeof(SimklSyncHistoryEpisode),
             typeof(SimklSyncHistoryItem),
             typeof(SimklSyncHistoryPost),

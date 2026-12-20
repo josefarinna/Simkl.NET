@@ -30,7 +30,7 @@ namespace SimklNET
     [JsonSerializable(typeof(IList<SimklCustomList>))]
     [JsonSerializable(typeof(IReadOnlyList<SimklCustomListItem>))]
     [JsonSerializable(typeof(IList<SimklCustomListItem>))]
-    public sealed partial class CustomListJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CustomListJsonSerializerContext : JsonSerializerContext
     {
     }
 }

@@ -10,7 +10,7 @@ namespace SimklNET
     [JsonSerializable(typeof(SimklAnimeRelation))]
     [JsonSerializable(typeof(IReadOnlyList<SimklAnimeDetails>))]
     [JsonSerializable(typeof(IList<SimklAnimeDetails>))]
-    public sealed partial class AnimeJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class AnimeJsonSerializerContext : JsonSerializerContext
     {
     }
 }

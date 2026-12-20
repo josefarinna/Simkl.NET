@@ -40,6 +40,32 @@ namespace SimklNET.UsersModule
         }
 
         [Fact]
+        public async Task TestGetRecentlyWatchedWithIDFromArray()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\recently_watched_array.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
+
+            SimklResponse<SimklUserRecentlyWatched> response = await client.Users.GetRecentlyWatchedAsync(UserID, TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            response.Content.ShouldNotBeNull().ID.ShouldBe(53078U);
+        }
+
+        [Fact]
+        public async Task TestGetRecentlyWatchedWithIDFromEmptyArray()
+        {
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\empty_array.json");
+
+            SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
+
+            SimklResponse<SimklUserRecentlyWatched> response = await client.Users.GetRecentlyWatchedAsync(UserID, TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeFalse();
+        }
+
+        [Fact]
         public async Task TestGetRecentlyWatchedWithIDThrowsApiException()
         {
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, HttpStatusCode.NotFound);
