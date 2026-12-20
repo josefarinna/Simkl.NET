@@ -26,5 +26,23 @@ namespace SourceGeneraterTestNamespace
             string requestUri = $"shows/{Id.ToPathSegment()}/seasons/{SeasonNumber.ToPathSegment()}/episodes/{EpisodeNumber.ToPathSegment()}";
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
+
+        internal override void Validate()
+        {
+            if (Id.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id), "Id must not be a dot segment");
+            }
+
+            if (SeasonNumber.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(SeasonNumber), "SeasonNumber must not be a dot segment");
+            }
+
+            if (EpisodeNumber.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(EpisodeNumber), "EpisodeNumber must not be a dot segment");
+            }
+        }
     }
 }

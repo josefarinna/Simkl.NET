@@ -51,5 +51,13 @@ namespace SourceGeneraterTestNamespace
 
             return queries;
         }
+
+        internal override void Validate()
+        {
+            if (Id.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id), "Id must not be a dot segment");
+            }
+        }
     }
 }

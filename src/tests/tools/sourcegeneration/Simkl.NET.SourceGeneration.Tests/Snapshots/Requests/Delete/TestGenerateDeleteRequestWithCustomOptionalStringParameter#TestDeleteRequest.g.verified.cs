@@ -26,5 +26,13 @@ namespace SourceGeneraterTestNamespace
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
+
+        internal override void Validate()
+        {
+            if (Country.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Country), "Country must not be a dot segment");
+            }
+        }
     }
 }

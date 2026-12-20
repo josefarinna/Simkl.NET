@@ -174,8 +174,9 @@ namespace SimklNET.SourceGeneration.Requests
         }
 
         private bool NeedsValidateMethod()
-            => _uriPlaceHolders.Any(x => x.NeedsVerification)
+            => _uriPlaceHolders.Any(x => GetPlaceHolderValidation(x) != null)
             || _requestParameters.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
+            || _requestParameters.Any(x => !x.IsRequired && x.SpecialType == SpecialType.System_String)
             || _requestQueries.Any(x => x.IsRequired && NeedsMemberValidation(x.IsSimklEnum, x.SpecialType))
             || (_requestPayload != null && (_requestPayload.IsRequired || _requestPayload.HasValidateMethod));
 

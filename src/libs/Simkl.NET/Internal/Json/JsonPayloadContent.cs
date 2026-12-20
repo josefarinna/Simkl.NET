@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 #if NET6_0_OR_GREATER
 using System.Net.Http.Headers;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 #endif
 
@@ -19,7 +20,7 @@ namespace SimklNET
         internal static HttpContent Create<TPayload>(TPayload payload)
         {
 #if NET6_0_OR_GREATER
-            JsonTypeInfo<TPayload> typeInfo = GetTypeInfo<TPayload>();
+            JsonTypeInfo<TPayload> typeInfo = GetTypeInfo<TPayload>(JsonSerializerContextFactory.GetContext<TPayload>());
 #endif
 #if NET8_0_OR_GREATER
             return JsonContent.Create(payload, typeInfo);
@@ -33,8 +34,13 @@ namespace SimklNET
         }
 
 #if NET6_0_OR_GREATER
-        private static JsonTypeInfo<TPayload> GetTypeInfo<TPayload>()
-            => JsonSerializerContextFactory.GetContext<TPayload>().GetTypeInfo(typeof(TPayload)) as JsonTypeInfo<TPayload>
+        /// <summary>Gets the type information of <typeparamref name="TPayload" /> from the given serializer context.</summary>
+        /// <exception cref="NotSupportedException">
+        /// Thrown, if the context has no type information of <typeparamref name="TPayload" />, i.e. the type is in the type set of the
+        /// context in <see cref="JsonSerializerContextFactory" />, but not registered with <c>[JsonSerializable]</c> in the context.
+        /// </exception>
+        internal static JsonTypeInfo<TPayload> GetTypeInfo<TPayload>(JsonSerializerContext context)
+            => context.GetTypeInfo(typeof(TPayload)) as JsonTypeInfo<TPayload>
                 ?? throw new NotSupportedException($"Json type {typeof(TPayload).FullName} is not serializable by its json serializer context.");
 #endif
     }

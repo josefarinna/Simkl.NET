@@ -22,5 +22,13 @@ namespace SourceGeneraterTestNamespace
             string requestUri = $"notes/{Id?.ToPathSegment()}".Replace("//", "/");
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
+
+        internal override void Validate()
+        {
+            if (Id.IsDotSegment())
+            {
+                throw new SimklRequestValidationException(nameof(Id), "Id must not be a dot segment");
+            }
+        }
     }
 }

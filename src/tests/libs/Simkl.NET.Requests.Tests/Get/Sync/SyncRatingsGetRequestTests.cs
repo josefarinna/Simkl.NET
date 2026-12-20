@@ -29,6 +29,12 @@ namespace SimklNET.GetRequests.Sync
             request.RequestUri.ShouldNotBeNull().OriginalString.ShouldBe(expectedURIPath);
         }
 
+        [Theory]
+        [InlineData(".")]
+        [InlineData("..")]
+        public void TestSyncRatingsGetRequestThrowsRequestValidationException(string ratings)
+            => Should.Throw<SimklRequestValidationException>(() => new SyncRatingsGetRequest { Ratings = ratings }.Validate());
+
         [Fact]
         public void TestSyncRatingsGetRequestHasValidOAuthRequirement()
         {
