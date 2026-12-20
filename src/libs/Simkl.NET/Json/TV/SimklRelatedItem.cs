@@ -15,6 +15,10 @@ namespace SimklNET
         /// <summary>The release year.</summary>
         public int? Year { get; set; }
 
+        /// <summary>The release date, in UTC. Only set for the top items of a franchise.</summary>
+        [JsonConverter(typeof(SimklDataDateTimeJsonConverter))]
+        public DateTime? ReleaseDate { get; set; }
+
         /// <summary>The path of the poster image on the Simkl image server.</summary>
         public string? Poster { get; set; }
 

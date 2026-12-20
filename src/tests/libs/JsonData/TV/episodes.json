@@ -18,6 +18,10 @@
     },
     "ids": {
       "simkl_id": 310766
+    },
+    "tmdb": {
+      "season": 1,
+      "episode": 1
     }
   },
   {
@@ -39,6 +43,10 @@
     },
     "ids": {
       "simkl_id": 4262296
+    },
+    "tmdb": {
+      "season": 8,
+      "episode": 6
     }
   },
   {
@@ -60,6 +68,7 @@
     },
     "ids": {
       "simkl_id": 2527432
-    }
+    },
+    "tmdb": null
   }
 ]

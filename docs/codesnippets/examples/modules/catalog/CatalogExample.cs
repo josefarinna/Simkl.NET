@@ -81,6 +81,28 @@ internal static class CatalogExample
 
             Console.WriteLine();
 
+            #region MapEpisodesToTMDB
+            // The Simkl ID of Will & Grace: TMDB lists its revival (Simkl seasons 9 to 11) as another show.
+            const uint splitShowID = 1357;
+
+            SimklShowDetails splitShow = (await client.TV.GetShowAsync(splitShowID)).Content!;
+            SimklListResponse<SimklEpisode> splitShowEpisodes = await client.TV.GetEpisodesAsync(splitShowID);
+
+            foreach (SimklEpisode episode in splitShowEpisodes.Where(e => e.Number == 1 && e.TMDB is not null))
+            {
+                // The TMDB numbers are those of the TMDB show in ExternalIDs, which holds the episode, or else of the main TMDB show.
+                SimklExternalTitlePart? part = splitShow.ExternalIDs?.TMDB?.FirstOrDefault(p =>
+                    p.Seasons!.Any(s => s.Contains(episode.Season ?? 0)) &&
+                    (p.Episodes is null || p.Episodes.Any(e => e.Contains(episode.Number ?? 0))));
+
+                string? tmdbShowID = part?.ExternalID ?? splitShow.IDs?.TMDB;
+
+                Console.WriteLine($"S{episode.Season:00}E{episode.Number:00} is TMDB show {tmdbShowID} S{episode.TMDB!.Season:00}E{episode.TMDB.Episode:00}");
+            }
+            #endregion
+
+            Console.WriteLine();
+
             #region GetBestAnime
             SimklListResponse<SimklBrowseItem> bestAnime = await client.Anime.GetBestAsync(SimklBestFilter.Year, SimklBestAnimeType.TV);
 

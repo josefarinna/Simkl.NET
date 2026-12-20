@@ -4,6 +4,12 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.4.0] - Unreleased
 
+### Added & Updated Data Models
+
+- Parts of a title listed on their own (Simkl API 2026-12-19): `SimklShowDetails.ExternalIDs` (TV shows and anime) and `SimklShow.ExternalIDs` (`GetAllItemsAsync` with `SimklAllItemsExtendedInfo.FullSeasonsTMDB`) list the TMDB shows and MyAnimeList entries that each hold part of the title (`SimklExternalIDs`, `SimklExternalTitlePart`), with the Simkl and external seasons and episodes each one covers as `SimklNumberRange`s.
+- `SimklEpisode.TMDB`: the TMDB season and episode numbers of each episode of `GetEpisodesAsync` (TV and anime).
+- `SimklShowDetails.TotalSpecials`, the number of specials, and `SimklRelatedItem.ReleaseDate`, the release date of the top items of a franchise.
+
 ### Improvements & Fixes
 
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.

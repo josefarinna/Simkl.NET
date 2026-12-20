@@ -31,6 +31,13 @@ namespace SimklNET
         [JsonPropertyName("tvdb")]
         public SimklSyncTVDBEpisodeNumber? TVDB { get; set; }
 
+        /// <summary>
+        /// The TMDB season and episode numbers. <see langword="null" />, if no TMDB episode is linked.
+        /// They are numbers of the TMDB show in <see cref="SimklExternalIDs.TMDB" />, which lists the episode, or else of the show in <see cref="SimklIDs.TMDB" />.
+        /// </summary>
+        [JsonPropertyName("tmdb")]
+        public SimklSyncEpisodeNumber? TMDB { get; set; }
+
         /// <summary>Whether the episode has aired.</summary>
         public bool? Aired { get; set; }
 

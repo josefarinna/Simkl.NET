@@ -15,7 +15,11 @@ namespace SimklNET
         /// <summary>The IMDB ID (e.g. <c>tt1520211</c>) or the full IMDB URL.</summary>
         public string? IMDBID { get; set; }
 
-        /// <summary>The TMDB ID. Set <see cref="Type" /> too, because TMDB uses the same IDs for movies and TV shows.</summary>
+        /// <summary>
+        /// The TMDB ID. Set <see cref="Type" /> too, because TMDB uses the same IDs for movies and TV shows.
+        /// A TMDB show of the <see cref="SimklExternalIDs.TMDB" /> of a title redirects to that title, and <see cref="Season" /> and <see cref="Episode" />
+        /// are that TMDB show's numbers: TMDB show <c>74321</c> season 3 episode 18 is Will &amp; Grace season 11 episode 18.
+        /// </summary>
         public uint? TMDBID { get; set; }
 
         /// <summary>The TVDB ID or slug (e.g. <c>153021</c> or <c>the-walking-dead</c>).</summary>

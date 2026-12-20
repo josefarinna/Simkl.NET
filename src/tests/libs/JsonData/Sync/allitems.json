@@ -21,7 +21,8 @@
           "slug": "futurama",
           "imdb": "tt0149460",
           "tvdb": "73871"
-        }
+        },
+        "ext_ids": null
       },
       "memo": {
         "text": "Rewatch with subtitles",
@@ -87,6 +88,24 @@
           "anidb": "23",
           "anilist": "1",
           "kitsu": "1"
+        },
+        "ext_ids": {
+          "mal": [
+            {
+              "ext_id": "4037",
+              "seasons": [0],
+              "episodes": [1],
+              "ext_seasons": null,
+              "ext_episodes": [1]
+            },
+            {
+              "ext_id": "17205",
+              "seasons": [0],
+              "episodes": [3],
+              "ext_seasons": null,
+              "ext_episodes": [1]
+            }
+          ]
         }
       },
       "memo": {},

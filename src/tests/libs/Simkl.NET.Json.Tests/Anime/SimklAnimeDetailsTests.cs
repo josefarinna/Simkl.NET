@@ -77,6 +77,21 @@ namespace SimklNET.Json.Anime
             anime.IDs.TVDBSlug.ShouldBe("attack-on-titan");
             anime.IDs.TraktSlug.ShouldBe("attack-on-titan");
 
+            anime.ExternalIDs.ShouldNotBeNull();
+            anime.ExternalIDs.TMDB.ShouldBeNull();
+            anime.ExternalIDs.MAL.ShouldNotBeNull();
+            anime.ExternalIDs.MAL.Count.ShouldBe(2);
+            anime.ExternalIDs.MAL[0].ExternalID.ShouldBe("19285");
+            anime.ExternalIDs.MAL[0].Seasons.ShouldBe([new SimklNumberRange(0)]);
+            anime.ExternalIDs.MAL[0].Episodes.ShouldBe([new SimklNumberRange(1)]);
+            anime.ExternalIDs.MAL[0].ExternalSeasons.ShouldBeNull();
+            anime.ExternalIDs.MAL[0].ExternalEpisodes.ShouldBe([new SimklNumberRange(1)]);
+            anime.ExternalIDs.MAL[1].ExternalID.ShouldBe("19391");
+            anime.ExternalIDs.MAL[1].Seasons.ShouldBe([new SimklNumberRange(0)]);
+            anime.ExternalIDs.MAL[1].Episodes.ShouldBe([new SimklNumberRange(2, 10)]);
+            anime.ExternalIDs.MAL[1].ExternalSeasons.ShouldBeNull();
+            anime.ExternalIDs.MAL[1].ExternalEpisodes.ShouldBe([new SimklNumberRange(1, 9)]);
+
             anime.AltTitles.ShouldNotBeNull();
             anime.AltTitles.Count.ShouldBe(2);
             anime.AltTitles[0].Name.ShouldBe("進撃の巨人");
@@ -107,6 +122,7 @@ namespace SimklNET.Json.Anime
             anime.Country.ShouldBe("JP");
             anime.OriginalLanguage.ShouldBe("ja");
             anime.TotalEpisodes.ShouldBe(25U);
+            anime.TotalSpecials.ShouldBe(17U);
             anime.Status.ShouldBe("ended");
             anime.StatusAdditional.ShouldBeNull();
             anime.Network.ShouldBe("NHK");
