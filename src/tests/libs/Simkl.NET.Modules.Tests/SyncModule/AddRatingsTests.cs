@@ -25,8 +25,8 @@ namespace SimklNET.SyncModule
             response.Content.ShouldNotBeNull();
 
             response.Content.Added.ShouldNotBeNull();
-            response.Content.Added.Movies.ShouldBe(1);
-            response.Content.Added.Shows.ShouldBe(2);
+            response.Content.Added.Movies.ShouldBe(1U);
+            response.Content.Added.Shows.ShouldBe(2U);
             response.Content.Added.Statuses.ShouldNotBeNull();
             response.Content.Added.Statuses.Count.ShouldBe(2);
             response.Content.NotFound.ShouldNotBeNull();

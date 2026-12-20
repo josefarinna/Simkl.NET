@@ -75,10 +75,7 @@ namespace SimklNET
 
         private static void ValidateEpisode(SimklScrobbleEpisode episode)
         {
-            if (episode.Season < 0)
-                throw new SimklPostValidationException(nameof(SimklScrobbleEpisode.Season), "the season must not be negative");
-
-            if (episode.Number < 1)
+            if (episode.Number == 0)
                 throw new SimklPostValidationException(nameof(SimklScrobbleEpisode.Number), "the episode number must be at least 1");
 
             if (episode.Number == null && episode.IDs == null)

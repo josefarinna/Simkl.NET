@@ -18,11 +18,11 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Deleted.ShouldNotBeNull();
-            response.Deleted.Movies.ShouldBe(1);
-            response.Deleted.Shows.ShouldBe(0);
-            response.Deleted.Episodes.ShouldBe(1);
-            response.Deleted.Rewatches.ShouldBe(2);
-            response.Deleted.RewatchEpisodes.ShouldBe(3);
+            response.Deleted.Movies.ShouldBe(1U);
+            response.Deleted.Shows.ShouldBe(0U);
+            response.Deleted.Episodes.ShouldBe(1U);
+            response.Deleted.Rewatches.ShouldBe(2U);
+            response.Deleted.RewatchEpisodes.ShouldBe(3U);
             response.Deleted.Statuses.ShouldBeNull();
 
             response.NotFound.ShouldNotBeNull();
@@ -39,10 +39,10 @@ namespace SimklNET.Json.Sync
             episode.IDs.Simkl.ShouldBe(2733977U);
             episode.Seasons.ShouldNotBeNull();
             episode.Seasons.Count.ShouldBe(1);
-            episode.Seasons[0].Number.ShouldBe(1);
+            episode.Seasons[0].Number.ShouldBe(1U);
             episode.Seasons[0].Episodes.ShouldNotBeNull();
             episode.Seasons[0].Episodes!.Count.ShouldBe(1);
-            episode.Seasons[0].Episodes![0].Number.ShouldBe(99);
+            episode.Seasons[0].Episodes![0].Number.ShouldBe(99U);
         }
 
         [Fact]
@@ -52,8 +52,8 @@ namespace SimklNET.Json.Sync
 
             response.ShouldNotBeNull();
             response.Deleted.ShouldNotBeNull();
-            response.Deleted.Movies.ShouldBe(0);
-            response.Deleted.Shows.ShouldBe(1);
+            response.Deleted.Movies.ShouldBe(0U);
+            response.Deleted.Shows.ShouldBe(1U);
             response.Deleted.Episodes.ShouldBeNull();
 
             response.NotFound.ShouldNotBeNull();

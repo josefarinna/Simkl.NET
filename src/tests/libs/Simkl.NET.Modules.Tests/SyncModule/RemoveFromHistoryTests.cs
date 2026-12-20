@@ -24,10 +24,10 @@ namespace SimklNET.SyncModule
             response.Content.ShouldNotBeNull();
 
             response.Content.Deleted.ShouldNotBeNull();
-            response.Content.Deleted.Movies.ShouldBe(1);
-            response.Content.Deleted.Episodes.ShouldBe(1);
-            response.Content.Deleted.Rewatches.ShouldBe(2);
-            response.Content.Deleted.RewatchEpisodes.ShouldBe(3);
+            response.Content.Deleted.Movies.ShouldBe(1U);
+            response.Content.Deleted.Episodes.ShouldBe(1U);
+            response.Content.Deleted.Rewatches.ShouldBe(2U);
+            response.Content.Deleted.RewatchEpisodes.ShouldBe(3U);
             response.Content.NotFound.ShouldNotBeNull();
             response.Content.NotFound.Episodes.ShouldNotBeNull();
             response.Content.NotFound.Episodes.Count.ShouldBe(1);

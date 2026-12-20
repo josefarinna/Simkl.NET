@@ -6,20 +6,20 @@ namespace SimklNET
     public record class SimklPlaybackEpisode
     {
         /// <summary>The season number.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>The episode title, or <c>Episode N</c> if there is none.</summary>
         public string? Title { get; set; }
 
         /// <summary>The TVDB season number. Only set for anime.</summary>
         [JsonPropertyName("tvdb_season")]
-        public int? TVDBSeason { get; set; }
+        public uint? TVDBSeason { get; set; }
 
         /// <summary>The TVDB episode number. Only set for anime.</summary>
         [JsonPropertyName("tvdb_number")]
-        public int? TVDBNumber { get; set; }
+        public uint? TVDBNumber { get; set; }
     }
 }

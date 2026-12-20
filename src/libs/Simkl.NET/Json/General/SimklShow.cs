@@ -15,7 +15,7 @@ namespace SimklNET
         public string? Poster { get; set; }
 
         /// <summary>The episode runtime in minutes.</summary>
-        public int? Runtime { get; set; }
+        public uint? Runtime { get; set; }
 
         /// <summary>The anime type. Only set for anime.</summary>
         public SimklAnimeType? AnimeType { get; set; }

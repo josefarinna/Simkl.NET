@@ -25,6 +25,7 @@ All notable changes to Simkl.NET are documented in this file.
 - `SimklApiAuthenticationException` is abstract and the base class of `SimklApiAuthenticationOAuthException` and `SimklApiAuthenticationDeviceException`, as documented: it was sealed, never thrown, and both derived from `SimklApiException` directly, so `catch (SimklApiAuthenticationException)` caught nothing.
 - A `null` text value (e.g. the `ClientID` of `SimklClient` or of an OAuth post) throws an `ArgumentNullException` on all target frameworks, and an empty one an `ArgumentException` with the message of the library: on .NET 8 and later, they threw them without that message.
 - `SimklContext`, `SimklDefaultContext` and `BaseModule` are not public anymore, and the modules have no public constructors: a context created with `SimklContext.Create` had the modules of a client, but no way to set its authorization. Use `SimklClient`.
+- The numbers of the models are unsigned, as in the rest of the library: the season and episode numbers, the runtimes and the episode and item counts of the sync, playback, scrobble and search by file models (`SimklSyncEpisode`, `SimklSyncWatchedItem`, `SimklSyncCounts`, `SimklPlaybackEpisode`, `SimklScrobbleEpisode`, `SimklSearchFileEpisode`, `SimklMovie.Runtime`, `SimklShow.Runtime`, `SimklCustomListItem`'s counts, `MappedTVDBSeasons`, ...) change from `int?` to `uint?`, and `SimklUserAccount.ID`, `SimklUserRecentlyWatched.ID` and `SimklWatchlistRatings.ID` from `uint` to `uint?`, like the other IDs. Simkl sends no negative values there; years, ratings and error codes stay `int?`. A scrobble with a negative season can't be built anymore, so its validation is removed.
 
 ### Improvements & Fixes
 
@@ -57,6 +58,7 @@ All notable changes to Simkl.NET are documented in this file.
 - **Fewer allocations**: the responses that can be an array, an object or `null` (ratings, the best titles, the random pick, the details of a title, the search by file) are parsed once, without a `JsonDocument`, and on .NET Standard without copying them into a string.
 - **Argument names**: the argument exceptions named the parameter `argument` or `value` instead of the real one (e.g. the `items` of `AddRatingsAsync`, the `ClientID` of an OAuth post). The authentication methods also document the `ArgumentException` of their text values.
 - **Retry-After**: `RetryAfter` of the responses and of `SimklApiRateLimitException` also reads the HTTP date format of the `Retry-After` header (the seconds until then), and its numbers with the invariant culture.
+- **Documentation**: the equality of the models (collections are compared by reference) is documented in the serialization page.
 - **Documentation**: new examples for the incremental sync, the watch history and ratings, the search and the resolution of IDs, and browsing the TV, anime and movie catalog.
 - **Tests**: the test coverage of the library and the source generator is 99.9%. Unused helpers and unreachable checks were removed, and the source generator no longer validates required `bool` and `DateTime` request members against `null`, and computes the hash code of its cached arrays from their values.
 

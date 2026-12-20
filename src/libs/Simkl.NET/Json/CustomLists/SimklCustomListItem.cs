@@ -46,22 +46,22 @@ namespace SimklNET
         public SimklRatings? Ratings { get; set; }
 
         /// <summary>The number of users who watched the title.</summary>
-        public int? Watched { get; set; }
+        public uint? Watched { get; set; }
 
         /// <summary>The number of users who plan to watch the title.</summary>
-        public int? PlanToWatch { get; set; }
+        public uint? PlanToWatch { get; set; }
 
         /// <summary>The number of users who are watching the title.</summary>
-        public int? Watching { get; set; }
+        public uint? Watching { get; set; }
 
         /// <summary>The number of users who completed the title.</summary>
-        public int? Completed { get; set; }
+        public uint? Completed { get; set; }
 
         /// <summary>The number of users who put the title on hold.</summary>
-        public int? Hold { get; set; }
+        public uint? Hold { get; set; }
 
         /// <summary>The number of users who dropped the title.</summary>
-        public int? Dropped { get; set; }
+        public uint? Dropped { get; set; }
 
         /// <summary>The status, like <c>ended</c>.</summary>
         public string? Status { get; set; }
@@ -117,6 +117,6 @@ namespace SimklNET
 
         /// <summary>The TVDB seasons, which the anime covers. Only set for anime.</summary>
         [JsonPropertyName("mapped_tvdb_seasons")]
-        public IReadOnlyList<int>? MappedTVDBSeasons { get; set; }
+        public IReadOnlyList<uint>? MappedTVDBSeasons { get; set; }
     }
 }

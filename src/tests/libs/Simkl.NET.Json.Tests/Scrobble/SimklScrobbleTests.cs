@@ -33,11 +33,11 @@ namespace SimklNET.Json.Scrobble
             scrobble.RewatchStatus.ShouldBeNull();
 
             scrobble.Episode.ShouldNotBeNull();
-            scrobble.Episode.Season.ShouldBe(1);
-            scrobble.Episode.Number.ShouldBe(1);
+            scrobble.Episode.Season.ShouldBe(1U);
+            scrobble.Episode.Number.ShouldBe(1U);
             scrobble.Episode.Title.ShouldBe("Cruelty");
-            scrobble.Episode.TVDBSeason.ShouldBe(1);
-            scrobble.Episode.TVDBNumber.ShouldBe(1);
+            scrobble.Episode.TVDBSeason.ShouldBe(1U);
+            scrobble.Episode.TVDBNumber.ShouldBe(1U);
             scrobble.Episode.IDs.ShouldBeNull();
 
             scrobble.Anime.ShouldNotBeNull();
@@ -92,8 +92,8 @@ namespace SimklNET.Json.Scrobble
             scrobble.RewatchStatus.ShouldBe(SimklRewatchStatus.Active);
 
             scrobble.Episode.ShouldNotBeNull();
-            scrobble.Episode.Season.ShouldBe(1);
-            scrobble.Episode.Number.ShouldBe(1);
+            scrobble.Episode.Season.ShouldBe(1U);
+            scrobble.Episode.Number.ShouldBe(1U);
             scrobble.Episode.Title.ShouldBe("Yankee White");
             scrobble.Episode.TVDBSeason.ShouldBeNull();
             scrobble.Episode.TVDBNumber.ShouldBeNull();

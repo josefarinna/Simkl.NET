@@ -24,7 +24,7 @@ namespace SimklNET.SyncModule
             response.Content.ShouldNotBeNull();
 
             response.Content.Updated.ShouldNotBeNull();
-            response.Content.Updated.Shows.ShouldBe(1);
+            response.Content.Updated.Shows.ShouldBe(1U);
             response.Content.NotFound.ShouldNotBeNull();
             response.Content.Errors.ShouldNotBeNull();
             response.Content.Errors.Count.ShouldBe(1);

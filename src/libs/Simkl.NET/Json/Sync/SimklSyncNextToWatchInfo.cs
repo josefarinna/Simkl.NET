@@ -7,10 +7,10 @@ namespace SimklNET
         public string? Title { get; set; }
 
         /// <summary>The season number. Not set for anime.</summary>
-        public int? Season { get; set; }
+        public uint? Season { get; set; }
 
         /// <summary>The episode number.</summary>
-        public int? Episode { get; set; }
+        public uint? Episode { get; set; }
 
         /// <summary>The release date of the episode.</summary>
         public DateTimeOffset? Date { get; set; }

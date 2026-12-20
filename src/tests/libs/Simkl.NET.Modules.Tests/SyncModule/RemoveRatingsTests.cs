@@ -25,8 +25,8 @@ namespace SimklNET.SyncModule
             response.Content.ShouldNotBeNull();
 
             response.Content.Deleted.ShouldNotBeNull();
-            response.Content.Deleted.Movies.ShouldBe(0);
-            response.Content.Deleted.Shows.ShouldBe(1);
+            response.Content.Deleted.Movies.ShouldBe(0U);
+            response.Content.Deleted.Shows.ShouldBe(1U);
             response.Content.NotFound.ShouldNotBeNull();
             response.Content.NotFound.Movies.ShouldNotBeNull();
             response.Content.NotFound.Movies.Count.ShouldBe(1);

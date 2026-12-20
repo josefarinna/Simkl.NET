@@ -10,7 +10,7 @@ namespace SimklNET
     {
         /// <summary>The Simkl ID.</summary>
         [JsonPropertyName("id")]
-        public uint ID { get; set; }
+        public uint? ID { get; set; }
 
         /// <summary>The type of the title. Only set if the ratings of all types were requested.</summary>
         public SimklMediaType? Type { get; set; }

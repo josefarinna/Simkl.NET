@@ -27,8 +27,8 @@ namespace SimklNET.SearchModule
                 response.Content.Show.ShouldNotBeNull();
                 response.Content.Show.Title.ShouldBe("Dexter");
                 response.Content.Episode.ShouldNotBeNull();
-                response.Content.Episode.Season.ShouldBe(1);
-                response.Content.Episode.Number.ShouldBe(2);
+                response.Content.Episode.Season.ShouldBe(1U);
+                response.Content.Episode.Number.ShouldBe(2U);
             }
             else
             {

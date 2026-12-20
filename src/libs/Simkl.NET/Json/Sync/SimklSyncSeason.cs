@@ -4,7 +4,7 @@ namespace SimklNET
     public record class SimklSyncSeason
     {
         /// <summary>The season number.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>The episodes.</summary>
         public IList<SimklSyncEpisode>? Episodes { get; set; }

@@ -32,9 +32,9 @@ namespace SimklNET.Json.Sync
             show.Status.ShouldBe(SimklWatchlistStatus.Watching);
             show.LastWatched.ShouldBe("S08E02");
             show.NextToWatch.ShouldBe("S08E03");
-            show.WatchedEpisodesCount.ShouldBe(126);
-            show.TotalEpisodesCount.ShouldBe(165);
-            show.NotAiredEpisodesCount.ShouldBe(11);
+            show.WatchedEpisodesCount.ShouldBe(126U);
+            show.TotalEpisodesCount.ShouldBe(165U);
+            show.NotAiredEpisodesCount.ShouldBe(11U);
             show.Movie.ShouldBeNull();
             show.AnimeType.ShouldBeNull();
             show.MappedTVDBSeasons.ShouldBeNull();
@@ -46,7 +46,7 @@ namespace SimklNET.Json.Sync
             show.Show.Title.ShouldBe("Futurama");
             show.Show.Poster.ShouldBe("18/18421459bbf0f06beb");
             show.Show.Year.ShouldBe(1999);
-            show.Show.Runtime.ShouldBe(22);
+            show.Show.Runtime.ShouldBe(22U);
             show.Show.IDs.ShouldNotBeNull();
             show.Show.IDs.Simkl.ShouldBe(3407U);
             show.Show.IDs.Slug.ShouldBe("futurama");
@@ -61,29 +61,29 @@ namespace SimklNET.Json.Sync
 
             show.NextToWatchInfo.ShouldNotBeNull();
             show.NextToWatchInfo.Title.ShouldBe("How the West Was 1010001");
-            show.NextToWatchInfo.Season.ShouldBe(8);
-            show.NextToWatchInfo.Episode.ShouldBe(3);
+            show.NextToWatchInfo.Season.ShouldBe(8U);
+            show.NextToWatchInfo.Episode.ShouldBe(3U);
             show.NextToWatchInfo.Date.ShouldBe(new DateTimeOffset(2023, 8, 7, 7, 0, 0, TimeSpan.FromHours(2)));
 
             show.Seasons.ShouldNotBeNull();
             show.Seasons.Count.ShouldBe(1);
-            show.Seasons[0].Number.ShouldBe(8);
+            show.Seasons[0].Number.ShouldBe(8U);
             show.Seasons[0].Episodes.ShouldNotBeNull();
             show.Seasons[0].Episodes!.Count.ShouldBe(2);
-            show.Seasons[0].Episodes![0].Number.ShouldBe(1);
+            show.Seasons[0].Episodes![0].Number.ShouldBe(1U);
             show.Seasons[0].Episodes![0].WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-04T19:00:00Z"));
             show.Seasons[0].Episodes![0].TVDB.ShouldBeNull();
             show.Seasons[0].Episodes![0].TMDB.ShouldNotBeNull();
-            show.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(8);
-            show.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1);
+            show.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(8U);
+            show.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1U);
             show.Seasons[0].Episodes![0].IDs.ShouldNotBeNull();
             show.Seasons[0].Episodes![0].IDs!.TVDBID.ShouldBe(9781234U);
-            show.Seasons[0].Episodes![0].Runtime.ShouldBe(23);
-            show.Seasons[0].Episodes![1].Number.ShouldBe(2);
+            show.Seasons[0].Episodes![0].Runtime.ShouldBe(23U);
+            show.Seasons[0].Episodes![1].Number.ShouldBe(2U);
             show.Seasons[0].Episodes![1].WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-04T19:40:59Z"));
             show.Seasons[0].Episodes![1].TMDB.ShouldBeNull();
             show.Seasons[0].Episodes![1].IDs!.TVDBID.ShouldBe(9781235U);
-            show.Seasons[0].Episodes![1].Runtime.ShouldBe(22);
+            show.Seasons[0].Episodes![1].Runtime.ShouldBe(22U);
 
             // Anime
             allItems.Anime.ShouldNotBeNull();
@@ -98,9 +98,9 @@ namespace SimklNET.Json.Sync
             anime.Status.ShouldBe(SimklWatchlistStatus.Completed);
             anime.LastWatched.ShouldBe("E2");
             anime.NextToWatch.ShouldBeNull();
-            anime.WatchedEpisodesCount.ShouldBe(2);
-            anime.TotalEpisodesCount.ShouldBe(26);
-            anime.NotAiredEpisodesCount.ShouldBe(0);
+            anime.WatchedEpisodesCount.ShouldBe(2U);
+            anime.TotalEpisodesCount.ShouldBe(26U);
+            anime.NotAiredEpisodesCount.ShouldBe(0U);
             anime.AnimeType.ShouldBe(SimklAnimeType.TV);
             anime.MappedTVDBSeasons.ShouldBe([1, 2]);
             anime.IsRewatch.ShouldBe(true);
@@ -116,7 +116,7 @@ namespace SimklNET.Json.Sync
             anime.Show.Title.ShouldBe("Cowboy Bebop");
             anime.Show.Poster.ShouldBe("36/36842f1bceb6b39");
             anime.Show.Year.ShouldBe(1998);
-            anime.Show.Runtime.ShouldBe(25);
+            anime.Show.Runtime.ShouldBe(25U);
             anime.Show.IDs.ShouldNotBeNull();
             anime.Show.IDs.Simkl.ShouldBe(37089U);
             anime.Show.IDs.Slug.ShouldBe("cowboy-bebop");
@@ -142,19 +142,19 @@ namespace SimklNET.Json.Sync
 
             anime.Seasons.ShouldNotBeNull();
             anime.Seasons.Count.ShouldBe(1);
-            anime.Seasons[0].Number.ShouldBe(1);
+            anime.Seasons[0].Number.ShouldBe(1U);
             anime.Seasons[0].Episodes.ShouldNotBeNull();
             anime.Seasons[0].Episodes!.Count.ShouldBe(1);
-            anime.Seasons[0].Episodes![0].Number.ShouldBe(1);
+            anime.Seasons[0].Episodes![0].Number.ShouldBe(1U);
             anime.Seasons[0].Episodes![0].WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-16T14:02:10Z"));
             anime.Seasons[0].Episodes![0].TVDB.ShouldNotBeNull();
-            anime.Seasons[0].Episodes![0].TVDB!.Season.ShouldBe(1);
-            anime.Seasons[0].Episodes![0].TVDB!.Episode.ShouldBe(1);
+            anime.Seasons[0].Episodes![0].TVDB!.Season.ShouldBe(1U);
+            anime.Seasons[0].Episodes![0].TVDB!.Episode.ShouldBe(1U);
             anime.Seasons[0].Episodes![0].TMDB.ShouldNotBeNull();
-            anime.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(1);
-            anime.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1);
+            anime.Seasons[0].Episodes![0].TMDB!.Season.ShouldBe(1U);
+            anime.Seasons[0].Episodes![0].TMDB!.Episode.ShouldBe(1U);
             anime.Seasons[0].Episodes![0].IDs!.TVDBID.ShouldBe(219121U);
-            anime.Seasons[0].Episodes![0].Runtime.ShouldBe(30);
+            anime.Seasons[0].Episodes![0].Runtime.ShouldBe(30U);
 
             // Movie
             allItems.Movies.ShouldNotBeNull();
@@ -169,9 +169,9 @@ namespace SimklNET.Json.Sync
             movie.Status.ShouldBe(SimklWatchlistStatus.Completed);
             movie.LastWatched.ShouldBeNull();
             movie.NextToWatch.ShouldBeNull();
-            movie.WatchedEpisodesCount.ShouldBe(0);
-            movie.TotalEpisodesCount.ShouldBe(0);
-            movie.NotAiredEpisodesCount.ShouldBe(0);
+            movie.WatchedEpisodesCount.ShouldBe(0U);
+            movie.TotalEpisodesCount.ShouldBe(0U);
+            movie.NotAiredEpisodesCount.ShouldBe(0U);
             movie.Show.ShouldBeNull();
             movie.Seasons.ShouldBeNull();
             movie.IsRewatch.ShouldBe(true);
@@ -182,7 +182,7 @@ namespace SimklNET.Json.Sync
             movie.Movie.Title.ShouldBe("The Godfather");
             movie.Movie.Poster.ShouldBe("10/102447562f6b49ff3a");
             movie.Movie.Year.ShouldBe(1972);
-            movie.Movie.Runtime.ShouldBe(175);
+            movie.Movie.Runtime.ShouldBe(175U);
             movie.Movie.IDs.ShouldNotBeNull();
             movie.Movie.IDs.Simkl.ShouldBe(53434U);
             movie.Movie.IDs.Slug.ShouldBe("the-godfather");

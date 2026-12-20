@@ -33,8 +33,8 @@ namespace SimklNET.Json.Scrobble
             post.Show.IDs.TVDB.ShouldBe("153021");
 
             post.Episode.ShouldNotBeNull();
-            post.Episode.Season.ShouldBe(1);
-            post.Episode.Number.ShouldBe(3);
+            post.Episode.Season.ShouldBe(1U);
+            post.Episode.Number.ShouldBe(3U);
             post.Episode.Title.ShouldBeNull();
             post.Episode.IDs.ShouldBeNull();
 
@@ -143,7 +143,6 @@ namespace SimklNET.Json.Scrobble
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids } },
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow(), Episode = episode },
                 new SimklScrobblePost { Progress = 5, Anime = new SimklShow() },
-                new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = -1, Number = 1 } },
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1, Number = 0 } },
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1 } }
             ];

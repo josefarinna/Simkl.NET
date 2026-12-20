@@ -6,7 +6,7 @@ namespace SimklNET
     public record class SimklSyncLibraryEpisode
     {
         /// <summary>The episode number.</summary>
-        public int? Number { get; set; }
+        public uint? Number { get; set; }
 
         /// <summary>When the user watched the episode. Only set when requested.</summary>
         public DateTime? WatchedAt { get; set; }
@@ -30,6 +30,6 @@ namespace SimklNET
         public SimklSyncEpisodeIDs? IDs { get; set; }
 
         /// <summary>The episode runtime in minutes. Only set when requested.</summary>
-        public int? Runtime { get; set; }
+        public uint? Runtime { get; set; }
     }
 }

@@ -15,7 +15,7 @@ namespace SimklNET
         public string? Poster { get; set; }
 
         /// <summary>The runtime in minutes.</summary>
-        public int? Runtime { get; set; }
+        public uint? Runtime { get; set; }
 
         /// <summary>The movie IDs.</summary>
         [JsonPropertyName("ids")]

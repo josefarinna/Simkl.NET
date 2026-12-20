@@ -20,16 +20,16 @@ namespace SimklNET
         public DateTime? LastWatchedAt { get; set; }
 
         /// <summary>The number of episodes. Only set with counters or episodes.</summary>
-        public int? EpisodesTotal { get; set; }
+        public uint? EpisodesTotal { get; set; }
 
         /// <summary>The number of aired episodes. Only set with counters or episodes.</summary>
-        public int? EpisodesAired { get; set; }
+        public uint? EpisodesAired { get; set; }
 
         /// <summary>The number of not yet aired episodes. Only set with counters or episodes.</summary>
-        public int? EpisodesToBeAired { get; set; }
+        public uint? EpisodesToBeAired { get; set; }
 
         /// <summary>The number of watched episodes. Only set with counters or episodes.</summary>
-        public int? EpisodesWatched { get; set; }
+        public uint? EpisodesWatched { get; set; }
 
         /// <summary>The seasons. Only set with counters or episodes.</summary>
         public IReadOnlyList<SimklSyncWatchedSeason>? Seasons { get; set; }

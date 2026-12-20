@@ -15,19 +15,19 @@ namespace SimklNET.Json.Anime
             episodes[0].Type.ShouldBe(SimklEpisodeType.Episode);
             episodes[0].Date.ShouldBe(TestUtility.ParseUTCDateTime("2013-04-06T15:30:00Z"));
             episodes[0].TVDB.ShouldNotBeNull();
-            episodes[0].TVDB!.Season.ShouldBe(1);
-            episodes[0].TVDB!.Episode.ShouldBe(1);
+            episodes[0].TVDB!.Season.ShouldBe(1U);
+            episodes[0].TVDB!.Episode.ShouldBe(1U);
             episodes[0].TMDB.ShouldNotBeNull();
-            episodes[0].TMDB!.Season.ShouldBe(1);
-            episodes[0].TMDB!.Episode.ShouldBe(1);
-            episodes[1].TVDB!.Episode.ShouldBe(2);
-            episodes[1].TMDB!.Episode.ShouldBe(2);
+            episodes[0].TMDB!.Season.ShouldBe(1U);
+            episodes[0].TMDB!.Episode.ShouldBe(1U);
+            episodes[1].TVDB!.Episode.ShouldBe(2U);
+            episodes[1].TMDB!.Episode.ShouldBe(2U);
             episodes[2].Season.ShouldBe(0U);
             episodes[2].Type.ShouldBe(SimklEpisodeType.Special);
             episodes[2].TVDB.ShouldBeNull();
             episodes[2].TMDB.ShouldNotBeNull();
-            episodes[2].TMDB!.Season.ShouldBe(0);
-            episodes[2].TMDB!.Episode.ShouldBe(1);
+            episodes[2].TMDB!.Season.ShouldBe(0U);
+            episodes[2].TMDB!.Episode.ShouldBe(1U);
         }
 
         [Fact]
