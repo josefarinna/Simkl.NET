@@ -19,6 +19,13 @@ namespace SimklNET
         [JsonPropertyName("ids")]
         public SimklIDs? IDs { get; set; }
 
+        /// <summary>
+        /// The entries of other sites, which each hold a part of the show, like a revival that TMDB lists as its own show.
+        /// <see langword="null" /> for most shows. <see cref="IDs" /> always has the main IDs.
+        /// </summary>
+        [JsonPropertyName("ext_ids")]
+        public SimklExternalIDs? ExternalIDs { get; set; }
+
         /// <summary>The Simkl rank.</summary>
         public uint? Rank { get; set; }
 
@@ -79,6 +86,9 @@ namespace SimklNET
         /// <summary>The number of aired and announced episodes.</summary>
         public uint? TotalEpisodes { get; set; }
 
+        /// <summary>The number of specials.</summary>
+        public uint? TotalSpecials { get; set; }
+
         /// <summary>The airing years as display text, like <c>2011 - 2019</c>, or <c>2025 - Now</c> for a running show.</summary>
         public string? YearStartEnd { get; set; }
 
@@ -97,7 +107,7 @@ namespace SimklNET
         /// <summary>The titles with the same genres.</summary>
         public IReadOnlyList<SimklRelatedItem>? Similar { get; set; }
 
-        /// <summary>The franchises, which the show belongs to. The Simkl API documentation doesn't list this property.</summary>
+        /// <summary>The official Simkl franchise lists, which include the show. Empty, if the show is in no franchise.</summary>
         public IReadOnlyList<SimklFranchise>? Franchises { get; set; }
     }
 }

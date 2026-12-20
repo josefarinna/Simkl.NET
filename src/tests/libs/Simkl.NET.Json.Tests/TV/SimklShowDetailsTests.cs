@@ -11,6 +11,7 @@ namespace SimklNET.Json.TV
             show.Year.ShouldBeNull();
             show.Type.ShouldBeNull();
             show.IDs.ShouldBeNull();
+            show.ExternalIDs.ShouldBeNull();
             show.Rank.ShouldBeNull();
             show.DropRate.ShouldBeNull();
             show.Poster.ShouldBeNull();
@@ -29,6 +30,7 @@ namespace SimklNET.Json.TV
             show.LastAired.ShouldBeNull();
             show.Airs.ShouldBeNull();
             show.TotalEpisodes.ShouldBeNull();
+            show.TotalSpecials.ShouldBeNull();
             show.YearStartEnd.ShouldBeNull();
             show.Ratings.ShouldBeNull();
             show.Trailers.ShouldBeNull();
@@ -72,9 +74,43 @@ namespace SimklNET.Json.TV
             franchise.TopItems.Count.ShouldBe(2);
             franchise.TopItems[0].Title.ShouldBe("Better Call Saul");
             franchise.TopItems[0].Year.ShouldBe(2015);
+            franchise.TopItems[0].ReleaseDate.ShouldBe(TestUtility.ParseUTCDateTime("2015-02-08T00:00:00Z"));
             franchise.TopItems[0].Type.ShouldBe(SimklMediaType.TV);
             franchise.TopItems[0].IDs.ShouldNotBeNull();
             franchise.TopItems[0].IDs!.Simkl.ShouldBe(46614U);
+        }
+
+        [Fact]
+        public async Task TestSimklShowDetailsWithExternalIDsSingleObjectReader()
+        {
+            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV\\show_ext_ids.json");
+
+            show.ShouldNotBeNull();
+            show.Title.ShouldBe("Will & Grace");
+            show.IDs.ShouldNotBeNull();
+            show.IDs.Simkl.ShouldBe(1357U);
+            show.IDs.TMDB.ShouldBe("4454");
+            show.TotalEpisodes.ShouldBe(246U);
+            show.TotalSpecials.ShouldBe(12U);
+
+            show.ExternalIDs.ShouldNotBeNull();
+            show.ExternalIDs.MAL.ShouldBeNull();
+            show.ExternalIDs.TMDB.ShouldNotBeNull();
+            show.ExternalIDs.TMDB.Count.ShouldBe(2);
+
+            SimklExternalTitlePart revival = show.ExternalIDs.TMDB[0];
+            revival.ExternalID.ShouldBe("74321");
+            revival.Seasons.ShouldBe([new SimklNumberRange(9, 11)]);
+            revival.Episodes.ShouldBeNull();
+            revival.ExternalSeasons.ShouldBe([new SimklNumberRange(1, 3)]);
+            revival.ExternalEpisodes.ShouldBeNull();
+
+            SimklExternalTitlePart special = show.ExternalIDs.TMDB[1];
+            special.ExternalID.ShouldBe("74321");
+            special.Seasons.ShouldBe([new SimklNumberRange(0)]);
+            special.Episodes.ShouldBe([new SimklNumberRange(12)]);
+            special.ExternalSeasons.ShouldBe([new SimklNumberRange(0)]);
+            special.ExternalEpisodes.ShouldBe([new SimklNumberRange(1)]);
         }
 
         private static void AssertShow(SimklShowDetails? show)
@@ -92,6 +128,7 @@ namespace SimklNET.Json.TV
             show.IDs.IMDB.ShouldBe("tt0944947");
             show.IDs.TMDB.ShouldBe("1399");
             show.IDs.TraktSlug.ShouldBe("game-of-thrones");
+            show.ExternalIDs.ShouldBeNull();
 
             show.Rank.ShouldBe(6U);
             show.DropRate.ShouldBe("1.2%");
@@ -117,6 +154,7 @@ namespace SimklNET.Json.TV
             show.Airs.Timezone.ShouldBe("America/New_York");
 
             show.TotalEpisodes.ShouldBe(73U);
+            show.TotalSpecials.ShouldBe(55U);
             show.YearStartEnd.ShouldBe("2011-2019");
 
             show.Ratings.ShouldNotBeNull();

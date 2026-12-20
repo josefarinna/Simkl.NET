@@ -11,6 +11,7 @@
     "tmdb": "1399",
     "traktslug": "game-of-thrones"
   },
+  "ext_ids": null,
   "rank": 6,
   "droprate": "1.2%",
   "poster": "57/5742576cd8f59fcb0",
@@ -37,6 +38,7 @@
     "timezone": "America/New_York"
   },
   "total_episodes": 73,
+  "total_specials": 55,
   "year_start_end": "2011-2019",
   "ratings": {
     "simkl": {

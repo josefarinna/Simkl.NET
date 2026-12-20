@@ -53,6 +53,7 @@ namespace SimklNET.Json.Sync
             show.Show.IDs.IMDB.ShouldBe("tt0149460");
             show.Show.IDs.TVDB.ShouldBe("73871");
             show.Show.IDs.TMDB.ShouldBeNull();
+            show.Show.ExternalIDs.ShouldBeNull();
 
             show.Memo.ShouldNotBeNull();
             show.Memo.Text.ShouldBe("Rewatch with subtitles");
@@ -123,6 +124,21 @@ namespace SimklNET.Json.Sync
             anime.Show.IDs.AniDB.ShouldBe("23");
             anime.Show.IDs.AniList.ShouldBe("1");
             anime.Show.IDs.Kitsu.ShouldBe("1");
+
+            anime.Show.ExternalIDs.ShouldNotBeNull();
+            anime.Show.ExternalIDs.TMDB.ShouldBeNull();
+            anime.Show.ExternalIDs.MAL.ShouldNotBeNull();
+            anime.Show.ExternalIDs.MAL.Count.ShouldBe(2);
+            anime.Show.ExternalIDs.MAL[0].ExternalID.ShouldBe("4037");
+            anime.Show.ExternalIDs.MAL[0].Seasons.ShouldBe([new SimklNumberRange(0)]);
+            anime.Show.ExternalIDs.MAL[0].Episodes.ShouldBe([new SimklNumberRange(1)]);
+            anime.Show.ExternalIDs.MAL[0].ExternalSeasons.ShouldBeNull();
+            anime.Show.ExternalIDs.MAL[0].ExternalEpisodes.ShouldBe([new SimklNumberRange(1)]);
+            anime.Show.ExternalIDs.MAL[1].ExternalID.ShouldBe("17205");
+            anime.Show.ExternalIDs.MAL[1].Seasons.ShouldBe([new SimklNumberRange(0)]);
+            anime.Show.ExternalIDs.MAL[1].Episodes.ShouldBe([new SimklNumberRange(3)]);
+            anime.Show.ExternalIDs.MAL[1].ExternalSeasons.ShouldBeNull();
+            anime.Show.ExternalIDs.MAL[1].ExternalEpisodes.ShouldBe([new SimklNumberRange(1)]);
 
             anime.Seasons.ShouldNotBeNull();
             anime.Seasons.Count.ShouldBe(1);

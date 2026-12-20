@@ -55,6 +55,10 @@ namespace SimklNET
         /// <para>
         /// Read them back with <see cref="SimklAllItemsExtendedInfo.FullSeasonsTMDB" /> in <see cref="SimklSyncModule.GetAllItemsAsync" />.
         /// </para>
+        /// <para>
+        /// A show named by a TMDB show of its <see cref="SimklExternalIDs.TMDB" /> (in <see cref="SimklIDs.TMDB" />) is always read with
+        /// that TMDB show's numbers, with or without this flag: TMDB show <c>74321</c> season 3 episode 18 is Will &amp; Grace season 11 episode 18.
+        /// </para>
         /// </summary>
         [JsonPropertyName("use_tmdb_seasons")]
         public bool? UseTMDBSeasons { get; set; }

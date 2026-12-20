@@ -14,6 +14,8 @@ namespace SimklNET.Json.TV
             episode.Number.ShouldBeNull();
             episode.Type.ShouldBeNull();
             episode.FinaleType.ShouldBeNull();
+            episode.TVDB.ShouldBeNull();
+            episode.TMDB.ShouldBeNull();
             episode.Aired.ShouldBeNull();
             episode.Image.ShouldBeNull();
             episode.Date.ShouldBeNull();
@@ -48,6 +50,10 @@ namespace SimklNET.Json.TV
             episode.Ratings.IMDB.Votes.ShouldBe(42187U);
             episode.IDs.ShouldNotBeNull();
             episode.IDs.SimklID.ShouldBe(310766U);
+            episode.TVDB.ShouldBeNull();
+            episode.TMDB.ShouldNotBeNull();
+            episode.TMDB.Season.ShouldBe(1);
+            episode.TMDB.Episode.ShouldBe(1);
 
             SimklEpisode finale = episodes[1];
             finale.Season.ShouldBe(8U);
@@ -56,6 +62,9 @@ namespace SimklNET.Json.TV
             finale.Date.ShouldBe(TestUtility.ParseUTCDateTime("2019-05-20T01:00:00Z"));
             finale.Date!.Value.Kind.ShouldBe(DateTimeKind.Utc);
             finale.Ratings!.IMDB!.Rating.ShouldBe(4f);
+            finale.TMDB.ShouldNotBeNull();
+            finale.TMDB.Season.ShouldBe(8);
+            finale.TMDB.Episode.ShouldBe(6);
 
             SimklEpisode special = episodes[2];
             special.Season.ShouldBe(0U);
@@ -64,6 +73,7 @@ namespace SimklNET.Json.TV
             special.Ratings!.IMDB.ShouldNotBeNull();
             special.Ratings.IMDB.Rating.ShouldBeNull();
             special.Ratings.IMDB.Votes.ShouldBeNull();
+            special.TMDB.ShouldBeNull();
         }
     }
 }
