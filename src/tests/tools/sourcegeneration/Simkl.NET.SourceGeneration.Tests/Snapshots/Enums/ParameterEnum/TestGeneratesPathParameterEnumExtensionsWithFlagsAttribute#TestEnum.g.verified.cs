@@ -148,14 +148,17 @@ namespace SourceGeneraterTestNamespace
     /// <summary>JSON converter for <see cref="TestEnum" />.</summary>
     public sealed class TestEnumJsonConverter : JsonConverter<TestEnum>
     {
+        /// <inheritdoc />
         public override bool CanConvert(Type typeToConvert) => typeof(TestEnum) == typeToConvert;
 
+        /// <inheritdoc />
         public override TestEnum Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             string? enumValue = reader.GetString();
             return string.IsNullOrEmpty(enumValue) ? default : enumValue.ToTestEnum();
         }
 
+        /// <inheritdoc />
         public override void Write(Utf8JsonWriter writer, TestEnum value, JsonSerializerOptions options)
             => writer.WriteStringValue(value.ToJson());
     }

@@ -25,14 +25,13 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Description>A .NET wrapper library for the Simkl API: AUTH V2 authentication and synchronization of the user's library.</Description>
     <Authors>José Fariña</Authors>
     <Company>José Fariña</Company>
     <DefaultLanguage>en-US</DefaultLanguage>
     <PackageProjectUrl>https://josefarinna.github.io/Simkl.NET</PackageProjectUrl>
     <RepositoryUrl>https://github.com/josefarinna/Simkl.NET</RepositoryUrl>
-    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageTags>simkl rest api dotnet</PackageTags>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageTags>simkl rest api client dotnet tv anime movies scrobble</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <Product>Simkl.NET ($(TargetFramework))</Product>
     <Title>Simkl.NET</Title>
+    <Description>A .NET wrapper library for the Simkl API: AUTH V2 authentication (PKCE and device), the sync of the user's library (history, watchlists, ratings, playback), scrobbling, search, custom lists, users, the TV, anime and movie catalog, trending lists and calendars. Supports Native AOT and trimming.</Description>
     <!-- Adds ThisAssembly.NuGetPackageVersion, used as default app version and in the default user agent. -->
     <NBGV_ThisAssemblyIncludesPackageVersion>true</NBGV_ThisAssemblyIncludesPackageVersion>
   </PropertyGroup>

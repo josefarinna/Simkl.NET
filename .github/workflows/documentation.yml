@@ -9,7 +9,8 @@ on:
       environment_name:
         required: true
         type: string
-      project_name:
+      # The projects whose assemblies docfx.json documents, separated by semicolons.
+      project_names:
         required: true
         type: string
       build_configuration:
@@ -47,11 +48,13 @@ jobs:
       - name: Setup DocFX
         run: dotnet tool update -g docfx
 
-      - name: Restore dependencies
-        run: dotnet restore ${{ inputs.project_name }}
-
-      - name: Build library
-        run: dotnet build ${{ inputs.project_name }} --configuration ${{ inputs.build_configuration }} --no-restore
+      - name: Build libraries
+        shell: pwsh
+        run: |
+          foreach ($project in "${{ inputs.project_names }}" -split ';') {
+            dotnet build "$project" --configuration "${{ inputs.build_configuration }}"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Build documentation
         working-directory: docs

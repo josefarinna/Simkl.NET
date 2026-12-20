@@ -108,6 +108,6 @@ jobs:
     with:
       should_run: ${{ github.event_name != 'pull_request' &&!contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
       environment_name: ${{ needs.init.outputs.environment_name }}
-      project_name: 'src/libs/Simkl.NET/Simkl.NET.csproj'
+      project_names: 'src/libs/Simkl.NET/Simkl.NET.csproj;src/libs/Simkl.NET.HttpClientFactory/Simkl.NET.HttpClientFactory.csproj'
       build_configuration: Release
       artifacts_archive_name: 'Simkl.NET-Documentation-${{ needs.init.outputs.target_branch_name }}'
