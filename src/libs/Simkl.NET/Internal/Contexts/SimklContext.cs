@@ -143,8 +143,19 @@ namespace SimklNET
             {
                 // Simkl recommends descriptive user agents like "MyApp/1.0 (https://myapp.com)", so spaces are allowed.
                 ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "user agent must not be null or empty or only whitespace", checkSpaces: false);
+
+                // It is checked here, so that an invalid value doesn't fail every request later.
+                if (!IsValidUserAgent(value))
+                    throw new ArgumentException("user agent must be a valid User-Agent header value, like \"MyApp/1.0 (https://myapp.com)\"", nameof(value));
+
                 _userAgent = value;
             }
+        }
+
+        private static bool IsValidUserAgent(string value)
+        {
+            using var requestMessage = new HttpRequestMessage();
+            return requestMessage.Headers.UserAgent.TryParseAdd(value);
         }
 
         protected SimklContext(string clientID, string? clientSecret, string? userAgent)

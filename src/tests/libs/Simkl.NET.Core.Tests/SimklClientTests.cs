@@ -67,6 +67,24 @@ namespace SimklNET
             act.ShouldThrow<ArgumentNullException>();
         }
 
+        [Theory]
+        [InlineData("my app/1.0 [beta]")]
+        [InlineData("MyApp/1.0 (unclosed")]
+        [InlineData("MyApp/1.0\r\nX-Injected: 1")]
+        [InlineData("")]
+        [InlineData(" ")]
+        public void TestSimklClientUserAgentThrowsArgumentException(string userAgent)
+        {
+            var client = new SimklClient("clientID");
+
+            Should.Throw<ArgumentException>(() => client.UserAgent = userAgent);
+            client.UserAgent.ShouldBe($"Simkl.NET/{client.AppVersion}");
+        }
+
+        [Fact]
+        public void TestSimklClientWithInvalidUserAgentThrowsArgumentException()
+            => Should.Throw<ArgumentException>(() => new SimklClient("clientID", userAgent: "MyApp/1.0 (unclosed"));
+
         [Fact]
         public void TestSimklClientProperties()
         {

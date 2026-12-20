@@ -57,6 +57,7 @@ namespace SimklNET.Json.CustomLists
             Should.NotThrow(new SimklCustomListItemsPost { Movies = [new SimklCustomListItemPost { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
             Should.NotThrow(new SimklCustomListItemsPost { Shows = [new SimklCustomListItemPost { Title = "Dexter" }] }.Validate);
             Should.NotThrow(new SimklCustomListItemsPost { Anime = [new SimklCustomListItemPost { IDs = new SimklIDs { AniList = "20" } }] }.Validate);
+            Should.NotThrow(new SimklCustomListItemsPost { Movies = [new SimklCustomListItemPost { IDs = new SimklIDs { Letterboxd = "inception" } }] }.Validate);
             Should.NotThrow(new SimklCustomListItemsPost { Movies = [.. Enumerable.Range(1, 1000).Select(index => new SimklCustomListItemPost { IDs = new SimklIDs { Simkl = (uint)index } })] }.Validate);
         }
 

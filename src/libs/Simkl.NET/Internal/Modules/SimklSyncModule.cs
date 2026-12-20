@@ -92,10 +92,15 @@ namespace SimklNET
 
         private Task<SimklResponse<SimklSyncAddedResponse>> AddRatingsImplAsync(SimklSyncRatingsPost ratingsPost, CancellationToken cancellationToken)
         {
-            if (ratingsPost != null
-                && (ratingsPost.Movies ?? []).Concat(ratingsPost.Shows ?? []).Concat(ratingsPost.Anime ?? []).Any(item => item.Rating is not (>= 1 and <= 10)))
+            if (ratingsPost != null)
             {
-                throw new SimklPostValidationException(nameof(SimklSyncRatingItem.Rating), "rating must be between 1 and 10");
+                IEnumerable<SimklSyncRatingItem?> items = (ratingsPost.Movies ?? []).Concat(ratingsPost.Shows ?? []).Concat(ratingsPost.Anime ?? []);
+
+                if (items.Any(item => item == null))
+                    throw new SimklPostValidationException(nameof(SimklSyncRatingsPost), "every rated item must be set");
+
+                if (items.Any(item => item!.Rating is not (>= 1 and <= 10)))
+                    throw new SimklPostValidationException(nameof(SimklSyncRatingItem.Rating), "rating must be between 1 and 10");
             }
 
             var request = new SyncRatingsAddPostRequest { SimklSyncRatingsPost = ratingsPost! };

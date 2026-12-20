@@ -80,5 +80,15 @@ namespace SimklNET
 
         /// <summary>The MyDramaList ID (e.g. <c>18452</c>). Only set in responses.</summary>
         public string? MDL { get; set; }
+
+        /// <summary>Gets, whether any ID is set. Simkl treats <c>0</c> and empty IDs as missing.</summary>
+        internal bool HasAnyID
+            => Simkl > 0 || SimklID > 0
+            || HasValue(Slug) || HasValue(IMDB) || HasValue(TMDB) || HasValue(TVDB) || HasValue(MAL) || HasValue(AniDB) || HasValue(AniList)
+            || HasValue(Kitsu) || HasValue(AniSearch) || HasValue(AnimePlanet) || HasValue(LiveChart) || HasValue(Letterboxd)
+            || HasValue(Netflix) || HasValue(Hulu) || HasValue(Crunchyroll) || HasValue(TVDBSlug) || HasValue(MDLSlug)
+            || HasValue(TraktSlug) || HasValue(MDL);
+
+        private static bool HasValue(string? id) => !string.IsNullOrWhiteSpace(id);
     }
 }

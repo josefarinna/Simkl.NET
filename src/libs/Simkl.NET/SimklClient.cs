@@ -90,6 +90,7 @@ namespace SimklNET
         /// Gets or sets the User Agent that will be used in all API requests.
         /// <para>Simkl requires a descriptive identifier for your app, ideally <c>name/version</c>.</para>
         /// </summary>
+        /// <exception cref="ArgumentException">Thrown, if the value is empty or not a valid <c>User-Agent</c> header value.</exception>
         public string UserAgent
         {
             get => _context.UserAgent;

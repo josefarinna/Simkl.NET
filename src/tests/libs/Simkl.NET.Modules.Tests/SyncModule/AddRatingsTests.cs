@@ -61,6 +61,14 @@ namespace SimklNET.SyncModule
 
             act = () => client.Sync.AddRatingsAsync(new SimklSyncRatingsPost(), TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<SimklPostValidationException>();
+
+            var postWithNullItem = new SimklSyncRatingsPost
+            {
+                Movies = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = TestConstants.Anime.SimklAnimeID }, Rating = 8 }, null!]
+            };
+
+            act = () => client.Sync.AddRatingsAsync(postWithNullItem, TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<SimklPostValidationException>();
         }
     }
 }
