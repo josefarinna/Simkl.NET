@@ -35,7 +35,7 @@ SimklResponse<SimklSyncAllItems> changedItems = await client.Sync.GetAllItemsAsy
 |------|-------------|
 | `Full` | Full information for each item. |
 | `FullAnimeSeasons` | Full information for each item, with anime seasons. |
-| `FullSeasonsTMDB` | Full information for each item, with the TMDB season and episode numbers of each episode. |
+| `FullSeasonsTMDB` | Full information for each item, with the TMDB season and episode numbers of each episode, and the `ExternalIDs` of each show: the numbers of an episode belong to the TMDB show of `ExternalIDs.TMDB` that holds it, or else to the main TMDB show. |
 | `SimklIDsOnly` | Only the Simkl IDs of each item. |
 | `IDsOnly` | Only the IDs of each item. |
 
