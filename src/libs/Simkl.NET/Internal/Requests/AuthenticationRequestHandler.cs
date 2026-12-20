@@ -66,55 +66,60 @@ namespace SimklNET
             request.Validate();
 
             uint intervalInSeconds = device.IntervalInSeconds;
-            uint totalExpiredSeconds = 0;
 
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var pollRequest = new AuthorizationPollRequest
+                using var pollRequest = new AuthorizationPollRequest
                 {
                     SimklAuthorizationPollPost = request.SimklAuthorizationPollPost,
                     Flags = request.Flags
                 };
 
-                using RequestResponse response = await ExecutePollingRequestAsync(context, pollRequest, cancellationToken).ConfigureAwait(false);
+                ExceptionParameters pendingParameters;
 
-                if (response.ResponseMessage.StatusCode == HttpStatusCode.OK)
+                // The response is released before waiting for the next poll.
+                using (RequestResponse response = await ExecutePollingRequestAsync(context, pollRequest, cancellationToken).ConfigureAwait(false))
                 {
-                    var contentResponse = (ContentRequestResponse)response;
-                    SimklAuthorization? authorization = await contentResponse.ResponseContentStream.ReadAsJsonAsync<SimklAuthorization>(cancellationToken).ConfigureAwait(false);
-                    context.Authorization = authorization;
+                    if (response.ResponseMessage.StatusCode == HttpStatusCode.OK && response is ContentRequestResponse contentResponse
+                        && contentResponse.ResponseContentStream != Stream.Null)
+                    {
+                        SimklAuthorization? authorization = await contentResponse.ResponseContentStream.ReadAsJsonAsync<SimklAuthorization>(cancellationToken).ConfigureAwait(false);
 
-                    return SimklResponse<SimklAuthorization>.Create(
-                        response.ResponseMessage.StatusCode, authorization, response.SimklHeaders,
-                        response.ResponseMessage.Headers, response.ResponseMessage.Content.Headers);
-                }
+                        if (authorization != null)
+                        {
+                            context.Authorization = authorization;
 
-                if (response is PendingPollingResponse pendingResponse)
-                {
+                            // The authorization was read from the content, so the response has one.
+                            return SimklResponse<SimklAuthorization>.Create(
+                                response.ResponseMessage.StatusCode, authorization, response.SimklHeaders,
+                                response.ResponseMessage.Headers, response.ResponseMessage.Content!.Headers);
+                        }
+                    }
+
+                    if (response is not PendingPollingResponse pendingResponse)
+                    {
+                        // Unsuccessful status codes are already handled while executing the request, so only successful responses
+                        // without an authorization remain here (another status code than 200, or no content).
+                        throw new SimklApiAuthenticationDeviceException("Device authorization polling failed - unexpected response",
+                            await ExceptionParameters.CreateAsync(pollRequest, response.ResponseMessage, response.SimklHeaders, true, cancellationToken).ConfigureAwait(false));
+                    }
+
                     // "slow_down": the device polled faster than the interval, so 5 seconds must be added to the interval.
                     if (pendingResponse.IsSlowDown)
                         intervalInSeconds += Constants.OAuthErrors.SlowDownIntervalIncreaseInSeconds;
 
-                    totalExpiredSeconds += intervalInSeconds;
-
-                    if (totalExpiredSeconds >= device.ExpiresInSeconds)
-                    {
-                        throw new SimklApiAuthenticationDeviceException("Device authorization polling timed out.", pendingResponse.Parameters);
-                    }
-
-                    await Task.Delay(TimeSpan.FromSeconds(intervalInSeconds), cancellationToken).ConfigureAwait(false);
-                    continue;
+                    pendingParameters = pendingResponse.Parameters;
                 }
 
-                // Unsuccessful status codes are already handled while executing the request,
-                // so only unexpected successful status codes remain here.
-                throw new SimklApiAuthenticationDeviceException("Device authorization polling failed - unexpected response status code",
-                    await ExceptionParameters.CreateAsync(request, response.ResponseMessage, response.SimklHeaders, true, cancellationToken).ConfigureAwait(false));
+                await Task.Delay(TimeSpan.FromSeconds(intervalInSeconds), cancellationToken).ConfigureAwait(false);
+
+                // The device code expires by the clock: the requests take time too, so the sum of the intervals is not enough.
+                if (device.IsExpiredUnused)
+                    throw new SimklApiAuthenticationDeviceException("Device authorization polling timed out.", pendingParameters);
             }
         }
-
         private static async Task<RequestResponse> ExecutePollingRequestAsync(SimklContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
@@ -152,11 +157,18 @@ namespace SimklNET
                     throw CreateException(parameters);
                 }
 
+                Stream responseContentStream = Stream.Null;
+
+                // A response without content has no content (.NET Framework) or an empty one (.NET 5 and later), which isn't read.
+                if (responseMessage.StatusCode != HttpStatusCode.NoContent && responseMessage.Content != null
+                    && responseMessage.Content.Headers.ContentLength != 0)
+                {
 #if NET5_0_OR_GREATER
-                Stream responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
+                    responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
 #else
-                Stream responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
+                    responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
 #endif
+                }
 
                 return new ContentRequestResponse
                 {

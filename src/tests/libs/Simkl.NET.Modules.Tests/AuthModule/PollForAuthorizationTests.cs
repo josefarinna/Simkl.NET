@@ -175,6 +175,69 @@ namespace SimklNET.AuthModule
             Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
             SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
             exception.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+            exception.RequestUri.ShouldNotBeNull().AbsolutePath.ShouldBe("/oauth2/token");
+        }
+
+        [Theory]
+        [InlineData(HttpStatusCode.OK, null)]
+        [InlineData(HttpStatusCode.OK, "null")]
+        [InlineData(HttpStatusCode.NoContent, null)]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionForResponseWithoutAuthorization(HttpStatusCode statusCode, string? content)
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ => new HttpResponseMessage(statusCode)
+            {
+                Content = content != null ? new StringContent(content, Encoding.UTF8, "application/json") : null
+            });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(statusCode);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionWhenDeviceExpiresDuringSlowRequests()
+        {
+            // Each request takes 0.6 seconds, so the device code expires before the sum of the intervals (1 second each) reaches 3.
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ =>
+            {
+                Thread.Sleep(600);
+                return new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(AuthorizationPendingJson, Encoding.UTF8, "application/json") };
+            });
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 3),
+                TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationDisposesPendingResponseAndRequests()
+        {
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            var pendingContent = new TrackingStringContent(AuthorizationPendingJson);
+            var requests = new List<HttpRequestMessage>();
+            bool pendingContentDisposedBeforeNextPoll = false;
+
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, requestMessage =>
+            {
+                requests.Add(requestMessage);
+
+                if (requests.Count == 1)
+                    return new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = pendingContent };
+
+                pendingContentDisposedBeforeNextPoll = pendingContent.IsDisposed;
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(authorizationContent, Encoding.UTF8, "application/json") };
+            });
+
+            await client.Auth.PollForAuthorizationAsync(CreateDevice(1, 60), TestContext.Current.CancellationToken);
+
+            // The pending response is released before waiting for the next poll, and every poll request is disposed.
+            pendingContentDisposedBeforeNextPoll.ShouldBeTrue();
+            requests.Count.ShouldBe(2);
+
+            foreach (HttpRequestMessage request in requests)
+                Should.Throw<ObjectDisposedException>(() => request.Content!.ReadAsStringAsync());
         }
 
         [Fact]
