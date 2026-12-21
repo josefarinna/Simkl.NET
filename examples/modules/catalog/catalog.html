@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Browse the Catalog | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Browse the Catalog | Simkl.NET ">
+    
+    
+      <link rel="shortcut icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../toc.html">
+      <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../index.html">
+                <img id="logo" class="svg" src="../../../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="browse-the-catalog">Browse the Catalog</h1>
+
+<p>In this example we browse the TV shows of a genre page by page, read the details and the episodes of a show, map its episodes to TMDB, the best anime of the year and the details of a movie.</p>
+<p>The details and the episodes only need the Client ID. The best titles, the premieres, the airing titles and the genres also need an access token of a user.</p>
+<pre><code class="lang-csharp">Console.WriteLine(&quot;Please enter your Simkl Client ID:&quot;);
+string? clientID = Console.ReadLine();
+
+Console.WriteLine(&quot;Please enter an access token of a Simkl user:&quot;);
+string? accessToken = Console.ReadLine();
+
+// The details and the episodes only need the Client ID. Best, premieres, airing and genres also need a user token.
+var client = new SimklClient(clientID!)
+{
+    AppName = &quot;simkl-net-examples&quot;,
+    AppVersion = &quot;1.0&quot;,
+    UserAgent = &quot;simkl-net-examples/1.0&quot;,
+    Authorization = SimklAuthorization.CreateWith(accessToken)
+};
+</code></pre><h2 id="browse-by-genre">Browse by Genre</h2>
+<p>Filters that are not set match all titles. The response tells whether there is a next page.</p>
+<pre><code class="lang-csharp">// Read page by page until there is no next page. Filters that are not set match all shows.
+var genreParameters = new SimklTVGenresParameters
+{
+    Genre = &quot;drama&quot;,
+    Year = &quot;2020s&quot;,
+    Sort = SimklGenresSortOrder.Rank
+};
+
+uint page = 1;
+SimklPagedResponse&lt;SimklBrowseItem&gt; genreResponse;
+
+do
+{
+    genreResponse = await client.TV.GetByGenreAsync(genreParameters, page, limit: 20);
+
+    foreach (SimklBrowseItem item in genreResponse)
+    {
+        Console.WriteLine($&quot;#{item.Rank} {item.Title} ({item.Year}), Simkl {item.Ratings?.Simkl?.Rating}&quot;);
+    }
+
+    page++;
+}
+while (genreResponse.HasNextPage &amp;&amp; page &lt;= 3);
+</code></pre><h2 id="show-details-and-episodes">Show Details and Episodes</h2>
+<pre><code class="lang-csharp">// The Simkl ID of Game of Thrones.
+const uint showID = 17465;
+
+SimklShowDetails show = (await client.TV.GetShowAsync(showID)).Content!;
+
+Console.WriteLine($&quot;{show.Title} ({show.YearStartEnd}), {show.Network}, {show.Status}&quot;);
+Console.WriteLine($&quot;Genres: {string.Join(&quot;, &quot;, show.Genres ?? [])}&quot;);
+Console.WriteLine(show.Overview);
+</code></pre><pre><code class="lang-csharp">SimklListResponse&lt;SimklEpisode&gt; episodes = await client.TV.GetEpisodesAsync(showID);
+
+foreach (SimklEpisode episode in episodes.Where(e =&gt; e.Season == 1))
+{
+    Console.WriteLine($&quot;S{episode.Season:00}E{episode.Number:00} {episode.Title} ({episode.Date:d})&quot;);
+}
+</code></pre><h2 id="tmdb-episode-numbers">TMDB Episode Numbers</h2>
+<p>Each episode has its TMDB season and episode numbers. Sometimes TMDB lists a part of a Simkl title as another show, like the revival of Will &amp; Grace (Simkl seasons 9 to 11 are seasons 1 to 3 of TMDB show <code>74321</code>). <code>ExternalIDs</code> of the details lists those TMDB shows, with the Simkl seasons and episodes each one holds, so the numbers of an episode belong to the TMDB show that holds it, or else to the main TMDB show in <code>IDs</code>. For anime, <code>ExternalIDs</code> also lists the MyAnimeList entries of specials.</p>
+<pre><code class="lang-csharp">// The Simkl ID of Will &amp; Grace: TMDB lists its revival (Simkl seasons 9 to 11) as another show.
+const uint splitShowID = 1357;
+
+SimklShowDetails splitShow = (await client.TV.GetShowAsync(splitShowID)).Content!;
+SimklListResponse&lt;SimklEpisode&gt; splitShowEpisodes = await client.TV.GetEpisodesAsync(splitShowID);
+
+foreach (SimklEpisode episode in splitShowEpisodes.Where(e =&gt; e.Number == 1 &amp;&amp; e.TMDB is not null))
+{
+    // The TMDB numbers are those of the TMDB show in ExternalIDs, which holds the episode, or else of the main TMDB show.
+    SimklExternalTitlePart? part = splitShow.ExternalIDs?.TMDB?.FirstOrDefault(p =&gt;
+        p.Seasons!.Any(s =&gt; s.Contains(episode.Season ?? 0)) &amp;&amp;
+        (p.Episodes is null || p.Episodes.Any(e =&gt; e.Contains(episode.Number ?? 0))));
+
+    string? tmdbShowID = part?.ExternalID ?? splitShow.IDs?.TMDB;
+
+    Console.WriteLine($&quot;S{episode.Season:00}E{episode.Number:00} is TMDB show {tmdbShowID} S{episode.TMDB!.Season:00}E{episode.TMDB.Episode:00}&quot;);
+}
+</code></pre><h2 id="best-anime">Best Anime</h2>
+<pre><code class="lang-csharp">SimklListResponse&lt;SimklBrowseItem&gt; bestAnime = await client.Anime.GetBestAsync(SimklBestFilter.Year, SimklBestAnimeType.TV);
+
+foreach (SimklBrowseItem item in bestAnime.Take(5))
+{
+    Console.WriteLine($&quot;{item.Title} ({item.Year}): MAL {item.Ratings?.MAL?.Rating}, {item.Votes} votes&quot;);
+}
+</code></pre><h2 id="movie-details">Movie Details</h2>
+<pre><code class="lang-csharp">// The Simkl ID of Terminator 3: Rise of the Machines.
+SimklMovieDetails? movie = (await client.Movies.GetMovieAsync(53536)).Content;
+
+Console.WriteLine($&quot;{movie?.Title} ({movie?.Year}), directed by {movie?.Director}, {movie?.Runtime} minutes&quot;);
+</code></pre>
+<p>The complete code of this example:</p>
+<pre><code class="lang-csharp">using Simkl.NET.Examples.Helper;
+using SimklNET;
+
+namespace Simkl.NET.Examples.Modules.Catalog;
+
+internal static class CatalogExample
+{
+    internal static async Task RunAsync()
+    {
+        Console.WriteLine(&quot;Simkl.NET - Browse the Catalog Example&quot;);
+        Console.WriteLine();
+
+        #region CreateClient
+        Console.WriteLine(&quot;Please enter your Simkl Client ID:&quot;);
+        string? clientID = Console.ReadLine();
+
+        Console.WriteLine(&quot;Please enter an access token of a Simkl user:&quot;);
+        string? accessToken = Console.ReadLine();
+
+        // The details and the episodes only need the Client ID. Best, premieres, airing and genres also need a user token.
+        var client = new SimklClient(clientID!)
+        {
+            AppName = &quot;simkl-net-examples&quot;,
+            AppVersion = &quot;1.0&quot;,
+            UserAgent = &quot;simkl-net-examples/1.0&quot;,
+            Authorization = SimklAuthorization.CreateWith(accessToken)
+        };
+        #endregion
+
+        try
+        {
+            #region BrowseByGenre
+            // Read page by page until there is no next page. Filters that are not set match all shows.
+            var genreParameters = new SimklTVGenresParameters
+            {
+                Genre = &quot;drama&quot;,
+                Year = &quot;2020s&quot;,
+                Sort = SimklGenresSortOrder.Rank
+            };
+
+            uint page = 1;
+            SimklPagedResponse&lt;SimklBrowseItem&gt; genreResponse;
+
+            do
+            {
+                genreResponse = await client.TV.GetByGenreAsync(genreParameters, page, limit: 20);
+
+                foreach (SimklBrowseItem item in genreResponse)
+                {
+                    Console.WriteLine($&quot;#{item.Rank} {item.Title} ({item.Year}), Simkl {item.Ratings?.Simkl?.Rating}&quot;);
+                }
+
+                page++;
+            }
+            while (genreResponse.HasNextPage &amp;&amp; page &lt;= 3);
+            #endregion
+
+            Console.WriteLine();
+
+            #region GetShowDetails
+            // The Simkl ID of Game of Thrones.
+            const uint showID = 17465;
+
+            SimklShowDetails show = (await client.TV.GetShowAsync(showID)).Content!;
+
+            Console.WriteLine($&quot;{show.Title} ({show.YearStartEnd}), {show.Network}, {show.Status}&quot;);
+            Console.WriteLine($&quot;Genres: {string.Join(&quot;, &quot;, show.Genres ?? [])}&quot;);
+            Console.WriteLine(show.Overview);
+            #endregion
+
+            Console.WriteLine();
+
+            #region GetEpisodes
+            SimklListResponse&lt;SimklEpisode&gt; episodes = await client.TV.GetEpisodesAsync(showID);
+
+            foreach (SimklEpisode episode in episodes.Where(e =&gt; e.Season == 1))
+            {
+                Console.WriteLine($&quot;S{episode.Season:00}E{episode.Number:00} {episode.Title} ({episode.Date:d})&quot;);
+            }
+            #endregion
+
+            Console.WriteLine();
+
+            #region MapEpisodesToTMDB
+            // The Simkl ID of Will &amp; Grace: TMDB lists its revival (Simkl seasons 9 to 11) as another show.
+            const uint splitShowID = 1357;
+
+            SimklShowDetails splitShow = (await client.TV.GetShowAsync(splitShowID)).Content!;
+            SimklListResponse&lt;SimklEpisode&gt; splitShowEpisodes = await client.TV.GetEpisodesAsync(splitShowID);
+
+            foreach (SimklEpisode episode in splitShowEpisodes.Where(e =&gt; e.Number == 1 &amp;&amp; e.TMDB is not null))
+            {
+                // The TMDB numbers are those of the TMDB show in ExternalIDs, which holds the episode, or else of the main TMDB show.
+                SimklExternalTitlePart? part = splitShow.ExternalIDs?.TMDB?.FirstOrDefault(p =&gt;
+                    p.Seasons!.Any(s =&gt; s.Contains(episode.Season ?? 0)) &amp;&amp;
+                    (p.Episodes is null || p.Episodes.Any(e =&gt; e.Contains(episode.Number ?? 0))));
+
+                string? tmdbShowID = part?.ExternalID ?? splitShow.IDs?.TMDB;
+
+                Console.WriteLine($&quot;S{episode.Season:00}E{episode.Number:00} is TMDB show {tmdbShowID} S{episode.TMDB!.Season:00}E{episode.TMDB.Episode:00}&quot;);
+            }
+            #endregion
+
+            Console.WriteLine();
+
+            #region GetBestAnime
+            SimklListResponse&lt;SimklBrowseItem&gt; bestAnime = await client.Anime.GetBestAsync(SimklBestFilter.Year, SimklBestAnimeType.TV);
+
+            foreach (SimklBrowseItem item in bestAnime.Take(5))
+            {
+                Console.WriteLine($&quot;{item.Title} ({item.Year}): MAL {item.Ratings?.MAL?.Rating}, {item.Votes} votes&quot;);
+            }
+            #endregion
+
+            Console.WriteLine();
+
+            #region GetMovieDetails
+            // The Simkl ID of Terminator 3: Rise of the Machines.
+            SimklMovieDetails? movie = (await client.Movies.GetMovieAsync(53536)).Content;
+
+            Console.WriteLine($&quot;{movie?.Title} ({movie?.Year}), directed by {movie?.Director}, {movie?.Runtime} minutes&quot;);
+            #endregion
+        }
+        catch (SimklException ex)
+        {
+            ex.WriteExceptionInformation();
+        }
+
+        Console.WriteLine();
+    }
+}
+</code></pre>
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/main/docs/examples/modules/catalog/catalog.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

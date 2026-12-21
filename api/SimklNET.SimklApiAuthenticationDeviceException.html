@@ -90,7 +90,8 @@
     <div class="level1"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></div>
     <div class="level2"><a class="xref" href="SimklNET.SimklException.html">SimklException</a></div>
     <div class="level3"><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></div>
-    <div class="level4"><span class="xref">SimklApiAuthenticationDeviceException</span></div>
+    <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationException.html">SimklApiAuthenticationException</a></div>
+    <div class="level5"><span class="xref">SimklApiAuthenticationDeviceException</span></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -109,9 +110,6 @@
     </div>
     <div>
       <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestUri">SimklApiException.RequestUri</a>
-    </div>
-    <div>
-      <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestMessage">SimklApiException.RequestMessage</a>
     </div>
     <div>
       <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_ResponseContent">SimklApiException.ResponseContent</a>
@@ -178,7 +176,7 @@
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklApiAuthenticationDeviceException_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklApiAuthenticationDeviceException : SimklApiException, ISerializable</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SimklApiAuthenticationDeviceException : SimklApiAuthenticationException, ISerializable</code></pre>
   </div>
   <h3 id="implements">Implements</h3>
   <div>
@@ -193,7 +191,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiAuthenticationDeviceException.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiAuthenticationDeviceException.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

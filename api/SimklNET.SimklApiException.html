@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class SimklApiException | Simkl.NET ">
     
-    <meta name="description" content="Base class for all Simkl.NET API exceptions. Can contain additional information like the response&#39;s status code, the request&#39;s url, a reason phrase of the server, the request body, if it was a post or put request and the actual response content.">
+    <meta name="description" content="Base class for all Simkl.NET API exceptions.  Contains the status code, the reason phrase, the headers and the content of the response, the error of its Simkl error body, and the URI and method of the request. The request body is not kept, as it can hold secrets (see ).">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -82,8 +82,10 @@
 
   <h1 id="SimklNET_SimklApiException" data-uid="SimklNET.SimklApiException" class="text-break">Class SimklApiException</h1>
   <div class="markdown level0 summary"><p>Base class for all Simkl.NET API exceptions.</p>
-<p>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</p>
-<p>the request body, if it was a post or put request and the actual response content.</p>
+<p>
+Contains the status code, the reason phrase, the headers and the content of the response, the error of its Simkl error body,
+and the URI and method of the request. The request body is not kept, as it can hold secrets (see <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestUri">RequestUri</a>).
+</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -92,9 +94,7 @@
     <div class="level1"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></div>
     <div class="level2"><a class="xref" href="SimklNET.SimklException.html">SimklException</a></div>
     <div class="level3"><span class="xref">SimklApiException</span></div>
-      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></div>
       <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationException.html">SimklApiAuthenticationException</a></div>
-      <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></div>
       <div class="level4"><a class="xref" href="SimklNET.SimklApiAuthorizationException.html">SimklApiAuthorizationException</a></div>
       <div class="level4"><a class="xref" href="SimklNET.SimklApiBadGatewayException.html">SimklApiBadGatewayException</a></div>
       <div class="level4"><a class="xref" href="SimklNET.SimklApiBadRequestException.html">SimklApiBadRequestException</a></div>
@@ -177,7 +177,7 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_ContentHeaders_" data-uid="SimklNET.SimklApiException.ContentHeaders*"></a>
   <h4 id="SimklNET_SimklApiException_ContentHeaders" data-uid="SimklNET.SimklApiException.ContentHeaders">ContentHeaders</h4>
@@ -205,7 +205,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_Error_" data-uid="SimklNET.SimklApiException.Error*"></a>
   <h4 id="SimklNET_SimklApiException_Error" data-uid="SimklNET.SimklApiException.Error">Error</h4>
@@ -235,7 +235,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_ErrorMessage_" data-uid="SimklNET.SimklApiException.ErrorMessage*"></a>
   <h4 id="SimklNET_SimklApiException_ErrorMessage" data-uid="SimklNET.SimklApiException.ErrorMessage">ErrorMessage</h4>
@@ -264,7 +264,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_Headers_" data-uid="SimklNET.SimklApiException.Headers*"></a>
   <h4 id="SimklNET_SimklApiException_Headers" data-uid="SimklNET.SimklApiException.Headers">Headers</h4>
@@ -292,7 +292,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_HttpMethod_" data-uid="SimklNET.SimklApiException.HttpMethod*"></a>
   <h4 id="SimklNET_SimklApiException_HttpMethod" data-uid="SimklNET.SimklApiException.HttpMethod">HttpMethod</h4>
@@ -320,7 +320,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_ReasonPhrase_" data-uid="SimklNET.SimklApiException.ReasonPhrase*"></a>
   <h4 id="SimklNET_SimklApiException_ReasonPhrase" data-uid="SimklNET.SimklApiException.ReasonPhrase">ReasonPhrase</h4>
@@ -348,35 +348,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklApiException_RequestMessage_" data-uid="SimklNET.SimklApiException.RequestMessage*"></a>
-  <h4 id="SimklNET_SimklApiException_RequestMessage" data-uid="SimklNET.SimklApiException.RequestMessage">RequestMessage</h4>
-  <div class="markdown level1 summary"><p>Request message used to send the request.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public HttpRequestMessage RequestMessage { get; }</code></pre>
-  </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage">HttpRequestMessage</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_RequestUri_" data-uid="SimklNET.SimklApiException.RequestUri*"></a>
   <h4 id="SimklNET_SimklApiException_RequestUri" data-uid="SimklNET.SimklApiException.RequestUri">RequestUri</h4>
@@ -402,9 +374,13 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
       </tr>
     </tbody>
   </table>
+  <h5 id="SimklNET_SimklApiException_RequestUri_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The request message itself is not kept: its headers and content hold the access token, the client secret and the
+refresh token, which would be exposed by the exception (e.g. in logs that serialize its properties).</p>
+</div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_ResponseContent_" data-uid="SimklNET.SimklApiException.ResponseContent*"></a>
   <h4 id="SimklNET_SimklApiException_ResponseContent" data-uid="SimklNET.SimklApiException.ResponseContent">ResponseContent</h4>
@@ -432,7 +408,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklApiException_StatusCode_" data-uid="SimklNET.SimklApiException.StatusCode*"></a>
   <h4 id="SimklNET_SimklApiException_StatusCode" data-uid="SimklNET.SimklApiException.StatusCode">StatusCode</h4>
@@ -458,96 +434,6 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
       </tr>
     </tbody>
   </table>
-  <h3 id="methods">Methods
-</h3>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Exceptions/SimklApiException.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklApiException_CreateExceptionMessage_" data-uid="SimklNET.SimklApiException.CreateExceptionMessage*"></a>
-  <h4 id="SimklNET_SimklApiException_CreateExceptionMessage_System_String_" data-uid="SimklNET.SimklApiException.CreateExceptionMessage(System.String)">CreateExceptionMessage(string)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected static string CreateExceptionMessage(string message)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">message</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Exceptions/SimklApiException.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklApiException_CreateReasonPhrase_" data-uid="SimklNET.SimklApiException.CreateReasonPhrase*"></a>
-  <h4 id="SimklNET_SimklApiException_CreateReasonPhrase_System_Net_HttpStatusCode_" data-uid="SimklNET.SimklApiException.CreateReasonPhrase(System.Net.HttpStatusCode)">CreateReasonPhrase(HttpStatusCode)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected static string CreateReasonPhrase(HttpStatusCode httpStatusCode)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.httpstatuscode">HttpStatusCode</a></td>
-        <td><span class="parametername">httpStatusCode</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.serialization.iserializable">ISerializable</a>
@@ -561,7 +447,7 @@ for the OAuth endpoints). Null if the response has none. It may be reworded at a
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiException.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

@@ -118,7 +118,7 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry__ctor_" data-uid="SimklNET.SimklCalendarEntry.#ctor*"></a>
   <h4 id="SimklNET_SimklCalendarEntry__ctor" data-uid="SimklNET.SimklCalendarEntry.#ctor">SimklCalendarEntry()</h4>
@@ -130,7 +130,7 @@
   </div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry__ctor_" data-uid="SimklNET.SimklCalendarEntry.#ctor*"></a>
   <h4 id="SimklNET_SimklCalendarEntry__ctor_SimklNET_SimklCalendarEntry_" data-uid="SimklNET.SimklCalendarEntry.#ctor(SimklNET.SimklCalendarEntry)">SimklCalendarEntry(SimklCalendarEntry)</h4>
@@ -161,11 +161,12 @@
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_Date_" data-uid="SimklNET.SimklCalendarEntry.Date*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_Date" data-uid="SimklNET.SimklCalendarEntry.Date">Date</h4>
-  <div class="markdown level1 summary"><p>The air or release date, in UTC.</p>
+  <div class="markdown level1 summary"><p>The air or release date, in UTC. If <a class="xref" href="SimklNET.SimklCalendarEntry.html#SimklNET_SimklCalendarEntry_HasTime">HasTime</a> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, only the day is known, and this is
+midnight of that day in the home timezone of the calendar. See <a class="xref" href="SimklNET.SimklCalendarEntry.html#SimklNET_SimklCalendarEntry_HasTime">HasTime</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -189,7 +190,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_Episode_" data-uid="SimklNET.SimklCalendarEntry.Episode*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_Episode" data-uid="SimklNET.SimklCalendarEntry.Episode">Episode</h4>
@@ -217,7 +218,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_EqualityContract_" data-uid="SimklNET.SimklCalendarEntry.EqualityContract*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_EqualityContract" data-uid="SimklNET.SimklCalendarEntry.EqualityContract">EqualityContract</h4>
@@ -244,7 +245,7 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_FinaleType_" data-uid="SimklNET.SimklCalendarEntry.FinaleType*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_FinaleType" data-uid="SimklNET.SimklCalendarEntry.FinaleType">FinaleType</h4>
@@ -272,7 +273,49 @@
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+  </span>
+  <a id="SimklNET_SimklCalendarEntry_HasTime_" data-uid="SimklNET.SimklCalendarEntry.HasTime*"></a>
+  <h4 id="SimklNET_SimklCalendarEntry_HasTime" data-uid="SimklNET.SimklCalendarEntry.HasTime">HasTime</h4>
+  <div class="markdown level1 summary"><p>Whether <a class="xref" href="SimklNET.SimklCalendarEntry.html#SimklNET_SimklCalendarEntry_Date">Date</a> has a known time.</p>
+<p>
+If <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, only the day is known (always for movies): <a class="xref" href="SimklNET.SimklCalendarEntry.html#SimklNET_SimklCalendarEntry_Date">Date</a> is midnight of that day in the
+home timezone of the calendar, i.e. <code>America/New_York</code> for TV shows and movies, and <code>Asia/Tokyo</code> for anime
+(including anime movies). Show the day in that timezone without a time, so that users in other timezones don't see the
+previous day or a time that isn't known, and keep the entry as upcoming for the whole day.
+</p>
+<p>
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> in the monthly calendars, which were created before Simkl added it (before December 2025 and
+some later months): use <a class="xref" href="SimklNET.SimklCalendarEntry.html#SimklNET_SimklCalendarEntry_Date">Date</a> with its time, as before. Check for <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, not for
+"not <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>".
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? HasTime { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="SimklNET_SimklCalendarEntry_HasTime_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><a href="https://api.simkl.org/api-reference/calendar#when-only-the-day-is-known">Simkl API Documentation: Calendar - When only the day is known</a></p>
+</div>
+
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_SimklID_" data-uid="SimklNET.SimklCalendarEntry.SimklID*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_SimklID" data-uid="SimklNET.SimklCalendarEntry.SimklID">SimklID</h4>
@@ -303,7 +346,7 @@ public uint? SimklID { get; set; }</code></pre>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_Equals_" data-uid="SimklNET.SimklCalendarEntry.Equals*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_Equals_SimklNET_SimklCalendarEntry_" data-uid="SimklNET.SimklCalendarEntry.Equals(SimklNET.SimklCalendarEntry)">Equals(SimklCalendarEntry?)</h4>
@@ -347,7 +390,7 @@ public uint? SimklID { get; set; }</code></pre>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_Equals_" data-uid="SimklNET.SimklCalendarEntry.Equals*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_Equals_System_Object_" data-uid="SimklNET.SimklCalendarEntry.Equals(System.Object)">Equals(object?)</h4>
@@ -393,7 +436,7 @@ public uint? SimklID { get; set; }</code></pre>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_GetHashCode_" data-uid="SimklNET.SimklCalendarEntry.GetHashCode*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_GetHashCode" data-uid="SimklNET.SimklCalendarEntry.GetHashCode">GetHashCode()</h4>
@@ -422,7 +465,7 @@ public uint? SimklID { get; set; }</code></pre>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_PrintMembers_" data-uid="SimklNET.SimklCalendarEntry.PrintMembers*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_PrintMembers_System_Text_StringBuilder_" data-uid="SimklNET.SimklCalendarEntry.PrintMembers(System.Text.StringBuilder)">PrintMembers(StringBuilder)</h4>
@@ -466,7 +509,7 @@ public uint? SimklID { get; set; }</code></pre>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_ToString_" data-uid="SimklNET.SimklCalendarEntry.ToString*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_ToString" data-uid="SimklNET.SimklCalendarEntry.ToString">ToString()</h4>
@@ -497,7 +540,7 @@ public uint? SimklID { get; set; }</code></pre>
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_op_Equality_" data-uid="SimklNET.SimklCalendarEntry.op_Equality*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_op_Equality_SimklNET_SimklCalendarEntry_SimklNET_SimklCalendarEntry_" data-uid="SimklNET.SimklCalendarEntry.op_Equality(SimklNET.SimklCalendarEntry,SimklNET.SimklCalendarEntry)">operator ==(SimklCalendarEntry?, SimklCalendarEntry?)</h4>
@@ -546,7 +589,7 @@ public uint? SimklID { get; set; }</code></pre>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklCalendarEntry_op_Inequality_" data-uid="SimklNET.SimklCalendarEntry.op_Inequality*"></a>
   <h4 id="SimklNET_SimklCalendarEntry_op_Inequality_SimklNET_SimklCalendarEntry_SimklNET_SimklCalendarEntry_" data-uid="SimklNET.SimklCalendarEntry.op_Inequality(SimklNET.SimklCalendarEntry,SimklNET.SimklCalendarEntry)">operator !=(SimklCalendarEntry?, SimklCalendarEntry?)</h4>
@@ -606,7 +649,7 @@ public uint? SimklID { get; set; }</code></pre>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Json/Calendar/SimklCalendarEntry.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

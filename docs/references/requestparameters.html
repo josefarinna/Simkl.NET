@@ -118,7 +118,7 @@ SimklResponse&lt;SimklSyncAllItems&gt; changedItems = await client.Sync.GetAllIt
 </tr>
 <tr>
 <td><code>FullSeasonsTMDB</code></td>
-<td>Full information for each item, with the TMDB season and episode numbers of each episode.</td>
+<td>Full information for each item, with the TMDB season and episode numbers of each episode, and the <code>ExternalIDs</code> of each show: the numbers of an episode belong to the TMDB show of <code>ExternalIDs.TMDB</code> that holds it, or else to the main TMDB show.</td>
 </tr>
 <tr>
 <td><code>SimklIDsOnly</code></td>

@@ -103,7 +103,15 @@ builder.Services.AddSimklClient(builder.Configuration);
   }
 }
 </code></pre>
-<p><code>AddSimklClient</code> returns the <code>IHttpClientBuilder</code> of the HTTP client, which you can use to configure it further, e.g. with resilience handlers.</p>
+<p><code>AddSimklClient</code> returns the <code>IHttpClientBuilder</code> of the HTTP client, named <code>SimklNET</code> (<code>HttpClientFactoryExtensions.HttpClientName</code>), which you can use to configure it further, e.g. with a timeout or resilience handlers:</p>
+<pre><code class="lang-csharp">using SimklNET;
+
+builder.Services.AddSimklClient(builder.Configuration)
+    .ConfigureHttpClient(httpClient =&gt; httpClient.Timeout = TimeSpan.FromSeconds(30))
+    .AddStandardResilienceHandler();
+</code></pre>
+<p>The redirect requests of <code>SimklClient.Redirect</code> use a second client, <code>SimklNET.NonRedirecting</code> (<code>HttpClientFactoryExtensions.NonRedirectingHttpClientName</code>), which takes this configuration too, but keeps its own primary handler, as it must not follow redirects. Its options are copied from <code>SimklNET</code> after all configurations, so configure <code>SimklNET</code> (with the returned builder, <code>services.AddHttpClient(HttpClientFactoryExtensions.HttpClientName)</code> or <code>ConfigureHttpClientDefaults</code>): what is configured for <code>SimklNET.NonRedirecting</code> itself is discarded.</p>
+<p><code>AddSimklClient</code> validates the settings when it is called: without a client ID (or with an invalid user agent) it throws an <code>ArgumentException</code>.</p>
 <h2 id="usage">Usage</h2>
 <p>The client is registered as transient service. Each injected <a class="xref" href="../../api/SimklNET.SimklClient.html"><code>SimklClient</code></a> is a new instance, so set the authorization of the current user on it:</p>
 <pre><code class="lang-csharp">using SimklNET;

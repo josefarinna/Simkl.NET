@@ -18,101 +18,17 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.AnimeJsonSerializerContext.yml",
+      "source_relative_path": "api/SimklNET.HttpClientFactoryExtensions.yml",
       "output": {
         ".html": {
-          "relative_path": "api/SimklNET.AnimeJsonSerializerContext.html"
+          "relative_path": "api/SimklNET.HttpClientFactoryExtensions.html"
         }
       },
       "version": "",
       "Uid": null,
       "IsMRef": true,
-      "Title": "SimklNET.AnimeJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.AuthenticationJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.AuthenticationJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.AuthenticationJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.BaseModule.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.BaseModule.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.BaseModule",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.CalendarJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.CalendarJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.CalendarJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.ChangesJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.ChangesJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.ChangesJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.CustomListJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.CustomListJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.CustomListJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.GeneralJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.GeneralJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.GeneralJsonSerializerContext",
-      "Summary": null
+      "Title": "SimklNET.HttpClientFactoryExtensions",
+      "Summary": "<p sourcefile=\"api/SimklNET.HttpClientFactoryExtensions.yml\" sourcestartlinenumber=\"1\">Provides extension methods to register a <xref href=\"SimklNET.SimklClient\" data-throw-if-not-resolved=\"false\"></xref> with <xref href=\"System.Net.Http.IHttpClientFactory\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -141,90 +57,6 @@
       "IsMRef": true,
       "Title": "SimklNET.ISimklResponseHeaders",
       "Summary": "<p sourcefile=\"api/SimklNET.ISimklResponseHeaders.yml\" sourcestartlinenumber=\"1\">A collection of Simkl headers.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.MoviesJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.MoviesJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.MoviesJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.PlaybackJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.PlaybackJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.PlaybackJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.RatingsJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.RatingsJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.RatingsJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.RedirectJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.RedirectJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.RedirectJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.ScrobbleJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.ScrobbleJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.ScrobbleJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.SearchJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.SearchJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.SearchJsonSerializerContext",
-      "Summary": null
     },
     {
       "type": "ManagedReference",
@@ -700,7 +532,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.SimklApiAuthenticationException",
-      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthenticationException.yml\" sourcestartlinenumber=\"1\">Exception, that will be thrown, if there is an error during authentication.</p>\n"
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiAuthenticationException.yml\" sourcestartlinenumber=\"1\">Base class of the exceptions, which are thrown, if there is an error during authentication:\n<xref href=\"SimklNET.SimklApiAuthenticationOAuthException\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklApiAuthenticationDeviceException\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -812,7 +644,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SimklNET.SimklApiException",
-      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiException.yml\" sourcestartlinenumber=\"1\">Base class for all Simkl.NET API exceptions.</p>\n<p>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</p>\n<p sourcefile=\"api/SimklNET.SimklApiException.yml\" sourcestartlinenumber=\"5\">the request body, if it was a post or put request and the actual response content.</p>\n"
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklApiException.yml\" sourcestartlinenumber=\"1\">Base class for all Simkl.NET API exceptions.</p>\n<p>\nContains the status code, the reason phrase, the headers and the content of the response, the error of its Simkl error body,\nand the URI and method of the request. The request body is not kept, as it can hold secrets (see <xref href=\"SimklNET.SimklApiException.RequestUri\" data-throw-if-not-resolved=\"false\"></xref>).\n</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1331,20 +1163,6 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklClient",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklClient.yml\" sourcestartlinenumber=\"1\">Provides access to all functionality of this library.</p>\n<p>Provides the only access to all of the library's modules.</p>\n"
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.SimklContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.SimklContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.SimklContext",
-      "Summary": null
     },
     {
       "type": "ManagedReference",
@@ -1894,20 +1712,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.SimklDefaultContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.SimklDefaultContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.SimklDefaultContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.SimklDefaultWatchedDate.yml",
       "output": {
         ".html": {
@@ -2143,6 +1947,34 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklException",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklException.yml\" sourcestartlinenumber=\"1\">Base class for all Simkl.NET exceptions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklExternalIDs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklExternalIDs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklExternalIDs",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklExternalIDs.yml\" sourcestartlinenumber=\"1\">The entries of other sites, which each hold a part of a Simkl title, like a revival that TMDB lists as its own show,\nor anime specials that MyAnimeList lists as their own entry. A site is <a href=\"https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null\">null</a>, if it has no such entries.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklExternalTitlePart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklExternalTitlePart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklExternalTitlePart",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklExternalTitlePart.yml\" sourcestartlinenumber=\"1\">An entry of another site, which holds a part of a Simkl title, with the Simkl seasons and episodes it covers.\nThe items of <xref href=\"SimklNET.SimklExternalTitlePart.Seasons\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklExternalTitlePart.ExternalSeasons\" data-throw-if-not-resolved=\"false\"></xref>, and of <xref href=\"SimklNET.SimklExternalTitlePart.Episodes\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"SimklNET.SimklExternalTitlePart.ExternalEpisodes\" data-throw-if-not-resolved=\"false\"></xref>, pair item by item.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -2647,6 +2479,20 @@
       "IsMRef": true,
       "Title": "SimklNET.SimklMyListSortOrderJsonConverter",
       "Summary": "<p sourcefile=\"api/SimklNET.SimklMyListSortOrderJsonConverter.yml\" sourcestartlinenumber=\"1\">JSON converter for <xref href=\"SimklNET.SimklMyListSortOrder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/SimklNET.SimklNumberRange.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/SimklNET.SimklNumberRange.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SimklNET.SimklNumberRange",
+      "Summary": "<p sourcefile=\"api/SimklNET.SimklNumberRange.yml\" sourcestartlinenumber=\"1\">A season or episode number, or a range of them, like the seasons <code>9</code> to <code>11</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -5058,62 +4904,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.SyncJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.SyncJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.SyncJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.TVJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.TVJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.TVJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.TrendingJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.TrendingJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.TrendingJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "api/SimklNET.UserJsonSerializerContext.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/SimklNET.UserJsonSerializerContext.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SimklNET.UserJsonSerializerContext",
-      "Summary": null
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "api/SimklNET.yml",
       "output": {
         ".html": {
@@ -5328,6 +5118,46 @@
       "output": {
         ".html": {
           "relative_path": "examples/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/modules/catalog/catalog.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/modules/catalog/catalog.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/modules/search/search.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/modules/search/search.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/modules/sync/sync-history.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/modules/sync/sync-history.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "examples/modules/sync/sync-incremental.md",
+      "output": {
+        ".html": {
+          "relative_path": "examples/modules/sync/sync-incremental.html"
         }
       },
       "version": ""

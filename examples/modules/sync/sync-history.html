@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Watch History and Ratings | Simkl.NET </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Watch History and Ratings | Simkl.NET ">
+    
+    
+      <link rel="shortcut icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../toc.html">
+      <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../index.html">
+                <img id="logo" class="svg" src="../../../logo.svg" alt="Simkl.NET">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="watch-history-and-ratings">Watch History and Ratings</h1>
+
+<p>In this example we mark a movie as watched and rate it, read the user's ratings, and then remove both again.</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>This example changes the library of the user. Use a movie that is not in the library yet, because the example removes it from the history at the end.</p>
+</div>
+<p>The client needs an access token of the user, as in the <a href="sync-library.html">Sync Library</a> example.</p>
+<h2 id="mark-as-watched">Mark as Watched</h2>
+<p>Items are identified by their IDs. Pass as many as you have: Simkl resolves them to its own record. <code>WatchedAt</code> is the time of the watch; without it, Simkl uses the current time.</p>
+<pre><code class="lang-csharp">// Items are identified by their IDs: pass as many as you have, Simkl resolves them to its own record.
+var historyPost = new SimklSyncHistoryPost
+{
+    Movies =
+    [
+        new SimklSyncHistoryItem
+        {
+            IDs = new SimklIDs { IMDB = imdbID },
+            WatchedAt = DateTime.UtcNow.AddDays(-1)
+        }
+    ]
+};
+
+SimklResponse&lt;SimklSyncAddedResponse&gt; addedResponse = await client.Sync.AddToHistoryAsync(historyPost);
+SimklSyncAddedResponse added = addedResponse.Content!;
+
+Console.WriteLine($&quot;Movies marked as watched: {added.Added?.Movies}&quot;);
+
+// Items, which Simkl does not find, are not an error: they are returned in NotFound.
+if (added.NotFound?.Movies is { Count: &gt; 0 })
+{
+    Console.WriteLine(&quot;The movie was not found.&quot;);
+    return;
+}
+</code></pre>
+<p>Items, which Simkl does not find, are not an error: the response lists them in <code>NotFound</code>.</p>
+<h2 id="rate">Rate</h2>
+<p>Ratings go from 1 to 10.</p>
+<pre><code class="lang-csharp">var ratingsPost = new SimklSyncRatingsPost
+{
+    Movies =
+    [
+        new SimklSyncRatingItem
+        {
+            IDs = new SimklIDs { IMDB = imdbID },
+            Rating = 8
+        }
+    ]
+};
+
+SimklResponse&lt;SimklSyncAddedResponse&gt; ratedResponse = await client.Sync.AddRatingsAsync(ratingsPost);
+Console.WriteLine($&quot;Movies rated: {ratedResponse.Content?.Added?.Movies}&quot;);
+</code></pre><h2 id="get-the-ratings">Get the Ratings</h2>
+<p>The ratings can be filtered by type and by rating.</p>
+<pre><code class="lang-csharp">// Only the movies rated with 7 or more.
+SimklResponse&lt;SimklSyncAllItems&gt; ratingsResponse = await client.Sync.GetRatingsAsync(SimklItemType.Movie, [7, 8, 9, 10]);
+
+foreach (SimklSyncLibraryItem item in ratingsResponse.Content?.Movies ?? [])
+{
+    Console.WriteLine($&quot;{item.Movie?.Title} ({item.Movie?.Year}): {item.UserRating}/10, rated at {item.UserRatedAt}&quot;);
+}
+</code></pre><h2 id="remove-the-rating-and-the-watch">Remove the Rating and the Watch</h2>
+<p>The same posts remove the rating and the watch.</p>
+<pre><code class="lang-csharp">SimklResponse&lt;SimklSyncDeletedResponse&gt; unratedResponse = await client.Sync.RemoveRatingsAsync(ratingsPost);
+Console.WriteLine($&quot;Ratings removed: {unratedResponse.Content?.Deleted?.Movies}&quot;);
+
+SimklResponse&lt;SimklSyncDeletedResponse&gt; removedResponse = await client.Sync.RemoveFromHistoryAsync(historyPost);
+Console.WriteLine($&quot;Movies removed from the history: {removedResponse.Content?.Deleted?.Movies}&quot;);
+</code></pre>
+<p>The complete code of this example:</p>
+<pre><code class="lang-csharp">using Simkl.NET.Examples.Helper;
+using SimklNET;
+
+namespace Simkl.NET.Examples.Modules.Sync;
+
+internal static class SyncHistoryExample
+{
+    internal static async Task RunAsync()
+    {
+        Console.WriteLine(&quot;Simkl.NET - Watch History and Ratings Example&quot;);
+        Console.WriteLine();
+        Console.WriteLine(&quot;This example marks a movie as watched and rates it, then removes both again.&quot;);
+        Console.WriteLine(&quot;Use a movie that is not in your library yet.&quot;);
+        Console.WriteLine();
+
+        Console.WriteLine(&quot;Please enter your Simkl Client ID:&quot;);
+        string? clientID = Console.ReadLine();
+
+        Console.WriteLine(&quot;Please enter an access token of a Simkl user:&quot;);
+        string? accessToken = Console.ReadLine();
+
+        Console.WriteLine(&quot;Please enter the IMDB ID of a movie (e.g. tt0133093):&quot;);
+        string? imdbID = Console.ReadLine();
+
+        var client = new SimklClient(clientID!)
+        {
+            AppName = &quot;simkl-net-examples&quot;,
+            AppVersion = &quot;1.0&quot;,
+            UserAgent = &quot;simkl-net-examples/1.0&quot;,
+            Authorization = SimklAuthorization.CreateWith(accessToken)
+        };
+
+        try
+        {
+            #region AddToHistory
+            // Items are identified by their IDs: pass as many as you have, Simkl resolves them to its own record.
+            var historyPost = new SimklSyncHistoryPost
+            {
+                Movies =
+                [
+                    new SimklSyncHistoryItem
+                    {
+                        IDs = new SimklIDs { IMDB = imdbID },
+                        WatchedAt = DateTime.UtcNow.AddDays(-1)
+                    }
+                ]
+            };
+
+            SimklResponse&lt;SimklSyncAddedResponse&gt; addedResponse = await client.Sync.AddToHistoryAsync(historyPost);
+            SimklSyncAddedResponse added = addedResponse.Content!;
+
+            Console.WriteLine($&quot;Movies marked as watched: {added.Added?.Movies}&quot;);
+
+            // Items, which Simkl does not find, are not an error: they are returned in NotFound.
+            if (added.NotFound?.Movies is { Count: &gt; 0 })
+            {
+                Console.WriteLine(&quot;The movie was not found.&quot;);
+                return;
+            }
+            #endregion
+
+            #region AddRating
+            var ratingsPost = new SimklSyncRatingsPost
+            {
+                Movies =
+                [
+                    new SimklSyncRatingItem
+                    {
+                        IDs = new SimklIDs { IMDB = imdbID },
+                        Rating = 8
+                    }
+                ]
+            };
+
+            SimklResponse&lt;SimklSyncAddedResponse&gt; ratedResponse = await client.Sync.AddRatingsAsync(ratingsPost);
+            Console.WriteLine($&quot;Movies rated: {ratedResponse.Content?.Added?.Movies}&quot;);
+            #endregion
+
+            #region GetRatings
+            // Only the movies rated with 7 or more.
+            SimklResponse&lt;SimklSyncAllItems&gt; ratingsResponse = await client.Sync.GetRatingsAsync(SimklItemType.Movie, [7, 8, 9, 10]);
+
+            foreach (SimklSyncLibraryItem item in ratingsResponse.Content?.Movies ?? [])
+            {
+                Console.WriteLine($&quot;{item.Movie?.Title} ({item.Movie?.Year}): {item.UserRating}/10, rated at {item.UserRatedAt}&quot;);
+            }
+            #endregion
+
+            #region RemoveRatingAndHistory
+            SimklResponse&lt;SimklSyncDeletedResponse&gt; unratedResponse = await client.Sync.RemoveRatingsAsync(ratingsPost);
+            Console.WriteLine($&quot;Ratings removed: {unratedResponse.Content?.Deleted?.Movies}&quot;);
+
+            SimklResponse&lt;SimklSyncDeletedResponse&gt; removedResponse = await client.Sync.RemoveFromHistoryAsync(historyPost);
+            Console.WriteLine($&quot;Movies removed from the history: {removedResponse.Content?.Deleted?.Movies}&quot;);
+            #endregion
+        }
+        catch (SimklException ex)
+        {
+            ex.WriteExceptionInformation();
+        }
+
+        Console.WriteLine();
+    }
+}
+</code></pre>
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/main/docs/examples/modules/sync/sync-history.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      <span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br>Copyright © 2026 - Current José Fariña et al.
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

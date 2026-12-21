@@ -92,8 +92,7 @@ Simkl answers with a redirect to the target. <a class="xref" href="SimklNET.Simk
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
-    <div class="level2"><span class="xref">SimklRedirectModule</span></div>
+    <div class="level1"><span class="xref">SimklRedirectModule</span></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -120,48 +119,17 @@ Simkl answers with a redirect to the target. <a class="xref" href="SimklNET.Simk
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklRedirectModule_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklRedirectModule : BaseModule</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SimklRedirectModule</code></pre>
   </div>
   <h5 id="SimklNET_SimklRedirectModule_remarks"><strong>Remarks</strong></h5>
   <div class="markdown level0 remarks"><p>The redirect is meant for single items, not for mapping IDs in bulk: Simkl blocks clients, which send more than a few thousand
 redirect requests a day, from the whole API. Cache the resolved Simkl IDs.</p>
 </div>
-  <h3 id="constructors">Constructors
-</h3>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklRedirectModule.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklRedirectModule__ctor_" data-uid="SimklNET.SimklRedirectModule.#ctor*"></a>
-  <h4 id="SimklNET_SimklRedirectModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklRedirectModule.#ctor(SimklNET.SimklContext)">SimklRedirectModule(SimklContext)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SimklRedirectModule(SimklContext context)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
-        <td><span class="parametername">context</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklRedirectModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklRedirectModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklRedirectModule_CreateRedirectUrl_" data-uid="SimklNET.SimklRedirectModule.CreateRedirectUrl*"></a>
   <h4 id="SimklNET_SimklRedirectModule_CreateRedirectUrl_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_" data-uid="SimklNET.SimklRedirectModule.CreateRedirectUrl(SimklNET.SimklRedirectParameters,SimklNET.SimklRedirectTarget)">CreateRedirectUrl(SimklRedirectParameters, SimklRedirectTarget)</h4>
@@ -233,7 +201,7 @@ or to mark it as watched. Uses the current <a class="xref" href="SimklNET.SimklC
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><p>Thrown, if <code class="paramref">parameters</code> has neither an ID nor a title.</p>
+        <td><p>Thrown, if <code class="paramref">parameters</code> has neither an ID nor a title, or its season is 0.</p>
 </td>
       </tr>
       <tr>
@@ -245,7 +213,7 @@ or to mark it as watched. Uses the current <a class="xref" href="SimklNET.SimklC
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklRedirectModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklRedirectModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklRedirectModule_ResolveAsync_" data-uid="SimklNET.SimklRedirectModule.ResolveAsync*"></a>
   <h4 id="SimklNET_SimklRedirectModule_ResolveAsync_SimklNET_SimklRedirectParameters_SimklNET_SimklRedirectTarget_System_Threading_CancellationToken_" data-uid="SimklNET.SimklRedirectModule.ResolveAsync(SimklNET.SimklRedirectParameters,SimklNET.SimklRedirectTarget,System.Threading.CancellationToken)">ResolveAsync(SimklRedirectParameters, SimklRedirectTarget, CancellationToken)</h4>
@@ -335,7 +303,7 @@ use <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedire
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><p>Thrown, if <code class="paramref">parameters</code> has neither an ID nor a title.</p>
+        <td><p>Thrown, if <code class="paramref">parameters</code> has neither an ID nor a title, or its season is 0.</p>
 </td>
       </tr>
       <tr>
@@ -359,7 +327,7 @@ use <a class="xref" href="SimklNET.SimklRedirectModule.html#SimklNET_SimklRedire
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklRedirectModule.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Internal/Modules/SimklRedirectModule.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

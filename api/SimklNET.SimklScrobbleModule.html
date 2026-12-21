@@ -95,8 +95,7 @@ paused playback, which any device can resume (see <a class="xref" href="SimklNET
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
-    <div class="level2"><span class="xref">SimklScrobbleModule</span></div>
+    <div class="level1"><span class="xref">SimklScrobbleModule</span></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -123,49 +122,18 @@ paused playback, which any device can resume (see <a class="xref" href="SimklNET
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklScrobbleModule_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklScrobbleModule : BaseModule</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SimklScrobbleModule</code></pre>
   </div>
   <h5 id="SimklNET_SimklScrobbleModule_remarks"><strong>Remarks</strong></h5>
   <div class="markdown level0 remarks"><p>Simkl locks the scrobbles of a user for 20 seconds while a previous one runs: a request in that time fails with a
 <a class="xref" href="SimklNET.SimklApiBadRequestException.html">SimklApiBadRequestException</a>, whose <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_Error">Error</a> is <code>RATE_LIMIT</code>. It is not a rate limit:
 retry shortly.</p>
 </div>
-  <h3 id="constructors">Constructors
-</h3>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklScrobbleModule.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklScrobbleModule__ctor_" data-uid="SimklNET.SimklScrobbleModule.#ctor*"></a>
-  <h4 id="SimklNET_SimklScrobbleModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklScrobbleModule.#ctor(SimklNET.SimklContext)">SimklScrobbleModule(SimklContext)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SimklScrobbleModule(SimklContext context)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
-        <td><span class="parametername">context</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklScrobbleModule_CheckinAsync_" data-uid="SimklNET.SimklScrobbleModule.CheckinAsync*"></a>
   <h4 id="SimklNET_SimklScrobbleModule_CheckinAsync_SimklNET_SimklScrobblePost_System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklScrobbleModule.CheckinAsync(SimklNET.SimklScrobblePost,System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Threading.CancellationToken)">CheckinAsync(SimklScrobblePost, bool?, uint?, CancellationToken)</h4>
@@ -275,7 +243,7 @@ A later <a class="xref" href="SimklNET.SimklScrobbleModule.html#SimklNET_SimklSc
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklScrobbleModule_PauseAsync_" data-uid="SimklNET.SimklScrobbleModule.PauseAsync*"></a>
   <h4 id="SimklNET_SimklScrobbleModule_PauseAsync_SimklNET_SimklScrobblePost_System_Threading_CancellationToken_" data-uid="SimklNET.SimklScrobbleModule.PauseAsync(SimklNET.SimklScrobblePost,System.Threading.CancellationToken)">PauseAsync(SimklScrobblePost, CancellationToken)</h4>
@@ -365,7 +333,7 @@ A later <a class="xref" href="SimklNET.SimklScrobbleModule.html#SimklNET_SimklSc
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklScrobbleModule_StartAsync_" data-uid="SimklNET.SimklScrobbleModule.StartAsync*"></a>
   <h4 id="SimklNET_SimklScrobbleModule_StartAsync_SimklNET_SimklScrobblePost_System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklScrobbleModule.StartAsync(SimklNET.SimklScrobblePost,System.Nullable{System.UInt32},System.Threading.CancellationToken)">StartAsync(SimklScrobblePost, uint?, CancellationToken)</h4>
@@ -467,7 +435,7 @@ Use the same value for all scrobbles.</p>
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklScrobbleModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklScrobbleModule_StopAsync_" data-uid="SimklNET.SimklScrobbleModule.StopAsync*"></a>
   <h4 id="SimklNET_SimklScrobbleModule_StopAsync_SimklNET_SimklScrobblePost_System_Nullable_System_Boolean__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklScrobbleModule.StopAsync(SimklNET.SimklScrobblePost,System.Nullable{System.Boolean},System.Nullable{System.UInt32},System.Threading.CancellationToken)">StopAsync(SimklScrobblePost, bool?, uint?, CancellationToken)</h4>
@@ -591,7 +559,7 @@ asked for it. The result is in <a class="xref" href="SimklNET.SimklScrobble.html
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklScrobbleModule.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Internal/Modules/SimklScrobbleModule.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

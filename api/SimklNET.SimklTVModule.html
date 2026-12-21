@@ -91,8 +91,7 @@ If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a cla
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
-    <div class="level2"><span class="xref">SimklTVModule</span></div>
+    <div class="level1"><span class="xref">SimklTVModule</span></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -119,44 +118,13 @@ If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a cla
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklTVModule_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklTVModule : BaseModule</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SimklTVModule</code></pre>
   </div>
-  <h3 id="constructors">Constructors
-</h3>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklTVModule.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklTVModule__ctor_" data-uid="SimklNET.SimklTVModule.#ctor*"></a>
-  <h4 id="SimklNET_SimklTVModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklTVModule.#ctor(SimklNET.SimklContext)">SimklTVModule(SimklContext)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SimklTVModule(SimklContext context)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
-        <td><span class="parametername">context</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetAiringAsync_" data-uid="SimklNET.SimklTVModule.GetAiringAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetAiringAsync_System_Nullable_System_DateTime__System_Nullable_SimklNET_SimklAiringSortOrder__System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetAiringAsync(System.Nullable{System.DateTime},System.Nullable{SimklNET.SimklAiringSortOrder},System.Threading.CancellationToken)">GetAiringAsync(DateTime?, SimklAiringSortOrder?, CancellationToken)</h4>
@@ -240,7 +208,7 @@ use <a class="xref" href="SimklNET.SimklCalendarModule.html#SimklNET_SimklCalend
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetBestAsync_" data-uid="SimklNET.SimklTVModule.GetBestAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetBestAsync_SimklNET_SimklBestFilter_System_Nullable_SimklNET_SimklBestTVType__System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetBestAsync(SimklNET.SimklBestFilter,System.Nullable{SimklNET.SimklBestTVType},System.Threading.CancellationToken)">GetBestAsync(SimklBestFilter, SimklBestTVType?, CancellationToken)</h4>
@@ -326,7 +294,7 @@ It is empty, if no TV show of the list has the <code class="paramref">type</code
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetByGenreAsync_" data-uid="SimklNET.SimklTVModule.GetByGenreAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetByGenreAsync_SimklNET_SimklTVGenresParameters_System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetByGenreAsync(SimklNET.SimklTVGenresParameters,System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetByGenreAsync(SimklTVGenresParameters?, uint?, uint?, CancellationToken)</h4>
@@ -422,7 +390,7 @@ It is empty, if no TV show matches the filters. Simkl ignores an unknown genre, 
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetEpisodesAsync_" data-uid="SimklNET.SimklTVModule.GetEpisodesAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetEpisodesAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetEpisodesAsync(System.UInt32,System.Threading.CancellationToken)">GetEpisodesAsync(uint, CancellationToken)</h4>
@@ -501,7 +469,7 @@ It is empty, if no TV show matches the filters. Simkl ignores an unknown genre, 
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetPremieresAsync_" data-uid="SimklNET.SimklTVModule.GetPremieresAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetPremieresAsync_SimklNET_SimklPremieresFilter_System_Nullable_SimklNET_SimklPremieresTVType__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetPremieresAsync(SimklNET.SimklPremieresFilter,System.Nullable{SimklNET.SimklPremieresTVType},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetPremieresAsync(SimklPremieresFilter, SimklPremieresTVType?, uint?, uint?, CancellationToken)</h4>
@@ -599,7 +567,7 @@ It is empty, if no TV show matches the filters. Simkl ignores an unknown genre, 
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklTVModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklTVModule_GetShowAsync_" data-uid="SimklNET.SimklTVModule.GetShowAsync*"></a>
   <h4 id="SimklNET_SimklTVModule_GetShowAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklTVModule.GetShowAsync(System.UInt32,System.Threading.CancellationToken)">GetShowAsync(uint, CancellationToken)</h4>
@@ -686,7 +654,7 @@ or without a value, if no TV show has the ID.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklTVModule.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Internal/Modules/SimklTVModule.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

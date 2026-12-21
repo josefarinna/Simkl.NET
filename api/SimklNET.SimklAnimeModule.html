@@ -91,8 +91,7 @@ If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simk
   <div class="inheritance">
     <h5>Inheritance</h5>
     <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
-    <div class="level1"><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></div>
-    <div class="level2"><span class="xref">SimklAnimeModule</span></div>
+    <div class="level1"><span class="xref">SimklAnimeModule</span></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -119,44 +118,13 @@ If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simk
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklAnimeModule_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklAnimeModule : BaseModule</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class SimklAnimeModule</code></pre>
   </div>
-  <h3 id="constructors">Constructors
-</h3>
-
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklAnimeModule.cs">View Source</a>
-  </span>
-  <a id="SimklNET_SimklAnimeModule__ctor_" data-uid="SimklNET.SimklAnimeModule.#ctor*"></a>
-  <h4 id="SimklNET_SimklAnimeModule__ctor_SimklNET_SimklContext_" data-uid="SimklNET.SimklAnimeModule.#ctor(SimklNET.SimklContext)">SimklAnimeModule(SimklContext)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SimklAnimeModule(SimklContext context)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></td>
-        <td><span class="parametername">context</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
   <h3 id="methods">Methods
 </h3>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetAiringAsync_" data-uid="SimklNET.SimklAnimeModule.GetAiringAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetAiringAsync_System_Nullable_System_DateTime__System_Nullable_SimklNET_SimklAiringSortOrder__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetAiringAsync(System.Nullable{System.DateTime},System.Nullable{SimklNET.SimklAiringSortOrder},System.Threading.CancellationToken)">GetAiringAsync(DateTime?, SimklAiringSortOrder?, CancellationToken)</h4>
@@ -240,7 +208,7 @@ use <a class="xref" href="SimklNET.SimklCalendarModule.html#SimklNET_SimklCalend
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetAnimeAsync_" data-uid="SimklNET.SimklAnimeModule.GetAnimeAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetAnimeAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetAnimeAsync(System.UInt32,System.Threading.CancellationToken)">GetAnimeAsync(uint, CancellationToken)</h4>
@@ -322,7 +290,7 @@ The ID of a TV show returns its details, with <a class="xref" href="SimklNET.Sim
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetBestAsync_" data-uid="SimklNET.SimklAnimeModule.GetBestAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetBestAsync_SimklNET_SimklBestFilter_System_Nullable_SimklNET_SimklBestAnimeType__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetBestAsync(SimklNET.SimklBestFilter,System.Nullable{SimklNET.SimklBestAnimeType},System.Threading.CancellationToken)">GetBestAsync(SimklBestFilter, SimklBestAnimeType?, CancellationToken)</h4>
@@ -408,7 +376,7 @@ It is empty, if no anime of the list has the <code class="paramref">type</code>.
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetByGenreAsync_" data-uid="SimklNET.SimklAnimeModule.GetByGenreAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetByGenreAsync_SimklNET_SimklAnimeGenresParameters_System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetByGenreAsync(SimklNET.SimklAnimeGenresParameters,System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetByGenreAsync(SimklAnimeGenresParameters?, uint?, uint?, CancellationToken)</h4>
@@ -504,7 +472,7 @@ It is empty, if no anime matches the filters. Simkl ignores an unknown genre or 
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetEpisodesAsync_" data-uid="SimklNET.SimklAnimeModule.GetEpisodesAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetEpisodesAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetEpisodesAsync(System.UInt32,System.Threading.CancellationToken)">GetEpisodesAsync(uint, CancellationToken)</h4>
@@ -583,7 +551,7 @@ It is empty, if no anime matches the filters. Simkl ignores an unknown genre or 
   </table>
 
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
+    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Modules/SimklAnimeModule.cs">View Source</a>
   </span>
   <a id="SimklNET_SimklAnimeModule_GetPremieresAsync_" data-uid="SimklNET.SimklAnimeModule.GetPremieresAsync*"></a>
   <h4 id="SimklNET_SimklAnimeModule_GetPremieresAsync_SimklNET_SimklPremieresFilter_System_Nullable_SimklNET_SimklPremieresAnimeType__System_Nullable_System_UInt32__System_Nullable_System_UInt32__System_Threading_CancellationToken_" data-uid="SimklNET.SimklAnimeModule.GetPremieresAsync(SimklNET.SimklPremieresFilter,System.Nullable{SimklNET.SimklPremieresAnimeType},System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Threading.CancellationToken)">GetPremieresAsync(SimklPremieresFilter, SimklPremieresAnimeType?, uint?, uint?, CancellationToken)</h4>
@@ -687,7 +655,7 @@ It is empty, if no anime matches the filters. Simkl ignores an unknown genre or 
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Internal/Modules/SimklAnimeModule.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Internal/Modules/SimklAnimeModule.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>

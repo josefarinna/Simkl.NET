@@ -85,32 +85,9 @@
     <h3 id="classes">
 Classes
 </h3>
-      <h4><a class="xref" href="SimklNET.AnimeJsonSerializerContext.html">AnimeJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.AuthenticationJsonSerializerContext.html">AuthenticationJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.BaseModule.html">BaseModule</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.CalendarJsonSerializerContext.html">CalendarJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.ChangesJsonSerializerContext.html">ChangesJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.CustomListJsonSerializerContext.html">CustomListJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.GeneralJsonSerializerContext.html">GeneralJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.MoviesJsonSerializerContext.html">MoviesJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.PlaybackJsonSerializerContext.html">PlaybackJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.RatingsJsonSerializerContext.html">RatingsJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.RedirectJsonSerializerContext.html">RedirectJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.ScrobbleJsonSerializerContext.html">ScrobbleJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.SearchJsonSerializerContext.html">SearchJsonSerializerContext</a></h4>
-      <section></section>
+      <h4><a class="xref" href="SimklNET.HttpClientFactoryExtensions.html">HttpClientFactoryExtensions</a></h4>
+      <section><p>Provides extension methods to register a <a class="xref" href="SimklNET.SimklClient.html">SimklClient</a> with <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.ihttpclientfactory">IHttpClientFactory</a>.</p>
+</section>
       <h4><a class="xref" href="SimklNET.SimklAccessScopeExtensions.html">SimklAccessScopeExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklAccessScope.html">SimklAccessScope</a>.</p>
 </section>
@@ -192,7 +169,8 @@ If you only have an external ID (MAL, AniDB, AniList, Kitsu, TVDB), get the Simk
       <section><p>Exception, that will be thrown, if there is an error during Device authentication.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklApiAuthenticationException.html">SimklApiAuthenticationException</a></h4>
-      <section><p>Exception, that will be thrown, if there is an error during authentication.</p>
+      <section><p>Base class of the exceptions, which are thrown, if there is an error during authentication:
+<a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a> and <a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></h4>
       <section><p>Exception, that will be thrown, if there is an error during OAuth authentication.</p>
@@ -219,8 +197,10 @@ For example, if a resource, e.g. a comment, already exists, or if a scrobble was
 </section>
       <h4><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></h4>
       <section><p>Base class for all Simkl.NET API exceptions.</p>
-<p>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</p>
-<p>the request body, if it was a post or put request and the actual response content.</p>
+<p>
+Contains the status code, the reason phrase, the headers and the content of the response, the error of its Simkl error body,
+and the URI and method of the request. The request body is not kept, as it can hold secrets (see <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestUri">RequestUri</a>).
+</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklApiForbiddenException.html">SimklApiForbiddenException</a></h4>
       <section><p>Exception, that will be thrown, if the request is forbidden.</p>
@@ -340,8 +320,6 @@ Newly added titles may only have <a class="xref" href="SimklNET.SimklCatalogItem
       <section><p>Provides access to all functionality of this library.</p>
 <p>Provides the only access to all of the library's modules.</p>
 </section>
-      <h4><a class="xref" href="SimklNET.SimklContext.html">SimklContext</a></h4>
-      <section></section>
       <h4><a class="xref" href="SimklNET.SimklCustomList.html">SimklCustomList</a></h4>
       <section><p>A custom list of a Simkl user.</p>
 <p>
@@ -465,8 +443,6 @@ too many titles throw a <a class="xref" href="SimklNET.SimklApiForbiddenExceptio
       <h4><a class="xref" href="SimklNET.SimklCustomListWrongTypeItem.html">SimklCustomListWrongTypeItem</a></h4>
       <section><p>A title, which was not added, because its media type doesn't match the list.</p>
 </section>
-      <h4><a class="xref" href="SimklNET.SimklDefaultContext.html">SimklDefaultContext</a></h4>
-      <section></section>
       <h4><a class="xref" href="SimklNET.SimklDefaultWatchedDateExtensions.html">SimklDefaultWatchedDateExtensions</a></h4>
       <section><p>Extension methods for <a class="xref" href="SimklNET.SimklDefaultWatchedDate.html">SimklDefaultWatchedDate</a>.</p>
 </section>
@@ -509,6 +485,14 @@ Most endpoints return <code>{error, code, message}</code>; the <code>/oauth2/*</
 </section>
       <h4><a class="xref" href="SimklNET.SimklException.html">SimklException</a></h4>
       <section><p>Base class for all Simkl.NET exceptions.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklExternalIDs.html">SimklExternalIDs</a></h4>
+      <section><p>The entries of other sites, which each hold a part of a Simkl title, like a revival that TMDB lists as its own show,
+or anime specials that MyAnimeList lists as their own entry. A site is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if it has no such entries.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklExternalTitlePart.html">SimklExternalTitlePart</a></h4>
+      <section><p>An entry of another site, which holds a part of a Simkl title, with the Simkl seasons and episodes it covers.
+The items of <a class="xref" href="SimklNET.SimklExternalTitlePart.html#SimklNET_SimklExternalTitlePart_Seasons">Seasons</a> and <a class="xref" href="SimklNET.SimklExternalTitlePart.html#SimklNET_SimklExternalTitlePart_ExternalSeasons">ExternalSeasons</a>, and of <a class="xref" href="SimklNET.SimklExternalTitlePart.html#SimklNET_SimklExternalTitlePart_Episodes">Episodes</a> and <a class="xref" href="SimklNET.SimklExternalTitlePart.html#SimklNET_SimklExternalTitlePart_ExternalEpisodes">ExternalEpisodes</a>, pair item by item.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklFavoriteLists.html">SimklFavoriteLists</a></h4>
       <section><p>The favorite lists of the user, one per media type. A list is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>, if it was not changed or does not exist.</p>
@@ -598,6 +582,9 @@ If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a cla
 </section>
       <h4><a class="xref" href="SimklNET.SimklMyListSortOrderJsonConverter.html">SimklMyListSortOrderJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklMyListSortOrder.html">SimklMyListSortOrder</a>.</p>
+</section>
+      <h4><a class="xref" href="SimklNET.SimklNumberRange.html">SimklNumberRange</a></h4>
+      <section><p>A season or episode number, or a range of them, like the seasons <code>9</code> to <code>11</code>.</p>
 </section>
       <h4><a class="xref" href="SimklNET.SimklPagedResponse-1.html">SimklPagedResponse&lt;TResponseContentType&gt;</a></h4>
       <section><p>A Simkl paged list response with items of content type <code class="typeparamref">TResponseContentType</code>.</p>
@@ -1122,14 +1109,6 @@ If you only have an external ID (IMDB, TMDB, TVDB), get the Simkl ID with <a cla
       <h4><a class="xref" href="SimklNET.SimklWatchlistStatusJsonConverter.html">SimklWatchlistStatusJsonConverter</a></h4>
       <section><p>JSON converter for <a class="xref" href="SimklNET.SimklWatchlistStatus.html">SimklWatchlistStatus</a>.</p>
 </section>
-      <h4><a class="xref" href="SimklNET.SyncJsonSerializerContext.html">SyncJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.TrendingJsonSerializerContext.html">TrendingJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.TVJsonSerializerContext.html">TVJsonSerializerContext</a></h4>
-      <section></section>
-      <h4><a class="xref" href="SimklNET.UserJsonSerializerContext.html">UserJsonSerializerContext</a></h4>
-      <section></section>
     <h3 id="interfaces">
 Interfaces
 </h3>

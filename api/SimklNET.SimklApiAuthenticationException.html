@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class SimklApiAuthenticationException | Simkl.NET ">
     
-    <meta name="description" content="Exception, that will be thrown, if there is an error during authentication.">
+    <meta name="description" content="Base class of the exceptions, which are thrown, if there is an error during authentication:  and .">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -81,7 +81,8 @@
 
 
   <h1 id="SimklNET_SimklApiAuthenticationException" data-uid="SimklNET.SimklApiAuthenticationException" class="text-break">Class SimklApiAuthenticationException</h1>
-  <div class="markdown level0 summary"><p>Exception, that will be thrown, if there is an error during authentication.</p>
+  <div class="markdown level0 summary"><p>Base class of the exceptions, which are thrown, if there is an error during authentication:
+<a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a> and <a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a>.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -91,6 +92,8 @@
     <div class="level2"><a class="xref" href="SimklNET.SimklException.html">SimklException</a></div>
     <div class="level3"><a class="xref" href="SimklNET.SimklApiException.html">SimklApiException</a></div>
     <div class="level4"><span class="xref">SimklApiAuthenticationException</span></div>
+      <div class="level5"><a class="xref" href="SimklNET.SimklApiAuthenticationDeviceException.html">SimklApiAuthenticationDeviceException</a></div>
+      <div class="level5"><a class="xref" href="SimklNET.SimklApiAuthenticationOAuthException.html">SimklApiAuthenticationOAuthException</a></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -109,9 +112,6 @@
     </div>
     <div>
       <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestUri">SimklApiException.RequestUri</a>
-    </div>
-    <div>
-      <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_RequestMessage">SimklApiException.RequestMessage</a>
     </div>
     <div>
       <a class="xref" href="SimklNET.SimklApiException.html#SimklNET_SimklApiException_ResponseContent">SimklApiException.ResponseContent</a>
@@ -162,6 +162,12 @@
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.stacktrace">Exception.StackTrace</a>
     </div>
     <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.serializeobjectstate">Exception.SerializeObjectState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
     <div>
@@ -178,7 +184,7 @@
   <h6><strong>Assembly</strong>: Simkl.NET.dll</h6>
   <h5 id="SimklNET_SimklApiAuthenticationException_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class SimklApiAuthenticationException : SimklApiException, ISerializable</code></pre>
+    <pre><code class="lang-csharp hljs">public abstract class SimklApiAuthenticationException : SimklApiException, ISerializable</code></pre>
   </div>
   <h3 id="implements">Implements</h3>
   <div>
@@ -193,7 +199,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.3.0/src/libs/Simkl.NET/Exceptions/SimklApiAuthenticationException.cs" class="contribution-link">View Source</a>
+                    <a href="https://github.com/josefarinna/Simkl.NET/blob/v0.4.0/src/libs/Simkl.NET/Exceptions/SimklApiAuthenticationException.cs" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
