@@ -53,31 +53,47 @@ namespace SimklNET
 #endif
             var json = new ReadOnlySpan<byte>(buffer.GetBuffer(), 0, (int)buffer.Length);
 
+            // Unlike reading the stream, the reader and the serializer don't skip a UTF-8 BOM in a span.
+            if (json.StartsWith(Utf8BOM))
+                json = json.Slice(Utf8BOM.Length);
+
             var reader = new Utf8JsonReader(json);
             reader.Read();
 
             return reader.TokenType switch
             {
                 // An array or an object is never deserialized to null.
-                JsonTokenType.StartArray => Deserialize<TJsonObjectType, IReadOnlyList<TJsonObjectType>>(json)!,
+                JsonTokenType.StartArray when !IsEmptyArray(ref reader) => Deserialize<TJsonObjectType, IReadOnlyList<TJsonObjectType>>(json)!,
                 JsonTokenType.StartObject when !HasErrorProperty(ref reader) => [Deserialize<TJsonObjectType, TJsonObjectType>(json)!],
                 _ => []
             };
         }
 
-        /// <summary>Whether the object, at whose start the reader is, has an <c>error</c> property.</summary>
+        private static ReadOnlySpan<byte> Utf8BOM => [0xEF, 0xBB, 0xBF];
+
+        /// <summary>
+        /// Whether the array, at whose start the reader is, is empty and the end of the JSON. Invalid content after it throws a
+        /// <see cref="JsonException" />.
+        /// </summary>
+        private static bool IsEmptyArray(ref Utf8JsonReader reader)
+            => reader.Read() && reader.TokenType == JsonTokenType.EndArray && !reader.Read();
+
+        /// <summary>
+        /// Whether the object, at whose start the reader is, has an <c>error</c> property. The whole object is read, so invalid or
+        /// truncated JSON throws a <see cref="JsonException" />.
+        /// </summary>
         private static bool HasErrorProperty(ref Utf8JsonReader reader)
         {
+            bool hasErrorProperty = false;
+
             while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
             {
-                if (reader.ValueTextEquals("error"u8))
-                    return true;
-
+                hasErrorProperty |= reader.ValueTextEquals("error"u8);
                 reader.Read();
                 reader.Skip();
             }
 
-            return false;
+            return hasErrorProperty;
         }
 
         /// <summary>Deserializes JSON to <typeparamref name="TResult" /> with the serializer context of <typeparamref name="TJsonObjectType" />.</summary>

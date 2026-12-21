@@ -30,9 +30,28 @@ namespace SimklNET
         }
 
         [Theory]
+        [InlineData("""[{"simkl_id":1},{"simkl_id":2}]""", new uint[] { 1, 2 })]
+        [InlineData("""[]""", new uint[0])]
+        [InlineData("""{"simkl_id":3}""", new uint[] { 3 })]
+        [InlineData("""{"error":"not_found"}""", new uint[0])]
+        [InlineData("""null""", new uint[0])]
+        public async Task TestReadAsJsonItemsAsyncWithUTF8BOM(string json, uint[] expectedIDs)
+        {
+            using var stream = new MemoryStream([.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(json)]);
+
+            IReadOnlyList<SimklRandomItem> items = await stream.ReadAsJsonItemsAsync<SimklRandomItem>(TestContext.Current.CancellationToken);
+
+            items.Select(item => item.SimklID ?? 0).ShouldBe(expectedIDs);
+        }
+
+        [Theory]
         [InlineData("")]
+        [InlineData("[")]
+        [InlineData("[]x")]
         [InlineData("[{\"simkl_id\":1}")]
         [InlineData("{\"simkl_id\":")]
+        [InlineData("{\"error\":\"not_found\"")]
+        [InlineData("{\"error\":\"not_found\",\"message\":")]
         public async Task TestReadAsJsonItemsAsyncThrowsJsonException(string json)
         {
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
