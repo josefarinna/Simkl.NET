@@ -192,6 +192,38 @@ namespace SimklNET
             exception.RetryAfter.ShouldBeInRange(minimumSeconds, maximumSeconds);
         }
 
+        // A date beyond the range of the seconds (about 136 years) is the longest wait, instead of overflowing.
+        [Fact]
+        public async Task TestRetryAfterWithDistantDate()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(ActivitiesUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse((HttpStatusCode)429, RateLimitJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, "Fri, 31 Dec 9999 23:59:59 GMT");
+                return response;
+            });
+
+            Func<Task<SimklResponse<SimklSyncActivities>>> act = () => client.Sync.GetActivitiesAsync(TestContext.Current.CancellationToken);
+            SimklApiRateLimitException exception = await act.ShouldThrowAsync<SimklApiRateLimitException>();
+
+            exception.RetryAfter.ShouldBe(uint.MaxValue);
+        }
+
+        [Fact]
+        public async Task TestResponseIgnoresHeadersWithoutValues()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(ActivitiesUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse(HttpStatusCode.OK, "{}");
+                response.Headers.TryAddWithoutValidation(RateLimitLimitHeader, Array.Empty<string>());
+                return response;
+            });
+
+            SimklResponse<SimklSyncActivities> response = await client.Sync.GetActivitiesAsync(TestContext.Current.CancellationToken);
+
+            response.RateLimitLimit.ShouldBeNull();
+        }
+
         [Fact]
         public async Task TestRequestContainsRequiredQueryParametersAndUserAgent()
         {

@@ -18,7 +18,7 @@ namespace SimklNET
             };
 
         private static string? GetHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
-            => responseHeaders.TryGetValues(headerName, out IEnumerable<string>? values) ? values.First() : null;
+            => responseHeaders.TryGetValues(headerName, out IEnumerable<string>? values) ? values.FirstOrDefault() : null;
 
         private static uint? GetUIntHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
             => uint.TryParse(GetHeaderValue(responseHeaders, headerName), NumberStyles.Integer, CultureInfo.InvariantCulture, out uint value)
@@ -27,7 +27,8 @@ namespace SimklNET
 
         /// <summary>
         /// Gets the seconds to wait of the <c>Retry-After</c> header, which is a number of seconds or an HTTP date (the time to wait
-        /// until, rounded up to seconds; a date in the past is no time to wait).
+        /// until, rounded up to seconds; a date in the past is no time to wait, and one beyond the range of the seconds is the
+        /// longest wait).
         /// </summary>
         private static uint? GetRetryAfterSeconds(HttpResponseHeaders responseHeaders)
         {
@@ -38,7 +39,7 @@ namespace SimklNET
                 _ => null
             };
 
-            return delay is TimeSpan value ? (uint)Math.Ceiling(Math.Max(0, value.TotalSeconds)) : null;
+            return delay is TimeSpan value ? (uint)Math.Min(uint.MaxValue, Math.Ceiling(Math.Max(0, value.TotalSeconds))) : null;
         }
     }
 }

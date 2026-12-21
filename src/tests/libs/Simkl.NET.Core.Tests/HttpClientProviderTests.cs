@@ -238,6 +238,35 @@ namespace SimklNET
             primaryHandler.UseCookies.ShouldBeFalse();
         }
 
+        // The primary handler, which the copied configuration creates for the non-redirecting client, is replaced and disposed.
+        [Fact]
+        public void TestAddSimklClientDisposesReplacedPrimaryHandlerOfNonRedirectingHttpClient()
+        {
+            var services = new ServiceCollection();
+            var primaryHandlers = new List<TrackingHttpClientHandler>();
+
+            services.AddSimklClient(TestConstants.ClientID)
+                .ConfigurePrimaryHttpMessageHandler(() =>
+                {
+                    var primaryHandler = new TrackingHttpClientHandler();
+                    primaryHandlers.Add(primaryHandler);
+                    return primaryHandler;
+                });
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+
+            HttpMessageHandler nonRedirectingHandler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.NonRedirectingHttpClientName);
+            GetPrimaryHandler(nonRedirectingHandler).ShouldNotBeOfType<TrackingHttpClientHandler>();
+            primaryHandlers.Count.ShouldBe(1);
+            primaryHandlers[0].IsDisposed.ShouldBeTrue();
+
+            HttpMessageHandler handler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName);
+            GetPrimaryHandler(handler).ShouldBeSameAs(primaryHandlers[1]);
+            primaryHandlers[1].IsDisposed.ShouldBeFalse();
+        }
+
         [Fact]
         public void TestAddSimklClientWithHandlerLifetimeAndHeaderRedaction()
         {
@@ -316,6 +345,17 @@ namespace SimklNET
         }
 
         private sealed class TestDelegatingHandler : DelegatingHandler;
+
+        private sealed class TrackingHttpClientHandler : HttpClientHandler
+        {
+            public bool IsDisposed { get; private set; }
+
+            protected override void Dispose(bool disposing)
+            {
+                IsDisposed = true;
+                base.Dispose(disposing);
+            }
+        }
 
         private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
         {

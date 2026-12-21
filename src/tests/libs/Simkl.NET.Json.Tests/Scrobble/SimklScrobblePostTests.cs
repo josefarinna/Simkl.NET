@@ -144,7 +144,10 @@ namespace SimklNET.Json.Scrobble
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow(), Episode = episode },
                 new SimklScrobblePost { Progress = 5, Anime = new SimklShow() },
                 new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1, Number = 0 } },
-                new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1 } }
+                new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1 } },
+                new SimklScrobblePost { Progress = 5, Movie = new SimklMovie { IDs = new SimklIDs() } },
+                new SimklScrobblePost { Progress = 5, Anime = new SimklShow { IDs = new SimklIDs { IMDB = " " } } },
+                new SimklScrobblePost { Progress = 5, Show = new SimklShow { IDs = ids }, Episode = new SimklScrobbleEpisode { Season = 1, IDs = new SimklIDs() } }
             ];
 
             foreach (SimklScrobblePost post in invalidPosts)
