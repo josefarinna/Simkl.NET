@@ -274,6 +274,22 @@ namespace SimklNET
                     .ConfigurePrimaryHttpMessageHandler(() => new TrackingHttpClientHandler()));
         }
 
+        // As documented, the non-redirecting client takes the configuration of the client SimklNET by name, and its own one is discarded.
+        [Fact]
+        public void TestAddSimklClientCopiesNamedConfigurationToNonRedirectingHttpClient()
+        {
+            var services = new ServiceCollection();
+            services.AddSimklClient(TestConstants.ClientID);
+            services.AddHttpClient(HttpClientFactoryExtensions.HttpClientName).AddHttpMessageHandler(() => new TestDelegatingHandler());
+            services.AddHttpClient(HttpClientFactoryExtensions.NonRedirectingHttpClientName).AddHttpMessageHandler(() => new TestDelegatingHandler());
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName)).ShouldBe(1);
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.NonRedirectingHttpClientName)).ShouldBe(1);
+        }
+
         // The primary handler, which the copied configuration creates for the non-redirecting client, is replaced and disposed.
         [Fact]
         public void TestAddSimklClientDisposesReplacedPrimaryHandlerOfNonRedirectingHttpClient()

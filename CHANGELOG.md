@@ -6,7 +6,7 @@ All notable changes to Simkl.NET are documented in this file.
 
 ### New Features & API Endpoints
 
-- `HttpClientFactoryExtensions.HttpClientName` and `NonRedirectingHttpClientName`: the HTTP clients that `AddSimklClient` registers have constant names (`SimklNET` and `SimklNET.NonRedirecting`) instead of a random one, so they can also be configured with `services.AddHttpClient(name)`.
+- `HttpClientFactoryExtensions.HttpClientName` and `NonRedirectingHttpClientName`: the HTTP clients that `AddSimklClient` registers have constant names (`SimklNET` and `SimklNET.NonRedirecting`) instead of a random one, so they can also be configured with `services.AddHttpClient(name)`. Configure `SimklNET`: the non-redirecting client copies its options after all configurations (with its own primary handler), so a configuration of `SimklNET.NonRedirecting` itself is discarded.
 
 ### Added & Updated Data Models
 
@@ -71,6 +71,7 @@ All notable changes to Simkl.NET are documented in this file.
 - **Authorization URL**: `CreateAuthorizationUrlWithDefaultState` keeps `SimklClient.AntiForgeryToken` when an argument is invalid: it replaced the state of the last created URL before validating them, so a failed call made the redirect of that URL fail the state check.
 - **Redirect**: a relative `Location` is resolved against the API base URI when the response has no request with an absolute URI (e.g. from a custom handler): it was returned relative, so the target couldn't be read.
 - **Secrets in derived records**: `SimklAuthorization` and `SimklDevice` print their members with the tokens and the device code replaced by `***`, so the `ToString()` of a record derived from them doesn't show them.
+- **Error objects with status 200**: invalid content after an object with an `error` (e.g. `{"error":"not_found"}x`) throws a `JsonException`, like after an empty array: it was read as no items.
 - **API reference**: the documentation job builds `Simkl.NET.HttpClientFactory` too, so its API (`AddSimklClient`, `HttpClientFactoryExtensions`) is in the published reference again. Every public member has XML documentation, also the generated JSON converters of the enums, and the missing documentation is no longer hidden (CS1591).
 - **Packages**: each package has its own description, they don't ask to accept the MIT license anymore, and their copyright year is 2026, when the project started.
 - **Documentation**: the equality of the models (collections are compared by reference) is documented in the serialization page.

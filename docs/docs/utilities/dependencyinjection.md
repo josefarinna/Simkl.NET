@@ -46,7 +46,7 @@ builder.Services.AddSimklClient(builder.Configuration)
     .AddStandardResilienceHandler();
 ```
 
-The redirect requests of `SimklClient.Redirect` use a second client, `SimklNET.NonRedirecting` (`HttpClientFactoryExtensions.NonRedirectingHttpClientName`), which takes this configuration too, but keeps its own primary handler, as it must not follow redirects.
+The redirect requests of `SimklClient.Redirect` use a second client, `SimklNET.NonRedirecting` (`HttpClientFactoryExtensions.NonRedirectingHttpClientName`), which takes this configuration too, but keeps its own primary handler, as it must not follow redirects. Its options are copied from `SimklNET` after all configurations, so configure `SimklNET` (with the returned builder, `services.AddHttpClient(HttpClientFactoryExtensions.HttpClientName)` or `ConfigureHttpClientDefaults`): what is configured for `SimklNET.NonRedirecting` itself is discarded.
 
 `AddSimklClient` validates the settings when it is called: without a client ID (or with an invalid user agent) it throws an `ArgumentException`.
 
