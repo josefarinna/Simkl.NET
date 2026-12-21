@@ -13,6 +13,7 @@ All notable changes to Simkl.NET are documented in this file.
 - Parts of a title listed on their own (Simkl API 2026-12-19): `SimklShowDetails.ExternalIDs` (TV shows and anime) and `SimklShow.ExternalIDs` (`GetAllItemsAsync` with `SimklAllItemsExtendedInfo.FullSeasonsTMDB`) list the TMDB shows and MyAnimeList entries that each hold part of the title (`SimklExternalIDs`, `SimklExternalTitlePart`), with the Simkl and external seasons and episodes each one covers as `SimklNumberRange`s.
 - `SimklEpisode.TMDB`: the TMDB season and episode numbers of each episode of `GetEpisodesAsync` (TV and anime).
 - `SimklShowDetails.TotalSpecials`, the number of specials, and `SimklRelatedItem.ReleaseDate`, the release date of the top items of a franchise.
+- `SimklCalendarEntry.HasTime` (Simkl API 2026-12-21): `false` when only the day of an entry is known (always for movies). `Date` is then midnight of that day in the home timezone of the calendar (`America/New_York` for TV shows and movies, `Asia/Tokyo` for anime), so show the day in that timezone without a time. `null` in the monthly calendars created before Simkl added it.
 
 ### Breaking Changes
 

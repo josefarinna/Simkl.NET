@@ -3,6 +3,7 @@
     {
       "simkl_id": 2074549,
       "date": "2026-12-13T05:00:00Z",
+      "has_time": false,
       "finale_type": null,
       "episode": {
         "season": 4,
@@ -15,6 +16,7 @@
     {
       "simkl_id": 1984173,
       "date": "2026-12-13T09:00:00Z",
+      "has_time": true,
       "finale_type": 2,
       "episode": {
         "season": 2026,

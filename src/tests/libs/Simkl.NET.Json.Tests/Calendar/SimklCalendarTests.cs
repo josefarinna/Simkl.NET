@@ -15,6 +15,7 @@ namespace SimklNET.Json.Calendar
 
             entry.SimklID.ShouldBeNull();
             entry.Date.ShouldBeNull();
+            entry.HasTime.ShouldBeNull();
             entry.FinaleType.ShouldBeNull();
             entry.Episode.ShouldBeNull();
 
@@ -49,6 +50,7 @@ namespace SimklNET.Json.Calendar
 
             special.SimklID.ShouldBe(3029646U);
             special.Date.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-13T16:15:00Z"));
+            special.HasTime.ShouldBe(true);
             special.FinaleType.ShouldBeNull();
             special.Episode.ShouldNotBeNull();
             special.Episode.Season.ShouldBe(0U);
@@ -120,6 +122,7 @@ namespace SimklNET.Json.Calendar
 
             release.SimklID.ShouldBe(3350021U);
             release.Date.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-13T05:00:00Z"));
+            release.HasTime.ShouldBe(false);
             release.FinaleType.ShouldBeNull();
             release.Episode.ShouldBeNull();
 
@@ -168,7 +171,9 @@ namespace SimklNET.Json.Calendar
             SimklCalendarEntry regular = calendar.Calendar[0];
 
             regular.SimklID.ShouldBe(2074549U);
+            // Only the day is known: midnight in New York.
             regular.Date.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-13T05:00:00Z"));
+            regular.HasTime.ShouldBe(false);
             regular.FinaleType.ShouldBeNull();
             regular.Episode.ShouldNotBeNull();
             regular.Episode.Season.ShouldBe(4U);
@@ -181,6 +186,7 @@ namespace SimklNET.Json.Calendar
 
             finale.SimklID.ShouldBe(1984173U);
             finale.Date.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-13T09:00:00Z"));
+            finale.HasTime.ShouldBe(true);
             finale.FinaleType.ShouldBe(SimklFinaleType.SeasonFinale);
             finale.Episode.ShouldNotBeNull();
             finale.Episode.Season.ShouldBe(2026U);
@@ -193,6 +199,9 @@ namespace SimklNET.Json.Calendar
 
             sparse.SimklID.ShouldBe(3372557U);
             sparse.Date.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-13T13:00:00Z"));
+
+            // Missing, as in the monthly calendars created before Simkl added it.
+            sparse.HasTime.ShouldBeNull();
             sparse.Episode!.Season.ShouldBe(1U);
             sparse.Episode.Number.ShouldBe(2U);
             sparse.Episode.Runtime.ShouldBe(119U);
