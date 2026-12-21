@@ -79,8 +79,8 @@ namespace SimklNET
             => reader.Read() && reader.TokenType == JsonTokenType.EndArray && !reader.Read();
 
         /// <summary>
-        /// Whether the object, at whose start the reader is, has an <c>error</c> property. The whole object is read, so invalid or
-        /// truncated JSON throws a <see cref="JsonException" />.
+        /// Whether the object, at whose start the reader is, has an <c>error</c> property. The whole JSON is read, so invalid or
+        /// truncated JSON, also after the object, throws a <see cref="JsonException" />.
         /// </summary>
         private static bool HasErrorProperty(ref Utf8JsonReader reader)
         {
@@ -92,6 +92,9 @@ namespace SimklNET
                 reader.Read();
                 reader.Skip();
             }
+
+            // Like after an empty array, only the end of the JSON may follow the object: anything else throws here.
+            reader.Read();
 
             return hasErrorProperty;
         }

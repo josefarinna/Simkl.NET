@@ -52,6 +52,7 @@ namespace SimklNET
         [InlineData("{\"simkl_id\":")]
         [InlineData("{\"error\":\"not_found\"")]
         [InlineData("{\"error\":\"not_found\",\"message\":")]
+        [InlineData("{\"error\":\"not_found\"}x")]
         public async Task TestReadAsJsonItemsAsyncThrowsJsonException(string json)
         {
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));

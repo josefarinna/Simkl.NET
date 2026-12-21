@@ -13,6 +13,12 @@ namespace SimklNET
 
         /// <summary>
         /// The name of the HTTP client, which doesn't follow redirects, for the requests of <see cref="SimklClient.Redirect" />.
+        /// <para>
+        /// Don't configure this client directly: after all configurations, its options are replaced by those of the client
+        /// <see cref="HttpClientName" />, so what is configured for this name is discarded. Configure <see cref="HttpClientName" />
+        /// (e.g. with the builder that <c>AddSimklClient</c> returns) instead: both clients get it, except for the primary message
+        /// handler, which is always one that doesn't follow redirects.
+        /// </para>
         /// </summary>
         public const string NonRedirectingHttpClientName = HttpClientName + HttpClientFactoryProvider.NonRedirectingNameSuffix;
 
@@ -124,7 +130,9 @@ namespace SimklNET
         /// <para>
         /// The redirect requests of <see cref="SimklClient.Redirect" /> use a second named client, which doesn't follow redirects,
         /// named <see cref="NonRedirectingHttpClientName" />. It takes the configuration of the returned builder (e.g. a timeout or
-        /// resilience handlers), except for its primary message handler, which is always one that doesn't follow redirects.
+        /// resilience handlers), except for its primary message handler, which is always one that doesn't follow redirects. Its
+        /// options are copied from <see cref="HttpClientName" /> after all configurations, so configure that client, not this one:
+        /// a configuration of <see cref="NonRedirectingHttpClientName" /> itself is discarded.
         /// </para>
         /// <para>
         /// The primary message handlers of both clients don't store cookies, because the factory shares them between all resolved
