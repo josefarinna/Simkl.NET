@@ -55,10 +55,10 @@ namespace SimklNET
             }
             else
             {
-                // A response without content has none on .NET Framework: the headers of an empty content are used,
-                // which can still be read after it is disposed.
-                using var emptyContent = new StringContent(string.Empty);
-                contentHeaders = emptyContent.Headers;
+                // A response without content has none on .NET Framework: the headers of a new empty content are used, without
+                // a Content-Type. It is not disposed, as .NET Framework computes the Content-Length through it (it holds no
+                // resources), and it is not shared, as the headers of the exception can be changed.
+                contentHeaders = new ByteArrayContent([]).Headers;
             }
 #endif
 
