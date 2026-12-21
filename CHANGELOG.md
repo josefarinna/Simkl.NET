@@ -2,6 +2,8 @@
 
 All notable changes to Simkl.NET are documented in this file.
 
+## [0.5.0] - Unreleased
+
 ## [0.4.0] - 2026-12-21
 
 ### New Features & API Endpoints
