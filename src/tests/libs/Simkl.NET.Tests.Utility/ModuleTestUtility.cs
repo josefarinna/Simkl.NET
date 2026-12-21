@@ -45,6 +45,17 @@ namespace SimklNET
             return client;
         }
 
+        /// <summary>
+        /// Gets a client, whose handler answers every request with the given factory and, unlike the mocks, doesn't set the request of
+        /// the response, like a custom handler can do.
+        /// </summary>
+        public static SimklClient GetClientWithoutRequestMessage(Func<HttpResponseMessage> responseFactory)
+        {
+            var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
+            client.HttpClientProvider = new ResponseOnlyHttpClientProvider(responseFactory);
+            return client;
+        }
+
         /// <summary>Gets a client, which answers a request for a static file of the data CDN (<c>data.simkl.in</c>).</summary>
         public static SimklClient GetDataClient(string requestUri, string responseContent)
         {

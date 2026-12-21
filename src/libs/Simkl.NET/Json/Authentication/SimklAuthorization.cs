@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace SimklNET
@@ -86,6 +87,24 @@ namespace SimklNET
             string value = IsValid ? "valid access token" : "no valid access token";
             value += IsExpired ? " (expired)" : $" (valid until {CreatedAtDateTime.AddSeconds(ExpiresInSeconds)})";
             return value;
+        }
+
+        /// <summary>
+        /// Prints the members for the <see cref="object.ToString" /> of a derived record, with the tokens replaced by <c>***</c>, so
+        /// that it can be logged.
+        /// </summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, since members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("AccessToken = ").Append(SecretFormatter.Redact(AccessToken))
+                .Append(", RefreshToken = ").Append(SecretFormatter.Redact(RefreshToken))
+                .Append(", TokenType = ").Append(TokenType)
+                .Append(", Scope = ").Append(Scope)
+                .Append(", CreatedAt = ").Append(CreatedAt)
+                .Append(", ExpiresIn = ").Append(ExpiresIn)
+                .Append(", IgnoreExpiration = ").Append(IgnoreExpiration);
+            return true;
         }
 
         /// <summary>Gets a string representation of the access token in the Bearer &lt;access-token&gt; format.</summary>

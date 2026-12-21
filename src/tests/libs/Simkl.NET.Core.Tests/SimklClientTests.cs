@@ -81,9 +81,16 @@ namespace SimklNET
             client.UserAgent.ShouldBe($"Simkl.NET/{client.AppVersion}");
         }
 
-        [Fact]
-        public void TestSimklClientWithInvalidUserAgentThrowsArgumentException()
-            => Should.Throw<ArgumentException>(() => new SimklClient("clientID", userAgent: "MyApp/1.0 (unclosed"));
+        // The constructor rejects the same values as the setter: only null uses the default user agent.
+        [Theory]
+        [InlineData("MyApp/1.0 (unclosed")]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void TestSimklClientWithInvalidUserAgentThrowsArgumentException(string userAgent)
+        {
+            Should.Throw<ArgumentException>(() => new SimklClient("clientID", userAgent: userAgent));
+            Should.Throw<ArgumentException>(() => SimklClient.Create("clientID", userAgent: userAgent));
+        }
 
         [Fact]
         public void TestSimklClientProperties()

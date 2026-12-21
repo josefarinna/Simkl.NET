@@ -92,5 +92,30 @@ namespace SimklNET.Json.Authentication
             device.IsExpiredUnused.ShouldBeFalse();
             device.ToString().ShouldBe($"{device.UserCode} (valid until {device.CreatedAt.AddSeconds(device.ExpiresInSeconds)})");
         }
+
+        // A derived record prints the members of the base record with its PrintMembers, which must not show the device code.
+        [Fact]
+        public void TestSimklDeviceDerivedRecordToStringRedactsDeviceCode()
+        {
+            var device = new DerivedDevice
+            {
+                DeviceCode = "deviceCode",
+                UserCode = "userCode",
+                VerificationUri = TestConstants.DeviceVerificationUri,
+                VerificationUriComplete = TestConstants.DeviceVerificationUri + "?code=userCode",
+                ExpiresIn = 600,
+                Interval = 5,
+                Name = "custom"
+            };
+
+            device.ToString().ShouldBe($"DerivedDevice {{ DeviceCode = ***, UserCode = userCode, VerificationUri = {TestConstants.DeviceVerificationUri}, "
+                + $"VerificationUriComplete = {TestConstants.DeviceVerificationUri}?code=userCode, ExpiresIn = 600, Interval = 5, "
+                + $"CreatedAt = {device.CreatedAt}, Name = custom }}");
+        }
+
+        private sealed record class DerivedDevice : SimklDevice
+        {
+            public string? Name { get; set; }
+        }
     }
 }

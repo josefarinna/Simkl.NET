@@ -120,6 +120,26 @@ namespace SimklNET.RedirectModule
             response.Content.SimklID.ShouldBeNull();
         }
 
+        // A response, which a custom handler returns without its request, resolves a relative location against the API.
+        [Fact]
+        public async Task TestResolveWithRelativeLocationWithoutRequestMessage()
+        {
+            SimklClient client = ModuleTestUtility.GetClientWithoutRequestMessage(() =>
+            {
+                var response = new HttpResponseMessage(HttpStatusCode.Found);
+                response.Headers.Location = new Uri("/movies/472214/inception", UriKind.Relative);
+                return response;
+            });
+
+            SimklResponse<SimklRedirect> response = await client.Redirect.ResolveAsync(new SimklRedirectParameters { IMDBID = "tt1375666" },
+                cancellationToken: TestContext.Current.CancellationToken);
+
+            response.Content.ShouldNotBeNull();
+            response.Content.Url.ShouldBe("https://api.simkl.com/movies/472214/inception");
+            response.Content.SimklID.ShouldBe(472214U);
+            response.Content.Type.ShouldBe(SimklMediaType.Movie);
+        }
+
         [Fact]
         public async Task TestResolveWithSpacesInLocation()
         {

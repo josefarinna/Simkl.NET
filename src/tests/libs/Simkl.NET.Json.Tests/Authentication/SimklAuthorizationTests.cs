@@ -550,6 +550,30 @@ namespace SimklNET.Json.Authentication
             authorization.IsRefreshPossible.ShouldBeFalse();
         }
 
+        // A derived record prints the members of the base record with its PrintMembers, which must not show the tokens.
+        [Fact]
+        public void TestSimklAuthorizationDerivedRecordToStringRedactsTokens()
+        {
+            var authorization = new DerivedAuthorization
+            {
+                AccessToken = ACCESS_TOKEN,
+                RefreshToken = REFRESH_TOKEN,
+                TokenType = SimklAccessTokenType.Bearer,
+                Scope = SimklAccessScope.Read,
+                CreatedAt = 1797760800,
+                ExpiresIn = 600,
+                Name = "custom"
+            };
+
+            authorization.ToString().ShouldBe($"DerivedAuthorization {{ AccessToken = ***, RefreshToken = ***, TokenType = {SimklAccessTokenType.Bearer}, "
+                + $"Scope = {SimklAccessScope.Read}, CreatedAt = 1797760800, ExpiresIn = 600, IgnoreExpiration = False, Name = custom }}");
+        }
+
         private static ulong CalculateTimestamp(DateTime createdAt) => (ulong)new DateTimeOffset(createdAt).ToUnixTimeSeconds();
+
+        private sealed record class DerivedAuthorization : SimklAuthorization
+        {
+            public string? Name { get; set; }
+        }
     }
 }

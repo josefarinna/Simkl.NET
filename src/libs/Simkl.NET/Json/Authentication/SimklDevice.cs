@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace SimklNET
@@ -60,6 +61,24 @@ namespace SimklNET
             string value = IsValid ? UserCode! : "no valid device code";
             value += IsExpiredUnused ? " (expired unused)" : $" (valid until {CreatedAt.AddSeconds(ExpiresInSeconds)})";
             return value;
+        }
+
+        /// <summary>
+        /// Prints the members for the <see cref="object.ToString" /> of a derived record, with the device code replaced by <c>***</c>,
+        /// so that it can be logged.
+        /// </summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, since members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("DeviceCode = ").Append(SecretFormatter.Redact(DeviceCode))
+                .Append(", UserCode = ").Append(UserCode)
+                .Append(", VerificationUri = ").Append(VerificationUri)
+                .Append(", VerificationUriComplete = ").Append(VerificationUriComplete)
+                .Append(", ExpiresIn = ").Append(ExpiresIn)
+                .Append(", Interval = ").Append(Interval)
+                .Append(", CreatedAt = ").Append(CreatedAt);
+            return true;
         }
     }
 }
