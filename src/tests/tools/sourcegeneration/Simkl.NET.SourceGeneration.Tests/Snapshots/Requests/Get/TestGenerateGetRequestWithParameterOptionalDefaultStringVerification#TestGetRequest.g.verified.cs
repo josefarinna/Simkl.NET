@@ -19,7 +19,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id?.ToPathSegment()}".Replace("//", "/");
+            string requestUri = string.Join("/", $"notes/{Id?.ToPathSegment()}".Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries));
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

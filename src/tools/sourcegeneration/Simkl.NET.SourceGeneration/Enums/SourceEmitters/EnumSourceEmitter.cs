@@ -34,6 +34,13 @@ namespace SimklNET.SourceGeneration.Enums
         // The members of a flags enum, which are flags: not the member with the value 0 (e.g. "Unspecified").
         private List<EnumMemberGenerationSpecification> _flagMembers = [];
 
+        // The flags of a flags enum, which are a single bit: not a combination of other flags (e.g. Both = ValueOne | ValueTwo),
+        // whose values would be added after those of its flags.
+        private List<EnumMemberGenerationSpecification> _singleFlagMembers = [];
+
+        // The combinations of flags, which have their own value, display name and URI value when the value is exactly that combination.
+        private List<EnumMemberGenerationSpecification> _combinedFlagMembers = [];
+
         /// <summary>The value for an unknown value: the member "Unspecified" or "None", if the enum has one, otherwise 0.</summary>
         private string InvalidValueExpression => _invalidValueMember.Length > 0 ? $"{_enumName}.{_invalidValueMember}" : "default";
 
@@ -66,6 +73,8 @@ namespace SimklNET.SourceGeneration.Enums
             _enumMembers = [.. enumGenerationSpecification.Members];
 
             _flagMembers = _hasFlagsAttribute ? [.. _enumMembers.Where(m => m.NumericValue != "0")] : [];
+            _singleFlagMembers = [.. _flagMembers.Where(m => m.IsSingleBit)];
+            _combinedFlagMembers = [.. _flagMembers.Where(m => !m.IsSingleBit)];
             _hasUnspecifiedMember = _enumMembers.Any(m => m.Name == UnspecifiedValue);
             _hasNoneMember = _enumMembers.Any(m => m.Name == NoneValue);
             _invalidValueMember = string.Empty;
@@ -289,9 +298,22 @@ namespace SimklNET.SourceGeneration.Enums
         {
             _sourceWriter.WriteLine('{');
             _sourceWriter.Indent();
+
+            // A combination of flags with its own member has its display name, instead of those of its flags.
+            foreach (EnumMemberGenerationSpecification enumMember in _combinedFlagMembers)
+            {
+                _sourceWriter.WriteLine($"if (value == {_enumName}.{enumMember.Name})");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+                _sourceWriter.WriteLine($"return \"{enumMember.DisplayName}\";");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine('}');
+                _sourceWriter.WriteEmptyLine();
+            }
+
             _sourceWriter.WriteLine("var values = new List<string>();");
 
-            foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
+            foreach (EnumMemberGenerationSpecification enumMember in _enumMembers.Where(m => !_combinedFlagMembers.Contains(m)))
             {
                 _sourceWriter.WriteEmptyLine();
 
@@ -354,7 +376,7 @@ namespace SimklNET.SourceGeneration.Enums
             _sourceWriter.WriteLine("var values = new List<string>();");
             _sourceWriter.WriteLine($"{_enumName} knownFlags = default;");
 
-            foreach (EnumMemberGenerationSpecification enumMember in _flagMembers)
+            foreach (EnumMemberGenerationSpecification enumMember in _singleFlagMembers)
             {
                 _sourceWriter.WriteEmptyLine();
                 _sourceWriter.WriteLine($"if (value.HasFlagSet({_enumName}.{enumMember.Name}))");
@@ -437,28 +459,8 @@ namespace SimklNET.SourceGeneration.Enums
                 _sourceWriter.WriteEmptyLine();
             }
 
-            if (_hasFlagsAttribute)
-            {
-                _sourceWriter.WriteLine("var values = new List<string>();");
-
-                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
-                {
-                    if (enumMember.Name == _invalidValueMember)
-                    {
-                        continue;
-                    }
-
-                    _sourceWriter.WriteEmptyLine();
-                    WriteAsPathParameterOrQueryValueAdd(enumMember);
-                }
-
-                _sourceWriter.WriteEmptyLine();
-                _sourceWriter.WriteLine(@"return string.Join("","", values);");
-            }
-            else
-            {
-                _sourceWriter.WriteLine("return value.ToURI();");
-            }
+            // A combination of flags has the values of its flags, and the value of a combination with its own member is that of the member.
+            _sourceWriter.WriteLine("return value.ToURI();");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine('}');
@@ -482,53 +484,13 @@ namespace SimklNET.SourceGeneration.Enums
                 _sourceWriter.WriteEmptyLine();
             }
 
-            if (_hasFlagsAttribute)
-            {
-                _sourceWriter.WriteLine("var values = new List<string>();");
-
-                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
-                {
-                    if (enumMember.Name == _invalidValueMember)
-                    {
-                        continue;
-                    }
-
-                    _sourceWriter.WriteEmptyLine();
-                    WriteAsPathParameterOrQueryValueAdd(enumMember);
-                }
-
-                // Without a known flag, there is no value, so the query is left out.
-                _sourceWriter.WriteEmptyLine();
-                _sourceWriter.WriteLine("if (values.Count == 0)");
-                _sourceWriter.WriteLine('{');
-                _sourceWriter.Indent();
-                _sourceWriter.WriteLine("return string.Empty;");
-                _sourceWriter.DecrementIndent();
-                _sourceWriter.WriteLine('}');
-                _sourceWriter.WriteEmptyLine();
-                WriteAsQueryReturn(@"string.Join("","", values);");
-            }
-            else
-            {
-                WriteAsQueryReturn("value.ToURI();");
-            }
+            // A value without a URI value (a value of no member, or flags with other bits) has no query, instead of an empty one.
+            _sourceWriter.WriteLine("string uriValue = value.ToURI();");
+            _sourceWriter.WriteLine($"return uriValue.Length > 0 ? \"{_queryName}=\" + uriValue : string.Empty;");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine('}');
         }
-
-        private void WriteAsPathParameterOrQueryValueAdd(EnumMemberGenerationSpecification enumMember)
-        {
-            _sourceWriter.WriteLine($"if (value.HasFlagSet({_enumName}.{enumMember.Name}))");
-            _sourceWriter.WriteLine('{');
-            _sourceWriter.Indent();
-            _sourceWriter.WriteLine($"values.Add(\"{enumMember.UriValue}\");");
-            _sourceWriter.DecrementIndent();
-            _sourceWriter.WriteLine('}');
-        }
-
-        private void WriteAsQueryReturn(string joinValues)
-            => _sourceWriter.WriteLine($"return \"{_queryName}=\" + {joinValues}");
 
         private void WriteJsonConverterClass()
         {

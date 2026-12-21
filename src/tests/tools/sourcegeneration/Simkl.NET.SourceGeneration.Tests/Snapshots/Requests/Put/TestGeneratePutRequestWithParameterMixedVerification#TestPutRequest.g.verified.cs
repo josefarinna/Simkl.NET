@@ -33,7 +33,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr2.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr3?.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr4?.ToString(System.Globalization.CultureInfo.InvariantCulture)}".Replace("//", "/");
+            string requestUri = string.Join("/", $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr2.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr3?.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Nr4?.ToString(System.Globalization.CultureInfo.InvariantCulture)}".Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries));
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

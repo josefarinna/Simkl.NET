@@ -15,14 +15,6 @@ namespace SimklNET.SourceGeneration
 
     internal sealed class TestHelper
     {
-        private const string SolutionRootDirectory = "../../../../../../..";
-        private const string SimklNETLibraryRootDirectory = $"{SolutionRootDirectory}/libs/Simkl.NET";
-        private const string SimklRequestAttributesDirectory = $"{SimklNETLibraryRootDirectory}/Internal/Attributes/Requests";
-        private const string SimklDeleteRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklDeleteRequestAttribute.cs";
-        private const string SimklGetRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklGetRequestAttribute.cs";
-        private const string SimklPostRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklPostRequestAttribute.cs";
-        private const string SimklPutRequestSourceFile = $"{SimklRequestAttributesDirectory}/SimklPutRequestAttribute.cs";
-
         private const string GlobalUsings = """
             global using System;
             global using System.Collections.Generic;
@@ -42,7 +34,7 @@ namespace SimklNET.SourceGeneration
                                        RequestTestType requestTestType = RequestTestType.None,
                                        string customFilename = "") where T : IIncrementalGenerator, new()
         {
-            Compilation compilation = CreateCompilation(compilationName, source, requestTestType);
+            Compilation compilation = CreateCompilation(compilationName, source);
 
             var generator = new T();
             GeneratorDriver driver = CSharpGeneratorDriver.Create(generator);
@@ -73,7 +65,7 @@ namespace SimklNET.SourceGeneration
             return result.ScrubLines(static x => x.StartsWith("//HintName", StringComparison.InvariantCulture));
         }
 
-        internal static Compilation CreateCompilation(string compilationName, string source, RequestTestType requestTestType = RequestTestType.None)
+        internal static Compilation CreateCompilation(string compilationName, string source)
         {
             IEnumerable<PortableExecutableReference> references = new[]
             {
@@ -84,20 +76,9 @@ namespace SimklNET.SourceGeneration
                 MetadataReference.CreateFromFile(typeof(SimklClient).Assembly.Location)
             };
 
-            // The implicit usings of the library, where the generated code is compiled, and its namespace.
+            // The implicit usings of the library, where the generated code is compiled, and its namespace. The attributes come from
+            // the reference of the library: the generators find them by their metadata name.
             var syntaxTrees = new List<SyntaxTree> { CSharpSyntaxTree.ParseText(source), CSharpSyntaxTree.ParseText(GlobalUsings) };
-
-            if (requestTestType != RequestTestType.None)
-            {
-                // The request source generator looks up "DeclaringSyntaxReferences" for the attribute classes,
-                // which is empty if the assembly is only added as MetadataReference, because the locations
-                // of the attribute symbols are empty and their syntax trees are null.
-                // To fix this, it is necessary to add the attributes syntax trees explicitly to the compilation.
-
-                // NOTE: It's odd that adding all syntax trees at once still results in empty "DeclaringSyntaxReferences".
-                //       Therefore only add the actual needed syntax tree for the specific request test case.
-                syntaxTrees.Add(CSharpSyntaxTree.ParseText(File.ReadAllText(GetRequestAttributeSourceFile(requestTestType))));
-            }
 
             // Simkl attributes are only accessible internally.
             // Set compilation options to import all symbols.
@@ -129,16 +110,6 @@ namespace SimklNET.SourceGeneration
             return compilation.AddReferences(runtimeReferences);
         }
 
-        private static string GetRequestAttributeSourceFile(RequestTestType requestTestType)
-            => requestTestType switch
-            {
-                RequestTestType.DeleteRequest => SimklDeleteRequestSourceFile,
-                RequestTestType.GetRequest => SimklGetRequestSourceFile,
-                RequestTestType.PostRequest => SimklPostRequestSourceFile,
-                RequestTestType.PutRequest => SimklPutRequestSourceFile,
-                _ => throw new ArgumentOutOfRangeException(nameof(requestTestType))
-            };
-
         private static string GetSnapshotSubDirectory(string subDirectory, RequestTestType requestTestType)
             => requestTestType switch
             {
@@ -147,5 +118,6 @@ namespace SimklNET.SourceGeneration
                 RequestTestType.PostRequest => $"{subDirectory}/Post",
                 RequestTestType.PutRequest => $"{subDirectory}/Put",
                 _ => subDirectory
-            };    }
+            };
+    }
 }

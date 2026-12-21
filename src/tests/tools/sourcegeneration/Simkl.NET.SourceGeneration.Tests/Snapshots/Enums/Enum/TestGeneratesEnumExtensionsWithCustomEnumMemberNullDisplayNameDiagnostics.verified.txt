@@ -1,7 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: : (5,16)-(5,24),
+      Location: : (12,9)-(12,72),
       Message: Display name for Simkl enum member is null or not of type 'string'.,
       Severity: Error,
       Descriptor: {

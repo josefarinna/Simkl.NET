@@ -129,19 +129,7 @@ namespace SourceGeneraterTestNamespace
                 return string.Empty;
             }
 
-            var values = new List<string>();
-
-            if (value.HasFlagSet(TestEnum.ValueOne))
-            {
-                values.Add("value_one");
-            }
-
-            if (value.HasFlagSet(TestEnum.ValueTwo))
-            {
-                values.Add("value_two");
-            }
-
-            return string.Join(",", values);
+            return value.ToURI();
         }
 
         /// <summary>Converts a <see cref="TestEnum" /> to a valid URI query.</summary>
@@ -152,24 +140,8 @@ namespace SourceGeneraterTestNamespace
                 return string.Empty;
             }
 
-            var values = new List<string>();
-
-            if (value.HasFlagSet(TestEnum.ValueOne))
-            {
-                values.Add("value_one");
-            }
-
-            if (value.HasFlagSet(TestEnum.ValueTwo))
-            {
-                values.Add("value_two");
-            }
-
-            if (values.Count == 0)
-            {
-                return string.Empty;
-            }
-
-            return "testenum=" + string.Join(",", values);
+            string uriValue = value.ToURI();
+            return uriValue.Length > 0 ? "testenum=" + uriValue : string.Empty;
         }
     }
 

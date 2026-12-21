@@ -68,15 +68,15 @@ namespace SimklNET.SourceGeneration
         [MemberData(nameof(RequestTypes))]
         public void TestRequestGeneratorCachesOutputs(string requestType)
         {
-            (IIncrementalGenerator generator, RequestTestType testType) = requestType switch
+            IIncrementalGenerator generator = requestType switch
             {
-                "Get" => ((IIncrementalGenerator)new SimklGetRequestSourceGenerator(), RequestTestType.GetRequest),
-                "Post" => (new SimklPostRequestSourceGenerator(), RequestTestType.PostRequest),
-                "Put" => (new SimklPutRequestSourceGenerator(), RequestTestType.PutRequest),
-                _ => (new SimklDeleteRequestSourceGenerator(), RequestTestType.DeleteRequest)
+                "Get" => new SimklGetRequestSourceGenerator(),
+                "Post" => new SimklPostRequestSourceGenerator(),
+                "Put" => new SimklPutRequestSourceGenerator(),
+                _ => new SimklDeleteRequestSourceGenerator()
             };
 
-            Compilation compilation = TestHelper.CreateCompilation("Incremental.Request", RequestSource.Replace("REQUEST_TYPE", requestType), testType);
+            Compilation compilation = TestHelper.CreateCompilation("Incremental.Request", RequestSource.Replace("REQUEST_TYPE", requestType));
             AssertCachesOutputs(generator, $"Parsed{requestType}Requests", compilation);
         }
 

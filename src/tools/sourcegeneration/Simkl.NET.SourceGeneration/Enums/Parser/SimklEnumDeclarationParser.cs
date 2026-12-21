@@ -12,7 +12,6 @@ namespace SimklNET.SourceGeneration.Enums
     {
         private readonly KnownEnumSymbols _knownEnumSymbols;
         private INamedTypeSymbol? _enumDeclarationSymbol;
-        private Location? _enumDeclarationLocation;
         private bool _hasFlagsAttribute;
         private string _queryName = string.Empty;
         private bool _hasPathSupport;
@@ -34,7 +33,7 @@ namespace SimklNET.SourceGeneration.Enums
             // The generator only parses enums with the SimklEnum attribute, so the compilation contains the attribute type.
             cancellationToken.ThrowIfCancellationRequested();
 
-            GetEnumSymbolAndLocation(enumDeclaration, semanticModel, cancellationToken);
+            GetEnumSymbol(enumDeclaration, semanticModel, cancellationToken);
 
             if (!ParseEnumAttributes(_enumDeclarationSymbol!, cancellationToken))
             {
@@ -59,21 +58,16 @@ namespace SimklNET.SourceGeneration.Enums
             };
         }
 
-        private void GetEnumSymbolAndLocation(EnumDeclarationSyntax enumDeclaration, SemanticModel semanticModel, CancellationToken cancellationToken)
+        private void GetEnumSymbol(EnumDeclarationSyntax enumDeclaration, SemanticModel semanticModel, CancellationToken cancellationToken)
         {
             _enumDeclarationSymbol = (INamedTypeSymbol?)semanticModel.GetDeclaredSymbol(enumDeclaration, cancellationToken);
-
-            // A null symbol results in a null location, which is asserted below.
-            if (_enumDeclarationSymbol?.Locations.Length > 0)
-            {
-                _enumDeclarationLocation = _enumDeclarationSymbol.Locations[0];
-            }
-
-            Debug.Assert(_enumDeclarationLocation != null);
+            Debug.Assert(_enumDeclarationSymbol != null);
         }
 
         private bool ParseEnumAttributes(INamedTypeSymbol enumTypeSymbol, CancellationToken cancellationToken)
         {
+            AttributeData? simklEnumAttribute = null;
+
             foreach (AttributeData attributeData in enumTypeSymbol.GetAttributes())
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -82,13 +76,19 @@ namespace SimklNET.SourceGeneration.Enums
 
                 if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownEnumSymbols.SystemFlagsAttributeType))
                     _hasFlagsAttribute = true;
-                else if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownEnumSymbols.SimklEnumAttributeType) && !ParseSimklEnumAttribute(attributeData))
-                    return false;
+                else if (SymbolEqualityComparer.Default.Equals(attributeClass, _knownEnumSymbols.SimklEnumAttributeType))
+                {
+                    simklEnumAttribute = attributeData;
+
+                    if (!ParseSimklEnumAttribute(attributeData))
+                        return false;
+                }
             }
 
             if (_hasQuerySupport && string.IsNullOrWhiteSpace(_queryName))
             {
-                ReportDiagnostic(DiagnosticDescriptors.InvalidQuerySupportAndQueryNameCombination);
+                // The generator only parses enums with the SimklEnum attribute, so it was found.
+                ReportDiagnostic(DiagnosticDescriptors.InvalidQuerySupportAndQueryNameCombination, simklEnumAttribute!);
                 return false;
             }
 
@@ -104,7 +104,7 @@ namespace SimklNET.SourceGeneration.Enums
             {
                 if (string.IsNullOrEmpty(jsonSeparator))
                 {
-                    ReportDiagnostic(DiagnosticDescriptors.InvalidCustomJsonSeparator);
+                    ReportDiagnostic(DiagnosticDescriptors.InvalidCustomJsonSeparator, attributeData);
                     return false;
                 }
 
@@ -116,7 +116,7 @@ namespace SimklNET.SourceGeneration.Enums
             {
                 if (string.IsNullOrEmpty(queryName))
                 {
-                    ReportDiagnostic(DiagnosticDescriptors.InvalidQueryNameValue);
+                    ReportDiagnostic(DiagnosticDescriptors.InvalidQueryNameValue, attributeData);
                     return false;
                 }
 
@@ -193,6 +193,7 @@ namespace SimklNET.SourceGeneration.Enums
             {
                 Name = enumMemberName,
                 NumericValue = GetNumericValue(enumField.ConstantValue),
+                IsSingleBit = IsSingleBit(enumField.ConstantValue),
                 HasSimklEnumMemberAttribute = hasSimklEnumMemberAttribute,
                 JsonValue = jsonValue,
                 // Without a custom URI value, the URI value is the same as the (possibly custom) JSON value.
@@ -212,6 +213,16 @@ namespace SimklNET.SourceGeneration.Enums
                 ? null
                 : Convert.ToInt64(constantValue, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
 
+        /// <summary>
+        /// Whether the value of an enum member is a single bit. A negative value (the highest bit of a signed type) has the bits of a
+        /// <see langword="long" />, so it is not.
+        /// </summary>
+        private static bool IsSingleBit(object? constantValue)
+        {
+            ulong bits = constantValue is ulong value ? value : unchecked((ulong)Convert.ToInt64(constantValue, CultureInfo.InvariantCulture));
+            return bits != 0 && (bits & (bits - 1)) == 0;
+        }
+
         private bool TryParseEnumMemberAttribute(AttributeData attributeData, out string? jsonValue, out string? uriValue, out string? displayName)
         {
             ImmutableDictionary<string, TypedConstant> namedArguments = ToNamedArgumentsDictionary(attributeData);
@@ -219,15 +230,15 @@ namespace SimklNET.SourceGeneration.Enums
             uriValue = null;
             displayName = null;
 
-            if (!TryGetOptionalStringArgument(namedArguments, EnumConstants.SimklEnumMemberPropertyJsonValue, DiagnosticDescriptors.InvalidJsonValue, out jsonValue)
-                || !TryGetOptionalStringArgument(namedArguments, EnumConstants.SimklEnumMemberPropertyUriValue, DiagnosticDescriptors.InvalidUriValue, out uriValue)
-                || !TryGetOptionalStringArgument(namedArguments, EnumConstants.SimklEnumMemberPropertyDisplayName, DiagnosticDescriptors.InvalidDisplayNameValue, out displayName))
+            if (!TryGetOptionalStringArgument(attributeData, namedArguments, EnumConstants.SimklEnumMemberPropertyJsonValue, DiagnosticDescriptors.InvalidJsonValue, out jsonValue)
+                || !TryGetOptionalStringArgument(attributeData, namedArguments, EnumConstants.SimklEnumMemberPropertyUriValue, DiagnosticDescriptors.InvalidUriValue, out uriValue)
+                || !TryGetOptionalStringArgument(attributeData, namedArguments, EnumConstants.SimklEnumMemberPropertyDisplayName, DiagnosticDescriptors.InvalidDisplayNameValue, out displayName))
             {
                 return false;
             }
 
             if (jsonValue == null && uriValue == null && displayName == null)
-                ReportDiagnostic(DiagnosticDescriptors.NoCustomValuesProvidedForEnumMemberAttribute);
+                ReportDiagnostic(DiagnosticDescriptors.NoCustomValuesProvidedForEnumMemberAttribute, attributeData);
 
             return true;
         }
@@ -236,7 +247,7 @@ namespace SimklNET.SourceGeneration.Enums
         /// Gets the string value of an optional named attribute argument.
         /// Returns <see langword="false" /> and reports the given diagnostic, if the argument is set, but is not a string.
         /// </summary>
-        private bool TryGetOptionalStringArgument(ImmutableDictionary<string, TypedConstant> namedArguments, string argumentName,
+        private bool TryGetOptionalStringArgument(AttributeData attributeData, ImmutableDictionary<string, TypedConstant> namedArguments, string argumentName,
             DiagnosticDescriptor invalidValueDescriptor, out string? value)
         {
             value = null;
@@ -246,7 +257,7 @@ namespace SimklNET.SourceGeneration.Enums
 
             if (constant.Value is not string stringValue)
             {
-                ReportDiagnostic(invalidValueDescriptor);
+                ReportDiagnostic(invalidValueDescriptor, attributeData);
                 return false;
             }
 
@@ -263,10 +274,11 @@ namespace SimklNET.SourceGeneration.Enums
                 .GroupBy(namedArgument => namedArgument.Key, StringComparer.Ordinal)
                 .ToImmutableDictionary(group => group.Key, group => group.First().Value, StringComparer.Ordinal);
 
-        private void ReportDiagnostic(DiagnosticDescriptor descriptor)
-        {
-            Debug.Assert(_enumDeclarationLocation != null);
-            Diagnostics.Add(DiagnosticInfo.Create(descriptor, _enumDeclarationLocation));
-        }
+        /// <summary>
+        /// Reports a diagnostic at the attribute, which causes it (of the enum or of a member). The enum is declared in source, so its
+        /// attributes and those of its members have syntax.
+        /// </summary>
+        private void ReportDiagnostic(DiagnosticDescriptor descriptor, AttributeData attributeData)
+            => Diagnostics.Add(DiagnosticInfo.Create(descriptor, attributeData.ApplicationSyntaxReference!.GetSyntax().GetLocation()));
     }
 }

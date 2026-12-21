@@ -49,6 +49,35 @@
                 customFilename: nameof(TestGeneratesQueryEnumExtensionsWithFlagsAttribute));
         }
 
+        // A combination of flags with its own member is not added to the values of its flags, but has its own values when the value
+        // is exactly that combination.
+        [Fact]
+        public Task TestGeneratesQueryEnumExtensionsWithCombinedFlagsMember()
+        {
+            string source = """
+                using System;
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklEnum(QueryName = "testenum", HasQuerySupport = true, HasPathSupport = true)]
+                    [Flags]
+                    public enum TestEnum
+                    {
+                        Unspecified = 0,
+                        ValueOne = 1,
+                        ValueTwo = 2,
+                        Both = ValueOne | ValueTwo,
+                        ValueThree = 4
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/QueryEnum",
+                "SourceGeneration.QueryEnumCombinedFlagsTests", source,
+                customFilename: nameof(TestGeneratesQueryEnumExtensionsWithCombinedFlagsMember));
+        }
+
         [Fact]
         public Task TestGeneratesQueryEnumExtensionsWithCustomEnumMember()
         {
