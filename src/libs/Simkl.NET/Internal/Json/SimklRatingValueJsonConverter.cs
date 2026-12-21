@@ -14,9 +14,17 @@ namespace SimklNET
             {
                 JsonTokenType.Null => null,
                 JsonTokenType.Number => reader.GetSingle(),
-                JsonTokenType.String => float.TryParse(reader.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out float rating) ? rating : null,
+                JsonTokenType.String => ParseRating(reader.GetString()),
                 _ => throw new JsonException($"Unexpected token {reader.TokenType} for a rating.")
             };
+
+        /// <summary>
+        /// Parses a rating sent as a string. NaN and infinity ("NaN", "Infinity" or a number out of the range of a float) are not
+        /// ratings, and could not be written as JSON.
+        /// </summary>
+        private static float? ParseRating(string? value)
+            => float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float rating)
+               && !float.IsNaN(rating) && !float.IsInfinity(rating) ? rating : null;
 
         public override void Write(Utf8JsonWriter writer, float? value, JsonSerializerOptions options)
         {
