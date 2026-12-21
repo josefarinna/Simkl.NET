@@ -37,7 +37,7 @@ namespace SimklNET
             using var stream = new FileStream(filepath, FileMode.Open, FileAccess.Read);
 
 #if NET6_0_OR_GREATER
-            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<T>();
+            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<IReadOnlyList<T>>();
             return await JsonSerializer.DeserializeAsync(stream, typeof(IReadOnlyList<T>), jsonSerializerContext) as IReadOnlyList<T>;
 #else
             return await JsonSerializer.DeserializeAsync<IReadOnlyList<T>>(stream, Constants.Json.JsonOptions);

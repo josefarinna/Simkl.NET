@@ -4,6 +4,10 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.5.0] - Unreleased
 
+### Improvements & Fixes
+
+- **JSON serialization**: the serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in type sets that had to be kept in sync with the contexts by hand. A model only needs to be registered in its context, and the types contained in the models (e.g. the metadata dictionary of `SimklCalendar`) are found too. The array responses are deserialized with the context of the list, instead of the context of its item.
+
 ## [0.4.0] - 2026-12-21
 
 ### New Features & API Endpoints
