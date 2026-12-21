@@ -69,7 +69,8 @@ namespace SimklNET
 
         private static void ValidateItem(string name, string? title, SimklIDs? ids)
         {
-            if (string.IsNullOrWhiteSpace(title) && ids == null)
+            // Empty IDs (e.g. new SimklIDs()) identify nothing, like no IDs.
+            if (string.IsNullOrWhiteSpace(title) && ids?.HasAnyID != true)
                 throw new SimklPostValidationException(name, $"the IDs or the title of the {name.ToLowerInvariant()} must be set");
         }
 
@@ -78,7 +79,7 @@ namespace SimklNET
             if (episode.Number == 0)
                 throw new SimklPostValidationException(nameof(SimklScrobbleEpisode.Number), "the episode number must be at least 1");
 
-            if (episode.Number == null && episode.IDs == null)
+            if (episode.Number == null && episode.IDs?.HasAnyID != true)
                 throw new SimklPostValidationException(nameof(Episode), "the number or the IDs of the episode must be set");
         }
     }

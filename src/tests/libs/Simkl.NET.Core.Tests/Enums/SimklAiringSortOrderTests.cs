@@ -52,6 +52,9 @@ namespace SimklNET.Enums
             SimklAiringSortOrder.Time.AsQuery().ShouldBe("sort=time");
             SimklAiringSortOrder.Rank.AsQuery().ShouldBe("sort=rank");
             SimklAiringSortOrder.Popularity.AsQuery().ShouldBe("sort=popularity");
+
+            // A value of no member has no query, instead of an empty one ("sort=").
+            ((SimklAiringSortOrder)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

@@ -25,7 +25,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"lists/{ListId?.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Name.ToPathSegment()}/{Season.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Episode.ToPathSegment()}".Replace("//", "/");
+            string requestUri = string.Join("/", $"lists/{ListId?.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Name.ToPathSegment()}/{Season.ToString(System.Globalization.CultureInfo.InvariantCulture)}/{Episode.ToPathSegment()}".Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries));
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

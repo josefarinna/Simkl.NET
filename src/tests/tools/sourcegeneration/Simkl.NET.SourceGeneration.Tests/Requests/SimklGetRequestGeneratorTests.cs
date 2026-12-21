@@ -116,6 +116,26 @@ namespace SimklNET.SourceGeneration.Requests
                 source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithNullableParameter));
         }
 
+        // Omitted optional placeholders, next to each other or at the end, leave no empty segments in the path.
+        [Fact]
+        public Task TestGenerateGetRequestWithConsecutiveAndTrailingOptionalParameters()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("notes/{first?}/{second?}/items/{last?}")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestConsecutiveOptionalParameters",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithConsecutiveAndTrailingOptionalParameters));
+        }
+
         [Fact]
         public Task TestGenerateGetRequestWithParameterPagination()
         {

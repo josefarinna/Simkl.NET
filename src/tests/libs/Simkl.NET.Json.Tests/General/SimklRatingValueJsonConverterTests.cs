@@ -12,6 +12,10 @@ namespace SimklNET.Json.General
         [InlineData("\"-\"", null)]
         [InlineData("\"\"", null)]
         [InlineData("null", null)]
+        [InlineData("\"NaN\"", null)]
+        [InlineData("\"Infinity\"", null)]
+        [InlineData("\"-Infinity\"", null)]
+        [InlineData("\"1e50\"", null)]
         public void TestSimklRatingValueJsonConverterRead(string json, float? expected)
         {
             SimklRating? rating = TestUtility.DeserializeObject<SimklRating>($"{{\"rating\":{json},\"votes\":5}}");
@@ -19,6 +23,9 @@ namespace SimklNET.Json.General
             rating.ShouldNotBeNull();
             rating.Rating.ShouldBe(expected);
             rating.Votes.ShouldBe(5U);
+
+            // A rating that was read can always be written: JSON has no NaN or infinity.
+            Should.NotThrow(() => TestUtility.SerializeObject(rating));
         }
 
         [Fact]

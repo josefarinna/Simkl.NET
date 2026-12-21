@@ -129,19 +129,7 @@ namespace SourceGeneraterTestNamespace
                 return string.Empty;
             }
 
-            var values = new List<string>();
-
-            if (value.HasFlagSet(TestEnum.ValueOne))
-            {
-                values.Add("value_one");
-            }
-
-            if (value.HasFlagSet(TestEnum.ValueTwo))
-            {
-                values.Add("value_two");
-            }
-
-            return string.Join(",", values);
+            return value.ToURI();
         }
     }
 

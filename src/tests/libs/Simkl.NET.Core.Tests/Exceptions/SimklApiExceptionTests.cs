@@ -33,5 +33,24 @@ namespace SimklNET.Exceptions
             exception.ContentHeaders.ShouldNotBeNull();
             exception.Message.ShouldBe("Simkl API request failed. Response status code does not indicate success: 451");
         }
+
+        [Fact]
+        public async Task TestSimklApiExceptionCreateWithoutContent()
+        {
+            var requestMessage = new MockRequest(HttpMethod.Get, new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative), string.Empty);
+
+            // The content is null on .NET Framework and an empty content on .NET.
+            using var responseMessage = new HttpResponseMessage(HttpStatusCode.InternalServerError);
+
+            ExceptionParameters parameters = await ExceptionParameters.CreateAsync(requestMessage, responseMessage, new SimklResponseHeaders(), false,
+                                                                                   TestContext.Current.CancellationToken);
+
+            var exception = SimklApiException.Create(parameters);
+
+            exception.ResponseContent.ShouldBeEmpty();
+            exception.ContentHeaders.ShouldNotBeNull();
+            exception.ContentHeaders.ContentLength.ShouldBe(0);
+            exception.ContentHeaders.ContentType.ShouldBeNull();
+        }
     }
 }

@@ -209,9 +209,11 @@ namespace SimklNET
             }
         }
 
-        private static void PrepareRequest(SimklContext context, RequestBase request)
+        private static void PrepareRequest(SimklContext context, RequestBase request, bool validate = true)
         {
-            request.Validate();
+            if (validate)
+                request.Validate();
+
             request.BuildUri();
             AddRequiredQueryParameters(context, request);
             AddRequestMessageHeaders(context, request);

@@ -431,9 +431,11 @@ namespace SimklNET.SourceGeneration.Requests
                 return;
             }
 
-            // Omitted optional placeholders leave double slashes in the resolved path.
-            string replaceDoubleSlashes = _hasOptionalPlaceholders ? ".Replace(\"//\", \"/\")" : string.Empty;
-            _sourceWriter.WriteLine($"string {RequestUriName} = $\"{_resolvedUriPath}\"{replaceDoubleSlashes};");
+            // Omitted optional placeholders leave empty segments in the resolved path (several slashes in a row, or a slash at its
+            // end), which are removed. The values can't add slashes: strings are escaped.
+            _sourceWriter.WriteLine(_hasOptionalPlaceholders
+                ? $"string {RequestUriName} = string.Join(\"/\", $\"{_resolvedUriPath}\".Split(new[] {{ '/' }}, StringSplitOptions.RemoveEmptyEntries));"
+                : $"string {RequestUriName} = $\"{_resolvedUriPath}\";");
 
             if (_hasOptionalParameters)
             {

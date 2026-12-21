@@ -113,17 +113,23 @@ namespace SimklNET
                     pendingParameters = pendingResponse.Parameters;
                 }
 
-                await Task.Delay(TimeSpan.FromSeconds(intervalInSeconds), cancellationToken).ConfigureAwait(false);
+                var interval = TimeSpan.FromSeconds(intervalInSeconds);
 
-                // The device code expires by the clock: the requests take time too, so the sum of the intervals is not enough.
-                if (device.IsExpiredUnused)
+                // The device code expires by the clock: the requests take time too, so the sum of the intervals is not enough. If it
+                // expires before the next poll, the polling times out now instead of waiting for it.
+                if (device.CreatedAt.AddSeconds(device.ExpiresInSeconds) - DateTime.UtcNow <= interval)
                     throw new SimklApiAuthenticationDeviceException("Device authorization polling timed out.", pendingParameters);
+
+                await Task.Delay(interval, cancellationToken).ConfigureAwait(false);
             }
         }
+
         private static async Task<RequestResponse> ExecutePollingRequestAsync(SimklContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
-            PrepareRequest(context, request);
+            // The post was validated before the first poll. It is not validated again, as the device code can expire between the
+            // polls: then Simkl answers "expired_token" (a SimklApiAuthenticationDeviceException), not a validation exception.
+            PrepareRequest(context, request, validate: false);
 
             HttpClient httpClient = context.GetHttpClient();
 
@@ -160,14 +166,24 @@ namespace SimklNET
                 Stream responseContentStream = Stream.Null;
 
                 // A response without content has no content (.NET Framework) or an empty one (.NET 5 and later), which isn't read.
-                if (responseMessage.StatusCode != HttpStatusCode.NoContent && responseMessage.Content != null
-                    && responseMessage.Content.Headers.ContentLength != 0)
+                // The small content of the token is buffered: its length is known also without a Content-Length (chunked), and it
+                // can be read again for the exception of a response without an authorization (e.g. "null").
+                if (responseMessage.StatusCode != HttpStatusCode.NoContent && responseMessage.Content != null)
                 {
-#if NET5_0_OR_GREATER
-                    responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
+#if NET9_0_OR_GREATER
+                    await responseMessage.Content.LoadIntoBufferAsync(cancellationToken).ConfigureAwait(false);
 #else
-                    responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
+                    await responseMessage.Content.LoadIntoBufferAsync().ConfigureAwait(false);
 #endif
+
+                    if (responseMessage.Content.Headers.ContentLength != 0)
+                    {
+#if NET5_0_OR_GREATER
+                        responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
+#else
+                        responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
+#endif
+                    }
                 }
 
                 return new ContentRequestResponse

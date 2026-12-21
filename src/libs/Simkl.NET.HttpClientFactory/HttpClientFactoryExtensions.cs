@@ -170,13 +170,22 @@ namespace SimklNET
                 .Configure<IServiceProvider>(CopyHttpClientOptions);
 
             services.Configure<HttpClientFactoryOptions>(NonRedirectingHttpClientName,
-                options => options.HttpMessageHandlerBuilderActions.Add(
-                    builder => builder.PrimaryHandler = HttpClientProvider.CreateNonRedirectingHandler()));
+                options => options.HttpMessageHandlerBuilderActions.Add(ReplacePrimaryHandler));
 
             // The primary handlers don't store cookies: the factory shares them between all clients of the same name.
             return services.AddHttpClient(HttpClientName)
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
                 .ConfigurePrimaryHttpMessageHandler(HttpClientProvider.CreateHandler);
+        }
+
+        /// <summary>
+        /// Replaces the primary handler, which the copied configuration of the first client created for this builder and nothing
+        /// uses, so it is disposed: the factory only disposes the handlers of the clients it creates.
+        /// </summary>
+        private static void ReplacePrimaryHandler(HttpMessageHandlerBuilder builder)
+        {
+            builder.PrimaryHandler.Dispose();
+            builder.PrimaryHandler = HttpClientProvider.CreateNonRedirectingHandler();
         }
 
         // The options monitor is resolved here, not injected: it depends on this configuration, so injecting it would be circular.

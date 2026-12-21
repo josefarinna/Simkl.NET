@@ -5,8 +5,10 @@ namespace SimklNET
 {
     /// <summary>
     /// Base class for all Simkl.NET API exceptions.
-    /// <para>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</para>
-    /// the request body, if it was a post or put request and the actual response content.
+    /// <para>
+    /// Contains the status code, the reason phrase, the headers and the content of the response, the error of its Simkl error body,
+    /// and the URI and method of the request. The request body is not kept, as it can hold secrets (see <see cref="RequestUri" />).
+    /// </para>
     /// </summary>
     public partial class SimklApiException : SimklException
     {

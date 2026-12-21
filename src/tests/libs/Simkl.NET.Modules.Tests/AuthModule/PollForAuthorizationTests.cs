@@ -195,6 +195,41 @@ namespace SimklNET.AuthModule
             exception.StatusCode.ShouldBe(statusCode);
         }
 
+        [Theory]
+        [InlineData("null")]
+        [InlineData("")]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionForStreamedResponseWithoutAuthorization(string content)
+        {
+            // A content of the network is read only once, and without a Content-Length (chunked) when it is not seekable.
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StreamContent(new NonSeekableStream(Encoding.UTF8.GetBytes(content)))
+            });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(HttpStatusCode.OK);
+            exception.ResponseContent.ShouldBe(content);
+            exception.Message.ShouldContain("unexpected response");
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionWithoutWaitingWhenDeviceExpiresBeforeNextPoll()
+        {
+            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri,
+                _ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(AuthorizationPendingJson, Encoding.UTF8, "application/json") });
+
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+            // The device code expires in 2 seconds, before the next poll in 30 seconds.
+            Func<Task<SimklResponse<SimklAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(30, 2),
+                TestContext.Current.CancellationToken);
+            SimklApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<SimklApiAuthenticationDeviceException>();
+            exception.Message.ShouldContain("Device authorization polling timed out.");
+            stopwatch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds(10));
+        }
+
         [Fact]
         public async Task TestPollForAuthorizationThrowsDeviceExceptionWhenDeviceExpiresDuringSlowRequests()
         {
@@ -319,6 +354,12 @@ namespace SimklNET.AuthModule
 
                 base.Dispose(disposing);
             }
+        }
+
+        /// <summary>A stream that can only be read once, as the content of a response read from the network.</summary>
+        private sealed class NonSeekableStream(byte[] buffer) : MemoryStream(buffer)
+        {
+            public override bool CanSeek => false;
         }
     }
 }

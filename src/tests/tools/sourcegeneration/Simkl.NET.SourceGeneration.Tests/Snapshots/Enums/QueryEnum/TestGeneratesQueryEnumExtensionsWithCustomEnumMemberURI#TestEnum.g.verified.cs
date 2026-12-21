@@ -63,7 +63,8 @@ namespace SourceGeneraterTestNamespace
                 return string.Empty;
             }
 
-            return "testenum=" + value.ToURI();
+            string uriValue = value.ToURI();
+            return uriValue.Length > 0 ? "testenum=" + uriValue : string.Empty;
         }
     }
 

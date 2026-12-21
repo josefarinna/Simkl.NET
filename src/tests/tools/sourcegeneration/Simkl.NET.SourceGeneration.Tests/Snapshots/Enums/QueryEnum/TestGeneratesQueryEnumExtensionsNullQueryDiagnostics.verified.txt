@@ -1,7 +1,7 @@
 {
   Diagnostics: [
     {
-      Location: : (5,16)-(5,24),
+      Location: : (4,5)-(4,56),
       Message: Query support is enabled but query name is null or empty.,
       Severity: Error,
       Descriptor: {

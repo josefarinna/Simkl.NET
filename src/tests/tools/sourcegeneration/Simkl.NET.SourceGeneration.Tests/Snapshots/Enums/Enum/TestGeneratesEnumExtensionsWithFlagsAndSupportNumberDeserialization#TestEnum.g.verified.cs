@@ -44,6 +44,11 @@ namespace SourceGeneraterTestNamespace
         /// <summary>Returns the display name for <see cref="TestEnum" />.</summary>
         public static string DisplayName(this TestEnum value)
         {
+            if (value == TestEnum.Both)
+            {
+                return "Both";
+            }
+
             var values = new List<string>();
 
             if (value == TestEnum.None)
@@ -69,11 +74,6 @@ namespace SourceGeneraterTestNamespace
             if (value.HasFlagSet(TestEnum.Huge))
             {
                 values.Add("Huge");
-            }
-
-            if (value.HasFlagSet(TestEnum.Both))
-            {
-                values.Add("Both");
             }
 
             return string.Join(", ", values);
@@ -110,12 +110,6 @@ namespace SourceGeneraterTestNamespace
             {
                 values.Add(json ? "huge" : "huge");
                 knownFlags |= TestEnum.Huge;
-            }
-
-            if (value.HasFlagSet(TestEnum.Both))
-            {
-                values.Add(json ? "both" : "both");
-                knownFlags |= TestEnum.Both;
             }
 
             return values.Count > 0 && knownFlags == value ? string.Join(",", values) : null;
@@ -174,39 +168,8 @@ namespace SourceGeneraterTestNamespace
                 return string.Empty;
             }
 
-            var values = new List<string>();
-
-            if (value.HasFlagSet(TestEnum.ValueOne))
-            {
-                values.Add("value_one");
-            }
-
-            if (value.HasFlagSet(TestEnum.ValueTwo))
-            {
-                values.Add("value_two");
-            }
-
-            if (value.HasFlagSet(TestEnum.Large))
-            {
-                values.Add("large");
-            }
-
-            if (value.HasFlagSet(TestEnum.Huge))
-            {
-                values.Add("huge");
-            }
-
-            if (value.HasFlagSet(TestEnum.Both))
-            {
-                values.Add("both");
-            }
-
-            if (values.Count == 0)
-            {
-                return string.Empty;
-            }
-
-            return "type=" + string.Join(",", values);
+            string uriValue = value.ToURI();
+            return uriValue.Length > 0 ? "type=" + uriValue : string.Empty;
         }
     }
 
