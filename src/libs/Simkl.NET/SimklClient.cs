@@ -147,14 +147,16 @@ namespace SimklNET
         /// </summary>
         /// <param name="clientID">The Simkl Client ID to be used in the <see cref="SimklClient" />.</param>
         /// <param name="clientSecret">The Simkl Client Secret to be used in the <see cref="SimklClient" />.</param>
-        /// <param name="userAgent">The User Agent to be used in the <see cref="SimklClient" />.</param>
+        /// <param name="userAgent">The User Agent to be used in the <see cref="SimklClient" />. If null, the default one of the library is used.</param>
         /// <returns>A <see cref="SimklClient" /> instance.</returns>
+        /// <exception cref="ArgumentException">Thrown, if the client ID, the client secret or the user agent is not valid.</exception>
         public static SimklClient Create(string clientID, string? clientSecret = null, string? userAgent = null) => new(new SimklDefaultContext(clientID, clientSecret, userAgent));
 
         /// <summary>Initializes a new instance of the <see cref="SimklClient" /> class.</summary>
         /// <param name="clientID">The Simkl Client ID. See <seealso cref="ClientID" />.</param>
         /// <param name="clientSecret">The Simkl Client Secret. See <seealso cref="ClientSecret" />.</param>
-        /// <param name="userAgent">The User Agent that will be used in all API requests.</param>
+        /// <param name="userAgent">The User Agent that will be used in all API requests. If null, the default one of the library is used.</param>
+        /// <exception cref="ArgumentException">Thrown, if the client ID, the client secret or the user agent is not valid.</exception>
         public SimklClient(string clientID, string? clientSecret = null, string? userAgent = null)
             : this(new SimklDefaultContext(clientID, clientSecret, userAgent))
         {

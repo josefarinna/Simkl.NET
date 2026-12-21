@@ -64,6 +64,8 @@ namespace SimklNET.AuthModule
         public void TestCreateAuthorizationUrlWithDefaultStateThrowsArgumentException()
         {
             SimklClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
+            client.Auth.CreateAuthorizationUrlWithDefaultState(s_pkce);
+            string state = client.AntiForgeryToken;
 
             Action act = () => client.Auth.CreateAuthorizationUrlWithDefaultState(null!);
             act.ShouldThrow<ArgumentNullException>();
@@ -73,6 +75,9 @@ namespace SimklNET.AuthModule
 
             act = () => client.Auth.CreateAuthorizationUrlWithDefaultState(CustomClientID, "redirect uri", s_pkce);
             act.ShouldThrow<ArgumentException>().ParamName.ShouldBe("redirectUri");
+
+            // The state of the last created URL is kept: an invalid argument doesn't replace it.
+            client.AntiForgeryToken.ShouldBe(state);
         }
     }
 }

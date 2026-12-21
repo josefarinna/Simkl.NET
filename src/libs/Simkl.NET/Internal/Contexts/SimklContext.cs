@@ -9,8 +9,6 @@ namespace SimklNET
         private string _appVersion = string.Empty;
         private HttpClientProvider? _httpClientProvider;
 
-        internal string ID { get; }
-
         internal string ClientID
         {
             get => _clientID;
@@ -70,13 +68,9 @@ namespace SimklNET
 
         /// <summary>
         /// Gets the state of the last authorization URL with the default state: 32 cryptographically random bytes, Base64url
-        /// encoded. A new one is generated for each URL (<see cref="RenewAntiForgeryToken" />).
+        /// encoded. A new one is generated for each URL, so that no state is used for two authorizations.
         /// </summary>
-        public string AntiForgeryToken { get; private set; } = SimklPkce.GenerateCodeVerifier();
-
-        /// <summary>Generates a new <see cref="AntiForgeryToken" />, so that no state is used for two authorizations.</summary>
-        /// <returns>The new <see cref="AntiForgeryToken" />.</returns>
-        internal string RenewAntiForgeryToken() => AntiForgeryToken = SimklPkce.GenerateCodeVerifier();
+        public string AntiForgeryToken { get; internal set; } = SimklPkce.GenerateCodeVerifier();
 
         public bool IgnoreOAuthIfOptional { get; set; }
 
@@ -169,7 +163,6 @@ namespace SimklNET
 
         protected SimklContext(string clientID, string? clientSecret, string? userAgent)
         {
-            ID = Guid.NewGuid().ToString();
             ClientID = clientID;
             ClientSecret = clientSecret;
             AppName = Constants.Api.AppName;
@@ -178,7 +171,8 @@ namespace SimklNET
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             BaseDataUri = new Uri(Constants.Api.BaseDataURL);
 
-            UserAgent = !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
+            // Only null uses the default: an empty or invalid value is rejected, like the setter of SimklClient.UserAgent does.
+            UserAgent = userAgent ?? Constants.Request.UserAgent;
 
             Auth = new SimklAuthModule(this);
             Sync = new SimklSyncModule(this);

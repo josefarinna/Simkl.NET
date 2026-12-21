@@ -161,16 +161,14 @@ namespace SimklNET
         {
             Uri baseUri = context.BaseUri;
 
-            // The redirect module reads the redirect itself, so it uses a second client, which doesn't follow redirects. It takes
-            // the configuration of the first client when its options are created, i.e. also what is added to the returned builder,
-            // and then replaces the primary handler.
+            // The redirect module reads the redirect itself, so it uses a second client, which doesn't follow redirects. Its options
+            // are replaced by those of the first client after all configurations, i.e. also what is added to the returned builder
+            // and the defaults of all clients (ConfigureHttpClientDefaults), even when they are added later, and then its primary
+            // handler is replaced. The options are cleared first, so nothing is applied twice, also when AddSimklClient is called again.
             services.AddHttpClient(NonRedirectingHttpClientName);
 
             services.AddOptions<HttpClientFactoryOptions>(NonRedirectingHttpClientName)
-                .Configure<IServiceProvider>(CopyHttpClientOptions);
-
-            services.Configure<HttpClientFactoryOptions>(NonRedirectingHttpClientName,
-                options => options.HttpMessageHandlerBuilderActions.Add(ReplacePrimaryHandler));
+                .PostConfigure<IServiceProvider>(CopyHttpClientOptions);
 
             // The primary handlers don't store cookies: the factory shares them between all clients of the same name.
             return services.AddHttpClient(HttpClientName)
@@ -188,6 +186,7 @@ namespace SimklNET
             builder.PrimaryHandler = HttpClientProvider.CreateNonRedirectingHandler();
         }
 
+        // Replaces the options of the non-redirecting client by those of the first client, after all their configurations.
         // The options monitor is resolved here, not injected: it depends on this configuration, so injecting it would be circular.
         private static void CopyHttpClientOptions(HttpClientFactoryOptions options, IServiceProvider serviceProvider)
         {
@@ -197,11 +196,18 @@ namespace SimklNET
             options.ShouldRedactHeaderValue = httpClientOptions.ShouldRedactHeaderValue;
             options.SuppressHandlerScope = httpClientOptions.SuppressHandlerScope;
 
+            // The defaults of all clients are already in the options of the first client: they would be applied twice.
+            options.HttpClientActions.Clear();
+            options.HttpMessageHandlerBuilderActions.Clear();
+
             foreach (Action<HttpClient> action in httpClientOptions.HttpClientActions)
                 options.HttpClientActions.Add(action);
 
             foreach (Action<HttpMessageHandlerBuilder> action in httpClientOptions.HttpMessageHandlerBuilderActions)
                 options.HttpMessageHandlerBuilderActions.Add(action);
+
+            // Last, so that no other configuration replaces the handler, which doesn't follow redirects.
+            options.HttpMessageHandlerBuilderActions.Add(ReplacePrimaryHandler);
         }
 
         private static IHttpClientBuilder AddTypedClient(this IHttpClientBuilder httpClientBuilder, Func<SimklContext> contextFactory)

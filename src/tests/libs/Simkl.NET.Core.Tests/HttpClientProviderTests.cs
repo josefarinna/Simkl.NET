@@ -238,6 +238,42 @@ namespace SimklNET
             primaryHandler.UseCookies.ShouldBeFalse();
         }
 
+        // The defaults of all clients (e.g. resilience or telemetry handlers of Aspire) apply once to each client, also when they are
+        // added after the Simkl client or when the Simkl client is added twice, and don't replace the non-redirecting primary handler.
+        [Theory]
+        [InlineData(true, 1)]
+        [InlineData(false, 1)]
+        [InlineData(true, 2)]
+        public void TestAddSimklClientWithHttpClientDefaults(bool defaultsFirst, int simklClientCount)
+        {
+            var services = new ServiceCollection();
+
+            if (defaultsFirst)
+                AddHttpClientDefaults(services);
+
+            for (int i = 0; i < simklClientCount; i++)
+                services.AddSimklClient(TestConstants.ClientID);
+
+            if (!defaultsFirst)
+                AddHttpClientDefaults(services);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+
+            HttpMessageHandler handler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName);
+            CountHandlers<TestDelegatingHandler>(handler).ShouldBe(1);
+
+            HttpMessageHandler nonRedirectingHandler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.NonRedirectingHttpClientName);
+            CountHandlers<TestDelegatingHandler>(nonRedirectingHandler).ShouldBe(1);
+            GetPrimaryHandler(nonRedirectingHandler).ShouldBeOfType<SocketsHttpHandler>().AllowAutoRedirect.ShouldBeFalse();
+
+            static void AddHttpClientDefaults(IServiceCollection services)
+                => services.ConfigureHttpClientDefaults(builder => builder
+                    .AddHttpMessageHandler(() => new TestDelegatingHandler())
+                    .ConfigurePrimaryHttpMessageHandler(() => new TrackingHttpClientHandler()));
+        }
+
         // The primary handler, which the copied configuration creates for the non-redirecting client, is replaced and disposed.
         [Fact]
         public void TestAddSimklClientDisposesReplacedPrimaryHandlerOfNonRedirectingHttpClient()
@@ -329,6 +365,21 @@ namespace SimklNET
             // The values are validated when registering, not when the first client is resolved.
             Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(string.Empty));
             Should.Throw<ArgumentException>(() => new ServiceCollection().AddSimklClient(TestConstants.ClientID, userAgent: "invalid agent ("));
+        }
+
+        private static int CountHandlers<THandler>(HttpMessageHandler handler) where THandler : DelegatingHandler
+        {
+            int count = 0;
+
+            while (handler is DelegatingHandler delegatingHandler)
+            {
+                if (delegatingHandler is THandler)
+                    count++;
+
+                handler = delegatingHandler.InnerHandler!;
+            }
+
+            return count;
         }
 
         private static bool HasHandler<THandler>(HttpMessageHandler handler) where THandler : DelegatingHandler

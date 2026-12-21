@@ -66,7 +66,7 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
         public string CreateAuthorizationUrlWithDefaultState(SimklPkceChallenge pkce, SimklAccessScope? scope = null)
-            => CreateAuthorizationUrl(_context.ClientID, RedirectUri, pkce, scope, _context.RenewAntiForgeryToken());
+            => CreateAuthorizationUrlWithDefaultStateImpl(pkce, _context.ClientID, RedirectUri, scope);
 
         /// <summary>
         /// Creates a new authorization URL with a new <see cref="SimklClient.AntiForgeryToken" /> as state: read it after creating the URL
@@ -84,7 +84,7 @@ namespace SimklNET
         /// <para><see href="https://api.simkl.org/api-reference/oauth2-pkce">Simkl API Documentation: Authorization code with PKCE</see></para>
         /// </remarks>
         public string CreateAuthorizationUrlWithDefaultState(string clientID, string redirectUri, SimklPkceChallenge pkce, SimklAccessScope? scope = null)
-            => CreateAuthorizationUrl(clientID, redirectUri, pkce, scope, _context.RenewAntiForgeryToken());
+            => CreateAuthorizationUrlWithDefaultStateImpl(pkce, clientID, redirectUri, scope);
 
         /// <summary>
         /// Exchanges the authorization code for an access token.

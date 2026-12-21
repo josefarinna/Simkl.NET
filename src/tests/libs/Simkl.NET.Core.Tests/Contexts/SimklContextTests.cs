@@ -29,7 +29,6 @@ namespace SimklNET.Contexts
         {
             var context = new SimklDefaultContext(ClientID, ClientSecret, null);
 
-            context.ID.ShouldNotBeNullOrEmpty();
             context.ClientID.ShouldBe(ClientID);
             context.ClientSecret.ShouldBe(ClientSecret);
             context.Authorization.ShouldBeNull();
@@ -88,7 +87,6 @@ namespace SimklNET.Contexts
 
             context.ShouldNotBeNull();
             context.ShouldBeOfType<SimklDefaultContext>();
-            context.ID.ShouldNotBeNullOrEmpty();
             context.ClientID.ShouldBe(ClientID);
             context.ClientSecret.ShouldBe(ClientSecret);
             context.BaseUri.AbsoluteUri.ShouldBe("https://api.simkl.com/");

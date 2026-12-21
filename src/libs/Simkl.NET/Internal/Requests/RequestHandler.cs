@@ -276,8 +276,10 @@ namespace SimklNET
             {
                 Uri? location = responseMessage.Headers.Location;
 
-                return location is { IsAbsoluteUri: false } && requestUri is { IsAbsoluteUri: true }
-                    ? new Uri(requestUri, location)
+                // A relative location is resolved against the request, or against the API, if the handler didn't set the request of the
+                // response (e.g. a custom handler).
+                return location is { IsAbsoluteUri: false }
+                    ? new Uri(requestUri is { IsAbsoluteUri: true } ? requestUri : context.BaseUri, location)
                     : location;
             }
 

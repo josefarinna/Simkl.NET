@@ -22,6 +22,17 @@ namespace SimklNET
             return authorizationUrl;
         }
 
+        private string CreateAuthorizationUrlWithDefaultStateImpl(SimklPkceChallenge pkce, string clientID, string redirectUri, SimklAccessScope? scope)
+        {
+            string state = SimklPkce.GenerateCodeVerifier();
+            string authorizationUrl = CreateAuthorizationUrlImpl(pkce, clientID, redirectUri, scope, state);
+
+            // Like the code verifier, the state is only stored for a created URL: invalid arguments keep the state of the last URL.
+            _context.AntiForgeryToken = state;
+
+            return authorizationUrl;
+        }
+
         private Task<SimklResponse<SimklAuthorization>> GetAuthorizationImplAsync(string code, string codeVerifier, string clientID, string? clientSecret,
             string redirectUri, CancellationToken cancellationToken = default)
         {
