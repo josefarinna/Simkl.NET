@@ -5,45 +5,71 @@ namespace SimklNET.Json
     {
         [Fact]
         public void TestGetContextForRegisteredType()
-            => JsonSerializerContextFactory.GetContext<SimklMovie>().ShouldNotBeNull();
+            => JsonSerializerContextFactory.GetContext<SimklMovie>().GetTypeInfo(typeof(SimklMovie)).ShouldNotBeNull();
+
+        // The context of a list serializes the list itself, not only its items.
+        [Theory]
+        [InlineData(typeof(IReadOnlyList<SimklMovieDetails>))]
+        [InlineData(typeof(IList<SimklSyncWatchedLookupItem>))]
+        public void TestGetContextForRegisteredListType(Type type)
+            => JsonSerializerContextFactory.GetContext(type).GetTypeInfo(type).ShouldNotBeNull();
+
+        // The types, which only models of a context contain, are serialized by that context too.
+        [Theory]
+        [InlineData(typeof(IReadOnlyList<SimklCalendarEntry>))]
+        [InlineData(typeof(IReadOnlyDictionary<uint, SimklCatalogItem>))]
+        [InlineData(typeof(IReadOnlyList<string>))]
+        public void TestGetContextForContainedType(Type type)
+            => JsonSerializerContextFactory.GetContext(type).GetTypeInfo(type).ShouldNotBeNull();
+
+        [Fact]
+        public void TestGetContextReturnsCachedContext()
+            => JsonSerializerContextFactory.GetContext<SimklShow>().ShouldBeSameAs(JsonSerializerContextFactory.GetContext<SimklShow>());
 
         [Fact]
         public void TestGetContextThrowsForUnregisteredType()
             => Should.Throw<NotSupportedException>(() => JsonSerializerContextFactory.GetContext<JsonSerializerContextFactoryTests>())
                 .Message.ShouldContain(typeof(JsonSerializerContextFactoryTests).FullName!);
 
-        // GetContext<T>() is called with the root type of each request and response: the factory must find every model of
-        // the contexts, and in a context, which serializes it.
+        // A context, which the factory doesn't know, would never be used.
         [Fact]
-        public void TestGetContextFindsEveryModelOfTheContexts()
+        public void TestContextsContainEveryContextOfTheLibrary()
         {
-            string[] modelsNotFound =
+            string[] contextTypes =
             [
-                .. JsonSerializerContextTestUtility.GetSerializableModelTypes()
-                    .Where(type => !HasTypeInfoInFactoryContext(type))
+                .. JsonSerializerContextTestUtility.GetContextTypes()
                     .Select(type => type.Name)
                     .OrderBy(name => name, StringComparer.Ordinal)
             ];
 
-            modelsNotFound.ShouldBeEmpty();
+            string[] factoryContextTypes =
+            [
+                .. JsonSerializerContextFactory.Contexts
+                    .Select(context => context.GetType().Name)
+                    .OrderBy(name => name, StringComparer.Ordinal)
+            ];
+
+            contextTypes.ShouldNotBeEmpty();
+            factoryContextTypes.ShouldBe(contextTypes);
         }
 
-        // A type, which the factory registers for a context, must be in that context too.
+        // GetContext is called with the root type of each request body and response: the factory must find every type of
+        // the contexts, and in a context, which serializes it.
         [Fact]
-        public void TestGetContextReturnsContextsWhichSerializeTheType()
+        public void TestGetContextFindsEveryTypeOfTheContexts()
         {
-            Type[] factoryTypes = [.. typeof(SimklClient).Assembly.GetTypes().Where(type => !type.IsGenericTypeDefinition && HasFactoryContext(type))];
-            factoryTypes.ShouldNotBeEmpty();
+            Type[] types = [.. JsonSerializerContextTestUtility.GetSerializableTypes()];
+            types.ShouldNotBeEmpty();
 
-            string[] typesNotInContext =
+            string[] typesNotFound =
             [
-                .. factoryTypes
+                .. types
                     .Where(type => !HasTypeInfoInFactoryContext(type))
-                    .Select(type => type.Name)
+                    .Select(type => type.FullName!)
                     .OrderBy(name => name, StringComparer.Ordinal)
             ];
 
-            typesNotInContext.ShouldBeEmpty();
+            typesNotFound.ShouldBeEmpty();
         }
 
         // The serializer contexts are created by the factory with the options of the library (naming policy and converters),
@@ -57,21 +83,17 @@ namespace SimklNET.Json
             contextTypes.Where(type => type.IsPublic).Select(type => type.Name).ShouldBeEmpty();
         }
 
-        private static bool HasFactoryContext(Type type)
+        private static bool HasTypeInfoInFactoryContext(Type type)
         {
             try
             {
-                JsonSerializerContextTestUtility.GetContext(type);
-                return true;
+                return JsonSerializerContextFactory.GetContext(type).GetTypeInfo(type) != null;
             }
             catch (NotSupportedException)
             {
                 return false;
             }
         }
-
-        private static bool HasTypeInfoInFactoryContext(Type type)
-            => HasFactoryContext(type) && JsonSerializerContextTestUtility.GetContext(type).GetTypeInfo(type) != null;
     }
 }
 #endif

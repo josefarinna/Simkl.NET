@@ -26,7 +26,8 @@ namespace SimklNET
             CancellationToken cancellationToken = default)
         {
 #if NET6_0_OR_GREATER
-            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<TJsonObjectType>();
+            // The context of the list itself: the context of an item doesn't need to serialize its list.
+            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<IReadOnlyList<TJsonObjectType>>();
 
             return await JsonSerializer.DeserializeAsync(stream, typeof(IReadOnlyList<TJsonObjectType>),
                 jsonSerializerContext, cancellationToken).ConfigureAwait(false) as IReadOnlyList<TJsonObjectType>;
@@ -63,8 +64,8 @@ namespace SimklNET
             return reader.TokenType switch
             {
                 // An array or an object is never deserialized to null.
-                JsonTokenType.StartArray when !IsEmptyArray(ref reader) => Deserialize<TJsonObjectType, IReadOnlyList<TJsonObjectType>>(json)!,
-                JsonTokenType.StartObject when !HasErrorProperty(ref reader) => [Deserialize<TJsonObjectType, TJsonObjectType>(json)!],
+                JsonTokenType.StartArray when !IsEmptyArray(ref reader) => Deserialize<IReadOnlyList<TJsonObjectType>>(json)!,
+                JsonTokenType.StartObject when !HasErrorProperty(ref reader) => [Deserialize<TJsonObjectType>(json)!],
                 _ => []
             };
         }
@@ -99,10 +100,10 @@ namespace SimklNET
             return hasErrorProperty;
         }
 
-        /// <summary>Deserializes JSON to <typeparamref name="TResult" /> with the serializer context of <typeparamref name="TJsonObjectType" />.</summary>
-        private static TResult? Deserialize<TJsonObjectType, TResult>(ReadOnlySpan<byte> json) where TResult : class
+        /// <summary>Deserializes JSON to <typeparamref name="TResult" /> with the serializer context of <typeparamref name="TResult" />.</summary>
+        private static TResult? Deserialize<TResult>(ReadOnlySpan<byte> json) where TResult : class
 #if NET6_0_OR_GREATER
-            => JsonSerializer.Deserialize(json, typeof(TResult), JsonSerializerContextFactory.GetContext<TJsonObjectType>()) as TResult;
+            => JsonSerializer.Deserialize(json, typeof(TResult), JsonSerializerContextFactory.GetContext<TResult>()) as TResult;
 #else
             => JsonSerializer.Deserialize<TResult>(json, Constants.Json.JsonOptions);
 #endif
