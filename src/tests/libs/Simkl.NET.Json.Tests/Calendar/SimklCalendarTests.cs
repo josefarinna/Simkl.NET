@@ -31,7 +31,7 @@ namespace SimklNET.Json.Calendar
         [Fact]
         public async Task TestSimklCalendarTVFromJson()
         {
-            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar\\tv.json");
+            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar/tv.json");
 
             calendar.ShouldNotBeNull();
             AssertTVCalendar(calendar);
@@ -40,7 +40,7 @@ namespace SimklNET.Json.Calendar
         [Fact]
         public async Task TestSimklCalendarAnimeFromJson()
         {
-            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar\\anime.json");
+            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar/anime.json");
 
             calendar.ShouldNotBeNull();
             calendar.Calendar.ShouldNotBeNull();
@@ -112,7 +112,7 @@ namespace SimklNET.Json.Calendar
         [Fact]
         public async Task TestSimklCalendarMoviesFromJson()
         {
-            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar\\movies.json");
+            SimklCalendar? calendar = await TestUtility.DeserializeJsonAsync<SimklCalendar>("Calendar/movies.json");
 
             calendar.ShouldNotBeNull();
             calendar.Calendar.ShouldNotBeNull();

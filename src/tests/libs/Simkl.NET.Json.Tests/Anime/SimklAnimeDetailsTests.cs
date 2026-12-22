@@ -39,7 +39,7 @@ namespace SimklNET.Json.Anime
 
         [Fact]
         public async Task TestSimklAnimeDetailsSingleObjectReader()
-            => AssertAnime(await TestUtility.DeserializeJsonAsync<SimklAnimeDetails>("Anime\\anime.json"));
+            => AssertAnime(await TestUtility.DeserializeJsonAsync<SimklAnimeDetails>("Anime/anime.json"));
 
         [Fact]
         public void TestSimklAnimeDetailsWithSeason()

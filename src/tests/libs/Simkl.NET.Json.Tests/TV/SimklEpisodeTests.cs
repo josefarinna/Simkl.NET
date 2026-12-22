@@ -26,7 +26,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklEpisodeArrayReader()
         {
-            IReadOnlyList<SimklEpisode>? episodes = await TestUtility.DeserializeJsonListAsync<SimklEpisode>("TV\\episodes.json");
+            IReadOnlyList<SimklEpisode>? episodes = await TestUtility.DeserializeJsonListAsync<SimklEpisode>("TV/episodes.json");
 
             episodes.ShouldNotBeNull();
             episodes.Count.ShouldBe(3);

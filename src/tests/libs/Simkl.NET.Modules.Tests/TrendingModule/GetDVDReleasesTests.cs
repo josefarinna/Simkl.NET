@@ -7,7 +7,7 @@ namespace SimklNET.TrendingModule
         [InlineData(SimklTrendingSize.Top500, "discover/dvd/releases_500.json")]
         public async Task TestGetDVDReleases(SimklTrendingSize? size, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending\\movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending/movies.json");
 
             SimklClient client = ModuleTestUtility.GetDataClient(requestUri, responseContent);
 

@@ -26,7 +26,7 @@ namespace SimklNET.ScrobbleModule
         [InlineData(true, 70U, $"{StopUri}?allow_rewatch=yes&min_progress=70")]
         public async Task TestStop(bool? allowRewatch, uint? minProgress, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\stop.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble/stop.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"progress":95,"show":{"title":"NCIS","ids":{"simkl":2131}},"episode":{"season":1,"number":1}}""", responseContent);
@@ -48,7 +48,7 @@ namespace SimklNET.ScrobbleModule
         [Fact]
         public async Task TestStopThrowsApiException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\conflict.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble/conflict.json");
 
             SimklClient client = ModuleTestUtility.GetClient(StopUri, _ => new HttpResponseMessage(HttpStatusCode.Conflict)
             {

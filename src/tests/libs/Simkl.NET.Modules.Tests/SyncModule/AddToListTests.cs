@@ -12,7 +12,7 @@ namespace SimklNET.SyncModule
                 Movies = [new SimklSyncListItem { To = SimklWatchlistStatus.PlanToWatch, IDs = new SimklIDs { Simkl = 752138 } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\addtolistresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/addtolistresponse.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(AddToListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddToListUri, """{"movies":[{"to":"plantowatch","ids":{"simkl":752138}}]}""", responseContent);

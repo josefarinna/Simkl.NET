@@ -28,7 +28,7 @@ namespace SimklNET.Json.Ratings
         [Fact]
         public async Task TestSimklWatchlistRatingsArrayReader()
         {
-            IReadOnlyList<SimklWatchlistRatings>? items = await TestUtility.DeserializeJsonListAsync<SimklWatchlistRatings>("Ratings\\ratings_all.json");
+            IReadOnlyList<SimklWatchlistRatings>? items = await TestUtility.DeserializeJsonListAsync<SimklWatchlistRatings>("Ratings/ratings_all.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(4);
@@ -89,7 +89,7 @@ namespace SimklNET.Json.Ratings
         [Fact]
         public async Task TestSimklWatchlistRatingsWithDefaultFieldsArrayReader()
         {
-            IReadOnlyList<SimklWatchlistRatings>? items = await TestUtility.DeserializeJsonListAsync<SimklWatchlistRatings>("Ratings\\ratings_tv.json");
+            IReadOnlyList<SimklWatchlistRatings>? items = await TestUtility.DeserializeJsonListAsync<SimklWatchlistRatings>("Ratings/ratings_tv.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);

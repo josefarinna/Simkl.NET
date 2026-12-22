@@ -17,7 +17,7 @@ namespace SimklNET.SyncModule
         [InlineData(true, true, $"{AddToHistoryUri}?allow_rewatch=yes&skip_auto_watching=yes")]
         public async Task TestAddToHistory(bool? allowRewatch, bool? skipAutoWatching, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\historyaddresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/historyaddresponse.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"movies":[{"ids":{"simkl":1015859}}]}""", responseContent);

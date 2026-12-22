@@ -8,7 +8,7 @@ namespace SimklNET.TVModule
         [Fact]
         public async Task TestGetShowWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\show.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("TV/show.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetShowUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace SimklNET.TVModule
         [Fact]
         public async Task TestGetShowWithIDWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("TV/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetShowUri, responseContent);
 

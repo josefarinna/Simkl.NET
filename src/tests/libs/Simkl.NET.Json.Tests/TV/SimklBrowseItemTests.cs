@@ -23,7 +23,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklBrowseItemOfGenreArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV\\genres.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV/genres.json");
 
             items.ShouldNotBeNull();
             SimklBrowseItem item = items.ShouldHaveSingleItem();
@@ -49,7 +49,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklBrowseItemOfBestArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV\\best.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV/best.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);
@@ -66,7 +66,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklBrowseItemOfUpcomingPremieresArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV\\premieres_soon.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("TV/premieres_soon.json");
 
             items.ShouldNotBeNull();
             SimklBrowseItem item = items.ShouldHaveSingleItem();

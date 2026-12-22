@@ -7,7 +7,7 @@ namespace SimklNET.TrendingModule
         [InlineData(SimklMediaType.Movie, SimklTrendingPeriod.Month, SimklTrendingSize.Top500, "discover/trending/movies/month_500.json")]
         public async Task TestGetTrendingItems(SimklMediaType type, SimklTrendingPeriod period, SimklTrendingSize? size, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending\\movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending/movies.json");
 
             SimklClient client = ModuleTestUtility.GetDataClient(requestUri, responseContent);
 

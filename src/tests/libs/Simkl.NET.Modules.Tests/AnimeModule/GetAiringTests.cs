@@ -11,7 +11,7 @@ namespace SimklNET.AnimeModule
         [InlineData("2026-05-16", SimklAiringSortOrder.Popularity, "anime/airing?date=16-05-2026&sort=popularity")]
         public async Task TestGetAiring(string? date, SimklAiringSortOrder? sort, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\airing.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/airing.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
@@ -35,7 +35,7 @@ namespace SimklNET.AnimeModule
         [InlineData(23, DateTimeKind.Utc)]
         public async Task TestGetAiringKeepsTheDay(int hour, DateTimeKind kind)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\airing.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/airing.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("anime/airing?date=16-05-2026", responseContent);
 

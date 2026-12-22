@@ -9,7 +9,7 @@ namespace SimklNET.AnimeModule
         [InlineData(SimklBestFilter.Watched, SimklBestAnimeType.ONAs, "anime/best/watched?type=onas")]
         public async Task TestGetBest(SimklBestFilter filter, SimklBestAnimeType? type, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\best.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/best.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
@@ -27,7 +27,7 @@ namespace SimklNET.AnimeModule
         [Fact]
         public async Task TestGetBestWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\null.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/null.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("anime/best/all?type=ovas", responseContent);
 

@@ -55,7 +55,7 @@ namespace SimklNET.Json.Movies
 
         [Fact]
         public async Task TestSimklMovieDetailsSingleObjectReader()
-            => AssertMovie(await TestUtility.DeserializeJsonAsync<SimklMovieDetails>("Movies\\movie.json"));
+            => AssertMovie(await TestUtility.DeserializeJsonAsync<SimklMovieDetails>("Movies/movie.json"));
 
         [Fact]
         public void TestSimklMovieDetailsOfUpcomingMovie()

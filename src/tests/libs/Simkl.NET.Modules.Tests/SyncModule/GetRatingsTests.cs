@@ -12,7 +12,7 @@ namespace SimklNET.SyncModule
         [InlineData(SimklItemType.Anime, new int[] { 10 }, "2026-05-14T07:12:20Z", $"{GetRatingsUri}/anime/10?date_from=2026-05-14T07:12:20.000Z")]
         public async Task TestGetRatings(SimklItemType? type, int[]? ratings, string? dateFrom, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/ratings.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

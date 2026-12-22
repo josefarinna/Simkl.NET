@@ -21,7 +21,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobbleStartFromJson()
         {
-            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble\\start.json");
+            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble/start.json");
 
             scrobble.ShouldNotBeNull();
             scrobble.ID.ShouldBe(0U);
@@ -57,7 +57,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobblePauseFromJson()
         {
-            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble\\pause.json");
+            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble/pause.json");
 
             scrobble.ShouldNotBeNull();
             scrobble.ID.ShouldBe(35148628U);
@@ -82,7 +82,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobbleStopFromJson()
         {
-            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble\\stop.json");
+            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble/stop.json");
 
             scrobble.ShouldNotBeNull();
             scrobble.ID.ShouldBe(35148720U);
@@ -112,7 +112,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobbleCheckinFromJson()
         {
-            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble\\checkin.json");
+            SimklScrobble? scrobble = await TestUtility.DeserializeJsonAsync<SimklScrobble>("Scrobble/checkin.json");
 
             scrobble.ShouldNotBeNull();
             scrobble.ID.ShouldBe(10916896U);
@@ -132,7 +132,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklErrorResponseOfScrobbleConflictFromJson()
         {
-            SimklErrorResponse? errorResponse = await TestUtility.DeserializeJsonAsync<SimklErrorResponse>("Scrobble\\conflict.json");
+            SimklErrorResponse? errorResponse = await TestUtility.DeserializeJsonAsync<SimklErrorResponse>("Scrobble/conflict.json");
 
             errorResponse.ShouldNotBeNull();
             errorResponse.Error.ShouldBeNull();

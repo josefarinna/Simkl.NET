@@ -18,7 +18,7 @@ namespace SimklNET.SyncModule
         [InlineData(SimklWatchedExtendedInfo.Episodes | SimklWatchedExtendedInfo.Specials, $"{GetWatchedUri}?extended=episodes,specials")]
         public async Task TestGetWatched(SimklWatchedExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\watched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/watched.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """[{"ids":{"simkl":53536}},{"ids":{"simkl":99999992}},{"title":"Inception","year":2010},{"ids":{"simkl":2090},"type":"show","season":1,"episode":1}]""", responseContent);

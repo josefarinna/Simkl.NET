@@ -12,7 +12,7 @@ namespace SimklNET.SyncModule
                 Movies = [new SimklSyncHistoryItem { IDs = new SimklIDs { Simkl = TestConstants.Movies.SimklMovieID } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\historyremoveresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/historyremoveresponse.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(RemoveFromHistoryUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RemoveFromHistoryUri, """{"movies":[{"ids":{"simkl":1015859}}]}""", responseContent);

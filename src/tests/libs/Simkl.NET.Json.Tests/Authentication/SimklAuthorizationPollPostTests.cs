@@ -181,7 +181,7 @@ namespace SimklNET.Json.Authentication
                 ClientSecret = TestConstants.ClientSecret
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpollpost_request.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication/authorizationpollpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -194,7 +194,7 @@ namespace SimklNET.Json.Authentication
                 ClientID = TestConstants.ClientID
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication\\authorizationpollpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Authentication/authorizationpollpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

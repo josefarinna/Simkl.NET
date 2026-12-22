@@ -14,7 +14,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncAddToListResponseFromJson()
         {
-            SimklSyncAddToListResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncAddToListResponse>("Sync\\addtolistresponse.json");
+            SimklSyncAddToListResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncAddToListResponse>("Sync/addtolistresponse.json");
 
             response.ShouldNotBeNull();
             response.Added.ShouldNotBeNull();

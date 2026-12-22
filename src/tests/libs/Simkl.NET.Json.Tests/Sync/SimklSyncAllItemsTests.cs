@@ -15,7 +15,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncAllItemsFromJson()
         {
-            SimklSyncAllItems? allItems = await TestUtility.DeserializeJsonAsync<SimklSyncAllItems>("Sync\\allitems.json");
+            SimklSyncAllItems? allItems = await TestUtility.DeserializeJsonAsync<SimklSyncAllItems>("Sync/allitems.json");
 
             allItems.ShouldNotBeNull();
 
@@ -194,7 +194,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncAllItemsRatingsFromJson()
         {
-            SimklSyncAllItems? ratings = await TestUtility.DeserializeJsonAsync<SimklSyncAllItems>("Sync\\ratings.json");
+            SimklSyncAllItems? ratings = await TestUtility.DeserializeJsonAsync<SimklSyncAllItems>("Sync/ratings.json");
 
             ratings.ShouldNotBeNull();
 

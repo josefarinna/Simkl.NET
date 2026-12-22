@@ -11,7 +11,7 @@ namespace SimklNET.TVModule
         [InlineData(SimklPremieresFilter.Soon, SimklPremieresTVType.Documentary, 2U, 10U, "tv/premieres/soon?type=documentaries&page=2&limit=10")]
         public async Task TestGetPremieres(SimklPremieresFilter filter, SimklPremieresTVType? type, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\premieres_new.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("TV/premieres_new.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page ?? 1, 3, limit ?? 60, 150);
 
@@ -33,7 +33,7 @@ namespace SimklNET.TVModule
         [Fact]
         public async Task TestGetPremieresGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\premieres_soon.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("TV/premieres_soon.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("tv/premieres/soon?type=series&limit=1", responseContent, 1, 2, 1, 2);
 
@@ -57,7 +57,7 @@ namespace SimklNET.TVModule
         [InlineData(20U, false)]
         public async Task TestGetPremieresHasNoPageAfterTheLastRetrievablePage(uint page, bool hasNextPage)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("TV\\premieres_new.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("TV/premieres_new.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient($"tv/premieres/new?page={page}", responseContent, page, 278, 60, 16641);
 

@@ -15,7 +15,7 @@ namespace SimklNET.Json.Trending
         [Fact]
         public async Task TestSimklTrendingGenresFromJson()
         {
-            IReadOnlyList<SimklTrendingGenre>? genres = await TestUtility.DeserializeJsonListAsync<SimklTrendingGenre>("Trending\\genres.json");
+            IReadOnlyList<SimklTrendingGenre>? genres = await TestUtility.DeserializeJsonListAsync<SimklTrendingGenre>("Trending/genres.json");
 
             genres.ShouldNotBeNull();
             genres.Count.ShouldBe(3);
@@ -48,7 +48,7 @@ namespace SimklNET.Json.Trending
         [Fact]
         public async Task TestSimklCatalogItemsFromJson()
         {
-            IReadOnlyList<SimklCatalogItem>? movies = await TestUtility.DeserializeJsonListAsync<SimklCatalogItem>("Trending\\movies.json");
+            IReadOnlyList<SimklCatalogItem>? movies = await TestUtility.DeserializeJsonListAsync<SimklCatalogItem>("Trending/movies.json");
 
             movies.ShouldNotBeNull();
             movies.Count.ShouldBe(2);

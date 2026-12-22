@@ -5,8 +5,8 @@ namespace SimklNET.SearchModule
         private const string SearchFileUri = "search/file";
 
         [Theory]
-        [InlineData("Search\\search_file_episode.json", SimklSearchFileType.Episode)]
-        [InlineData("Search\\search_file_movie.json", SimklSearchFileType.Movie)]
+        [InlineData("Search/search_file_episode.json", SimklSearchFileType.Episode)]
+        [InlineData("Search/search_file_movie.json", SimklSearchFileType.Movie)]
         public async Task TestSearchByFile(string responseFile, SimklSearchFileType expectedType)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseFile);
@@ -40,7 +40,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByFileSendsPost()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\search_file_movie.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/search_file_movie.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(SearchFileUri);
             ModuleTestUtility.AddMockExpectationResponse(client, SearchFileUri, """{"file":"Movie.CD2.avi","part":2}""", responseContent);
@@ -53,8 +53,8 @@ namespace SimklNET.SearchModule
         }
 
         [Theory]
-        [InlineData("Search\\empty_array.json")]
-        [InlineData("Search\\null.json")]
+        [InlineData("Search/empty_array.json")]
+        [InlineData("Search/null.json")]
         public async Task TestSearchByFileWithoutMatch(string responseFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseFile);

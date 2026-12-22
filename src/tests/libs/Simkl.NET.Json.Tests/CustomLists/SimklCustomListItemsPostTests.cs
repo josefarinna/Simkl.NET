@@ -35,7 +35,7 @@ namespace SimklNET.Json.CustomLists
                 Anime = [new SimklCustomListItemPost { IDs = new SimklIDs { MAL = "20" }, Season = 1, Seasons = [new SimklCustomListSeasonPost { Number = 2 }] }]
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistitemspost_request.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists/customlistitemspost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -47,7 +47,7 @@ namespace SimklNET.Json.CustomLists
                 Movies = [new SimklCustomListItemPost { IDs = new SimklIDs { Simkl = 472214 } }]
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistitemspost_request_minimal.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists/customlistitemspost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

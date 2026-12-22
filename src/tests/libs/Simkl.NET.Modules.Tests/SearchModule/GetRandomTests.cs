@@ -5,7 +5,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestGetRandom()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\random.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/random.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/random?limit=1", responseContent);
 
@@ -23,7 +23,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestGetRandomWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\random.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/random.json");
 
             const string RequestUri = "search/random?service=netflix&type=tv&genre=drama%2Ccomedy&country=us&year_from=2000&year_to=2020"
                 + "&rating_from=6&rating_to=9&rank_limit=1000&limit=2";
@@ -52,7 +52,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestGetRandomWithSingleItem()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\random_single.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/random_single.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/random?service=crunchy&limit=1", responseContent);
 
@@ -68,7 +68,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestGetRandomWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\random_not_found.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/random_not_found.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/random?type=movie&year_from=2030&limit=1", responseContent);
 

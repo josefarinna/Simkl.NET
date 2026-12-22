@@ -11,7 +11,7 @@ namespace SimklNET.CustomListsModule
         [InlineData(true, "lists/favorites?allow_reorder=yes")]
         public async Task TestAddFavorites(bool? allowReorder, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\favorites_added.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/favorites_added.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, FavoritesRequestContent, responseContent);
@@ -43,7 +43,7 @@ namespace SimklNET.CustomListsModule
         [Fact]
         public async Task TestRemoveFavorites()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\favorites_removed.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/favorites_removed.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("lists/favorites/remove");
             ModuleTestUtility.AddMockExpectationResponse(client, "lists/favorites/remove", FavoritesRequestContent, responseContent);

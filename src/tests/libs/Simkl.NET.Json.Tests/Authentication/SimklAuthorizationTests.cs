@@ -34,7 +34,7 @@ namespace SimklNET.Json.Authentication
         [Fact]
         public async Task TestSimklAuthorizationFromJson()
         {
-            SimklAuthorization? authorization = await TestUtility.DeserializeJsonAsync<SimklAuthorization>("Authentication\\authorization.json");
+            SimklAuthorization? authorization = await TestUtility.DeserializeJsonAsync<SimklAuthorization>("Authentication/authorization.json");
 
             authorization.ShouldNotBeNull();
 

@@ -36,7 +36,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListFromJson()
         {
-            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists\\customlist.json");
+            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists/customlist.json");
 
             list.ShouldNotBeNull();
             list.ID.ShouldBe(259709U);
@@ -155,7 +155,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListWithTVShowFromJson()
         {
-            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists\\customlist_tv.json");
+            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists/customlist_tv.json");
 
             list.ShouldNotBeNull();
             list.MediaType.ShouldBe(SimklCustomListMediaType.TV);
@@ -182,7 +182,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListWithAnimeFromJson()
         {
-            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists\\customlist_anime.json");
+            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists/customlist_anime.json");
 
             list.ShouldNotBeNull();
             list.MediaType.ShouldBe(SimklCustomListMediaType.Anime);
@@ -208,7 +208,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListCreatedFromJson()
         {
-            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists\\customlist_created.json");
+            SimklCustomList? list = await TestUtility.DeserializeJsonAsync<SimklCustomList>("CustomLists/customlist_created.json");
 
             list.ShouldNotBeNull();
             list.ID.ShouldBe(259709U);

@@ -15,7 +15,7 @@ namespace SimklNET.Json.Users
         [Fact]
         public async Task TestSimklUserSettingsFromJson()
         {
-            SimklUserSettings? settings = await TestUtility.DeserializeJsonAsync<SimklUserSettings>("Users\\settings.json");
+            SimklUserSettings? settings = await TestUtility.DeserializeJsonAsync<SimklUserSettings>("Users/settings.json");
 
             settings.ShouldNotBeNull();
 

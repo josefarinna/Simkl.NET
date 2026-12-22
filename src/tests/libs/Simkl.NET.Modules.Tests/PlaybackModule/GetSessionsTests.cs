@@ -17,7 +17,7 @@ namespace SimklNET.PlaybackModule
                     $"{GetSessionsUri}/episodes?limit=5&hide_watched=true&date_from=2026-10-01T00:00:00.000Z&date_to=2026-10-31T00:00:00.000Z")]
         public async Task TestGetSessions(SimklPlaybackItemType? type, string? dateFrom, string? dateTo, bool? hideWatched, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Playback\\playback.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Playback/playback.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

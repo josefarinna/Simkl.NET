@@ -11,7 +11,7 @@ namespace SimklNET.AuthModule
         [InlineData(SimklAccessScope.ReadWrite, """{"client_id":"simklClientID","scope":"media:read media:write"}""")]
         public async Task TestGenerateDevice(SimklAccessScope? scope, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\device.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/device.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GenerateDeviceUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GenerateDeviceUri, requestContent, responseContent, noOauthHeaders: true);
@@ -23,7 +23,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGenerateDeviceWithClientID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\device.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/device.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GenerateDeviceUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GenerateDeviceUri, """{"client_id":"simklClientID","scope":"media:read"}""", responseContent, noOauthHeaders: true);

@@ -17,7 +17,7 @@ namespace SimklNET.Json.Scrobble
         [Fact]
         public async Task TestSimklScrobblePostFromJson()
         {
-            SimklScrobblePost? post = await TestUtility.DeserializeJsonAsync<SimklScrobblePost>("Scrobble\\scrobblepost_request.json");
+            SimklScrobblePost? post = await TestUtility.DeserializeJsonAsync<SimklScrobblePost>("Scrobble/scrobblepost_request.json");
 
             post.ShouldNotBeNull();
             post.Progress.ShouldBe(25.5f);
@@ -51,7 +51,7 @@ namespace SimklNET.Json.Scrobble
                 Episode = new SimklScrobbleEpisode { Season = 1, Number = 3 }
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble\\scrobblepost_request.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble/scrobblepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -63,7 +63,7 @@ namespace SimklNET.Json.Scrobble
                 Movie = new SimklMovie { IDs = new SimklIDs { Simkl = 752138 } }
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble\\scrobblepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("Scrobble/scrobblepost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

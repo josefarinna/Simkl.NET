@@ -48,11 +48,15 @@ jobs:
       - name: Setup DocFX
         run: dotnet tool update -g docfx
 
+      # Only the target that the API reference documents (DocumentationTargetFramework, the newest one), into the folder that
+      # docfx.json reads, so that neither names a version.
       - name: Build libraries
         shell: pwsh
         run: |
           foreach ($project in "${{ inputs.project_names }}" -split ';') {
-            dotnet build "$project" --configuration "${{ inputs.build_configuration }}"
+            $framework = dotnet msbuild "$project" -getProperty:DocumentationTargetFramework
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            dotnet build "$project" --configuration "${{ inputs.build_configuration }}" --framework $framework --output artifacts/docs
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 

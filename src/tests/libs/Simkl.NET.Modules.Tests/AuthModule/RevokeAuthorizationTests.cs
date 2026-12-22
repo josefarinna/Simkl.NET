@@ -100,7 +100,7 @@ namespace SimklNET.AuthModule
             revokeResponse.IsSuccess.ShouldBeTrue();
             ValidateRevokedState(client);
 
-            string activitiesJson = await TestUtility.GetJsonFileContentAsync("Sync\\activities.json");
+            string activitiesJson = await TestUtility.GetJsonFileContentAsync("Sync/activities.json");
             AuthenticationHeaderValue? capturedAuthHeader = null;
 
             ModuleTestUtility.SetClient(client, "sync/activities", requestMessage =>

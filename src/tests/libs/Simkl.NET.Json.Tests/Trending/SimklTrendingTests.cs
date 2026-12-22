@@ -15,7 +15,7 @@ namespace SimklNET.Json.Trending
         [Fact]
         public async Task TestSimklTrendingFromJson()
         {
-            SimklTrending? trending = await TestUtility.DeserializeJsonAsync<SimklTrending>("Trending\\trending.json");
+            SimklTrending? trending = await TestUtility.DeserializeJsonAsync<SimklTrending>("Trending/trending.json");
 
             trending.ShouldNotBeNull();
             trending.Movies.ShouldNotBeNull();
