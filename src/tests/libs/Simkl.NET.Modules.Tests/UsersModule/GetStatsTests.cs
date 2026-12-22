@@ -10,7 +10,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetStatsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\stats.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/stats.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetStatsUri, responseContent);
 

@@ -13,7 +13,7 @@ namespace SimklNET.RatingsModule
             SimklRatingsFields.Simkl | SimklRatingsFields.External, "ratings/tv?user_watchlist=watching%2Chold%2Cdropped&fields=simkl,ext")]
         public async Task TestGetWatchlistRatings(SimklRatingsType type, SimklWatchlistStatus[]? statuses, SimklRatingsFields? fields, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings\\ratings_all.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings/ratings_all.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
@@ -34,7 +34,7 @@ namespace SimklNET.RatingsModule
         [Fact]
         public async Task TestGetWatchlistRatingsWithDuplicateStatuses()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings\\ratings_tv.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings/ratings_tv.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("ratings/tv?user_watchlist=completed", responseContent);
 
@@ -48,7 +48,7 @@ namespace SimklNET.RatingsModule
         [Fact]
         public async Task TestGetWatchlistRatingsWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings\\null.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Ratings/null.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("ratings/movies?user_watchlist=watching", responseContent);
 

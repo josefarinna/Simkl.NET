@@ -13,7 +13,7 @@ namespace SimklNET.SyncModule
                 Shows = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 2090 }, Rating = 9 }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\ratingsaddresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/ratingsaddresponse.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(AddRatingsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddRatingsUri, """{"movies":[{"ids":{"simkl":752138},"rating":7}],"shows":[{"ids":{"simkl":2090},"rating":9}]}""", responseContent);

@@ -31,7 +31,7 @@ namespace SimklNET.SyncModule
             SimklIncludeAllEpisodes? includeAllEpisodes, bool? includeMemos, bool? useEnglishTitles, bool? onlyAnimeMovies,
             SimklAllItemsExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\allitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/allitems.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

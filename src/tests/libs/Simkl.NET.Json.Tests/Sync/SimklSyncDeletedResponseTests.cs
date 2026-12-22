@@ -14,7 +14,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncDeletedResponseFromHistoryJson()
         {
-            SimklSyncDeletedResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncDeletedResponse>("Sync\\historyremoveresponse.json");
+            SimklSyncDeletedResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncDeletedResponse>("Sync/historyremoveresponse.json");
 
             response.ShouldNotBeNull();
             response.Deleted.ShouldNotBeNull();
@@ -48,7 +48,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncDeletedResponseFromRatingsJson()
         {
-            SimklSyncDeletedResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncDeletedResponse>("Sync\\ratingsremoveresponse.json");
+            SimklSyncDeletedResponse? response = await TestUtility.DeserializeJsonAsync<SimklSyncDeletedResponse>("Sync/ratingsremoveresponse.json");
 
             response.ShouldNotBeNull();
             response.Deleted.ShouldNotBeNull();

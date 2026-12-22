@@ -26,7 +26,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklSearchResultsFromJson()
         {
-            IReadOnlyList<SimklSearchResult>? results = await TestUtility.DeserializeJsonListAsync<SimklSearchResult>("Search\\search_text.json");
+            IReadOnlyList<SimklSearchResult>? results = await TestUtility.DeserializeJsonListAsync<SimklSearchResult>("Search/search_text.json");
 
             results.ShouldNotBeNull();
             results.Count.ShouldBe(3);

@@ -27,7 +27,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncWatchedItemsFromJson()
         {
-            IReadOnlyList<SimklSyncWatchedItem>? items = await TestUtility.DeserializeJsonListAsync<SimklSyncWatchedItem>("Sync\\watched.json");
+            IReadOnlyList<SimklSyncWatchedItem>? items = await TestUtility.DeserializeJsonListAsync<SimklSyncWatchedItem>("Sync/watched.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(4);

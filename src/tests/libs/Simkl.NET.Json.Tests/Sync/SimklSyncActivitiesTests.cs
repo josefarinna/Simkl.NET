@@ -18,7 +18,7 @@ namespace SimklNET.Json.Sync
         [Fact]
         public async Task TestSimklSyncActivitiesFromJson()
         {
-            SimklSyncActivities? activities = await TestUtility.DeserializeJsonAsync<SimklSyncActivities>("Sync\\activities.json");
+            SimklSyncActivities? activities = await TestUtility.DeserializeJsonAsync<SimklSyncActivities>("Sync/activities.json");
 
             activities.ShouldNotBeNull();
             activities.All.ShouldBe(TestUtility.ParseUTCDateTime("2026-05-14T07:12:20Z"));

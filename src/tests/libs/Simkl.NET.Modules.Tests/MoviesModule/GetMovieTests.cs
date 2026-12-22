@@ -8,7 +8,7 @@ namespace SimklNET.MoviesModule
         [Fact]
         public async Task TestGetMovieWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movie.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movie.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetMovieUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace SimklNET.MoviesModule
         [Fact]
         public async Task TestGetMovieWithIDWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetMovieUri, responseContent);
 

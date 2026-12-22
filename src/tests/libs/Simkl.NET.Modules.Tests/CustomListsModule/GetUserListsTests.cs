@@ -19,7 +19,7 @@ namespace SimklNET.CustomListsModule
         public async Task TestGetUserListsWithID(SimklCustomListsSortOrder? sort, SimklSortDirection? direction, bool? followed, bool? collaborations,
             uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\userlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/userlists.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
@@ -40,7 +40,7 @@ namespace SimklNET.CustomListsModule
         [Fact]
         public async Task TestGetUserListsWithIDDoesNotSendFalseFlags()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\userlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/userlists.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("lists/user/123456", responseContent);
 

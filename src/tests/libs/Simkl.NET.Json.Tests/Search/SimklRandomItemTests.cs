@@ -20,7 +20,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklRandomItemsFromJson()
         {
-            IReadOnlyList<SimklRandomItem>? items = await TestUtility.DeserializeJsonListAsync<SimklRandomItem>("Search\\random.json");
+            IReadOnlyList<SimklRandomItem>? items = await TestUtility.DeserializeJsonListAsync<SimklRandomItem>("Search/random.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);
@@ -39,7 +39,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklRandomItemFromJson()
         {
-            SimklRandomItem? item = await TestUtility.DeserializeJsonAsync<SimklRandomItem>("Search\\random_single.json");
+            SimklRandomItem? item = await TestUtility.DeserializeJsonAsync<SimklRandomItem>("Search/random_single.json");
 
             item.ShouldNotBeNull();
             item.SimklID.ShouldBe(40029U);

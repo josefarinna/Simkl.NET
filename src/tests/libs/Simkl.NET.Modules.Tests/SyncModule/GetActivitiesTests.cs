@@ -7,7 +7,7 @@ namespace SimklNET.SyncModule
         [Fact]
         public async Task TestGetActivities()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/activities.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetActivitiesUri, responseContent);
             SimklResponse<SimklSyncActivities> response = await client.Sync.GetActivitiesAsync(TestContext.Current.CancellationToken);

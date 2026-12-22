@@ -18,7 +18,7 @@ namespace SimklNET.ScrobbleModule
         [InlineData(true, 70U, $"{CheckinUri}?allow_rewatch=yes&min_progress=70")]
         public async Task TestCheckin(bool? allowRewatch, uint? minProgress, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\checkin.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble/checkin.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"movie":{"ids":{"simkl":752138}}}""", responseContent);

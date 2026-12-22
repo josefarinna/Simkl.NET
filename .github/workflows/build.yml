@@ -187,10 +187,53 @@ jobs:
             ${{ inputs.artifacts_root_directory }}/Simkl.NET*.nupkg
             ${{ inputs.artifacts_root_directory }}/Simkl.NET*.snupkg
 
+  # The library is cross-platform: the tests also run on Linux, to find problems of paths, file name casing or culture.
+  # The platform matters there, not the runtime version, which the Windows job covers with all the targets: only net11.0 runs,
+  # without coverage, which the Windows job reports.
+  test-linux:
+    if: ${{ inputs.should_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup environment variables
+        uses: cardinalby/export-env-action@4f48c4676cf6ed6f46e30899ee987ce695da7c80 # v2.2.3
+        with:
+          envFile: './.github/constants.env'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('src/Directory.Packages.props', 'src/**/*.csproj') }}
+          restore-keys: ${{ runner.os }}-nuget-
+
+      - name: Restore dependencies
+        run: dotnet restore
+        working-directory: ${{ inputs.working_directory }}
+
+      - name: Build solution
+        run: dotnet build --configuration ${{ inputs.build_configuration }} --no-restore
+        working-directory: ${{ inputs.working_directory }}
+
+      - name: Run tests (net11.0)
+        run: dotnet test --configuration ${{ inputs.build_configuration }} --no-build --no-restore --framework net11.0
+        working-directory: ${{ inputs.working_directory }}
+
   # Publishing runs apart from the build, so the job that restores, builds and runs the tests
   # never holds the OIDC token or the package write permission.
   publish:
-    needs: build
+    needs: [build, test-linux]
     if: ${{ inputs.should_run && inputs.push_nuget_package && github.event_name != 'pull_request' && !contains(github.ref, 'epic') && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment_name }}

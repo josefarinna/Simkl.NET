@@ -8,7 +8,7 @@ namespace SimklNET.TrendingModule
         [InlineData(SimklMediaType.Movie, "science-fiction", "discover/trending/movies/genre/science-fiction_month_500.json")]
         public async Task TestGetTrendingByGenre(SimklMediaType type, string genre, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending\\movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending/movies.json");
 
             SimklClient client = ModuleTestUtility.GetDataClient(requestUri, responseContent);
 

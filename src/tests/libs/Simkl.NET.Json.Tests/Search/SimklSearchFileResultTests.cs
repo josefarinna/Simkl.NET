@@ -16,7 +16,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklSearchFileResultEpisodeFromJson()
         {
-            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search\\search_file_episode.json");
+            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search/search_file_episode.json");
 
             result.ShouldNotBeNull();
             result.Type.ShouldBe(SimklSearchFileType.Episode);
@@ -45,7 +45,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklSearchFileResultMovieFromJson()
         {
-            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search\\search_file_movie.json");
+            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search/search_file_movie.json");
 
             result.ShouldNotBeNull();
             result.Type.ShouldBe(SimklSearchFileType.Movie);
@@ -69,7 +69,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklSearchFileResultMovieWithMDLFromJson()
         {
-            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search\\search_file_movie_mdl.json");
+            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search/search_file_movie_mdl.json");
 
             result.ShouldNotBeNull();
             result.Type.ShouldBe(SimklSearchFileType.Movie);
@@ -85,7 +85,7 @@ namespace SimklNET.Json.Search
         [Fact]
         public async Task TestSimklSearchFileResultShowFromJson()
         {
-            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search\\search_file_show.json");
+            SimklSearchFileResult? result = await TestUtility.DeserializeJsonAsync<SimklSearchFileResult>("Search/search_file_show.json");
 
             result.ShouldNotBeNull();
             result.Type.ShouldBe(SimklSearchFileType.Show);

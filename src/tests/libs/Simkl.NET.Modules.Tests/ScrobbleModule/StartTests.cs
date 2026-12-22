@@ -18,7 +18,7 @@ namespace SimklNET.ScrobbleModule
         [InlineData(90U, $"{StartUri}?min_progress=90")]
         public async Task TestStart(uint? minProgress, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\start.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble/start.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, """{"progress":25,"anime":{"ids":{"simkl":831411}},"episode":{"season":1,"number":1}}""", responseContent);

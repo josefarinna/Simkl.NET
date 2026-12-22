@@ -17,7 +17,7 @@ namespace SimklNET.Json.Redirect
         [Fact]
         public async Task TestSimklRedirectFromJson()
         {
-            SimklRedirect? redirect = await TestUtility.DeserializeJsonAsync<SimklRedirect>("Redirect\\redirect.json");
+            SimklRedirect? redirect = await TestUtility.DeserializeJsonAsync<SimklRedirect>("Redirect/redirect.json");
 
             redirect.ShouldNotBeNull();
             redirect.Url.ShouldBe("https://simkl.com/tv/17465/game-of-thrones/season-1/episode-3/");

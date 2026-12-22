@@ -6,7 +6,7 @@ namespace SimklNET.Json.Anime
         [Fact]
         public async Task TestSimklEpisodeOfAnimeArrayReader()
         {
-            IReadOnlyList<SimklEpisode>? episodes = await TestUtility.DeserializeJsonListAsync<SimklEpisode>("Anime\\episodes.json");
+            IReadOnlyList<SimklEpisode>? episodes = await TestUtility.DeserializeJsonListAsync<SimklEpisode>("Anime/episodes.json");
 
             episodes.ShouldNotBeNull();
             episodes.Count.ShouldBe(3);
@@ -33,7 +33,7 @@ namespace SimklNET.Json.Anime
         [Fact]
         public async Task TestSimklAiringItemOfAnimeArrayReader()
         {
-            IReadOnlyList<SimklAiringItem>? items = await TestUtility.DeserializeJsonListAsync<SimklAiringItem>("Anime\\airing.json");
+            IReadOnlyList<SimklAiringItem>? items = await TestUtility.DeserializeJsonListAsync<SimklAiringItem>("Anime/airing.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);
@@ -50,7 +50,7 @@ namespace SimklNET.Json.Anime
         [Fact]
         public async Task TestSimklBrowseItemOfAnimePremieresArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Anime\\premieres_new.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Anime/premieres_new.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);
@@ -67,7 +67,7 @@ namespace SimklNET.Json.Anime
         [Fact]
         public async Task TestSimklBrowseItemOfBestAnimeArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Anime\\best.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Anime/best.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(3);

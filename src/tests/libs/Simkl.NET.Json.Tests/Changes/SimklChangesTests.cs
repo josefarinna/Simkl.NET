@@ -15,7 +15,7 @@ namespace SimklNET.Json.Changes
         [Fact]
         public async Task TestSimklChangesSingleObjectReader()
         {
-            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes\\changes.json");
+            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes/changes.json");
 
             changes.ShouldNotBeNull();
             changes.Movies.ShouldBe([56145U, 1029384U, 53078U]);
@@ -26,7 +26,7 @@ namespace SimklNET.Json.Changes
         [Fact]
         public async Task TestSimklChangesWithOneTypeSingleObjectReader()
         {
-            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes\\changes_movies.json");
+            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes/changes_movies.json");
 
             changes.ShouldNotBeNull();
             changes.Movies.ShouldBe([53080U, 53082U]);
@@ -37,7 +37,7 @@ namespace SimklNET.Json.Changes
         [Fact]
         public async Task TestSimklChangesEmptySingleObjectReader()
         {
-            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes\\empty.json");
+            SimklChanges? changes = await TestUtility.DeserializeJsonAsync<SimklChanges>("Changes/empty.json");
 
             changes.ShouldNotBeNull();
             changes.Movies.ShouldBeNull();

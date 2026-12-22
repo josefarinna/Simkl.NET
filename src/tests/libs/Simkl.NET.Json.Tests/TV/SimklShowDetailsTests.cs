@@ -43,7 +43,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklShowDetailsSingleObjectReader()
         {
-            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV\\show.json");
+            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV/show.json");
 
             AssertShow(show);
         }
@@ -51,7 +51,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklShowDetailsWithFranchisesSingleObjectReader()
         {
-            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV\\show_franchises.json");
+            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV/show_franchises.json");
 
             show.ShouldNotBeNull();
             show.Franchises.ShouldNotBeNull();
@@ -83,7 +83,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklShowDetailsWithExternalIDsSingleObjectReader()
         {
-            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV\\show_ext_ids.json");
+            SimklShowDetails? show = await TestUtility.DeserializeJsonAsync<SimklShowDetails>("TV/show_ext_ids.json");
 
             show.ShouldNotBeNull();
             show.Title.ShouldBe("Will & Grace");

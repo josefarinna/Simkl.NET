@@ -5,7 +5,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetSettings()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\settings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/settings.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("users/settings", responseContent);
 

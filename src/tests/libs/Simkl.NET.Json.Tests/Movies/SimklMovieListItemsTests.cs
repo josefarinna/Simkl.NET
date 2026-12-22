@@ -6,7 +6,7 @@ namespace SimklNET.Json.Movies
         [Fact]
         public async Task TestSimklBrowseItemOfMoviesArrayReader()
         {
-            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Movies\\genres.json");
+            IReadOnlyList<SimklBrowseItem>? items = await TestUtility.DeserializeJsonListAsync<SimklBrowseItem>("Movies/genres.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);

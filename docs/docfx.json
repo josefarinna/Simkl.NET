@@ -3,8 +3,8 @@
     {
       "src": [
         {
-          "files": [ "Simkl.NET/bin/Release/net9.0/Simkl.NET.dll", "Simkl.NET.HttpClientFactory/bin/Release/net9.0/Simkl.NET.HttpClientFactory.dll" ],
-          "src": "../src/libs"
+          "files": [ "Simkl.NET.dll", "Simkl.NET.HttpClientFactory.dll" ],
+          "src": "../artifacts/docs"
         }
       ],
       "dest": "api",

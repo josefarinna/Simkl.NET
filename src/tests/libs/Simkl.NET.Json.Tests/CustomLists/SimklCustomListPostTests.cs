@@ -36,7 +36,7 @@ namespace SimklNET.Json.CustomLists
                 Collaborators = [new SimklCustomListCollaboratorPost { User = 42, Permissions = [SimklCustomListAccessRight.Add, SimklCustomListAccessRight.PublicNotes] }]
             };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistpost_request.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists/customlistpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -45,7 +45,7 @@ namespace SimklNET.Json.CustomLists
         {
             var post = new SimklCustomListPost { Name = "Best of 2026" };
 
-            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists\\customlistpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetCompactJsonFileContentAsync("CustomLists/customlistpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

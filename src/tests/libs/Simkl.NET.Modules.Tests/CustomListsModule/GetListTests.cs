@@ -16,7 +16,7 @@ namespace SimklNET.CustomListsModule
         [InlineData("rank", SimklSortDirection.Ascending, true, 1U, 2U, "lists/259709?sort=rank&direction=asc&extended=full&page=1&limit=2")]
         public async Task TestGetListWithID(string? sort, SimklSortDirection? direction, bool? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\customlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/customlist.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

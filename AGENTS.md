@@ -122,6 +122,7 @@ Simkl.NET/
    dotnet build src/ --configuration Release --no-restore
    dotnet test src/ --configuration Release --no-build --no-restore
    ```
+   - **Tests on Linux**: the `test-linux` job of `build.yml` runs the net11.0 tests on Ubuntu, in parallel with the Windows job (all targets and coverage); the packages are only published if both pass. Write the paths of the JSON fixtures with `/` (`"Sync/activities.json"`), never `\\`, and with the exact casing of the file name.
 2. **NuGet Publishing (OIDC Trusted Publishing)**:
    - Triggered automatically in GitHub Actions on pushing a Git tag (`v*`, e.g., `v0.1.0`). Pushes to `main` and `release-*` only upload preview packages to GitHub Packages.
    - **NuGet.org Account**: `jose.farinna`
@@ -130,6 +131,7 @@ Simkl.NET/
 3. **Static Analysis**: SonarQube Cloud uses secretless analysis (`SonarSource/sonarqube-auth-action`, OIDC); there is no `SONAR_TOKEN` secret.
 4. **Documentation Publishing**:
    - The DocFX site is built on every CI run, but deployed to GitHub Pages (`gh-pages`) only from `v*` tags (`.github/workflows/documentation.yml`), so it always matches the released package. To redeploy it, run the CI workflow manually on the release tag.
+   - The API reference documents only `DocumentationTargetFramework` (`src/Directory.Build.props`), the last target of `LibraryCommonNETTargets`: the docs job builds that target into `artifacts/docs`, which `docfx.json` reads, so neither names a version.
 5. **Release Process**:
    - Day-to-day work (features, fixes, Dependabot) targets `main`, whose `src/version.json` holds the next version. The CI workflows also accept a `develop` branch, but it is not used for now.
    - The version is not hard-coded anywhere else: the NuGet badge is dynamic, the install commands have no `--version`, the docs examples include the code instead of linking a tag, and `PackageReleaseNotes` is built from the computed version (`src/libs/Directory.Build.props`).

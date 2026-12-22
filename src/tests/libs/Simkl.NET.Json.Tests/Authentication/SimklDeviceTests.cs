@@ -23,7 +23,7 @@ namespace SimklNET.Json.Authentication
         [Fact]
         public async Task TestSimklDeviceFromJson()
         {
-            SimklDevice? device = await TestUtility.DeserializeJsonAsync<SimklDevice>("Authentication\\device.json");
+            SimklDevice? device = await TestUtility.DeserializeJsonAsync<SimklDevice>("Authentication/device.json");
 
             device.ShouldNotBeNull();
 

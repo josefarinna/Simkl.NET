@@ -14,7 +14,7 @@ namespace SimklNET.SearchModule
         [InlineData(SimklSearchType.Anime, true, SimklSearchSortOrder.Rank, 2U, 3U, "search/anime?q=naruto&extended=full&sort=rank&page=2&limit=3")]
         public async Task TestSearchByText(SimklSearchType type, bool? extendedInfo, SimklSearchSortOrder? sort, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\search_text.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/search_text.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page ?? 1, 14, limit ?? 10, 41);
 
@@ -40,7 +40,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByTextGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\search_text.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/search_text.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/movie?q=naruto&limit=3", responseContent, 1, 2, 3, 6);
 
@@ -63,7 +63,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByTextWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/all?q=naruto", responseContent, 1, 0, 10, 0);
 

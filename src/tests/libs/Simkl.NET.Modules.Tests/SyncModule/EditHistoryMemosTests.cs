@@ -12,7 +12,7 @@ namespace SimklNET.SyncModule
                 Shows = [new SimklSyncMemoItem { IDs = new SimklIDs { IMDB = "tt5687612" }, Memo = new SimklMemo { Text = "Rewatch with subtitles" } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync\\historyeditmemosresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Sync/historyeditmemosresponse.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(EditHistoryMemosUri);
             ModuleTestUtility.AddMockExpectationResponse(client, EditHistoryMemosUri, """{"shows":[{"ids":{"imdb":"tt5687612"},"memo":{"text":"Rewatch with subtitles"}}]}""", responseContent);

@@ -5,7 +5,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\search_id.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/search_id.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/id?mal=20", responseContent);
 
@@ -28,7 +28,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByIDWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\search_id.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/search_id.json");
 
             const string RequestUri = "search/id?simkl=1&imdb=tt2&tmdb=3&type=show&tvdb=4&mal=5&anidb=6&anilist=7&kitsu=8&livechart=9&anisearch=10"
                 + "&animeplanet=one-piece&ann=11&crunchyroll=GYQ4MW246&netflix=12&hulu=13&traktslug=dexter&letterboxd=inception&mdl=mdl-1"
@@ -70,7 +70,7 @@ namespace SimklNET.SearchModule
         [Fact]
         public async Task TestSearchByIDWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Search\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Search/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("search/id?title=Naruto", responseContent);
 

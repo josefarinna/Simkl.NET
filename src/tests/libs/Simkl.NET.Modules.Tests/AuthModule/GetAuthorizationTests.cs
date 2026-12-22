@@ -18,7 +18,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorization()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -36,7 +36,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorizationAfterCreateAuthorizationUrl()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri, responseContent, noOauthHeaders: true);
             client.Auth.CreateAuthorizationUrl(SimklPkce.Create());
@@ -52,7 +52,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorizationWithCodeAndCodeVerifier()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -67,7 +67,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorizationWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -84,7 +84,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorizationWithoutClientSecret()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, GetAuthorizationUri, """{"grant_type":"authorization_code","code":"mockAuthCode","code_verifier":"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk","client_id":"simklClientID","redirect_uri":"urn:ietf:wg:oauth:2.0:oob"}""", responseContent, noOauthHeaders: true);
@@ -124,7 +124,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestGetAuthorizationThrowsApiExceptionWithErrorResponse()
         {
-            string errorContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorizationerror.json");
+            string errorContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorizationerror.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetAuthorizationUri,
                 _ => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(errorContent) });

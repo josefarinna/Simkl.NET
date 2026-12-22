@@ -15,7 +15,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListsFromJson()
         {
-            SimklCustomLists? lists = await TestUtility.DeserializeJsonAsync<SimklCustomLists>("CustomLists\\userlists.json");
+            SimklCustomLists? lists = await TestUtility.DeserializeJsonAsync<SimklCustomLists>("CustomLists/userlists.json");
 
             lists.ShouldNotBeNull();
             lists.Pagination.ShouldNotBeNull();

@@ -22,7 +22,7 @@ namespace SimklNET.MoviesModule
         public async Task TestGetByGenre(string? genre, string? country, string? year, SimklGenresSortOrder sort, uint? page, uint? limit,
             string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\genres.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/genres.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page ?? 1, 3, limit ?? 60, 150);
 
@@ -50,7 +50,7 @@ namespace SimklNET.MoviesModule
         [Fact]
         public async Task TestGetByGenreWithoutParametersGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\genres.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/genres.json");
             const string Uri = "movies/genres/all/movies/all/all/popular-this-month";
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(Uri, responseContent, 1, 2, 60, 61);
@@ -72,7 +72,7 @@ namespace SimklNET.MoviesModule
         [Fact]
         public async Task TestGetByGenreWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\null.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/null.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("movies/genres/unknown/movies/all/all/popular-this-month", responseContent);
 

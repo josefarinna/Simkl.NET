@@ -3,9 +3,9 @@ namespace SimklNET.CalendarModule
     public sealed class GetCalendarTests
     {
         [Theory]
-        [InlineData(SimklCalendarType.TV, "Calendar\\tv.json", "calendar/v2/tv.json", 3)]
-        [InlineData(SimklCalendarType.Anime, "Calendar\\anime.json", "calendar/v2/anime.json", 1)]
-        [InlineData(SimklCalendarType.MovieReleases, "Calendar\\movies.json", "calendar/v2/movie_release.json", 1)]
+        [InlineData(SimklCalendarType.TV, "Calendar/tv.json", "calendar/v2/tv.json", 3)]
+        [InlineData(SimklCalendarType.Anime, "Calendar/anime.json", "calendar/v2/anime.json", 1)]
+        [InlineData(SimklCalendarType.MovieReleases, "Calendar/movies.json", "calendar/v2/movie_release.json", 1)]
         public async Task TestGetCalendar(SimklCalendarType type, string jsonFile, string requestUri, int expectedCount)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(jsonFile);

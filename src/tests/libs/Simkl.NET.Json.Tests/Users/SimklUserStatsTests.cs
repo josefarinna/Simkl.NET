@@ -17,7 +17,7 @@ namespace SimklNET.Json.Users
         [Fact]
         public async Task TestSimklUserStatsFromJson()
         {
-            SimklUserStats? stats = await TestUtility.DeserializeJsonAsync<SimklUserStats>("Users\\stats.json");
+            SimklUserStats? stats = await TestUtility.DeserializeJsonAsync<SimklUserStats>("Users/stats.json");
 
             stats.ShouldNotBeNull();
             stats.TotalMinutes.ShouldBe(245310U);

@@ -7,7 +7,7 @@ namespace SimklNET.CustomListsModule
         [Fact]
         public async Task TestCreateList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\customlist_created.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/customlist_created.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(CreateListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, CreateListUri,

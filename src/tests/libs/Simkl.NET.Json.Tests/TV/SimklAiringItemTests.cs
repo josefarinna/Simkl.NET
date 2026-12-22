@@ -20,7 +20,7 @@ namespace SimklNET.Json.TV
         [Fact]
         public async Task TestSimklAiringItemArrayReader()
         {
-            IReadOnlyList<SimklAiringItem>? items = await TestUtility.DeserializeJsonListAsync<SimklAiringItem>("TV\\airing.json");
+            IReadOnlyList<SimklAiringItem>? items = await TestUtility.DeserializeJsonListAsync<SimklAiringItem>("TV/airing.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);

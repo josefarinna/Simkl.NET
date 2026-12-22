@@ -9,7 +9,7 @@ namespace SimklNET.CalendarModule
         [InlineData(SimklCalendarType.TV, 2026U, 5U, "calendar/v2/2026/5/tv.json")]
         public async Task TestGetMonthCalendar(SimklCalendarType type, uint year, uint month, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendar\\tv.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendar/tv.json");
 
             SimklClient client = ModuleTestUtility.GetDataClient(requestUri, responseContent);
 

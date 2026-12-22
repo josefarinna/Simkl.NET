@@ -7,7 +7,7 @@ namespace SimklNET.TrendingModule
         [InlineData(SimklTrendingPeriod.Week, SimklTrendingSize.Top500, "discover/trending/week_500.json")]
         public async Task TestGetTrending(SimklTrendingPeriod period, SimklTrendingSize? size, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending\\trending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Trending/trending.json");
 
             SimklClient client = ModuleTestUtility.GetDataClient(requestUri, responseContent);
 

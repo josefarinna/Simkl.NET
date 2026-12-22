@@ -20,7 +20,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListItemsAddedFromJson()
         {
-            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists\\items_added.json");
+            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists/items_added.json");
 
             response.ShouldNotBeNull();
             response.Added.ShouldBe(3U);
@@ -47,7 +47,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklCustomListItemsRemovedFromJson()
         {
-            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists\\items_removed.json");
+            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists/items_removed.json");
 
             response.ShouldNotBeNull();
             response.Added.ShouldBeNull();
@@ -63,7 +63,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklFavoritesAddedFromJson()
         {
-            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists\\favorites_added.json");
+            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists/favorites_added.json");
 
             response.ShouldNotBeNull();
             response.Added.ShouldBe(1U);
@@ -81,7 +81,7 @@ namespace SimklNET.Json.CustomLists
         [Fact]
         public async Task TestSimklFavoritesRemovedFromJson()
         {
-            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists\\favorites_removed.json");
+            SimklCustomListItemsResponse? response = await TestUtility.DeserializeJsonAsync<SimklCustomListItemsResponse>("CustomLists/favorites_removed.json");
 
             response.ShouldNotBeNull();
             response.Deleted.ShouldBe(1U);

@@ -8,7 +8,7 @@ namespace SimklNET.AnimeModule
         [Fact]
         public async Task TestGetAnimeWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\anime.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/anime.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetAnimeUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace SimklNET.AnimeModule
         [Fact]
         public async Task TestGetAnimeWithIDWithoutMatch()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Anime/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetClient(GetAnimeUri, responseContent);
 

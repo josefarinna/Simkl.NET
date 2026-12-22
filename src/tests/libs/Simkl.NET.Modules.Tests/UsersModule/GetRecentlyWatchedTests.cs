@@ -10,7 +10,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetRecentlyWatchedWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\recently_watched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/recently_watched.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetRecentlyWatchedWithIDWithoutTitle()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\null.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/null.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
 
@@ -42,7 +42,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetRecentlyWatchedWithIDFromArray()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\recently_watched_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/recently_watched_array.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
 
@@ -55,7 +55,7 @@ namespace SimklNET.UsersModule
         [Fact]
         public async Task TestGetRecentlyWatchedWithIDFromEmptyArray()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\empty_array.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/empty_array.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(GetRecentlyWatchedUri, responseContent);
 

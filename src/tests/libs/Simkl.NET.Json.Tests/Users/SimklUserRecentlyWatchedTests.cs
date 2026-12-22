@@ -17,7 +17,7 @@ namespace SimklNET.Json.Users
         [Fact]
         public async Task TestSimklUserRecentlyWatchedFromJson()
         {
-            SimklUserRecentlyWatched? recentlyWatched = await TestUtility.DeserializeJsonAsync<SimklUserRecentlyWatched>("Users\\recently_watched.json");
+            SimklUserRecentlyWatched? recentlyWatched = await TestUtility.DeserializeJsonAsync<SimklUserRecentlyWatched>("Users/recently_watched.json");
 
             recentlyWatched.ShouldNotBeNull();
             recentlyWatched.ID.ShouldBe(53078U);

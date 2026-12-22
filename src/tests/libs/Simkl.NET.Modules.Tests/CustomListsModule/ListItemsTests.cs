@@ -18,7 +18,7 @@ namespace SimklNET.CustomListsModule
         [InlineData(true, "lists/259709/items?allow_reorder=yes")]
         public async Task TestAddItemsWithID(bool? allowReorder, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\items_added.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/items_added.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri);
             ModuleTestUtility.AddMockExpectationResponse(client, requestUri, ItemsRequestContent, responseContent);
@@ -66,7 +66,7 @@ namespace SimklNET.CustomListsModule
         [Fact]
         public async Task TestRemoveItemsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists\\items_removed.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("CustomLists/items_removed.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("lists/259709/items/remove");
             ModuleTestUtility.AddMockExpectationResponse(client, "lists/259709/items/remove", ItemsRequestContent, responseContent);

@@ -10,7 +10,7 @@ namespace SimklNET.ChangesModule
             "changes?date_from=2026-12-15T00:00:00.000Z&type=movies,shows,anime")]
         public async Task TestGetChanges(string? dateFrom, SimklChangesType? types, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Changes\\changes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Changes/changes.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace SimklNET.ChangesModule
         [Fact]
         public async Task TestGetChangesWithoutChanges()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Changes\\empty.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Changes/empty.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("changes?date_from=2030-01-01T00:00:00.000Z", responseContent);
 

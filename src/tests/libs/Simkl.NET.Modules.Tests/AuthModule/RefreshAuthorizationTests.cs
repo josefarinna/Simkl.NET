@@ -10,7 +10,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestRefreshAuthorization()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -22,7 +22,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestRefreshAuthorizationWithRefreshToken()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -35,7 +35,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestRefreshAuthorizationWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, """{"grant_type":"refresh_token","refresh_token":"simkl_rt_mockRefreshToken","client_id":"simklClientID"}""", responseContent, noOauthHeaders: true);

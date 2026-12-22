@@ -15,7 +15,7 @@ namespace SimklNET.ScrobbleModule
         [Fact]
         public async Task TestPause()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble\\pause.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobble/pause.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(PauseUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PauseUri, """{"progress":50,"movie":{"title":"Inception","year":2010,"ids":{"simkl":472214}}}""", responseContent);

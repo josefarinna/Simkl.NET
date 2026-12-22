@@ -19,7 +19,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorization()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -34,8 +34,8 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorizationAfterGenerateDevice()
         {
-            string deviceContent = await TestUtility.GetJsonFileContentAsync("Authentication\\device.json");
-            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string deviceContent = await TestUtility.GetJsonFileContentAsync("Authentication/device.json");
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient("oauth2/device", deviceContent, noOauthHeaders: true);
             client.Authorization = null;
@@ -57,7 +57,7 @@ namespace SimklNET.AuthModule
         [InlineData(SlowDownJson)]
         public async Task TestPollForAuthorizationWithPolling(string pendingContent)
         {
-            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
             var requestContents = new List<string>();
 
             SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, requestMessage =>
@@ -82,7 +82,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorizationWithDevice()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -97,7 +97,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorizationWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, responseContent, noOauthHeaders: true);
@@ -112,7 +112,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorizationWithoutClientSecret()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
 
             SimklClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, """{"grant_type":"urn:ietf:params:oauth:grant-type:device_code","device_code":"mockDeviceCode","client_id":"simklClientID"}""", responseContent, noOauthHeaders: true);
@@ -249,7 +249,7 @@ namespace SimklNET.AuthModule
         [Fact]
         public async Task TestPollForAuthorizationDisposesPendingResponseAndRequests()
         {
-            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication\\authorization.json");
+            string authorizationContent = await TestUtility.GetJsonFileContentAsync("Authentication/authorization.json");
             var pendingContent = new TrackingStringContent(AuthorizationPendingJson);
             var requests = new List<HttpRequestMessage>();
             bool pendingContentDisposedBeforeNextPoll = false;
