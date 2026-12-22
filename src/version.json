@@ -6,7 +6,6 @@
   },
   "publicReleaseRefSpec": [
     "^refs/heads/main$",
-    "^refs/heads/develop$",
     "^refs/tags/v\\d+\\.\\d+\\.\\d+.*"
   ],
   "release": {

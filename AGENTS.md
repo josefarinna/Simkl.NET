@@ -133,7 +133,7 @@ Simkl.NET/
    - The DocFX site is built on every CI run, but deployed to GitHub Pages (`gh-pages`) only from `v*` tags (`.github/workflows/documentation.yml`), so it always matches the released package. To redeploy it, run the CI workflow manually on the release tag.
    - The API reference documents only `DocumentationTargetFramework` (`src/Directory.Build.props`), the last target of `LibraryCommonNETTargets`: the docs job builds that target into `artifacts/docs`, which `docfx.json` reads, so neither names a version.
 5. **Release Process**:
-   - Day-to-day work (features, fixes, Dependabot) targets `main`, whose `src/version.json` holds the next version. The CI workflows also accept a `develop` branch, but it is not used for now.
+   - Day-to-day work (features, fixes, Dependabot) targets `main`, whose `src/version.json` holds the next version. There is no `develop` branch: the CI workflows run on `main`, the `release-*` branches and the `v*` tags.
    - The version is not hard-coded anywhere else: the NuGet badge is dynamic, the install commands have no `--version`, the docs examples include the code instead of linking a tag, and `PackageReleaseNotes` is built from the computed version (`src/libs/Directory.Build.props`).
    - To close a version: set the release date in the `## [x.y.z]` section of `CHANGELOG.md`, run `nbgv prepare-release` from `src/` to create `release-x.y.z` and bump `main` to the next minor version (without a prerelease tag, adding its `## [x.y.z] - Unreleased` section to `CHANGELOG.md`), then push the `vx.y.z` tag to publish NuGet and the documentation. Merge any fixes made in the release branch back into `main`.
 6. **Changelog**:
