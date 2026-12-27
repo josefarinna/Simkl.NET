@@ -10,10 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
-    <!-- The generator runs in the compiler that builds the library, also in an IDE, which can be older than the SDK: it references
-         the oldest Roslyn version with the APIs it uses, so that an older compiler can load it (otherwise CS9057). The tests use the
-         version of Directory.Packages.props. -->
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="4.14.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>
