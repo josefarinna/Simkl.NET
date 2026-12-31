@@ -13,18 +13,17 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsTestProject)' == 'true' AND '$(IsTestUtilityProject)' != 'true'">
-    <PackageReference Include="Shouldly" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit.v3" />
-
+    <PackageReference Include="Shouldly" />
     <PackageReference Include="xunit.runner.visualstudio">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="xunit.v3" />
   </ItemGroup>
 
   <ItemGroup Condition="$(DefineConstants.Contains(SIMKL_NET_4XX_FRAMEWORK_TARGET))">
-    <PackageReference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http" />
   </ItemGroup>
 
 </Project>
