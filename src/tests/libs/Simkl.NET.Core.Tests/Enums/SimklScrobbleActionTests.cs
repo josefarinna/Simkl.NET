@@ -12,6 +12,7 @@ namespace SimklNET.Enums
             SimklScrobbleAction.Pause.ToJson().ShouldBe("pause");
             SimklScrobbleAction.Scrobble.ToJson().ShouldBe("scrobble");
             SimklScrobbleAction.Checkin.ToJson().ShouldBe("checkin");
+            SimklScrobbleAction.Cancel.ToJson().ShouldBe("cancel");
             ((SimklScrobbleAction)99).ToJson().ShouldBeNull();
         }
 
@@ -22,6 +23,7 @@ namespace SimklNET.Enums
             "pause".ToSimklScrobbleAction().ShouldBe(SimklScrobbleAction.Pause);
             "scrobble".ToSimklScrobbleAction().ShouldBe(SimklScrobbleAction.Scrobble);
             "checkin".ToSimklScrobbleAction().ShouldBe(SimklScrobbleAction.Checkin);
+            "cancel".ToSimklScrobbleAction().ShouldBe(SimklScrobbleAction.Cancel);
 
             string? nullValue = null;
             nullValue.ToSimklScrobbleAction().ShouldBe(SimklScrobbleAction.Unspecified);
@@ -37,6 +39,7 @@ namespace SimklNET.Enums
             SimklScrobbleAction.Pause.DisplayName().ShouldBe("Pause");
             SimklScrobbleAction.Scrobble.DisplayName().ShouldBe("Scrobble");
             SimklScrobbleAction.Checkin.DisplayName().ShouldBe("Checkin");
+            SimklScrobbleAction.Cancel.DisplayName().ShouldBe("Cancel");
             ((SimklScrobbleAction)99).DisplayName().ShouldBe("99");
         }
 

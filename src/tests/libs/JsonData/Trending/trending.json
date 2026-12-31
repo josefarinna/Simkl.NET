@@ -106,6 +106,7 @@
       "runtime": "56m",
       "status": "ongoing",
       "total_episodes": 20,
+      "total_specials": 1,
       "network": "Paramount+ with Showtime",
       "certification": "TV-MA",
       "metadata": "2025 - Now • Paramount+ with Showtime • 20 episodes",
@@ -167,6 +168,7 @@
       "status": "ended",
       "anime_type": "tv",
       "total_episodes": 12,
+      "total_specials": 0,
       "network": "Tokyo MX",
       "certification": "PG-13",
       "studios": [

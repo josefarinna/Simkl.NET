@@ -23,6 +23,9 @@ namespace SimklNET
         /// <summary>The number of episodes. Only set for TV shows and anime.</summary>
         public uint? TotalEpisodes { get; set; }
 
+        /// <summary>The number of specials. Only set for TV shows and anime.</summary>
+        public uint? TotalSpecials { get; set; }
+
         /// <summary>The anime type. Only set for anime.</summary>
         public SimklAnimeType? AnimeType { get; set; }
 

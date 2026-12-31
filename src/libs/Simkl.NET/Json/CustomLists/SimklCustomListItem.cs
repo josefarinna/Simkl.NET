@@ -100,6 +100,9 @@ namespace SimklNET
         /// <summary>The number of episodes. Only set for TV shows and anime.</summary>
         public uint? TotalEpisodes { get; set; }
 
+        /// <summary>The number of specials. Only set for TV shows and anime.</summary>
+        public uint? TotalSpecials { get; set; }
+
         /// <summary>The runtime of an episode in minutes. Only set for TV shows and anime.</summary>
         public uint? RuntimeEpisode { get; set; }
 

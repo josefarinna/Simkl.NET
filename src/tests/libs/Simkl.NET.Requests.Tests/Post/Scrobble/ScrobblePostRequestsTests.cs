@@ -55,6 +55,15 @@ namespace SimklNET.PostRequests.Scrobble
         }
 
         [Fact]
+        public void TestScrobbleCancelPostRequestHasValidURIPath()
+        {
+            var request = new ScrobbleCancelPostRequest { SimklScrobblePost = CreatePost() };
+
+            request.BuildUri();
+            request.RequestUri.ShouldBe(new Uri("scrobble/cancel", UriKind.Relative));
+        }
+
+        [Fact]
         public void TestScrobblePostRequestsArePostRequestsWithOAuth()
         {
             foreach (RequestBase request in CreateRequests(CreatePost()))
@@ -86,7 +95,8 @@ namespace SimklNET.PostRequests.Scrobble
             new ScrobbleStartPostRequest { SimklScrobblePost = post },
             new ScrobblePausePostRequest { SimklScrobblePost = post },
             new ScrobbleStopPostRequest { SimklScrobblePost = post },
-            new ScrobbleCheckinPostRequest { SimklScrobblePost = post }
+            new ScrobbleCheckinPostRequest { SimklScrobblePost = post },
+            new ScrobbleCancelPostRequest { SimklScrobblePost = post }
         ];
     }
 }

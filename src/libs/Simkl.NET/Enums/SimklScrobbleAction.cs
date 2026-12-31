@@ -17,6 +17,9 @@ namespace SimklNET
         Scrobble,
 
         /// <summary>The item was checked in: Simkl marks it as watched, when its runtime has passed.</summary>
-        Checkin
+        Checkin,
+
+        /// <summary>The check-in, the running or the paused playback of the item was removed, without marking it as watched.</summary>
+        Cancel
     }
 }

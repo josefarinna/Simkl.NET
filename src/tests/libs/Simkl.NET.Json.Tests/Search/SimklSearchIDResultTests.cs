@@ -13,6 +13,7 @@ namespace SimklNET.Json.Search
             result.Year.ShouldBeNull();
             result.Status.ShouldBeNull();
             result.TotalEpisodes.ShouldBeNull();
+            result.TotalSpecials.ShouldBeNull();
             result.AnimeType.ShouldBeNull();
             result.MAL.ShouldBeNull();
             result.IDs.ShouldBeNull();
@@ -33,6 +34,7 @@ namespace SimklNET.Json.Search
             anime.Year.ShouldBe(2002);
             anime.Status.ShouldBe("ended");
             anime.TotalEpisodes.ShouldBe(220U);
+            anime.TotalSpecials.ShouldBe(12U);
             anime.AnimeType.ShouldBe(SimklAnimeType.TV);
             anime.MAL.ShouldNotBeNull();
             anime.MAL.ID.ShouldBe(20U);
@@ -48,6 +50,7 @@ namespace SimklNET.Json.Search
             movie.Year.ShouldBe(2010);
             movie.Status.ShouldBe("released");
             movie.TotalEpisodes.ShouldBeNull();
+            movie.TotalSpecials.ShouldBeNull();
             movie.AnimeType.ShouldBeNull();
             movie.MAL.ShouldBeNull();
             movie.IDs.ShouldNotBeNull();

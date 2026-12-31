@@ -51,6 +51,12 @@ namespace SimklNET
             internal const uint SlowDownIntervalIncreaseInSeconds = 5;
         }
 
+        internal static class ScrobbleErrors
+        {
+            /// <summary>The error of a canceled item, which has no check-in and no running or paused playback.</summary>
+            internal const string Empty = "empty";
+        }
+
         internal static class StatusCodes
         {
             internal const HttpStatusCode Success = HttpStatusCode.OK;

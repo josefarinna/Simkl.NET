@@ -54,4 +54,13 @@ namespace SimklNET
 
         internal override SimklRequestObjectType RequestObjectType => SimklRequestObjectType.Scrobble;
     }
+
+    [SimklPostRequest("scrobble/cancel", OAuthRequirement = SimklOAuthRequirement.Required)]
+    internal sealed partial class ScrobbleCancelPostRequest
+    {
+        [SimklRequestPayload]
+        internal required SimklScrobblePost SimklScrobblePost { get; set; }
+
+        internal override SimklRequestObjectType RequestObjectType => SimklRequestObjectType.Scrobble;
+    }
 }

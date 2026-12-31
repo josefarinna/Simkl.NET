@@ -23,7 +23,9 @@ namespace SimklNET
             {
                 Constants.StatusCodes.NotFound => CreateNotFoundException(parameters),
                 Constants.StatusCodes.Conflict when parameters.RequestObjectType == SimklRequestObjectType.Scrobble
-                    => new SimklApiConflictException("Conflict - the item was already scrobbled in the last hour", parameters),
+                    => new SimklApiConflictException(parameters.ErrorResponse?.Error == Constants.ScrobbleErrors.Empty
+                        ? "Conflict - the item has no check-in and no running or paused playback"
+                        : "Conflict - the item was already scrobbled in the last hour", parameters),
                 _ => SimklApiException.Create(parameters)
             };
         }

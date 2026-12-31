@@ -1,8 +1,9 @@
-﻿namespace SimklNET
+﻿﻿namespace SimklNET
 {
     /// <summary>
     /// Exception, that will be thrown, if there is a conflict on the server.
-    /// For example, if a resource, e.g. a comment, already exists, or if a scrobble was already stopped in the last hour.
+    /// For example, if a resource, e.g. a comment, already exists, if a scrobble was already stopped in the last hour,
+    /// or if a canceled item has nothing to cancel.
     /// </summary>
     public sealed partial class SimklApiConflictException : SimklApiException
     {
