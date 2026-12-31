@@ -85,5 +85,9 @@ namespace SimklNET
 
             return RequestHandler.ExecuteSingleItemRequestAsync<SimklScrobble>(_context, request, cancellationToken);
         }
+
+        private Task<SimklResponse<SimklScrobble>> CancelImplAsync(SimklScrobblePost scrobblePost, CancellationToken cancellationToken)
+            => RequestHandler.ExecuteSingleItemRequestAsync<SimklScrobble>(_context,
+                new ScrobbleCancelPostRequest { SimklScrobblePost = scrobblePost }, cancellationToken);
     }
 }

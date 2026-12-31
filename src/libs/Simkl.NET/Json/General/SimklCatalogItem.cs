@@ -94,6 +94,9 @@ namespace SimklNET
         /// <summary>The number of episodes. Only set for TV shows and anime.</summary>
         public uint? TotalEpisodes { get; set; }
 
+        /// <summary>The number of specials. Only set by the trending files, for TV shows and anime.</summary>
+        public uint? TotalSpecials { get; set; }
+
         /// <summary>The network. Only set for TV shows and anime.</summary>
         public string? Network { get; set; }
 

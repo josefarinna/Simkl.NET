@@ -1,0 +1,5 @@
+{
+  "error": "empty",
+  "code": 409,
+  "message": "This item has no active or paused playback"
+}

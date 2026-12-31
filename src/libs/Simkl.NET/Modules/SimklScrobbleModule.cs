@@ -131,5 +131,33 @@ namespace SimklNET
         public Task<SimklResponse<SimklScrobble>> CheckinAsync(SimklScrobblePost scrobblePost, bool? allowRewatch = null, uint? minProgress = null,
             CancellationToken cancellationToken = default)
             => CheckinImplAsync(scrobblePost, allowRewatch, minProgress, cancellationToken);
+
+        /// <summary>
+        /// Cancels the check-in of an item, before it is marked as watched. It also removes a running or paused playback of the item.
+        /// <para>
+        /// Send the same item as in <see cref="CheckinAsync" />: a movie, or a show with its episode. Unlike
+        /// <see cref="SimklPlaybackModule.RemoveSessionAsync(uint, CancellationToken)" />, it doesn't need the ID of the playback.
+        /// </para>
+        /// </summary>
+        /// <param name="scrobblePost">The item. Its progress is ignored.</param>
+        /// <param name="cancellationToken">
+        /// Propagates notification that the request should be canceled.
+        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
+        /// </param>
+        /// <returns>A <see cref="SimklResponse{TResponseContentType}" /> with the <see cref="SimklScrobble" />, whose action is <see cref="SimklScrobbleAction.Cancel" />.</returns>
+        /// <exception cref="SimklApiConflictException">
+        /// Thrown, if the item has no check-in and no running or paused playback (<see cref="SimklApiException.Error" /> is <c>empty</c>).
+        /// Nothing changed, so it can be treated as already canceled.
+        /// </exception>
+        /// <exception cref="SimklApiNotFoundException">Thrown, if Simkl could not match the item.</exception>
+        /// <exception cref="SimklApiException">Thrown, if the request fails.</exception>
+        /// <exception cref="SimklPostValidationException">Thrown, if the given post is not valid.</exception>
+        /// <exception cref="SimklRequestValidationException">Thrown, if the given post is null.</exception>
+        /// <remarks>
+        /// OAuth authorization is required, with the <see cref="SimklAccessScope.ReadWrite" /> scope.
+        /// <para><see href="https://api.simkl.org/api-reference/simkl/scrobble-cancel">Simkl API Documentation: Cancel a check-in</see></para>
+        /// </remarks>
+        public Task<SimklResponse<SimklScrobble>> CancelAsync(SimklScrobblePost scrobblePost, CancellationToken cancellationToken = default)
+            => CancelImplAsync(scrobblePost, cancellationToken);
     }
 }

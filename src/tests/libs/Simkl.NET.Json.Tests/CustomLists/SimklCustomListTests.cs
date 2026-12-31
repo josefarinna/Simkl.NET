@@ -144,6 +144,7 @@ namespace SimklNET.Json.CustomLists
             movie.DVDDate.ShouldBe(new DateTime(2010, 12, 3, 5, 0, 0, DateTimeKind.Utc));
             movie.YearStartEnd.ShouldBeNull();
             movie.TotalEpisodes.ShouldBeNull();
+            movie.TotalSpecials.ShouldBeNull();
             movie.AnimeType.ShouldBeNull();
 
             list.Items[1].Title.ShouldBe("The Matrix");
@@ -171,6 +172,7 @@ namespace SimklNET.Json.CustomLists
             show.Hold.ShouldBe(614U);
             show.YearStartEnd.ShouldBe("2006 - 2013");
             show.TotalEpisodes.ShouldBe(96U);
+            show.TotalSpecials.ShouldBe(3U);
             show.RuntimeEpisode.ShouldBe(53U);
             show.Network.ShouldBe("Paramount+ with Showtime");
             show.NextEpisodeDate.ShouldBeNull();
@@ -200,6 +202,7 @@ namespace SimklNET.Json.CustomLists
             anime.Ratings.MAL.ShouldNotBeNull();
             anime.Ratings.MAL.Rating.ShouldBe(8f);
             anime.TotalEpisodes.ShouldBe(220U);
+            anime.TotalSpecials.ShouldBe(12U);
             anime.AnimeType.ShouldBe(SimklAnimeType.TV);
             anime.MappedTVDBSeasons.ShouldBe([1, 2, 3, 4, 5]);
             anime.TotalSeasons.ShouldBeNull();

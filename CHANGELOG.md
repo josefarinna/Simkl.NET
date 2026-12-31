@@ -4,6 +4,14 @@ All notable changes to Simkl.NET are documented in this file.
 
 ## [0.5.0] - Unreleased
 
+### New Features & API Endpoints
+
+- `SimklScrobbleModule.CancelAsync` (`POST /scrobble/cancel`, Simkl API 2026-12-30): cancels the check-in of an item before it is marked as watched, and also removes its running or paused playback. It takes the same item as the check-in and returns `SimklScrobbleAction.Cancel`. When there is nothing to cancel, it throws a `SimklApiConflictException` whose `Error` is `empty`; nothing changed, so it can be treated as already canceled.
+
+### Added & Updated Data Models
+
+- `TotalSpecials`, the number of specials of TV shows and anime (Simkl API 2026-12-19), also on `SimklCatalogItem` (trending files), `SimklCustomListItem` (`GetListAsync`) and `SimklSearchIDResult`.
+
 ### Improvements & Fixes
 
 - **JSON serialization**: the serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in type sets that had to be kept in sync with the contexts by hand. A model only needs to be registered in its context, and the types contained in the models (e.g. the metadata dictionary of `SimklCalendar`) are found too. The array responses are deserialized with the context of the list, instead of the context of its item.

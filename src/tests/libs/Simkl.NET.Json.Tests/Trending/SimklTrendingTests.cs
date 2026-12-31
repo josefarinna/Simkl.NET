@@ -88,6 +88,7 @@ namespace SimklNET.Json.Trending
             movie.Trailer.ShouldBe("zHSYXDLH4io");
             movie.Theater.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-11T00:00:00Z"));
             movie.TotalEpisodes.ShouldBeNull();
+            movie.TotalSpecials.ShouldBeNull();
             movie.Network.ShouldBeNull();
             movie.AnimeType.ShouldBeNull();
             movie.SeasonNameYear.ShouldBeNull();
@@ -132,6 +133,7 @@ namespace SimklNET.Json.Trending
             show.Runtime.ShouldBe("56m");
             show.Status.ShouldBe("ongoing");
             show.TotalEpisodes.ShouldBe(20U);
+            show.TotalSpecials.ShouldBe(1U);
             show.Network.ShouldBe("Paramount+ with Showtime");
             show.Certification.ShouldBe("TV-MA");
             show.Metadata.ShouldBe("2025 - Now • Paramount+ with Showtime • 20 episodes");
@@ -187,6 +189,7 @@ namespace SimklNET.Json.Trending
             anime.Status.ShouldBe("ended");
             anime.AnimeType.ShouldBe(SimklAnimeType.TV);
             anime.TotalEpisodes.ShouldBe(12U);
+            anime.TotalSpecials.ShouldBe(0U);
             anime.Network.ShouldBe("Tokyo MX");
             anime.Certification.ShouldBe("PG-13");
             anime.Studios.ShouldNotBeNull();
