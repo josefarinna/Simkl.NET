@@ -17,6 +17,7 @@ All notable changes to Simkl.NET are documented in this file.
 - **JSON serialization**: the serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in type sets that had to be kept in sync with the contexts by hand. A model only needs to be registered in its context, and the types contained in the models (e.g. the metadata dictionary of `SimklCalendar`) are found too. The array responses are deserialized with the context of the list, instead of the context of its item.
 - **Documentation**: the API reference documents the newest target framework (.NET 11) instead of .NET 9. It is computed from the targets of the library (`DocumentationTargetFramework`), so `docfx.json` names no version.
 - **CI**: the tests also run on Linux (net11.0), and the packages are only published if they pass there too. The paths of the JSON fixtures are written with `/`. The unused `develop` branch was removed from the workflows and from the public release refs of `version.json`.
+- **Dependencies**: `Simkl.NET.HttpClientFactory` depends on `Microsoft.Extensions.Configuration.Abstractions` 6.0.1 for .NET 6 (was 6.0.0). Unused build references were removed: `Microsoft.SourceLink.GitHub` (the .NET SDK includes Source Link since version 8, and the packages still link their sources), `Basic.Reference.Assemblies` and the `System.Net.Http` 4.3.4 package of the .NET Framework tests, which reference the assembly of .NET Framework instead.
 
 ## [0.4.0] - 2026-12-21
 
