@@ -45,6 +45,16 @@ namespace SimklNET
             return client;
         }
 
+        /// <summary>Gets a client, which answers a request with the given asynchronous factory, e.g. to simulate a slow request.</summary>
+        public static SimklClient GetAsyncClient(string requestUri, Func<HttpRequestMessage, Task<HttpResponseMessage>> responseFactory)
+        {
+            var client = SimklClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
+            var httpClientProvider = new TestHttpClientProvider(Constants.Api.BaseURL);
+            httpClientProvider.SetupAsyncMockResponse(requestUri, responseFactory);
+            client.HttpClientProvider = httpClientProvider;
+            return client;
+        }
+
         /// <summary>
         /// Gets a client, whose handler answers every request with the given factory and, unlike the mocks, doesn't set the request of
         /// the response, like a custom handler can do.

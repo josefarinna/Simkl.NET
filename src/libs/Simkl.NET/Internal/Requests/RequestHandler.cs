@@ -278,9 +278,8 @@ namespace SimklNET
 
                 // A relative location is resolved against the request, or against the API, if the handler didn't set the request of the
                 // response (e.g. a custom handler).
-                return location is { IsAbsoluteUri: false }
-                    ? new Uri(requestUri is { IsAbsoluteUri: true } ? requestUri : context.BaseUri, location)
-                    : location;
+                Uri baseUri = requestUri is { IsAbsoluteUri: true } ? requestUri : context.BaseUri;
+                return location is { IsAbsoluteUri: false } ? new Uri(baseUri, location) : location;
             }
 
             // A client, which follows redirects, ends with the request of the target, which is not on the API host.

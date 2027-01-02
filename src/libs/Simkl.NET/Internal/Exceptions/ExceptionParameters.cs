@@ -92,8 +92,9 @@ namespace SimklNET
                 JsonTypeInfo<SimklErrorResponse> typeInfo = JsonPayloadContent.GetTypeInfo<SimklErrorResponse>(
                     JsonSerializerContextFactory.GetContext<SimklErrorResponse>());
 
-                return JsonSerializer.Deserialize(json!, typeInfo);
+                return JsonSerializer.Deserialize(json, typeInfo);
 #else
+                // .NET Standard 2.0 has no nullable annotations, so the compiler doesn't know that it is not null here.
                 return JsonSerializer.Deserialize<SimklErrorResponse>(json!, Constants.Json.JsonOptions);
 #endif
             }

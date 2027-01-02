@@ -134,6 +134,7 @@ namespace SimklNET
         /// </summary>
         internal HttpClientProvider HttpClientProvider
         {
+            // .NET Standard has no nullable annotations, so the compiler needs the null-forgiving operator there.
             get => LazyInitializer.EnsureInitialized(ref _httpClientProvider, static () => new DefaultHttpClientProvider())!;
             set => _httpClientProvider = value;
         }

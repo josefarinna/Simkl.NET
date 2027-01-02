@@ -64,15 +64,7 @@ namespace SimklNET
         }
 
         private static JsonSerializerContext? FindContext(Type jsonObjectType)
-        {
-            foreach (JsonSerializerContext context in s_jsonSerializerContexts)
-            {
-                if (context.GetTypeInfo(jsonObjectType) != null)
-                    return context;
-            }
-
-            return null;
-        }
+            => s_jsonSerializerContexts.FirstOrDefault(context => context.GetTypeInfo(jsonObjectType) != null);
 
         private static JsonSerializerOptions CreateOptions() => new(Constants.Json.JsonOptions);
     }
