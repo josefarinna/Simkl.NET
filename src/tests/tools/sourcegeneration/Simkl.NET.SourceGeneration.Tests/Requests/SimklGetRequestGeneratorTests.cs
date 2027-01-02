@@ -1338,5 +1338,92 @@ namespace SimklNET.SourceGeneration.Requests
             return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestWithoutUriPathDiagnostic",
                 source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithoutUriPathDiagnostic));
         }
+
+        // A required integer is always sent, an optional one only if it is not 0.
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomIntegerQueries()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestQuery("season")]
+                        internal uint Season { get; set; }
+
+                        [SimklRequestQuery("episode")]
+                        internal uint? Episode { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomIntegerQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomIntegerQueries));
+        }
+
+        // A value, which is not a member of the enum, has no name, so the request has no OAuth requirement.
+        [Fact]
+        public Task TestGenerateGetRequestWithUndefinedOAuthRequirement()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows", OAuthRequirement = (SimklOAuthRequirement)99)]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestUndefinedOAuthRequirement",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithUndefinedOAuthRequirement));
+        }
+
+        // A value of another type is an error of the compiler, and the request has no OAuth requirement.
+        [Fact]
+        public Task TestGenerateGetRequestWithInvalidOAuthRequirement()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows", OAuthRequirement = "Required")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestInvalidOAuthRequirement",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithInvalidOAuthRequirement));
+        }
+
+        // Arguments without a matching constructor are an error of the compiler, and the query has no name.
+        [Fact]
+        public Task TestGenerateGetRequestWithInvalidQueryArgumentsDiagnostic()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [SimklRequestQuery(1, 2)]
+                        internal string? Query { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestInvalidQueryArgumentsDiagnostic",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithInvalidQueryArgumentsDiagnostic));
+        }
     }
 }

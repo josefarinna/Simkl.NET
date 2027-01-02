@@ -23,6 +23,23 @@ namespace SimklNET.Exceptions
             exception.Headers.ShouldNotBeNull();
             exception.ContentHeaders.ShouldNotBeNull();
             exception.Message.ShouldBe("Simkl API request failed. Conflict - the resource state conflicts with the request");
+
+            SimklApiConflictException conflictException = exception.ShouldBeOfType<SimklApiConflictException>();
+            conflictException.WatchedAt.ShouldBeNull();
+            conflictException.ExpiresAt.ShouldBeNull();
+        }
+
+        [Fact]
+        public async Task TestSimklApiConflictExceptionCreateWithDates()
+        {
+            ExceptionParameters parameters = await ExceptionsTestUtility.CreateMockExceptionParametersAsync(
+                Constants.StatusCodes.Conflict, HttpMethod.Post,
+                responseContent: """{"watched_at":"2026-12-01T20:00:00Z","expires_at":"2026-12-01T21:00:00Z"}""");
+
+            SimklApiConflictException exception = SimklApiException.Create(parameters).ShouldBeOfType<SimklApiConflictException>();
+
+            exception.WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-01T20:00:00Z"));
+            exception.ExpiresAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-01T21:00:00Z"));
         }
     }
 }

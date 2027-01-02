@@ -34,6 +34,23 @@ namespace SimklNET.Exceptions
             exception.Message.ShouldBe("Simkl API request failed. Response status code does not indicate success: 451");
         }
 
+        [Theory]
+        [InlineData(304)]
+        [InlineData(402)]
+        [InlineData(418)]
+        [InlineData(501)]
+        [InlineData(505)]
+        [InlineData(599)]
+        public async Task TestSimklApiExceptionCreateWithOtherStatusCodes(int statusCode)
+        {
+            ExceptionParameters parameters = await ExceptionsTestUtility.CreateMockExceptionParametersAsync((HttpStatusCode)statusCode, HttpMethod.Get);
+
+            SimklApiException exception = SimklApiException.Create(parameters).ShouldBeOfType<SimklApiException>();
+
+            exception.StatusCode.ShouldBe((HttpStatusCode)statusCode);
+            exception.Message.ShouldBe($"Simkl API request failed. Response status code does not indicate success: {statusCode}");
+        }
+
         [Fact]
         public async Task TestSimklApiExceptionCreateWithoutContent()
         {

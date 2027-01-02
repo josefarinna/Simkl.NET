@@ -10,6 +10,8 @@ namespace SimklNET.Json.Calendar
             calendar.Calendar.ShouldBeNull();
             calendar.Metadata.ShouldBeNull();
             calendar.GetItem(new SimklCalendarEntry { SimklID = 1 }).ShouldBeNull();
+            calendar.GetItem(new SimklCalendarEntry()).ShouldBeNull();
+            calendar.GetItem(null!).ShouldBeNull();
 
             var entry = new SimklCalendarEntry();
 

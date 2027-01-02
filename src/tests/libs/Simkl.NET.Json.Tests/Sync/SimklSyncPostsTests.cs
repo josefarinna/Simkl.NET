@@ -70,6 +70,9 @@ namespace SimklNET.Json.Sync
 
             post.To = SimklWatchlistStatus.Unspecified;
             act.ShouldThrow<SimklPostValidationException>();
+
+            Should.NotThrow(new SimklSyncAddToListPost { Shows = [new SimklSyncListItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
+            Should.NotThrow(new SimklSyncAddToListPost { Anime = [new SimklSyncListItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
         }
 
         [Fact]
@@ -175,6 +178,10 @@ namespace SimklNET.Json.Sync
 
             post.Episodes = [new SimklSyncHistoryEpisode { IDs = new SimklIDs { Simkl = 1 } }];
             post.Validate();
+
+            Should.NotThrow(new SimklSyncHistoryPost { Movies = [new SimklSyncHistoryItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
+            Should.NotThrow(new SimklSyncHistoryPost { Shows = [new SimklSyncHistoryItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
+            Should.NotThrow(new SimklSyncHistoryPost { Anime = [new SimklSyncHistoryItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
         }
 
         [Fact]
@@ -228,6 +235,9 @@ namespace SimklNET.Json.Sync
 
             post.Anime = [new SimklSyncMemoItem { IDs = new SimklIDs { Simkl = 37089 } }];
             post.Validate();
+
+            Should.NotThrow(new SimklSyncMemosPost { Movies = [new SimklSyncMemoItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
+            Should.NotThrow(new SimklSyncMemosPost { Shows = [new SimklSyncMemoItem { IDs = new SimklIDs { Simkl = 1 } }] }.Validate);
         }
 
         [Fact]
@@ -285,6 +295,9 @@ namespace SimklNET.Json.Sync
 
             post.Shows = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 2090 }, Rating = 9 }];
             post.Validate();
+
+            Should.NotThrow(new SimklSyncRatingsPost { Movies = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 1 }, Rating = 9 }] }.Validate);
+            Should.NotThrow(new SimklSyncRatingsPost { Anime = [new SimklSyncRatingItem { IDs = new SimklIDs { Simkl = 1 }, Rating = 9 }] }.Validate);
         }
 
         [Fact]

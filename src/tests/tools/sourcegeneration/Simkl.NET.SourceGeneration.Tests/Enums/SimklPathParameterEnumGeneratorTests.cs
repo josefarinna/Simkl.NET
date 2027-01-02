@@ -1,4 +1,4 @@
-﻿namespace SimklNET.SourceGeneration.Enums
+namespace SimklNET.SourceGeneration.Enums
 {
     public sealed class SimklPathParameterEnumGeneratorTests
     {
@@ -178,6 +178,49 @@
             return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/ParameterEnum",
                 "SourceGeneration.PathParameterQueryFlagsEnumTests", source,
                 customFilename: nameof(TestGeneratesPathParameterEnumExtensionsWithQuerySupportAndFlagsAttribute));
+        }
+
+        [Fact]
+        public Task TestGeneratesPathParameterEnumExtensionsWithNoneMember()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklEnum(HasPathSupport = true)]
+                    public enum TestEnum
+                    {
+                        None,
+                        ValueOne,
+                        ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/ParameterEnum",
+                "SourceGeneration.PathParameterNoneEnumTests", source, customFilename: nameof(TestGeneratesPathParameterEnumExtensionsWithNoneMember));
+        }
+
+        [Fact]
+        public Task TestGeneratesPathParameterEnumExtensionsWithoutInvalidValueMember()
+        {
+            string source = """
+                using SimklNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [SimklEnum(HasPathSupport = true)]
+                    public enum TestEnum
+                    {
+                        ValueOne,
+                        ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<SimklEnumSourceGenerator>("Enums/ParameterEnum",
+                "SourceGeneration.PathParameterNoInvalidValueEnumTests", source, customFilename: nameof(TestGeneratesPathParameterEnumExtensionsWithoutInvalidValueMember));
         }
     }
 }
