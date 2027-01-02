@@ -30,6 +30,7 @@ namespace SimklNET
                 {
                     ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "client secret must not be empty or only whitespace", checkSpaces: true);
                 }
+
                 _clientSecret = value;
             }
         }
