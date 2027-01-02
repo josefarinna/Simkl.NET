@@ -102,6 +102,18 @@ namespace SimklNET
                 .Respond(statusCode);
         }
 
+        public void SetupAsyncMockResponse(string requestUri, Func<HttpRequestMessage, Task<HttpResponseMessage>> responseFactory)
+        {
+            if (string.IsNullOrWhiteSpace(requestUri))
+            {
+                throw new ArgumentException(InvalidRequestUriMessage, nameof(requestUri));
+            }
+
+            _mockHttpMessageHandler.When(_baseUrl + requestUri)
+                .WithRequiredQueryParameters()
+                .Respond(responseFactory);
+        }
+
         public void SetupMockResponse(string requestUri, Func<HttpRequestMessage, HttpResponseMessage> responseFactory)
         {
             if (string.IsNullOrWhiteSpace(requestUri))

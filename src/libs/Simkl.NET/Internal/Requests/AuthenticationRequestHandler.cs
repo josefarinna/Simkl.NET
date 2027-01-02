@@ -94,7 +94,7 @@ namespace SimklNET
                             // The authorization was read from the content, so the response has one.
                             return SimklResponse<SimklAuthorization>.Create(
                                 response.ResponseMessage.StatusCode, authorization, response.SimklHeaders,
-                                response.ResponseMessage.Headers, response.ResponseMessage.Content!.Headers);
+                                response.ResponseMessage.Headers, response.ResponseMessage.Content.Headers);
                         }
                     }
 

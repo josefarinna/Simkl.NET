@@ -234,9 +234,9 @@ namespace SimklNET.AuthModule
         public async Task TestPollForAuthorizationThrowsDeviceExceptionWhenDeviceExpiresDuringSlowRequests()
         {
             // Each request takes 0.6 seconds, so the device code expires before the sum of the intervals (1 second each) reaches 3.
-            SimklClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ =>
+            SimklClient client = ModuleTestUtility.GetAsyncClient(PollForAuthorizationUri, async _ =>
             {
-                Thread.Sleep(600);
+                await Task.Delay(600, TestContext.Current.CancellationToken);
                 return new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(AuthorizationPendingJson, Encoding.UTF8, "application/json") };
             });
 

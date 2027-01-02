@@ -15,16 +15,7 @@ namespace SimklNET
         }
 
         /// <summary>Whether the value contains any whitespace, not only spaces (e.g. tabs or line breaks).</summary>
-        internal static bool ContainsWhiteSpace(this string value)
-        {
-            foreach (char character in value)
-            {
-                if (char.IsWhiteSpace(character))
-                    return true;
-            }
-
-            return false;
-        }
+        internal static bool ContainsWhiteSpace(this string value) => value.Any(char.IsWhiteSpace);
 
         /// <summary>
         /// Whether the value is a dot segment ("." or ".."), which would remove segments of a URI path, even escaped.
