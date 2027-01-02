@@ -28,9 +28,12 @@ namespace SimklNET.Json.General
             Should.NotThrow(() => TestUtility.SerializeObject(rating));
         }
 
-        [Fact]
-        public void TestSimklRatingValueJsonConverterThrowsJsonException()
-            => Should.Throw<JsonException>(() => TestUtility.DeserializeObject<SimklRating>("{\"rating\":true}"));
+        [Theory]
+        [InlineData("true")]
+        [InlineData("false")]
+        [InlineData("{}")]
+        public void TestSimklRatingValueJsonConverterThrowsJsonException(string json)
+            => Should.Throw<JsonException>(() => TestUtility.DeserializeObject<SimklRating>($"{{\"rating\":{json}}}"));
 
         [Fact]
         public void TestSimklRatingValueJsonConverterWrite()

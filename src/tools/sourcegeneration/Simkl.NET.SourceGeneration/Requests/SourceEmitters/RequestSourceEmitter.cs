@@ -725,7 +725,7 @@ namespace SimklNET.SourceGeneration.Requests
 
             _resolvedUriPath = uriPathParser.Parse();
             _uriPlaceHolders.AddRange(uriPathParser.PlaceHolders);
-            _hasOptionalPlaceholders = _hasOptionalPlaceholders || uriPathParser.HasOptionalPlaceHolders;
+            _hasOptionalPlaceholders = uriPathParser.HasOptionalPlaceHolders;
         }
 
         /// <summary>

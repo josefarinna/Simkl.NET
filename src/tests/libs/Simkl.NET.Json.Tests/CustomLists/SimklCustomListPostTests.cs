@@ -55,6 +55,7 @@ namespace SimklNET.Json.CustomLists
             Should.NotThrow(new SimklCustomListPost().Validate);
             Should.NotThrow(new SimklCustomListPost { Name = new string('a', 255), Sort = ["rank"], Tags = [new string('t', 100)] }.Validate);
             Should.NotThrow(new SimklCustomListPost { Description = new SimklCustomListDescription { ShortDescription = new string('s', 140) } }.Validate);
+            Should.NotThrow(new SimklCustomListPost { Description = new SimklCustomListDescription { FullDescription = "Full" } }.Validate);
             Should.NotThrow(new SimklCustomListPost { Collaborators = [new SimklCustomListCollaboratorPost { User = 1 }] }.Validate);
         }
 

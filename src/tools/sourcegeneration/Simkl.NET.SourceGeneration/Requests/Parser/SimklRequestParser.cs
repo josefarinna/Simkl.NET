@@ -12,7 +12,6 @@ namespace SimklNET.SourceGeneration.Requests
     {
         private readonly KnownRequestSymbols _knownRequestSymbols;
         private INamedTypeSymbol? _requestClassDeclarationSymbol;
-        private Location? _requestClassDeclarationLocation;
 
         private string _httpMethodValue = string.Empty;
         private string _uriPath = string.Empty;
@@ -35,7 +34,7 @@ namespace SimklNET.SourceGeneration.Requests
         {
             // The generator only parses classes with a request attribute, so the compilation contains the request attribute types.
             cancellationToken.ThrowIfCancellationRequested();
-            GetClassSymbolAndLocation(classDeclaration, semanticModel, cancellationToken);
+            _requestClassDeclarationSymbol = semanticModel.GetDeclaredSymbol(classDeclaration, cancellationToken);
 
             if (!ParseAttributes(cancellationToken))
             {
@@ -70,7 +69,7 @@ namespace SimklNET.SourceGeneration.Requests
                 }
             }
 
-            return true;
+            return false;
         }
 
         private bool ParseProperties(CancellationToken cancellationToken)
@@ -111,7 +110,8 @@ namespace SimklNET.SourceGeneration.Requests
 
             bool isRequired = propertySymbol.Type.NullableAnnotation != NullableAnnotation.Annotated;
             PropertyTypeInfo typeInfo = isRequired ? ClassifyPropertyType(propertySymbol.Type) : ClassifyNullablePropertyType(propertySymbol.Type);
-            Location? propertyLocation = GetFirstLocation(propertySymbol);
+            // The property is declared in the source of the request class, so it has a location.
+            Location propertyLocation = propertySymbol.Locations[0];
 
             switch (attributeInfo.Kind)
             {
@@ -140,7 +140,7 @@ namespace SimklNET.SourceGeneration.Requests
             }
         }
 
-        private bool TryAddRequestQuery(string name, bool isRequired, PropertyTypeInfo typeInfo, PropertyAttributeInfo attributeInfo, Location? propertyLocation)
+        private bool TryAddRequestQuery(string name, bool isRequired, PropertyTypeInfo typeInfo, PropertyAttributeInfo attributeInfo, Location propertyLocation)
         {
             if (!typeInfo.IsSimklEnum && string.IsNullOrEmpty(attributeInfo.QueryName))
             {
@@ -164,7 +164,7 @@ namespace SimklNET.SourceGeneration.Requests
             return true;
         }
 
-        private bool TrySetRequestPayload(IPropertySymbol propertySymbol, PropertyTypeInfo typeInfo, PropertyAttributeInfo attributeInfo, Location? propertyLocation)
+        private bool TrySetRequestPayload(IPropertySymbol propertySymbol, PropertyTypeInfo typeInfo, PropertyAttributeInfo attributeInfo, Location propertyLocation)
         {
             if (_requestPayload != null)
             {
@@ -325,9 +325,6 @@ namespace SimklNET.SourceGeneration.Requests
             return PropertyTypeInfo.Unclassified;
         }
 
-        private static Location? GetFirstLocation(ISymbol symbol)
-            => symbol.Locations.Length > 0 ? symbol.Locations[0] : null;
-
         private enum RequestPropertyKind
         {
             None,
@@ -380,30 +377,8 @@ namespace SimklNET.SourceGeneration.Requests
                 RequestPayload = _requestPayload
             };
 
-        private void ReportDiagnostic(DiagnosticDescriptor descriptor, Location? location)
-        {
-            Debug.Assert(_requestClassDeclarationLocation != null);
-
-            if (location == null || (location.SourceTree != null && !_knownRequestSymbols.Compilation.ContainsSyntaxTree(location.SourceTree)))
-            {
-                location = _requestClassDeclarationLocation;
-            }
-
-            Diagnostics.Add(DiagnosticInfo.Create(descriptor, location));
-        }
-
-        private void GetClassSymbolAndLocation(ClassDeclarationSyntax classDeclaration, SemanticModel semanticModel, CancellationToken cancellationToken)
-        {
-            _requestClassDeclarationSymbol = semanticModel.GetDeclaredSymbol(classDeclaration, cancellationToken);
-
-            // A null symbol results in a null location, which is asserted below.
-            if (_requestClassDeclarationSymbol?.Locations.Length > 0)
-            {
-                _requestClassDeclarationLocation = _requestClassDeclarationSymbol.Locations[0];
-            }
-
-            Debug.Assert(_requestClassDeclarationLocation != null);
-        }
+        private void ReportDiagnostic(DiagnosticDescriptor descriptor, Location location)
+            => Diagnostics.Add(DiagnosticInfo.Create(descriptor, location));
 
         /// <summary>
         /// Gets the name of the <see cref="System.Net.Http.HttpMethod" /> of a request attribute, or <see langword="null" />, if the type is
@@ -470,13 +445,15 @@ namespace SimklNET.SourceGeneration.Requests
                 return;
             }
 
-            _requestHasOAuthRequirementDefined = true;
-
             IFieldSymbol? enumField = _knownRequestSymbols.SimklOAuthRequirementValues
-                .FirstOrDefault(x => x.ConstantValue is int enumValue && enumValue == requirementValue);
+                .FirstOrDefault(x => Equals(x.ConstantValue, requirementValue));
 
+            // A value, which is not a member of the enum (e.g. a cast number), has no name for the generated code.
             if (enumField != null)
+            {
+                _requestHasOAuthRequirementDefined = true;
                 _requestOAuthRequirementValue = enumField.Name;
+            }
         }
 
         /// <summary>
